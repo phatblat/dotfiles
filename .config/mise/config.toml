@@ -111,7 +111,6 @@
 "core:node" = "26.13.1"
 "core:python" = "3.15.2"
 "core:ruby" = "4.0.10"
-"core:rust" = "1.100.0"
 "github:can1357/oh-my-pi" = { version = "19.2.1", rename_exe = "omp" }
 "github:cirruslabs/softnet" = "0.26.0"
 "github:DataDog/pup" = "2.7.2"
@@ -169,6 +168,7 @@
 "vfox:jdx/vfox-neovim" = "0.12.6"
 "vfox:mise-plugins/vfox-gcloud" = "594.0.1"
 dart = "3.14.1"
+rust = "1.100.1"
 
 [env]
 DENO_TLS_CA_STORE = "system"
