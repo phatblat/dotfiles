@@ -134,7 +134,7 @@
 "npm:@anthropic-ai/claude-code" = { version = "2.1.332", allow_builds = [
   "@anthropic-ai/claude-code",
 ] }
-"npm:@babel/cli" = "8.1.0"
+"npm:@babel/cli" = "8.1.4"
 "npm:@deepseek-ai/dsh" = "0.1.1-rc.2"
 "npm:@getpaseo/cli" = "0.18.0"
 "npm:@googleworkspace/cli" = "0.22.5"
