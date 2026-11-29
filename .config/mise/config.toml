@@ -80,7 +80,7 @@
 "aqua:rhysd/actionlint" = "1.7.12"
 "aqua:rust-lang/rustup" = "1.29.3"
 "aqua:sachaos/todoist" = "0.25.0"
-"aqua:sharkdp/bat" = "0.26.1"
+"aqua:sharkdp/bat" = "0.27.0"
 "aqua:sharkdp/fd" = "10.5.2"
 "aqua:sharkdp/hexyl" = "0.17.0"
 "aqua:sharkdp/hyperfine" = "2.0.0"
