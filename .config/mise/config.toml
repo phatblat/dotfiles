@@ -68,7 +68,7 @@
 "aqua:mozilla/sccache" = "0.20.1"
 "aqua:muesli/duf" = "0.9.1"
 "aqua:mvdan/sh" = "3.14.1"
-"aqua:nektos/act" = "0.2.98"
+"aqua:nektos/act" = "0.2.99"
 "aqua:ninja-build/ninja" = "1.13.2"
 "aqua:openai/codex" = "0.172.0"
 "aqua:orf/gping" = "1.21.0"
