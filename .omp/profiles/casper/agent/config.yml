@@ -37,7 +37,7 @@ display:
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
-  toolActivity: detailed
+  toolActivity: concise
   subagentLivePreview: true
 advisor:
   enabled: false

@@ -38,7 +38,7 @@ display:
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
-  toolActivity: detailed
+  toolActivity: concise
 advisor:
   enabled: false
   syncBacklog: "off"
