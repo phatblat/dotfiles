@@ -36,10 +36,10 @@ bash:
 display:
   showTokenUsage: true
   cacheMissMarker: true
-  hideToolActivity: false
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
+  toolActivity: detailed
 advisor:
   enabled: false
   syncBacklog: "off"
@@ -93,6 +93,15 @@ statusLine:
   showHookStatus: true
 retry:
   usageAwareFallback: true
+  fallbackChains:
+    default:
+      - anthropic/claude-sonnet-5-5
+    smol:
+      - anthropic/claude-haiku-5-5
+    slow:
+      - anthropic/claude-fable-5-2
+    plan:
+      - anthropic/claude-opus-5-5
 doubleEscapeAction: tree
 composer:
   shape: field
