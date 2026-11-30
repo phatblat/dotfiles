@@ -34,7 +34,7 @@ bash:
 display:
   showTokenUsage: true
   cacheMissMarker: true
-  hideToolActivity: true
+  hideToolActivity: false
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
