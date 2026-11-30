@@ -1,7 +1,7 @@
 {
   "expected": {
     "exit": 0,
-    "stdout": {}
+    "stdout": null
   },
   "payload": {
     "toolCall": {

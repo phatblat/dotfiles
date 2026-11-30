@@ -360,9 +360,10 @@ pub fn run_crush(p: Result<&Compiled, &str>, default_cwd: &str, manifest: &Path)
 /// `CodeContent` (write), top-level `ReplacementContent` (`replace_file_content`)
 /// or `ReplacementChunks[].ReplacementContent` (`multi_replace_file_content`) for
 /// file calls. agy reads only the stdout decision, so every outcome exits 0:
-/// deny prints `{"decision":"deny","reason":R}`; allow and warn print `{}`
-/// (an empty decision means "use the normal permission flow", whereas an
-/// explicit `allow` would bypass agy's own prompts and sandbox).
+/// deny prints `{"decision":"deny","reason":R}`; allow and warn print nothing.
+/// Empty stdout means "use the normal permission flow"; an explicit `allow`
+/// would bypass agy's own prompts and sandbox, and agy 1.5.19 treats `{}` (an
+/// empty decision) as a deny with an empty reason.
 pub fn run_antigravity(p: Result<&Compiled, &str>, default_cwd: &str, manifest: &Path) -> i32 {
     let deny = |reason: &str| {
         println!(
@@ -423,17 +424,13 @@ pub fn run_antigravity(p: Result<&Compiled, &str>, default_cwd: &str, manifest: 
     } else if !path.is_empty() {
         "write"
     } else {
-        println!("{{}}");
         return 0;
     };
     let decision = evaluate_with_manifest(p, tool, &command, &path, &content, &cwd, manifest);
     match decision.decision.as_str() {
         "deny" => deny(&decision.reason),
-        "warn" => {
-            eprintln!("{}", decision.reason);
-            println!("{{}}");
-        }
-        _ => println!("{{}}"),
+        "warn" => eprintln!("{}", decision.reason),
+        _ => {}
     }
     0
 }

@@ -5,10 +5,10 @@ providers:
   streamIdleTimeoutSeconds: 300
 setupVersion: 3
 modelRoles:
-  plan: anthropic/claude-opus-5-5:xhigh
-  slow: anthropic/claude-fable-5-2:high
-  smol: anthropic/claude-haiku-5-5:auto
-  default: anthropic/claude-sonnet-5-5:medium
+  plan: antigravity-cli/gemini-4-neon:high
+  slow: antigravity-cli/gemini-4-carbon:high
+  smol: antigravity-cli/gpt-oss-120b-medium
+  default: antigravity-cli/gemini-3.8-flash:medium
   commit: anthropic/claude-haiku-5-5:low
   delivery_build: anthropic/claude-sonnet-5-5:high
   delivery_test: anthropic/claude-haiku-5-5:auto
@@ -33,7 +33,7 @@ bash:
 display:
   showTokenUsage: true
   cacheMissMarker: true
-  hideToolActivity: true
+  hideToolActivity: false
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
