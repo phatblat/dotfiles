@@ -13,13 +13,14 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | opencode | opencode v2.4.2 | 2026-08-29 | opencode v2.4.1 |
 | pi | 1.7.0 | 2026-08-29 | 1.6.1 |
 | omp | omp/19.2.1 | 2026-08-29 | omp/19.1.1 |
-| antigravity | 1.5.18 | 2026-08-29 | 1.5.17 |
+| antigravity | 1.5.19 | 2026-08-29 | 1.5.18 |
 | crush | crush version v0.104.0 | 2026-08-29 | crush version v0.103.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-11-30 | antigravity | - | version | 1.5.18 | 1.5.19 | 1.5.19 |
 | 2026-11-29 | pi | - | version | 1.6.1 | 1.7.0 | 1.7.0 |
 | 2026-11-29 | crush | - | version | crush version v0.103.0 | crush version v0.104.0 | crush version v0.104.0 |
 | 2026-11-28 | crush | - | version | crush version v0.102.0 | crush version v0.103.0 | crush version v0.103.0 |
@@ -219,4 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-10 | crush | - | version | crush version v0.97.1 | crush version v0.98.0 | crush version v0.98.0 |
 | 2026-10-10 | codex | - | version | codex-cli 0.161.0 | codex-cli 0.162.0 | codex-cli 0.162.0 |
 | 2026-10-09 | pi | - | version | 1.0.4 | 1.1.0 | 1.1.0 |
-| 2026-10-09 | omp | - | version | omp/18.8.5 | omp/18.8.6 | omp/18.8.6 |
