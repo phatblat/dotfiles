@@ -483,7 +483,7 @@ fn main_branch_commit_warning_forwards_cwd() {
     let shim = "antigravity";
     let (exit, stdout, stderr) = run_shim(shim, &antigravity_payload, &home);
     if exit != 0
-        || stdout != serde_json::json!({})
+        || stdout != Value::Null
         || !stderr.contains("protected 'main' branch")
     {
         mismatches.push(format!(
