@@ -7,8 +7,8 @@ setupVersion: 3
 modelRoles:
   plan: antigravity-cli/gemini-4-neon:high
   slow: antigravity-cli/gemini-4-carbon:high
-  smol: antigravity-cli/gpt-oss-120b-medium
-  default: antigravity-cli/gemini-3.8-flash:medium
+  smol: antigravity-cli/gemini-3.8-flash
+  default: antigravity-cli/gemini-4-hydrogen:medium
   commit: anthropic/claude-haiku-5-5:low
   delivery_build: anthropic/claude-sonnet-5-5:high
   delivery_test: anthropic/claude-haiku-5-5:auto
