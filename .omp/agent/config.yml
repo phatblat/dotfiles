@@ -5,10 +5,10 @@ providers:
   streamIdleTimeoutSeconds: 300
 setupVersion: 3
 modelRoles:
-  plan: antigravity-cli/gemini-4-neon:high
-  slow: antigravity-cli/gemini-4-carbon:high
-  smol: antigravity-cli/gemini-3.8-flash
-  default: antigravity-cli/gemini-4-hydrogen:medium
+  plan: anthropic/claude-opus-5-5:high
+  slow: anthropic/claude-fable-5-2:medium
+  smol: anthropic/claude-haiku-5-5
+  default: anthropic/claude-sonnet-5-5:low
   commit: anthropic/claude-haiku-5-5:low
   delivery_build: anthropic/claude-sonnet-5-5:high
   delivery_test: anthropic/claude-haiku-5-5:auto
