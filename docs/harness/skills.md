@@ -13,13 +13,13 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | partial | adapter | - | probe · 2.1.332 (Claude Code) · 2026-11-30 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.172.0 · 2026-11-30 | - |
-| opencode | aligned | shared | - | probe · opencode v2.4.2 · 2026-11-30 | - |
-| pi | aligned | shared | - | probe · 1.7.0 · 2026-11-30 | - |
-| omp | aligned | native | - | probe · omp/19.2.1 · 2026-11-30 | - |
-| antigravity | partial | adapter | - | probe · 1.5.19 · 2026-11-30 | generated Antigravity skill wrappers point to shared skills, but runtime import has not been verified |
-| crush | aligned | native | - | probe · crush version v0.104.0 · 2026-11-30 | generated crushrc adds ~/.agents/skills through option skill-path; crush's default global skill roots are ~/.config/crush/skills and ~/.config/agents/skills, so the shared root is named explicitly |
+| claude | partial | adapter | - | probe · 2.1.332 (Claude Code) · 2026-12-01 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.172.0 · 2026-12-01 | - |
+| opencode | aligned | shared | - | probe · opencode v2.4.3 · 2026-12-01 | - |
+| pi | aligned | shared | - | probe · 1.7.0 · 2026-12-01 | - |
+| omp | aligned | native | - | probe · omp/19.3.0 · 2026-12-01 | - |
+| antigravity | partial | adapter | - | probe · 1.5.20 · 2026-12-01 | generated Antigravity skill wrappers point to shared skills, but runtime import has not been verified |
+| crush | aligned | native | - | probe · crush version v0.104.0 · 2026-12-01 | generated crushrc adds ~/.agents/skills through option skill-path; crush's default global skill roots are ~/.config/crush/skills and ~/.config/agents/skills, so the shared root is named explicitly |
 
 ### skills.manual_only · p1
 
