@@ -24,6 +24,7 @@ memory:
 includeWorkspaceTree: false
 display:
   subagentLivePreview: true
+  hideToolActivity: true
 tui:
   imeSafeCursor: true
   tight: true

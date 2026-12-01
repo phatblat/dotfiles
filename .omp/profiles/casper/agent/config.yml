@@ -39,6 +39,7 @@ display:
   shimmer: classic
   toolActivity: concise
   subagentLivePreview: true
+  hideToolActivity: true
 advisor:
   enabled: false
   syncBacklog: "off"
