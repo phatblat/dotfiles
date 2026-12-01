@@ -4449,11 +4449,6 @@ source = "~/dev/dotfiles/.config/nushell/autoload/af.nu"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/nushell/autoload/agy.nu"]
-source = "~/dev/dotfiles/.config/nushell/autoload/agy.nu"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/nushell/autoload/ai.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/ai.nu"
 mode = "symlink"
@@ -9851,6 +9846,11 @@ relative = false
 
 [dotfiles."~/.omp/agent/RULES.md"]
 source = "~/dev/dotfiles/.omp/agent/RULES.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.omp/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/agent/SYSTEM_TEMPLATE.md"
 mode = "symlink"
 relative = false
 

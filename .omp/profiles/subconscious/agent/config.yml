@@ -36,10 +36,10 @@ bash:
 display:
   showTokenUsage: true
   cacheMissMarker: true
-  hideToolActivity: false
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
+  toolActivity: concise
 advisor:
   enabled: false
   syncBacklog: "off"

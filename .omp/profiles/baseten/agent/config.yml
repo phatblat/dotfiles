@@ -34,10 +34,10 @@ bash:
 display:
   showTokenUsage: true
   cacheMissMarker: true
-  hideToolActivity: false
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
+  toolActivity: concise
 advisor:
   enabled: false
   syncBacklog: "off"
@@ -55,6 +55,7 @@ cycleOrder:
   - plan
   - smol
   - slow
+  - tiny
 steeringMode: all
 followUpMode: all
 interruptMode: wait

@@ -10,10 +10,10 @@ Coverage: 74/315 cells verified (23%)
 |---|---|---|---|---|---|---|---|---|---|
 | claude | supported peer | 2.1.332 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.172.0 | 2026-08-29 | 7 | 1 | 0 | 1 | 1 | 35 |
-| opencode | new port | opencode v2.4.2 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
+| opencode | new port | opencode v2.4.3 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.7.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.2.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.19 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
+| omp | tracked port | omp/19.3.0 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.5.20 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
 | crush | new port | crush version v0.104.0 | 2026-08-29 | 4 | 2 | 0 | 1 | 2 | 36 |
 
 ## Domains
@@ -56,6 +56,9 @@ Coverage: 74/315 cells verified (23%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-01 | opencode | - | version | opencode v2.4.2 | opencode v2.4.3 |
+| 2026-12-01 | omp | - | version | omp/19.2.1 | omp/19.3.0 |
+| 2026-12-01 | antigravity | - | version | 1.5.19 | 1.5.20 |
 | 2026-11-30 | antigravity | - | version | 1.5.18 | 1.5.19 |
 | 2026-11-29 | pi | - | version | 1.6.1 | 1.7.0 |
 | 2026-11-29 | crush | - | version | crush version v0.103.0 | crush version v0.104.0 |
@@ -63,9 +66,6 @@ Coverage: 74/315 cells verified (23%)
 | 2026-11-28 | antigravity | - | version | 1.5.17 | 1.5.18 |
 | 2026-11-27 | opencode | - | version | opencode v2.4.1 | opencode v2.4.2 |
 | 2026-11-26 | pi | - | version | 1.6.0 | 1.6.1 |
-| 2026-11-26 | omp | - | version | omp/19.1.1 | omp/19.2.1 |
-| 2026-11-26 | claude | - | version | - | 2.1.332 (Claude Code) |
-| 2026-11-26 | antigravity | - | version | 1.5.16 | 1.5.17 |
 
 ## Permanent divergences
 

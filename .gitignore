@@ -439,6 +439,7 @@
 !.omp/agent/APPEND_SYSTEM.md
 !.omp/agent/RULES.md
 !.omp/agent/SYSTEM.md
+!.omp/agent/SYSTEM_TEMPLATE.md
 !.omp/agent/TITLE_SYSTEM.md
 !.omp/agent/WATCHDOG.md
 !.omp/agent/agents/
