@@ -9849,6 +9849,11 @@ source = "~/dev/dotfiles/.omp/agent/RULES.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.omp/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/agent/SYSTEM_TEMPLATE.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.omp/agent/agents/ai-sdk-expert.md"]
 source = "~/dev/dotfiles/.omp/agent/agents/ai-sdk-expert.md"
 mode = "symlink"
