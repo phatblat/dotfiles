@@ -619,6 +619,11 @@ source = "~/dev/dotfiles/.agents/skills/2ndbrain/agents/openai.yaml"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/adversarial-review/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/adversarial-review/SKILL.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/artifact-message-bus/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/artifact-message-bus/SKILL.md"
 mode = "symlink"
