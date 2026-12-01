@@ -13,7 +13,7 @@ Collect exactly these, and nothing else:
 
 - **Proposal**: one sentence stating the decision, in the form "replace X with Y" (or "adopt X for Y", "move X from A to B"). Strip every justification, benchmark, and reason you have for it. The reviewer must reconstruct or attack the case on its own.
 - **Architecture doc**: `docs/architecture/<subsystem>.md` for the subsystem the proposal changes, if it exists. If it does not, use the first that exists: the Design artifact named in `docs/charter.md`'s Artifacts table, then the `AGENTS.md` (or `CLAUDE.md`) section describing that subsystem. If none exists, pass `none`, and include the line "No architecture doc exists for this subsystem; treat any constraint the proposal implies as undocumented." in the prompt.
-- **Affected code**: the repository-relative paths of the files the proposal would change or delete. Paths only, no excerpts.
+- **Affected code**: the repository-relative paths of the files the proposal would change or delete. Paths only, no excerpts. For greenfield proposals that only add new files, list the existing caller or integration-point files to inspect, or pass `none`.
 - **Position**: exactly one of the two below, chosen by this rule. If the proposal's justification (the part you stripped) rests on a constraint such as latency, throughput, memory, cost, a scale or rate limit, a compliance rule, or a deadline, assign **"The binding constraint is wrong or unmeasured."** Otherwise assign **"The smallest possible change is better."**
 
 ## 2. Spawn the reviewer
