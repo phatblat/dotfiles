@@ -172,6 +172,32 @@ gh api graphql -f query='
             }
           }
         }
+        comments(last: 100) {
+          nodes {
+            id
+            databaseId
+            body
+            createdAt
+            isMinimized
+            minimizedReason
+            viewerCanMinimize
+            author { login }
+            url
+          }
+        }
+        reviews(last: 100) {
+          nodes {
+            id
+            body
+            state
+            createdAt
+            isMinimized
+            minimizedReason
+            viewerCanMinimize
+            author { login }
+            url
+          }
+        }
       }
     }
   }
@@ -272,7 +298,7 @@ gh api graphql -f query='
   query {
     repository(owner: "{owner}", name: "{repo}") {
       pullRequest(number: {pr}) {
-        comments(first: 100) {
+        comments(last: 100) {
           nodes {
             id
             databaseId
@@ -285,7 +311,7 @@ gh api graphql -f query='
             url
           }
         }
-        reviews(first: 100) {
+        reviews(last: 100) {
           nodes {
             id
             body

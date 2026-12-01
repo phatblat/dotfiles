@@ -20,6 +20,6 @@ If no target is provided, detect the current branch's PR first:
 gh pr view --json url --jq '.url'
 ```
 
-Then process unresolved comments for that PR.
+Then process all unresolved line/file threads, follow-ups, and PR-level comments (`#issuecomment-*` and `#pullrequestreview-*`) for that PR.
 
 Also scan already-resolved threads for follow-up comments left after the resolution (for example a bot re-review of an earlier commit), and reply to each with either an acknowledgement or a fix; `resolve-review-feedback` defines the procedure.
