@@ -149,6 +149,11 @@ source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/scripts/harness-gu
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/harness/adapters/antigravity/skills/adversarial-review/SKILL.md"]
+source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/skills/adversarial-review/SKILL.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/harness/adapters/antigravity/skills/artifact-message-bus/SKILL.md"]
 source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/skills/artifact-message-bus/SKILL.md"
 mode = "symlink"
@@ -616,6 +621,11 @@ relative = false
 
 [dotfiles."~/.agents/skills/2ndbrain/agents/openai.yaml"]
 source = "~/dev/dotfiles/.agents/skills/2ndbrain/agents/openai.yaml"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/adversarial-review/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/adversarial-review/SKILL.md"
 mode = "symlink"
 relative = false
 
@@ -2351,6 +2361,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/2ndbrain/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/2ndbrain/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/adversarial-review/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/adversarial-review/SKILL.md"
 mode = "symlink"
 relative = false
 

@@ -59,6 +59,9 @@
   "~/.agents/harness/adapters/antigravity/scripts/harness-guard.sh": {
     "source": ""
   },
+  "~/.agents/harness/adapters/antigravity/skills/adversarial-review/SKILL.md": {
+    "source": "~/.agents/skills/adversarial-review/SKILL.md"
+  },
   "~/.agents/harness/adapters/antigravity/skills/artifact-message-bus/SKILL.md": {
     "source": "~/.agents/skills/artifact-message-bus/SKILL.md"
   },
@@ -301,6 +304,9 @@
   },
   "~/.claude/skills/2ndbrain/SKILL.md": {
     "source": "~/.agents/skills/2ndbrain/SKILL.md"
+  },
+  "~/.claude/skills/adversarial-review/SKILL.md": {
+    "source": "~/.agents/skills/adversarial-review/SKILL.md"
   },
   "~/.claude/skills/artifact-message-bus/SKILL.md": {
     "source": "~/.agents/skills/artifact-message-bus/SKILL.md"
