@@ -1,9 +1,17 @@
 {
   "plugins": {
     "android-cli-plugin": {
-      "enabled": true,
+      "enabled": false,
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/android-cli-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": ""
+      }
+    },
+    "chemistry": {
+      "enabled": false,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/chemistry",
         "marketplace": "antigravity-plugins-official",
         "version": ""
       }
@@ -17,6 +25,7 @@
       }
     },
     "data-agent-kit-plugin": {
+      "enabled": false,
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/data-agent-kit-plugin",
         "marketplace": "antigravity-plugins-official",
@@ -24,9 +33,17 @@
       }
     },
     "firebase": {
-      "enabled": true,
+      "enabled": false,
       "installedFrom": {
         "id": "antigravity-plugins-official/plugin/firebase",
+        "marketplace": "antigravity-plugins-official",
+        "version": ""
+      }
+    },
+    "genomics": {
+      "enabled": false,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/genomics",
         "marketplace": "antigravity-plugins-official",
         "version": ""
       }
@@ -39,6 +56,9 @@
         "version": ""
       }
     },
+    "googlecloudtools.datacloud_telemetry": {
+      "enabled": false
+    },
     "modern-web-guidance-plugin": {
       "enabled": true,
       "installedFrom": {
@@ -47,27 +67,53 @@
         "version": ""
       }
     },
-    "science": {
-      "enabled": true,
+    "science-overview": {
+      "enabled": false,
       "installedFrom": {
-        "id": "antigravity-plugins-official/plugin/science",
+        "id": "antigravity-plugins-official/plugin/science-overview",
         "marketplace": "antigravity-plugins-official",
         "version": ""
       }
     },
-    "shared-agent-harness": {
-      "enabled": true
+    "scientific-literature": {
+      "enabled": false,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/scientific-literature",
+        "marketplace": "antigravity-plugins-official",
+        "version": ""
+      }
+    },
+    "structural-biology": {
+      "enabled": false,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/structural-biology",
+        "marketplace": "antigravity-plugins-official",
+        "version": ""
+      }
     }
   },
   "userSettings": {
+    "agentSoundVolume": 93,
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_DISABLED",
     "conversationWidth": "CONVERSATION_WIDTH_WIDE",
     "customThemeSeedsDark": {
-      "background": "#1A1B26",
-      "foregroundOverride": "#A9B1D6",
-      "primary": "#7AA2F7"
+      "background": "#101010",
+      "foregroundOverride": "#cccccc",
+      "primary": "#5800CC"
     },
+    "customThemeSeedsLight": {
+      "primary": "#2F68C3"
+    },
+    "enableSoundsForSpecialEvents": true,
+    "enableTerminalSandbox": false,
     "gcpRegion": "us",
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "permissionGrantsV2Migrated": true,
-    "sandboxEnabledAtV2Migration": true
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "remoteControlEnabled": true,
+    "sandboxEnabledAtV2Migration": true,
+    "themeMode": "THEME_MODE_INHERIT",
+    "voiceName": "Tari"
   }
 }

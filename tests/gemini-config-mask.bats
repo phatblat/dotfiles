@@ -101,3 +101,15 @@ EOF
   echo "$output" | jq -e '.userSettings | has("remoteControlHostname") | not'
   echo "$output" | jq -e '.userSettings.gcpRegion == "us"'
 }
+
+@test "mask-gemini-config: deletes plugin installProvenance and userSettings.globalPermissionGrants" {
+  run "$MASK" <<'EOF'
+{"plugins":{"firebase":{"enabled":false,"installProvenance":{"installedAt":"2026-11-29T17:34:25Z"},"installedFrom":{"id":"m/plugin/firebase","version":"1.0.3"}}},"userSettings":{"globalPermissionGrants":{"allow":["command(cat)"]},"gcpRegion":"us"}}
+EOF
+
+  [ "$status" -eq 0 ]
+  echo "$output" | jq -e '.plugins.firebase | has("installProvenance") | not'
+  echo "$output" | jq -e '.plugins.firebase.installedFrom.version == ""'
+  echo "$output" | jq -e '.userSettings | has("globalPermissionGrants") | not'
+  echo "$output" | jq -e '.userSettings.gcpRegion == "us"'
+}
