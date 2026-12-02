@@ -6168,7 +6168,7 @@
         "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
       },
       {
-        "enabled": true,
+        "enabled": false,
         "id": "code-review@claude-plugins-official",
         "marketplace": "claude-plugins-official",
         "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
@@ -6241,18 +6241,6 @@
       },
       {
         "enabled": true,
-        "id": "openai-templates@openai-curated-remote",
-        "marketplace": "openai-curated-remote",
-        "marketplace_source": null
-      },
-      {
-        "enabled": true,
-        "id": "pages@openai-curated-remote",
-        "marketplace": "openai-curated-remote",
-        "marketplace_source": null
-      },
-      {
-        "enabled": true,
         "id": "pdf@openai-primary-runtime",
         "marketplace": "openai-primary-runtime",
         "marketplace_source": "/Users/phatblat/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
@@ -6276,7 +6264,7 @@
         "marketplace_source": "/Users/phatblat/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
       },
       {
-        "enabled": true,
+        "enabled": false,
         "id": "pup@datadog-pup",
         "marketplace": "datadog-pup",
         "marketplace_source": "https://github.com/DataDog/pup.git"
@@ -6292,12 +6280,6 @@
         "id": "rust-analyzer-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
         "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
-      },
-      {
-        "enabled": true,
-        "id": "sites@openai-curated-remote",
-        "marketplace": "openai-curated-remote",
-        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -6330,7 +6312,7 @@
         "marketplace_source": "/Users/phatblat/.codex/.tmp/bundled-marketplaces/openai-bundled"
       },
       {
-        "enabled": true,
+        "enabled": false,
         "id": "visualize@openai-bundled",
         "marketplace": "openai-bundled",
         "marketplace_source": "/Users/phatblat/.codex/.tmp/bundled-marketplaces/openai-bundled"
@@ -6342,7 +6324,7 @@
         "marketplace_source": null
       },
       {
-        "enabled": true,
+        "enabled": false,
         "id": "work-pets@openai-curated-remote",
         "marketplace": "openai-curated-remote",
         "marketplace_source": null
