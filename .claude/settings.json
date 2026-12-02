@@ -113,7 +113,7 @@
             "type": "command"
           }
         ],
-        "matcher": "Write|Edit"
+        "matcher": "Write|Edit|NotebookEdit"
       },
       {
         "hooks": [
@@ -225,6 +225,7 @@
   },
   "minimumVersion": "2.1.295",
   "model": "sonnet",
+  "outputStyle": "Sr. Software Developer",
   "permissions": {
     "allow": [
       "WebSearch",
@@ -281,7 +282,6 @@
       "Bash(date:*)",
       "Bash(echo:*)",
       "Bash(wc:*)",
-      "Bash(find:*)",
       "Bash(ls:*)",
       "Bash(ps:*)",
       "Bash(jq:*)",
@@ -291,10 +291,6 @@
       "Bash(cut:*)",
       "Bash(basename:*)",
       "Bash(dirname:*)",
-      "Bash(grep:*)",
-      "Bash(rg:*)",
-      "Bash(head:*)",
-      "Bash(tail:*)",
       "Bash(tee:*)",
       "Bash(file:*)",
       "Bash(stat:*)",
@@ -308,8 +304,6 @@
       "Bash(npm run:*)",
       "Bash(npm test:*)",
       "Bash(npx tsc:*)",
-      "Bash(cat:*)",
-      "Bash(awk:*)",
       "Bash(printf:*)",
       "Bash(seq:*)",
       "Bash(tree:*)",
@@ -325,7 +319,6 @@
       "Bash(test:*)",
       "Bash([:*)",
       "Bash(sleep:*)",
-      "Bash(sed:*)",
       "Bash(shfmt:*)",
       "Bash(shellcheck:*)",
       "Bash(ruff:*)",
@@ -391,18 +384,29 @@
     "deny": [
       "Bash(sudo *)",
       "Bash(sudo)",
+      "Read(**/*.key)",
+      "Read(**/*.pem)",
       "Read(**/.env)",
-      "Read(**/.env.local)",
       "Read(**/.env.*)",
+      "Read(**/.env.local)",
+      "Read(**/id_ecdsa)",
+      "Read(**/id_ed25519)",
+      "Read(**/id_rsa)",
       "Read(~/.aws/credentials)",
       "Read(~/.claude/.credentials.json)",
       "Read(~/.codex/auth.json)",
       "Read(~/.config/crush/crush.json)",
+      "Read(~/.config/opencode/service.json)",
+      "Read(~/.cursor/ai-tracking/**)",
       "Read(~/.docker/config.json)",
       "Read(~/.env)",
+      "Read(~/.gemini/antigravity-cli/conversations/**)",
+      "Read(~/.gemini/antigravity-cli/installation_id)",
       "Read(~/.gemini/google_accounts.json)",
       "Read(~/.gemini/oauth_creds.json)",
       "Read(~/.git-credentials)",
+      "Read(~/.grok/auth.json)",
+      "Read(~/.kube/config)",
       "Read(~/.local/share/crush/crush.db)",
       "Read(~/.local/share/crush/crush.json)",
       "Read(~/.netrc)",
