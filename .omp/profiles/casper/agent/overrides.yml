@@ -16,20 +16,16 @@ cycleOrder:
   - slow
 steeringMode: one-at-a-time
 followUpMode: one-at-a-time
-tools:
-  approval:
-    bash: allow
 memory:
   backend: "off"
 includeWorkspaceTree: false
 display:
   subagentLivePreview: true
-  hideToolActivity: true
+  toolActivity: hidden
 tui:
   imeSafeCursor: true
   tight: true
   resizeScrollback: preserve
-  completeScrollback: true
   codexResetFireworks: true
   titleSpinner: braille
   hyperlinks: always

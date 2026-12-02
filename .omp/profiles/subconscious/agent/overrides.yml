@@ -18,9 +18,6 @@ cycleOrder:
   - slow
 steeringMode: one-at-a-time
 followUpMode: one-at-a-time
-tools:
-  approval:
-    bash: allow
 memory:
   backend: "off"
 includeWorkspaceTree: false
