@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.334 (Claude Code) · 2026-12-02 | - |
+| claude | aligned | adapter | - | probe · 2.1.333 (Claude Code) · 2026-12-02 | - |
 | codex | aligned | shared | - | probe · codex-cli 0.172.0 · 2026-12-02 | - |
 | opencode | aligned | shared | - | probe · opencode v2.4.3 · 2026-12-02 | - |
 | pi | aligned | shared | - | probe · 1.7.0 · 2026-12-02 | - |
 | omp | aligned | native | - | probe · omp/19.4.0 · 2026-12-02 | inlined shared harness instructions + compaction contract + commit attribution |
-| antigravity | partial | adapter | - | probe · 1.5.20 · 2026-12-02 | generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading |
+| antigravity | partial | adapter | - | probe · 1.5.21 · 2026-12-02 | generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading |
 | crush | aligned | native | - | probe · crush version v0.104.0 · 2026-12-02 | inlined shared harness instructions + compaction contract + commit attribution; loaded through option global-context-path in the generated crushrc |
 
 ### Not yet researched

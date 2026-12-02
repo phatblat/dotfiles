@@ -13,7 +13,7 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.334 (Claude Code) · 2026-12-02 | source commands |
+| claude | aligned | native | - | probe · 2.1.333 (Claude Code) · 2026-12-02 | source commands |
 | codex | blocked | adapter | - | probe · codex-cli 0.172.0 · 2026-12-02 | Codex command format not yet stabilized. Last checked 2026-08-13. Codex uses skills/config instead of native command files. |
 | opencode | aligned | adapter | - | probe · opencode v2.4.3 · 2026-12-02 | generated command templates |
 | pi | aligned | adapter | - | probe · 1.7.0 · 2026-12-02 | generated prompt templates |

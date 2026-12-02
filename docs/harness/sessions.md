@@ -13,7 +13,7 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.334 (Claude Code) · 2026-12-02 | native PreCompact hook |
+| claude | aligned | native | - | probe · 2.1.333 (Claude Code) · 2026-12-02 | native PreCompact hook |
 | codex | aligned | native | - | probe · codex-cli 0.172.0 · 2026-12-02 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
 | opencode | partial | adapter | - | probe · opencode v2.4.3 · 2026-12-02 | V1 harness.ts fails to load in opencode 2.4.x and experimental.session.compacting is absent; tracked in 2026-11-26-port-opencode-adapter-to-plugin-v2 |
 | pi | aligned | native | - | probe · 1.7.0 · 2026-12-02 | native compaction settings plus extension status |
