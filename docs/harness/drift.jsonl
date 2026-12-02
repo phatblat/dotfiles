@@ -438,3 +438,10 @@
 {"capability":"-","date":"2026-12-01","detail":"","field":"version","from":"1.5.19","harness":"antigravity","to":"1.5.20","version_from":"1.5.19","version_to":"1.5.20"}
 {"capability":"-","date":"2026-12-01","detail":"","field":"version","from":"omp/19.2.1","harness":"omp","to":"omp/19.3.0","version_from":"omp/19.2.1","version_to":"omp/19.3.0"}
 {"capability":"-","date":"2026-12-01","detail":"","field":"version","from":"opencode v2.4.2","harness":"opencode","to":"opencode v2.4.3","version_from":"opencode v2.4.2","version_to":"opencode v2.4.3"}
+{"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"1.5.20","harness":"antigravity","to":"1.5.21","version_from":"1.5.20","version_to":"1.5.21"}
+{"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"2.1.332 (Claude Code)","harness":"claude","to":"2.1.333 (Claude Code)","version_from":"2.1.332 (Claude Code)","version_to":"2.1.333 (Claude Code)"}
+{"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"omp/19.3.0","harness":"omp","to":"omp/19.4.0","version_from":"omp/19.3.0","version_to":"omp/19.4.0"}
+{"capability":"hooks.safety","date":"2026-12-02","detail":".config/opencode/plugins/harness.ts matches \\bness\\b","field":"parity","from":"aligned","harness":"opencode","to":"partial","version_from":"opencode v2.4.3","version_to":"opencode v2.4.3"}
+{"capability":"sessions.compaction","date":"2026-12-02","detail":".config/opencode/plugins/harness.ts","field":"parity","from":"aligned","harness":"opencode","to":"partial","version_from":"opencode v2.4.3","version_to":"opencode v2.4.3"}
+{"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"1.5.21","harness":"antigravity","to":"1.5.20","version_from":"1.5.21","version_to":"1.5.20"}
+{"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"2.1.333 (Claude Code)","harness":"claude","to":"2.1.334 (Claude Code)","version_from":"2.1.333 (Claude Code)","version_to":"2.1.334 (Claude Code)"}

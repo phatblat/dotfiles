@@ -13,13 +13,13 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.332 (Claude Code) · 2026-12-01 | native PreCompact hook |
-| codex | aligned | native | - | probe · codex-cli 0.172.0 · 2026-12-01 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
-| opencode | aligned | adapter | - | probe · opencode v2.4.3 · 2026-12-01 | plugin compaction hook |
-| pi | aligned | native | - | probe · 1.7.0 · 2026-12-01 | native compaction settings plus extension status |
-| omp | aligned | native | - | probe · omp/19.3.0 · 2026-12-01 | compaction preservation contract inlined with shared harness instructions |
+| claude | aligned | native | - | probe · 2.1.334 (Claude Code) · 2026-12-02 | native PreCompact hook |
+| codex | aligned | native | - | probe · codex-cli 0.172.0 · 2026-12-02 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
+| opencode | partial | adapter | - | probe · opencode v2.4.3 · 2026-12-02 | V1 harness.ts fails to load in opencode 2.4.x and experimental.session.compacting is absent; tracked in 2026-11-26-port-opencode-adapter-to-plugin-v2 |
+| pi | aligned | native | - | probe · 1.7.0 · 2026-12-02 | native compaction settings plus extension status |
+| omp | aligned | native | - | probe · omp/19.4.0 · 2026-12-02 | compaction preservation contract inlined with shared harness instructions |
 | antigravity | absent | none | No generated compaction guidance | source · - · 2026-10-18 | The generated hooks.json now holds only the PreToolUse guard, so nothing in the Antigravity adapter carries the compaction preservation contract. |
-| crush | aligned | native | - | probe · crush version v0.104.0 · 2026-12-01 | compaction preservation contract inlined in the generated crush context file |
+| crush | aligned | native | - | probe · crush version v0.104.0 · 2026-12-02 | compaction preservation contract inlined in the generated crush context file |
 
 ### Not yet researched
 

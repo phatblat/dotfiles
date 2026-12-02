@@ -8,11 +8,11 @@ Coverage: 74/315 cells verified (23%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.332 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.334 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.172.0 | 2026-08-29 | 7 | 1 | 0 | 1 | 1 | 35 |
-| opencode | new port | opencode v2.4.3 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
+| opencode | new port | opencode v2.4.3 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.7.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.3.0 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| omp | tracked port | omp/19.4.0 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.5.20 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
 | crush | new port | crush version v0.104.0 | 2026-08-29 | 4 | 2 | 0 | 1 | 2 | 36 |
 
@@ -24,11 +24,11 @@ Coverage: 74/315 cells verified (23%)
 | Skills | [harness/skills.md](harness/skills.md) | 7 | 5 | 3 | 0 | 0 | 1 | 40 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 1 | 0 | 1 | 1 | 14 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 4 | 1 | 0 | 1 | 1 | 21 |
-| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 3 | 0 | 0 | 0 | 21 |
+| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 3 | 4 | 0 | 0 | 0 | 21 |
 | Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 10 | 0 | 0 | 0 | 3 | 8 |
 | MCP | [harness/mcp.md](harness/mcp.md) | 3 | 5 | 1 | 0 | 0 | 1 | 14 |
 | Models | [harness/models.md](harness/models.md) | 4 | 0 | 0 | 0 | 0 | 0 | 28 |
-| Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 6 | 0 | 0 | 0 | 1 | 21 |
+| Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 5 | 1 | 0 | 0 | 1 | 21 |
 | Providers | [harness/providers.md](harness/providers.md) | 2 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Profiles | [harness/profiles.md](harness/profiles.md) | 2 | 0 | 0 | 0 | 0 | 0 | 14 |
 | UI | [harness/ui.md](harness/ui.md) | 4 | 1 | 0 | 0 | 0 | 0 | 27 |
@@ -41,6 +41,8 @@ Coverage: 74/315 cells verified (23%)
 | claude | skills.shared | Run the real Claude session and confirm /skills lists the generated pointer plus resolving external links, then return the cell to aligned with that observation |
 | codex | commands.active | Re-check Codex release notes for stable command format |
 | codex | mcp.dependencies | hand-add [mcp_servers.filesystem]; validated by just harness-check |
+| opencode | hooks.safety | Port .config/opencode/plugins/harness.ts to V2 {id, setup} plugin API and replace the probe with a live load check |
+| opencode | sessions.compaction | Restore compaction hook when porting opencode harness.ts to the V2 plugin API |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
 | antigravity | agents.specialists | Verify Antigravity can delegate to generated specialist wrappers with isolated context |
 | antigravity | hooks.safety | Verify Antigravity invokes hooks.json before shell/write/edit calls and blocks on deny |
@@ -56,16 +58,16 @@ Coverage: 74/315 cells verified (23%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-02 | claude | - | version | 2.1.333 (Claude Code) | 2.1.334 (Claude Code) |
+| 2026-12-02 | antigravity | - | version | 1.5.21 | 1.5.20 |
+| 2026-12-02 | opencode | sessions.compaction | parity | aligned | partial |
+| 2026-12-02 | opencode | hooks.safety | parity | aligned | partial |
+| 2026-12-02 | omp | - | version | omp/19.3.0 | omp/19.4.0 |
+| 2026-12-02 | claude | - | version | 2.1.332 (Claude Code) | 2.1.333 (Claude Code) |
+| 2026-12-02 | antigravity | - | version | 1.5.20 | 1.5.21 |
 | 2026-12-01 | opencode | - | version | opencode v2.4.2 | opencode v2.4.3 |
 | 2026-12-01 | omp | - | version | omp/19.2.1 | omp/19.3.0 |
 | 2026-12-01 | antigravity | - | version | 1.5.19 | 1.5.20 |
-| 2026-11-30 | antigravity | - | version | 1.5.18 | 1.5.19 |
-| 2026-11-29 | pi | - | version | 1.6.1 | 1.7.0 |
-| 2026-11-29 | crush | - | version | crush version v0.103.0 | crush version v0.104.0 |
-| 2026-11-28 | crush | - | version | crush version v0.102.0 | crush version v0.103.0 |
-| 2026-11-28 | antigravity | - | version | 1.5.17 | 1.5.18 |
-| 2026-11-27 | opencode | - | version | opencode v2.4.1 | opencode v2.4.2 |
-| 2026-11-26 | pi | - | version | 1.6.0 | 1.6.1 |
 
 ## Permanent divergences
 
