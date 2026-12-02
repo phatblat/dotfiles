@@ -31,7 +31,7 @@ Zsh functions are auto-formatted by hk's `shfmt-zsh`/`shellharden-zsh` steps (`j
 
 ## Required Bookkeeping
 
-- Add/remove/update the row in the alphabetically-sorted table
+- Add/remove/update the row in the alphabetically-sorted table in `docs/functions.md`
 - Update checkmarks for which shells implement it (nu, zsh, bash)
 - Update Summary statistics if shell counts change
 
