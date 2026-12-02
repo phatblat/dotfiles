@@ -25,8 +25,10 @@ has_assignment=$(echo "$prompt" | grep -ciE '(token|secret)\s*[:=]|(token|secret
 # Pattern 3: actual secret-looking values (long random strings, known prefixes)
 has_secret_value=$(echo "$prompt" | grep -cE '(ghp_|gho_|sk-|xoxb-|xoxp-|AKIA)[A-Za-z0-9]{10,}' || true)
 
-if [[ "$has_strong_keyword" -gt 0 || "$has_assignment" -gt 0 || "$has_secret_value" -gt 0 ]]; then
-    if ! echo "$prompt" | grep -qiE '(comment|how|aide|help|expliqu|what is|qu.est)'; then
+if [[ "$has_secret_value" -gt 0 ]]; then
+    echo '{"systemMessage":"⚠️ Warning: your prompt appears to contain a real secret or token. Never share real secrets in the chat."}'
+elif [[ "$has_strong_keyword" -gt 0 || "$has_assignment" -gt 0 ]]; then
+    if ! echo "$prompt" | grep -qiE '(how|aide|help|expliqu|what is|qu.est)'; then
         echo '{"systemMessage":"⚠️ Warning: your prompt mentions sensitive information. Never share real secrets in the chat."}'
     fi
 fi
