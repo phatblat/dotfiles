@@ -50,7 +50,7 @@
 "aqua:hashicorp/terraform" = "1.17.3"
 "aqua:hashicorp/terraform-ls" = "0.39.1"
 "aqua:idursun/jjui" = "0.10.14"
-"aqua:jesseduffield/lazygit" = "0.66.3"
+"aqua:jesseduffield/lazygit" = "0.67.0"
 "aqua:jj-vcs/jj" = "0.47.1"
 "aqua:jqlang/jq" = "1.8.2"
 "aqua:junegunn/fzf" = "0.75.0"
