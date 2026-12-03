@@ -66,7 +66,7 @@ format:
 
 # Common upgrades
 [group('configuration')]
-upgrade: upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-uv-tools
+upgrade: upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-uv-tools omp-plugins-update
 
 # Purges caches, build output, dependency trees, and home directory clutter
 [group('configuration')]
