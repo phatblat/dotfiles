@@ -11,7 +11,7 @@
 # links the platform native binary over the `bin/claude.exe` stub.
 # `mise upgrade --bump` rewrites only `version`, so the table form survives bumps.
 [tools]
-"aqua:ajeetdsouza/zoxide" = "0.10.0"
+"aqua:ajeetdsouza/zoxide" = "0.11.0"
 "aqua:anordal/shellharden" = "4.3.2"
 "aqua:ast-grep/ast-grep" = "0.51.3"
 "aqua:astral-sh/ruff" = "0.17.6"
