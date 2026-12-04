@@ -137,6 +137,6 @@ omp-plugins-update:
     bun update
     specs=$(jq -r '.dependencies | to_entries[] | "\(.key)@\(.value)"' package.json)
     while IFS= read -r spec; do
-        omp plugin install "$spec" --force
+        omp plugin install "$spec" --force </dev/null
     done <<<"$specs"
     omp plugin doctor --fix
