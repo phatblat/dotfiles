@@ -56,7 +56,7 @@
 "aqua:junegunn/fzf" = "0.75.0"
 "aqua:k3d-io/k3d" = "5.9.0"
 "aqua:Kitware/CMake" = "4.5.1"
-"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:koalaman/shellcheck" = "0.12.0"
 "aqua:ktlint/ktlint" = "1.8.0"
 "aqua:kubernetes-sigs/kind" = "0.33.0"
 "aqua:kubernetes/kubernetes/kubectl" = "1.37.3"
