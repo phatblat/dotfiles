@@ -1,12 +1,12 @@
 {
-  "altScreenMode": "always",
+  "artifactReviewPolicy": "agent-decides",
   "colorScheme": "dark",
-  "enableTerminalSandbox": true,
   "gcp": {
     "project": "octopad-antigravity",
     "location": "us"
   },
-  "model": "Gemini 4 Argon (Medium)",
+  "model": "Gemini 3.8 Flash (Medium)",
+  "notifications": true,
   "permissions": {
     "allow": [
       "command(git status)",
@@ -14,17 +14,22 @@
       "command(git diff)",
       "command(git check-ignore)",
       "command(git show)",
-      "command(~/scripts/sort-gitignore)"
+      "command(~/scripts/sort-gitignore)",
+      "command(git commit)"
     ]
   },
   "pickerGrouping": "grouped",
   "runningLightSpeed": "fast",
   "seasonalThemesOptIn": "halloween-2026",
   "showFeedbackSurvey": false,
+  "showTips": false,
   "statusLine": {
     "type": "",
     "command": "",
     "enabled": true
   },
-  "toolPermission": "proceed-in-sandbox"
+  "toolPermission": "always-proceed",
+  "voice": {
+    "voice": "Tari"
+  }
 }
