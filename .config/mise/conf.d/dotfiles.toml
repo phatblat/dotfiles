@@ -10219,6 +10219,11 @@ source = "~/dev/dotfiles/.omp/profiles/baseten/agent/RULES.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.omp/profiles/baseten/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/profiles/baseten/agent/SYSTEM_TEMPLATE.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.omp/profiles/baseten/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/baseten/agent/agents"
 mode = "symlink"
@@ -10276,6 +10281,11 @@ relative = false
 
 [dotfiles."~/.omp/profiles/casper/agent/RULES.md"]
 source = "~/dev/dotfiles/.omp/profiles/casper/agent/RULES.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.omp/profiles/casper/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/profiles/casper/agent/SYSTEM_TEMPLATE.md"
 mode = "symlink"
 relative = false
 
@@ -10344,6 +10354,11 @@ source = "~/dev/dotfiles/.omp/profiles/reflection/agent/RULES.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.omp/profiles/reflection/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/profiles/reflection/agent/SYSTEM_TEMPLATE.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.omp/profiles/reflection/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/reflection/agent/agents"
 mode = "symlink"
@@ -10406,6 +10421,11 @@ relative = false
 
 [dotfiles."~/.omp/profiles/subconscious/agent/RULES.md"]
 source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/RULES.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.omp/profiles/subconscious/agent/SYSTEM_TEMPLATE.md"]
+source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/SYSTEM_TEMPLATE.md"
 mode = "symlink"
 relative = false
 

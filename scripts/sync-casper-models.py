@@ -67,6 +67,13 @@ MANUAL_PRICES = {
     "gemini-4-carbon": ("4.00", "20.00", "0.20"),
     "gemini-4-hydrogen": ("1.50", "7.50", "0.07"),
     "gemini-4-neon": ("3.00", "15.00", "0.15"),
+    # User-supplied rates (input, output, cacheRead per 1M tokens) on 2026-12-02; cache write $1.375/1M.
+    "amazon-ergo-1.0": ("1.10", "3.30", "0.03"),
+    # Fireworks pricing page Standard rates (input, output, cacheRead per 1M tokens) on 2026-12-02.
+    "hy4-flash": ("0.07", "0.281", "0.003"),
+    "inkling-2-mini": ("0.15", "0.50", "0.015"),
+    "inkling-2-small": ("0.30", "1.00", "0.03"),
+    "qwen4-max": ("1.50", "4.50", "0.075"),
 }
 
 HEADER = "| Model | Standard | Priority |"

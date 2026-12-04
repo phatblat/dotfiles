@@ -53,8 +53,8 @@ fi
 # Not this checkout — generic formatters only.
 case "$file_path" in
     *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs|*.json)
-        if [ -x "./node_modules/.bin/prettier" ]; then
-            ./node_modules/.bin/prettier --write "$file_path" >/dev/null 2>&1 || true
+        if [ -n "$file_top" ] && [ -x "$file_top/node_modules/.bin/prettier" ]; then
+            "$file_top/node_modules/.bin/prettier" --write "$file_path" >/dev/null 2>&1 || true
         elif command -v prettier >/dev/null 2>&1; then
             prettier --write "$file_path" >/dev/null 2>&1 || true
         fi

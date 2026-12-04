@@ -9,10 +9,19 @@
 
 set -euo pipefail
 
+input="$(cat || true)"
+target_cwd="$PWD"
+if command -v jq >/dev/null 2>&1 && [ -n "$input" ]; then
+    payload_cwd="$(jq -r '.cwd // empty' <<<"$input" 2>/dev/null || printf '')"
+    if [ -n "$payload_cwd" ] && [ -d "$payload_cwd" ]; then
+        target_cwd="$payload_cwd"
+    fi
+fi
+
 summary="modified files, branches, pending tasks"
-if git rev-parse --git-dir >/dev/null 2>&1; then
-    uncommitted=$(git status --short 2>/dev/null | wc -l | tr -d ' ')
-    branch=$(git branch --show-current 2>/dev/null)
+if git -C "$target_cwd" rev-parse --git-dir >/dev/null 2>&1; then
+    uncommitted=$(git -C "$target_cwd" status --short 2>/dev/null | wc -l | tr -d ' ')
+    branch=$(git -C "$target_cwd" branch --show-current 2>/dev/null || true)
     if [ "$uncommitted" -gt 0 ]; then
         summary="${uncommitted} uncommitted file(s) on ${branch:-detached HEAD}, pending tasks"
     fi
@@ -25,6 +34,10 @@ if [ -f "$HOME/scripts/flywheel-record.py" ]; then
         --detail "$summary" >/dev/null 2>&1 || true
 fi
 
-echo "{\"systemMessage\": \"📝 Compacting - Preserving: ${summary}.\"}"
+if command -v jq >/dev/null 2>&1; then
+    jq -nc --arg msg "📝 Compacting - Preserving: ${summary}." '{systemMessage: $msg}'
+else
+    printf '{"systemMessage":"📝 Compacting - Preserving: %s."}\n' "$summary"
+fi
 
 exit 0

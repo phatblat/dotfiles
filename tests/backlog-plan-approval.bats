@@ -4,7 +4,7 @@
 @test "backlog skill splits plan approval by harness branch" {
   skill_body="$(cat "$BATS_TEST_DIRNAME/../.agents/skills/backlog-batch-delivery/SKILL.md")"
 
-  for token in "ExitPlanMode" "xd://propose"; do
+  for token in "ExitPlanMode" "propose"; do
     echo "$skill_body" | grep -Fq "$token" || {
       echo "missing $token"
       exit 1
@@ -14,7 +14,7 @@
   claude_seg="$(printf '%s\n' "$skill_body" | sed -n '/\*\*Claude Code\*\*/p')"
   [[ "$claude_seg" == *"ExitPlanMode"* ]]
   [[ "$claude_seg" == *"never emit"* ]]
-  [[ "$claude_seg" == *"xd://propose"* ]]
+  [[ "$claude_seg" == *"propose"* ]]
 }
 
 @test "retro command stops treating TaskOutput as the standard wait API" {

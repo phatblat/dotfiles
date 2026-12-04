@@ -117,6 +117,7 @@ STATE_DIRS = frozenset(
         "artifacts",
         "attachments",
         "blobs",
+        "brain",
         "browser-profiles",
         "build",
         "builtin",
@@ -145,6 +146,7 @@ STATE_DIRS = frozenset(
         "node_modules",
         "npm",
         "plans",
+        "plugin_data",
         "predict",
         "process_manager",
         "projects",
@@ -155,6 +157,7 @@ STATE_DIRS = frozenset(
         "security",
         "sessions",
         "shell_snapshots",
+        "sidecar_data",
         "teams",
         "temp",
         "terminal-sessions",
@@ -317,6 +320,7 @@ BUNDLED_DOC_NAMES = frozenset(
 # .omp/antigravity-cli/bin/install.json as version-check caches.
 INSTALLED_PATHS = frozenset(
     {
+        ".gemini/bin/agy.version.json",
         ".gemini/config/mcp_config.json",
         ".gemini/settings.json",
         ".gemini/state.json",
@@ -328,6 +332,12 @@ INSTALLED_PATHS = frozenset(
         ".omp/antigravity-cli/bin/install.json",
     }
 )
+
+# Relative path prefixes whose entire subtrees are runtime state. Unlike
+# STATE_DIRS, this scopes exclusion to one root (for example `.omp/antigravity-cli/`
+# holds OMP's embedded agy provider runtime state, whereas `.gemini/antigravity-cli/`
+# holds tracked user settings).
+STATE_PREFIXES = (".omp/antigravity-cli/",)
 
 
 def classify(relpath):
@@ -455,7 +465,11 @@ def classify_entry(repo, base, entry, vendored, roots, source):
     `base` is the tree the file lives in (the checkout or $HOME); `repo` is
     always the checkout, which owns the shared-skill counterparts.
     """
-    kind = "state" if entry in INSTALLED_PATHS else classify(entry)
+    kind = (
+        "state"
+        if entry in INSTALLED_PATHS or entry.startswith(STATE_PREFIXES)
+        else classify(entry)
+    )
     if kind == "state":
         return {"path": entry, "kind": "state", "warnings": [], "source": source}
     if kind not in ("config",):

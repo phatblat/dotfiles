@@ -213,6 +213,21 @@ class NewStateCategoryTests(unittest.TestCase):
             audit.classify(".claude/security_warnings_state_02a1-f3.json"), "state"
         )
 
+    def test_antigravity_runtime_state_and_omp_provider_prefix_are_not_candidates(self) -> None:
+        for rel in (
+            ".gemini/antigravity/brain/conv-1/.system_generated/messages/read.json",
+            ".gemini/antigravity/sidecar_data/swarm/events/1.json",
+            ".gemini/antigravity/plugin_data/lit/viewer/server_info.json",
+            ".gemini/bin/agy.version.json",
+            ".omp/antigravity-cli/gemini/hash/config/config.json",
+        ):
+            self.write_home(rel, "{}\n")
+        self.write_home(".gemini/antigravity-cli/settings.json", '{"model": "x"}\n')
+        candidates = [
+            record["path"] for record in self.scan() if record["kind"] == "config"
+        ]
+        self.assertEqual(candidates, [".gemini/antigravity-cli/settings.json"])
+
 
 if __name__ == "__main__":
     unittest.main()

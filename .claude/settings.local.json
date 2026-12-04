@@ -2,17 +2,13 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": false,
-    "claude-code-setup@claude-plugins-official": false,
-    "claude-md-management@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": false,
     "lua-lsp@claude-plugins-official": false,
     "pyright-lsp@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
-    "skill-creator@claude-plugins-official": false,
     "swift-lsp@claude-plugins-official": false,
     "typescript-lsp@claude-plugins-official": false
   },
-  "outputStyle": "Sr. Software Developer",
   "permissions": {
     "allow": [
       "Bash(/bin/ls:*)",
@@ -23,19 +19,6 @@
       "Bash(shasum:*)",
       "Bash(npm info:*)",
       "Bash(bats:*)",
-      "Bash(~/.local/bin/mise plugins:*)",
-      "Bash(~/.local/bin/mise uninstall:*)",
-      "Bash(~/.local/bin/mise install:*)",
-      "Bash(~/.local/bin/mise reshim:*)",
-      "Bash(~/.local/bin/mise doctor:*)",
-      "Bash(~/.local/bin/mise settings:*)",
-      "Bash(~/.local/bin/mise --version)",
-      "Bash(~/.local/bin/mise activate:*)",
-      "Bash(~/.local/bin/mise ls:*)",
-      "Bash(MISE_NODE_MODULES_DIR=0 ~/.local/bin/mise activate zsh)",
-      "Bash(~/.local/bin/mise hook-env:*)",
-      "Bash(MISE_NODE_MODULES_BIN=0 ~/.local/bin/mise hook-env)",
-      "Bash(~/.local/bin/mise env:*)",
       "Bash(gh --version)",
       "Bash(gh auth status)",
       "Bash(ruby --version)",
@@ -46,8 +29,7 @@
       "Bash(GIT_EDITOR=true git rebase --continue)",
       "Bash(npm -g config get prefix)",
       "WebFetch(domain:downloads.claude.ai)",
-      "Skill(brainstorm)",
-      "Skill(claude-api)"
+      "Skill(brainstorm)"
     ],
     "deny": []
   },

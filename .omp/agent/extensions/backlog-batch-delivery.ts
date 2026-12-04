@@ -6,7 +6,7 @@
 // - `/backlog-batch [scope]` types `/plan /skill:backlog-batch-delivery <scope>`
 //   into the composer (only the skill invocation when plan mode is already on).
 // - When a plan-mode run of the skill writes a `local://*plan.md` file and ends
-//   without opening a review (no `xd://propose`), it opens Plan Review itself
+//   without opening a review (no `propose <slug>`), it opens Plan Review itself
 //   via `ctx.openPlanReview()` once the session is idle.
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { appendLedger } from "../shared/flywheel-ledger";

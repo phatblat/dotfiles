@@ -25,7 +25,7 @@ paths: .config/git/**, .gitignore
 
 - Location: `~/.worktrees/<path-key>/<branch>` ONLY
 - `<path-key>` = repo root relative to `~` with `/` replaced by `-`
-- **Dotfiles exception:** The dotfiles repo (rooted at `~`) must NOT use worktrees
+- **Dotfiles repo:** Checked out at `~/dev/dotfiles` (deployed to `$HOME` via `mise dot` symlinks); worktrees live under `~/.worktrees/dotfiles/<branch>` like any other repo
 - Before moving a local branch ref, check `git worktree list --porcelain` if that branch may be checked out elsewhere
 - Never run `git fetch <remote> <branch>:<branch>` for a branch that could be active in another worktree
 - Fetch remote-tracking refs only (`git fetch origin --prune`) and rebase/merge against `origin/<branch>`

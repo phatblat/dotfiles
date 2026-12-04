@@ -51,47 +51,15 @@ runtime_metrics = true
 shell_tool = true
 unified_exec = true
 
-[mcp_servers.computer-use]
-args = ["mcp"]
-command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
-cwd = "."
-enabled = false
-
-[mcp_servers.node_repl]
-args = []
-command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-enabled = false
-startup_timeout_sec = 20
-
-[mcp_servers.node_repl.env]
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "0.0.0"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
-CODEX_HOME = "/Users/phatblat/.codex"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
-NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/phatblat/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/phatblat/.codex/plugins/cache/openai-bundled/browser/26.924.51851/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
-SKY_CUA_SERVICE_PATH = "/Users/phatblat/.codex/computer-use/Codex Computer Use.app"
-
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
 
 [shell_environment_policy]
 inherit = "core"
 
-[shell_environment_policy.set]
-NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "0000000000000000000000000000000000000000000000000000000000000000"
-
 [tui]
 screen_reader_detection_done = true
-status_line = ["model-with-reasoning", "current-dir", "model", "reasoning", "project-name", "git-branch"]
+status_line = ["model-with-reasoning", "current-dir", "project-name", "git-branch"]
 status_line_use_colors = true
 terminal_title = ["project"]
 
@@ -209,7 +177,7 @@ enabled = false
 enabled = false
 
 [plugins."code-review@claude-plugins-official"]
-enabled = true
+enabled = false
 
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
@@ -244,12 +212,6 @@ enabled = true
 [plugins."lua-lsp@claude-plugins-official"]
 enabled = false
 
-[plugins."openai-templates@openai-curated-remote"]
-enabled = true
-
-[plugins."pages@openai-curated-remote"]
-enabled = true
-
 [plugins."pdf@openai-primary-runtime"]
 enabled = true
 
@@ -263,16 +225,13 @@ enabled = false
 enabled = true
 
 [plugins."pup@datadog-pup"]
-enabled = true
+enabled = false
 
 [plugins."pyright-lsp@claude-plugins-official"]
 enabled = false
 
 [plugins."rust-analyzer-lsp@claude-plugins-official"]
 enabled = false
-
-[plugins."sites@openai-curated-remote"]
-enabled = true
 
 [plugins."spreadsheets@openai-primary-runtime"]
 enabled = true
@@ -290,13 +249,13 @@ enabled = false
 enabled = false
 
 [plugins."visualize@openai-bundled"]
-enabled = true
+enabled = false
 
 [plugins."visualize@openai-curated-remote"]
 enabled = true
 
 [plugins."work-pets@openai-curated-remote"]
-enabled = true
+enabled = false
 
 [projects."/Users/phatblat"]
 

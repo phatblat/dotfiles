@@ -128,7 +128,7 @@ def parse_arguments(argv: list[str]) -> tuple[str, str | None, str, str | None]:
 
 def parse_pr(value: str) -> PullRequest:
     url_match = re.fullmatch(
-        r"https://github\.com/([^/]+)/([^/]+)/pull/([0-9]+)(?:[/?#].*)?",
+        r"https://github\.com/([^/]+)/([^/]+)/(?:pull|stack)/([0-9]+)(?:[/?#].*)?",
         value,
     )
     if url_match:
@@ -143,7 +143,7 @@ def parse_pr(value: str) -> PullRequest:
         return PullRequest((owner or default_owner()).lower(), repo, int(number))
 
     raise ReviewPrError(
-        "Expected https://github.com/<owner>/<repo>/pull/<number>, "
+        "Expected https://github.com/<owner>/<repo>/pull/<number> (or /stack/<number>), "
         "<owner>/<repo>#<number>, or <repo>#<number>.",
         2,
     )

@@ -23,8 +23,6 @@ dev:
   autoqaConsent: granted
 tools:
   approvalMode: yolo
-  approval:
-    bash: allow
 bash:
   patterns:
     - match: sudo *

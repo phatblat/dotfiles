@@ -7,10 +7,13 @@
 #   - plugins.<name>.installedFrom.version follows whichever marketplace build
 #     is installed, and moves between machines (even backwards, e.g. 1.0.0 ->
 #     0.21.0), so the committed value never settles.
+#   - plugins.<name>.installProvenance holds per-machine install timestamps.
 #   - sidecars is per-project runtime state (project IDs, resolved permission
 #     grants) that appears after a sidecar first runs.
 #   - userSettings.remoteControlHostname names the machine (the tracked value
 #     named another host), so it is deleted like sidecars.
+#   - userSettings.globalPermissionGrants holds per-machine ad-hoc command
+#     approvals, so it is deleted like sidecars.
 #
 # This filter runs when git reads the working tree into a blob (add/status/
 # diff). It normalizes every installedFrom.version to the empty string and
@@ -36,14 +39,22 @@ jq '
   del(.sidecars)
   | if (.plugins | type) == "object" then
       .plugins |= with_entries(
-        if (.value | type) == "object"
-           and ((.value.installedFrom? | type) == "object")
-           and (.value.installedFrom | has("version"))
-        then .value.installedFrom.version = ""
+        if (.value | type) == "object" then
+          .value |= (
+            del(.installProvenance)
+            | if ((.installedFrom? | type) == "object")
+                 and (.installedFrom | has("version"))
+              then .installedFrom.version = ""
+              else .
+              end
+          )
         else .
         end
       )
     else .
     end
-  | if (.userSettings | type) == "object" then .userSettings |= del(.remoteControlHostname) else . end
+  | if (.userSettings | type) == "object" then
+      .userSettings |= del(.remoteControlHostname, .globalPermissionGrants)
+    else .
+    end
 '

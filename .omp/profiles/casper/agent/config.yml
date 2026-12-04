@@ -21,8 +21,6 @@ dev:
   autoqaConsent: granted
 tools:
   approvalMode: yolo
-  approval:
-    bash: allow
 bash:
   patterns:
     - match: sudo *
@@ -37,9 +35,8 @@ display:
   showTurnTime: true
   collapseCompacted: true
   shimmer: classic
-  toolActivity: concise
+  toolActivity: hidden
   subagentLivePreview: true
-  hideToolActivity: true
 advisor:
   enabled: false
   syncBacklog: "off"
@@ -151,7 +148,6 @@ tui:
   imeSafeCursor: true
   tight: true
   resizeScrollback: preserve
-  completeScrollback: true
   codexResetFireworks: true
   titleSpinner: braille
   hyperlinks: always

@@ -498,6 +498,7 @@
 !.omp/profiles/*/agent/APPEND_SYSTEM.md
 !.omp/profiles/*/agent/RULES.md
 !.omp/profiles/*/agent/SYSTEM.md
+!.omp/profiles/*/agent/SYSTEM_TEMPLATE.md
 !.omp/profiles/*/agent/TITLE_SYSTEM.md
 !.omp/profiles/*/agent/WATCHDOG.md
 !.omp/profiles/*/agent/agents

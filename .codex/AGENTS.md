@@ -80,6 +80,3 @@ When context is compacted, ALWAYS preserve:
 - Test results and failures
 - Key architectural decisions made during session
 
-# graphify
-- **graphify** (`~/.agents/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `$graphify`
-When the user types `$graphify`, read and follow `~/.agents/skills/graphify/SKILL.md` before doing anything else.
