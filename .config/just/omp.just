@@ -135,8 +135,8 @@ omp-plugins-update:
     set -euo pipefail
     cd {{ justfile_directory() }}/.omp/plugins
     bun update
-    pkgs=$(omp plugin list --json | jq -r '.npm[].name')
-    while IFS= read -r pkg; do
-        omp plugin install "$pkg" --force
-    done <<<"$pkgs"
+    specs=$(jq -r '.dependencies | to_entries[] | "\(.key)@\(.value)"' package.json)
+    while IFS= read -r spec; do
+        omp plugin install "$spec" --force
+    done <<<"$specs"
     omp plugin doctor --fix
