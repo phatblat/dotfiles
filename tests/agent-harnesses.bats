@@ -224,7 +224,7 @@ skip_unless_home_is_this_checkout() {
     "$HOME/docs/agent-harnesses.json" >/dev/null
   grep -Fq '## Native Plugins' "$HOME/docs/harness/plugins.md"
   grep -Fq '| Plugin | Claude | Codex |' "$HOME/docs/harness/plugins.md"
-  grep -Fq '| pup@datadog-pup | disabled | disabled |' \
+  grep -Fq '| pdf@openai-primary-runtime | missing | enabled |' \
     "$HOME/docs/harness/plugins.md"
 }
 
