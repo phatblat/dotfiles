@@ -8,18 +8,23 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.333 (Claude Code) | 2026-08-29 | 2.1.334 (Claude Code) |
-| codex | codex-cli 0.172.0 | 2026-08-29 | codex-cli 0.171.0 |
-| opencode | opencode v2.4.3 | 2026-08-29 | opencode v2.4.2 |
+| claude | 2.1.335 (Claude Code) | 2026-08-29 | 2.1.333 (Claude Code) |
+| codex | codex-cli 0.173.0 | 2026-08-29 | codex-cli 0.172.0 |
+| opencode | opencode v2.4.4 | 2026-08-29 | opencode v2.4.3 |
 | pi | 1.7.0 | 2026-08-29 | 1.6.1 |
-| omp | omp/19.4.0 | 2026-08-29 | omp/19.3.0 |
-| antigravity | 1.5.21 | 2026-08-29 | 1.5.20 |
+| omp | omp/19.4.1 | 2026-08-29 | omp/19.4.0 |
+| antigravity | 1.5.22 | 2026-08-29 | 1.5.21 |
 | crush | crush version v0.104.0 | 2026-08-29 | crush version v0.103.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-04 | opencode | - | version | opencode v2.4.3 | opencode v2.4.4 | opencode v2.4.4 |
+| 2026-12-04 | omp | - | version | omp/19.4.0 | omp/19.4.1 | omp/19.4.1 |
+| 2026-12-04 | codex | - | version | codex-cli 0.172.0 | codex-cli 0.173.0 | codex-cli 0.173.0 |
+| 2026-12-04 | claude | - | version | 2.1.333 (Claude Code) | 2.1.335 (Claude Code) | 2.1.335 (Claude Code) |
+| 2026-12-04 | antigravity | - | version | 1.5.21 | 1.5.22 | 1.5.22 |
 | 2026-12-02 | claude | - | version | 2.1.334 (Claude Code) | 2.1.333 (Claude Code) | 2.1.333 (Claude Code) |
 | 2026-12-02 | antigravity | - | version | 1.5.20 | 1.5.21 | 1.5.21 |
 | 2026-12-02 | claude | - | version | 2.1.333 (Claude Code) | 2.1.334 (Claude Code) | 2.1.334 (Claude Code) |
@@ -215,8 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-17 | antigravity | commands.active | mode | adapter | none | 1.4.0 |
 | 2026-10-17 | antigravity | commands.active | parity | partial | absent | 1.4.0 |
 | 2026-10-17 | antigravity | commands.active | probe | pass | - | 1.4.0 |
-| 2026-10-16 | omp | - | version | omp/18.11.0 | omp/18.11.1 | omp/18.11.1 |
-| 2026-10-15 | omp | - | version | omp/18.10.4 | omp/18.11.0 | omp/18.11.0 |
-| 2026-10-14 | pi | - | version | 1.1.0 | 1.2.0 | 1.2.0 |
-| 2026-10-14 | omp | - | version | omp/18.10.3 | omp/18.10.4 | omp/18.10.4 |
-| 2026-10-13 | opencode | - | version | 1.18.35 | 1.19.0 | 1.19.0 |

@@ -447,3 +447,8 @@
 {"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"2.1.333 (Claude Code)","harness":"claude","to":"2.1.334 (Claude Code)","version_from":"2.1.333 (Claude Code)","version_to":"2.1.334 (Claude Code)"}
 {"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"1.5.20","harness":"antigravity","to":"1.5.21","version_from":"1.5.20","version_to":"1.5.21"}
 {"capability":"-","date":"2026-12-02","detail":"","field":"version","from":"2.1.334 (Claude Code)","harness":"claude","to":"2.1.333 (Claude Code)","version_from":"2.1.334 (Claude Code)","version_to":"2.1.333 (Claude Code)"}
+{"capability":"-","date":"2026-12-04","detail":"","field":"version","from":"1.5.21","harness":"antigravity","to":"1.5.22","version_from":"1.5.21","version_to":"1.5.22"}
+{"capability":"-","date":"2026-12-04","detail":"","field":"version","from":"2.1.333 (Claude Code)","harness":"claude","to":"2.1.335 (Claude Code)","version_from":"2.1.333 (Claude Code)","version_to":"2.1.335 (Claude Code)"}
+{"capability":"-","date":"2026-12-04","detail":"","field":"version","from":"codex-cli 0.172.0","harness":"codex","to":"codex-cli 0.173.0","version_from":"codex-cli 0.172.0","version_to":"codex-cli 0.173.0"}
+{"capability":"-","date":"2026-12-04","detail":"","field":"version","from":"omp/19.4.0","harness":"omp","to":"omp/19.4.1","version_from":"omp/19.4.0","version_to":"omp/19.4.1"}
+{"capability":"-","date":"2026-12-04","detail":"","field":"version","from":"opencode v2.4.3","harness":"opencode","to":"opencode v2.4.4","version_from":"opencode v2.4.3","version_to":"opencode v2.4.4"}
