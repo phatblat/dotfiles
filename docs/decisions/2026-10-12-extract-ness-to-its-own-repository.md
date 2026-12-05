@@ -20,7 +20,7 @@ This decision implements clause 6 of [2026-10-12-consolidate-harness-parity-on-o
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
