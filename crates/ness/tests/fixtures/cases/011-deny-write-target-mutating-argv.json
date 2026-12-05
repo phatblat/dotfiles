@@ -1,0 +1,12 @@
+{
+  "command": "cp /tmp/src /tmp/app/.env",
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /tmp/app/.env"
+  },
+  "harness": "claude",
+  "path": null,
+  "tool": "bash"
+}

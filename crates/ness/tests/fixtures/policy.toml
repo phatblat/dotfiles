@@ -80,12 +80,12 @@ sed = ["-i", "--in-place"]
 [shell.pipe_into]
 
 [shell.wrappers.env]
-value_options = ["-u"]
+value_options = ["-u", "--unset"]
 operands = 0
 assignments = true
 appends_operands = false
 separator = ""
-prompt_options = []
+prompt_options = ["-C", "--chdir", "-P", "-S", "--split-string"]
 
 [shell.wrappers.xargs]
 value_options = ["-I", "-n"]
@@ -94,6 +94,22 @@ assignments = false
 appends_operands = true
 separator = ""
 prompt_options = []
+
+[shell.wrappers."mise exec"]
+value_options = []
+operands = 0
+assignments = false
+appends_operands = false
+separator = "--"
+prompt_options = ["-C", "--cd", "-c", "--command"]
+
+[shell.wrappers."mise x"]
+value_options = []
+operands = 0
+assignments = false
+appends_operands = false
+separator = "--"
+prompt_options = ["-C", "--cd", "-c", "--command"]
 
 [shell.leading_options.git]
 flags = ["--no-pager"]

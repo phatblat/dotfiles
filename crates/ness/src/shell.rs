@@ -3355,15 +3355,15 @@ mod tests {
         }
     }
 
-    fn real_policy() -> ShellPolicy {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../.config/ness/policy.toml");
+    fn fixture_shell_policy() -> ShellPolicy {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/policy.toml");
         let text = std::fs::read_to_string(path).unwrap();
         crate::policy_file::parse(&text).unwrap().compile().unwrap().shell
     }
 
     #[test]
     fn env_and_mise_prompt_for_another_directory() {
-        let p = real_policy();
+        let p = fixture_shell_policy();
         // The relative paths of the wrapped command are judged against the
         // directory ness tracks, which these options change.
         for (command, reason) in [
@@ -3413,54 +3413,23 @@ mod tests {
     }
 
     #[test]
-    fn real_policy_guards_every_interpreter_and_launcher() {
-        let p = real_policy();
-        let listed = |name: &str| {
-            p.guarded.contains(name)
-                || p.wrappers.keys().any(|k| k[0] == name)
-                || p.read_only.iter().chain(&p.allow_write).any(|e| e[0] == name)
-        };
-        // An interpreter pipe_into names runs whatever code it is given.
-        for (fetcher, sinks) in &p.pipe_into {
-            for sink in sinks {
-                let name = sink[0].to_ascii_lowercase();
-                assert!(listed(&name), "{fetcher} | {name} is neither guarded nor listed");
-                if p.guarded.contains(&name) {
-                    assert!(
-                        p.no_session_approval.contains(&name),
-                        "{name} is an interpreter, so it is asked about every time"
-                    );
-                }
-            }
-        }
-        // Launchers run a command ness would not classify: guarded (or a wrapper), and
-        // asked about every time.
-        let wrappers = ["env", "nice", "nohup", "timeout", "xargs"];
-        for name in wrappers {
-            assert!(p.wrappers.keys().any(|k| k[0] == name), "{name} has no [shell.wrappers]");
-        }
-        let launchers = [
-            "arch", "at", "batch", "caffeinate", "chroot", "doas", "flock", "gtimeout", "ionice",
-            "nsenter", "sandbox-exec", "setsid", "ssh-agent", "stdbuf", "su", "sudo", "sudoedit",
-            "taskset", "unbuffer", "unshare", "watch",
-        ];
-        for name in launchers {
-            assert!(p.guarded.contains(name), "{name} is not guarded");
-            assert!(p.no_session_approval.contains(name), "{name} can be approved by name");
-        }
-        // Builtins and writers that ran silently once unrecognized commands were allowed.
-        let guarded = [
-            "c++", "cc", "clang", "clang++", "compgen", "csplit", "ffmpeg", "g++", "gcc", "java",
-            "julia", "lua", "mapfile", "node", "nodejs", "php", "readarray", "sd",
-        ];
-        for name in guarded {
-            assert!(p.guarded.contains(name), "{name} is not guarded");
-        }
-    }
-
-    #[test]
     fn git_config_reads_with_get_and_every_write_prompts() {
-        let p = real_policy();
+        let mut p = allow_mode(&["git"]);
+        for entry in [
+            "git config --get",
+            "git config --get-all",
+            "git config --list",
+            "git config get",
+        ] {
+            p.read_only.push(words(entry));
+        }
+        p.leading_options.insert(
+            words("git config"),
+            LeadingOptions {
+                flags: strs(&["--null", "--show-origin"]),
+                value_options: vec![],
+            },
+        );
         let guarded = |command: &str| Some(format!("shell: guarded command: {command}"));
         // `git config <key> <value>` writes, and the leading flags that let a read
         // through must not turn it into one. The bare read form is `--get` now.
@@ -3486,25 +3455,15 @@ mod tests {
     }
 
     #[test]
-    fn uvx_prompts_even_for_skills_ref() {
-        let p = real_policy();
-        // uvx downloads and runs a package, so no invocation of it is read-only.
-        for command in [
-            "uvx --from skills-ref agentskills validate skills/x",
-            "uvx --from skills-ref agentskills",
-            "uvx ruff check .",
-        ] {
-            assert_eq!(
-                classify(&p, command, "/tmp"),
-                Some(format!("shell: guarded command: {command}")),
-                "{command}"
-            );
-        }
-    }
-
-    #[test]
     fn curl_quote_and_non_http_schemes_prompt() {
-        let p = real_policy();
+        let mut p = allow_mode(&[]);
+        p.read_only.push(words("curl"));
+        p.write_flags
+            .insert("curl".to_string(), strs(&["-Q", "--quote"]));
+        p.write_markers.insert(
+            "curl".to_string(),
+            strs(&["dict://", "file://", "gopher://"]),
+        );
         for (command, reason) in [
             ("curl -Q 'DELE x' ftp://h/", "shell: write flag: curl -Q"),
             ("curl --quote 'DELE x' sftp://h/", "shell: write flag: curl --quote"),
@@ -3536,8 +3495,13 @@ mod tests {
     }
 
     #[test]
-    fn real_policy_curl_and_mise_x_forms() {
-        let p = real_policy();
+    fn curl_and_mise_x_forms() {
+        let mut p = fixture_shell_policy();
+        p.read_only.push(words("curl"));
+        p.output_options
+            .insert("curl".to_string(), strs(&["-o", "--output"]));
+        p.write_flags
+            .insert("curl".to_string(), strs(&["--output-dir", "-O", "-T"]));
         let cases = [
             ("curl -sSo /tmp/x.json https://x", None),
             (

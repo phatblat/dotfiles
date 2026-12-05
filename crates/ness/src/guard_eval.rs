@@ -79,9 +79,9 @@ mod tests {
     #[test]
     fn relative_write_and_read_resolve_against_cwd() {
         let policy_text = std::fs::read_to_string(
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.config/ness/policy.toml"),
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/policy.toml"),
         )
-        .expect("read policy.toml");
+        .expect("read fixture policy.toml");
         let compiled = crate::policy_file::parse(&policy_text)
             .expect("parse policy")
             .compile()
@@ -91,9 +91,9 @@ mod tests {
             Ok(&compiled),
             "write",
             "",
-            "agent-harnesses.py",
+            "policy.toml",
             "x",
-            "/Users/phatblat/dev/dotfiles/scripts",
+            "/Users/test/.config/ness",
             Path::new("/nonexistent"),
         );
         assert_eq!(d_cp.decision, "deny");
@@ -102,9 +102,9 @@ mod tests {
             Ok(&compiled),
             "read",
             "",
-            "auth.json",
+            ".env",
             "",
-            "/Users/phatblat/.pi/agent",
+            "/Users/test/project",
             Path::new("/nonexistent"),
         );
         assert_eq!(d_read.decision, "deny");
@@ -115,7 +115,7 @@ mod tests {
             "",
             "README.md",
             "",
-            "/Users/phatblat/dev/dotfiles",
+            "/Users/test/project",
             Path::new("/nonexistent"),
         );
         assert_eq!(d_read_ok.decision, "allow");

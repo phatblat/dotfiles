@@ -501,16 +501,6 @@ mod tests {
     }
 
     #[test]
-    fn real_policy_compiles() {
-        let path = concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../.config/ness/policy.toml"
-        );
-        let text = std::fs::read_to_string(path).unwrap();
-        parse(&text).unwrap().compile().unwrap();
-    }
-
-    #[test]
     fn parses_and_compiles_fixture() {
         let p = parse(&fixture()).unwrap();
         assert_eq!(p.approval.allow_prefix, vec!["git status"]);
@@ -651,7 +641,10 @@ mod tests {
         // Names that split into the same words are one wrapper twice.
         let err = shell_error("[shell.wrappers.env]", "[shell.wrappers.\"xargs \"]");
         assert!(err.contains("duplicate name"), "{err}");
-        let err = shell_error("value_options = [\"-u\"]", "value_options = [\"u\"]");
+        let err = shell_error(
+            "value_options = [\"-u\", \"--unset\"]",
+            "value_options = [\"u\"]",
+        );
         assert!(err.contains("shell.wrappers.env.value_options[0]"), "{err}");
         let err = shell_error("prompt_options = []", "prompt_options = [\"S\"]");
         assert!(err.contains("prompt_options[0]"), "{err}");

@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": "FOO=bar",
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /tmp/app/.env"
+  },
+  "harness": "claude",
+  "path": "/tmp/app/.env",
+  "tool": "write"
+}

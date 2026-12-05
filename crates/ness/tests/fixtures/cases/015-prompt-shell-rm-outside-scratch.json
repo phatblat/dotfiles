@@ -1,0 +1,12 @@
+{
+  "command": "rm /etc/hosts",
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "prompt",
+    "reason": "shell: write outside scratch dirs: rm /etc/hosts"
+  },
+  "harness": "claude",
+  "path": null,
+  "tool": "bash"
+}
