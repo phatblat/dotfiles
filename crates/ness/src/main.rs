@@ -72,7 +72,12 @@ fn run_guard(p: Result<&Compiled, &str>, flags: &HashMap<String, String>) -> i32
         return 2;
     };
     let command = flags.get("command").cloned().unwrap_or_default();
-    let path = flags.get("path").cloned().unwrap_or_default();
+    let raw_path = flags.get("path").cloned().unwrap_or_default();
+    let path = if harness == "pi" {
+        raw_path.strip_prefix('@').unwrap_or(&raw_path).to_string()
+    } else {
+        raw_path
+    };
     let content = flags.get("content").cloned().unwrap_or_default();
     let cwd = flags.get("cwd").cloned().unwrap_or_else(default_cwd);
 

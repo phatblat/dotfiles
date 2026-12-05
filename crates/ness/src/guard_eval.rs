@@ -22,7 +22,7 @@ pub fn evaluate_with_manifest(
     };
     let decision = policy::evaluate(p, tool, command, path, content, cwd);
     if decision.allowed() && !path.is_empty() {
-        let warning = generated_path_warning(tool, path, manifest_path);
+        let warning = generated_path_warning(tool, path, cwd, manifest_path);
         if !warning.is_empty() {
             return GuardDecision::deny(warning);
         }
@@ -74,5 +74,50 @@ mod tests {
         );
         assert_eq!(d.decision, "deny");
         assert_eq!(d.reason, "policy not applied");
+    }
+
+    #[test]
+    fn relative_write_and_read_resolve_against_cwd() {
+        let policy_text = std::fs::read_to_string(
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.config/ness/policy.toml"),
+        )
+        .expect("read policy.toml");
+        let compiled = crate::policy_file::parse(&policy_text)
+            .expect("parse policy")
+            .compile()
+            .expect("compile policy");
+
+        let d_cp = evaluate_with_manifest(
+            Ok(&compiled),
+            "write",
+            "",
+            "agent-harnesses.py",
+            "x",
+            "/Users/phatblat/dev/dotfiles/scripts",
+            Path::new("/nonexistent"),
+        );
+        assert_eq!(d_cp.decision, "deny");
+
+        let d_read = evaluate_with_manifest(
+            Ok(&compiled),
+            "read",
+            "",
+            "auth.json",
+            "",
+            "/Users/phatblat/.pi/agent",
+            Path::new("/nonexistent"),
+        );
+        assert_eq!(d_read.decision, "deny");
+
+        let d_read_ok = evaluate_with_manifest(
+            Ok(&compiled),
+            "read",
+            "",
+            "README.md",
+            "",
+            "/Users/phatblat/dev/dotfiles",
+            Path::new("/nonexistent"),
+        );
+        assert_eq!(d_read_ok.decision, "allow");
     }
 }

@@ -201,11 +201,19 @@ pub fn run_write(p: Result<&Compiled, &str>, harness: &str, cwd: &str, manifest_
         return;
     }
 
-    let file_path = jq_alt(&payload, &["/tool_input/file_path", "/tool_input/path"]);
+    let file_path = jq_alt(
+        &payload,
+        &[
+            "/tool_input/file_path",
+            "/tool_input/path",
+            "/tool_input/notebook_path",
+        ],
+    );
     let content = format!(
-        "{}{}",
+        "{}{}{}",
         str_or_empty(&payload, "/tool_input/content"),
-        str_or_empty(&payload, "/tool_input/new_string")
+        str_or_empty(&payload, "/tool_input/new_string"),
+        str_or_empty(&payload, "/tool_input/new_source")
     );
     let decision = evaluate_with_manifest(p, "write", "", &file_path, &content, cwd, manifest_path);
     if decision.decision == "deny" {
@@ -231,7 +239,7 @@ fn read_stdin_object() -> Result<Value, &'static str> {
 }
 
 const PATH_KEYS: [&str; 3] = ["file_path", "path", "target_file"];
-const CONTENT_KEYS: [&str; 5] = ["content", "contents", "new_string", "new_text", "new_str"];
+const CONTENT_KEYS: [&str; 6] = ["content", "contents", "new_string", "new_text", "new_str", "replacement"];
 
 /// First key in `keys` holding a non-empty string, else `""`.
 fn first_nonempty_str(obj: &Value, keys: &[&str]) -> String {

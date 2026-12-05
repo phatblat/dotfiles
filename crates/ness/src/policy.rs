@@ -83,7 +83,8 @@ pub fn evaluate(
     let normalized_tool = tool.to_lowercase();
     let result = match normalized_tool.trim() {
         "bash" | "shell" | "exec" => evaluate_command(p, command, cwd),
-        "write" | "edit" | "file_write" | "file_edit" => evaluate_write(p, path, content),
+        "write" | "edit" | "file_write" | "file_edit" => evaluate_write(p, path, content, cwd),
+        "read" | "file_read" => evaluate_read(p, path, cwd),
         _ => Ok(GuardDecision::allow()),
     };
     result.unwrap_or_else(GuardDecision::deny)
@@ -131,10 +132,28 @@ pub fn evaluate_command(p: &Compiled, command: &str, cwd: &str) -> Result<GuardD
     Ok(GuardDecision::allow())
 }
 
-/// Port of `evaluate_write` (safety.py:177-192).
-pub fn evaluate_write(p: &Compiled, path: &str, content: &str) -> Result<GuardDecision, String> {
+/// Deny reads of `[protected_paths]` (credentials and private stores).
+pub fn evaluate_read(p: &Compiled, path: &str, cwd: &str) -> Result<GuardDecision, String> {
     if !path.is_empty() {
-        let normalized = crate::paths::normalize_str(path);
+        let normalized = crate::paths::normalize_str_in_cwd(path, cwd);
+        if matches(&p.protected_paths, &normalized)? {
+            return Ok(GuardDecision::deny(format!(
+                "protected file blocked: {path}"
+            )));
+        }
+    }
+    Ok(GuardDecision::allow())
+}
+
+/// Port of `evaluate_write` (safety.py:177-192).
+pub fn evaluate_write(
+    p: &Compiled,
+    path: &str,
+    content: &str,
+    cwd: &str,
+) -> Result<GuardDecision, String> {
+    if !path.is_empty() {
+        let normalized = crate::paths::normalize_str_in_cwd(path, cwd);
         if matches(&p.protected_paths, &normalized)? {
             return Ok(GuardDecision::deny(format!(
                 "protected file blocked: {path}"

@@ -41,12 +41,12 @@ pub fn load_generated_manifest(manifest_path: &Path) -> BTreeMap<String, Manifes
 /// filesystem-free lexical normalization as `policy::evaluate_write`, for
 /// the identical reason: `Path.resolve()` on a path that does not exist yet
 /// must not diverge from a path that does.
-pub fn generated_relpath(path: &str, manifest_path: &Path) -> Option<String> {
+pub fn generated_relpath(path: &str, cwd: &str, manifest_path: &Path) -> Option<String> {
     let manifest = load_generated_manifest(manifest_path);
     if manifest.is_empty() {
         return None;
     }
-    let candidate = crate::paths::normalize_str(path);
+    let candidate = crate::paths::normalize_str_in_cwd(path, cwd);
     for key in manifest.keys() {
         let rel = key.strip_prefix("~/").unwrap_or(key.as_str());
         if candidate == rel || candidate.ends_with(&format!("/{rel}")) {
@@ -59,7 +59,12 @@ pub fn generated_relpath(path: &str, manifest_path: &Path) -> Option<String> {
 /// Port of `generated_path_warning` (agent-harnesses.py:766-786). The
 /// returned string is byte-identical to the Python one, including the
 /// trailing ", then regenerate." — the parity test asserts on this text.
-pub fn generated_path_warning(tool: &str, path: &str, manifest_path: &Path) -> String {
+pub fn generated_path_warning(
+    tool: &str,
+    path: &str,
+    cwd: &str,
+    manifest_path: &Path,
+) -> String {
     let normalized_tool = tool.to_lowercase();
     let normalized_tool = normalized_tool.trim();
     if !matches!(
@@ -68,7 +73,7 @@ pub fn generated_path_warning(tool: &str, path: &str, manifest_path: &Path) -> S
     ) {
         return String::new();
     }
-    let Some(key) = generated_relpath(path, manifest_path) else {
+    let Some(key) = generated_relpath(path, cwd, manifest_path) else {
         return String::new();
     };
     let manifest = load_generated_manifest(manifest_path);

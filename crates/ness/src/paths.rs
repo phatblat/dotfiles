@@ -77,6 +77,14 @@ fn lexical_normalize(path: &Path) -> PathBuf {
 /// Rust regex `$` matches only at true end-of-string, so we strip trailing
 /// newlines to maintain parity with Python's PROTECTED_PATHS behavior.
 pub fn normalize_str(path: &str) -> String {
+    normalize_str_in_cwd(path, "")
+}
+
+/// Like `normalize_str`, but resolves relative paths against `cwd` when
+/// non-empty (falling back to `process_cwd()`). Prevents relative-path write
+/// and read bypasses when a harness invokes `ness` from a different cwd than
+/// the session's active directory.
+pub fn normalize_str_in_cwd(path: &str, cwd: &str) -> String {
     if path.is_empty() {
         return String::new();
     }
@@ -89,6 +97,14 @@ pub fn normalize_str(path: &str) -> String {
     let expanded = expand_tilde(path, &home);
     let absolute = if expanded.is_absolute() {
         expanded
+    } else if !cwd.is_empty() {
+        let base = expand_tilde(cwd, &home);
+        let base_abs = if base.is_absolute() {
+            base
+        } else {
+            process_cwd().join(base)
+        };
+        base_abs.join(expanded)
     } else {
         process_cwd().join(expanded)
     };
