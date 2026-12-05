@@ -4,6 +4,19 @@
   "assignees": [
     "phatblat"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track pinned ness_version in .config/just/rust.just",
+      "extractVersionTemplate": "^v(?<version>.*)$",
+      "managerFilePatterns": [
+        "/^\\.config/just/rust\\.just$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nness_version := \"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ],
   "extends": [
     "config:recommended"
   ],
@@ -13,8 +26,8 @@
   "minimumReleaseAge": "7 days",
   "mise": {
     "enabled": true,
-    "fileMatch": [
-      "\\.config/mise/config\\.toml$"
+    "managerFilePatterns": [
+      "/\\.config/mise/config\\.toml$/"
     ]
   },
   "packageRules": [
@@ -38,8 +51,8 @@
     {
       "description": "Group all npm tool updates",
       "groupName": "mise npm tools",
-      "matchDepPatterns": [
-        "^npm:"
+      "matchDepNames": [
+        "/^npm:/"
       ],
       "matchManagers": [
         "mise"
@@ -48,11 +61,13 @@
     {
       "description": "Bump self-owned tools as soon as they are released",
       "groupName": "phatblat tools",
-      "matchDepPatterns": [
-        "^github:phatblat/"
+      "matchDepNames": [
+        "/^github:phatblat//",
+        "/^phatblat/ness$/"
       ],
       "matchManagers": [
-        "mise"
+        "mise",
+        "custom.regex"
       ],
       "minimumReleaseAge": "0 days",
       "schedule": [
