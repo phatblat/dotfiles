@@ -22,6 +22,11 @@
     },
     "keepAwakeEnabled": true,
     "chicagoEnabled": true,
+    "chicagoChoiceByOrgAccount": {
+      "3e25f271-75dd-4066-8506-a8200882f46e:193b5ba3-3754-4e2a-953b-4adcc4457018": {
+        "personalPlan": true
+      }
+    },
     "remoteToolsDeviceName": "phathub",
     "ccAutoArchiveOnPrClose": true
   }
