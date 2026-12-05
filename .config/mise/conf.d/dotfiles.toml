@@ -4424,6 +4424,26 @@ source = "~/dev/dotfiles/.config/ness/cases/993-allow-shell-mise-x-wrapper.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/ness/cases/994-deny-controlplane-ness-repo-src.json"]
+source = "~/dev/dotfiles/.config/ness/cases/994-deny-controlplane-ness-repo-src.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/995-allow-ness-repo-target.json"]
+source = "~/dev/dotfiles/.config/ness/cases/995-allow-ness-repo-target.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/996-deny-controlplane-rust-just.json"]
+source = "~/dev/dotfiles/.config/ness/cases/996-deny-controlplane-rust-just.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/997-allow-bash-rm-ness-repo-target.json"]
+source = "~/dev/dotfiles/.config/ness/cases/997-allow-bash-rm-ness-repo-target.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/ness/policy.toml"]
 source = "~/dev/dotfiles/.config/ness/policy.toml"
 mode = "symlink"

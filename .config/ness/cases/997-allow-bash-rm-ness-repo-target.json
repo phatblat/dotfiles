@@ -1,0 +1,12 @@
+{
+  "command": "rm -r ~/dev/rust/ness/target",
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "prompt",
+    "reason": "shell: write outside scratch dirs: rm ~/dev/rust/ness/target"
+  },
+  "harness": "claude",
+  "path": null,
+  "tool": "bash"
+}
