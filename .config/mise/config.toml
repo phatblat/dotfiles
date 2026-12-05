@@ -137,7 +137,7 @@
 "npm:@getpaseo/cli" = "0.19.1"
 "npm:@googleworkspace/cli" = "0.22.5"
 "npm:@opencode/cli" = { version = "2.4.4", allow_builds = ["@opencode/cli"] }
-"npm:@sentry/wizard" = "9.1.0"
+"npm:@sentry/wizard" = "9.2.0"
 "npm:@vtsls/language-server" = "0.3.0"
 "npm:bash-language-server" = "5.8.1"
 "npm:claudekit" = "0.9.5"
