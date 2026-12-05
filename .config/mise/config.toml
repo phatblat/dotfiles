@@ -65,7 +65,7 @@
 "aqua:luau-lang/luau" = "0.749"
 "aqua:metalbear-co/mirrord" = "3.294.0"
 "aqua:mikefarah/yq" = "4.54.3"
-"aqua:mozilla/sccache" = "0.20.1"
+"aqua:mozilla/sccache" = "0.21.0"
 "aqua:muesli/duf" = "0.9.1"
 "aqua:mvdan/sh" = "3.15.0"
 "aqua:nektos/act" = "0.2.99"
