@@ -36,17 +36,7 @@ empty finding.
 
 ## Control-plane note
 
-`scripts/agent-harnesses.py`, `scripts/agent_plugins.py`,
-`scripts/harness_policy.py`, `.agents/harness/hooks/`,
-`.agents/harness/generated-paths.json`, `crates/ness/`,
-`~/.config/ness/policy.toml`, and `~/.local/state/ness/applied.json` are
-human-only (`[control_plane]` in `policy.toml`, floored by
-`REQUIRED_PROTECTED_PATHS` in `crates/ness/src/active.rs`). Policy *content*
-is data: propose a change by writing a candidate to
-`~/.local/state/ness/proposals/<slug>/policy.toml`, adding cases under
-`~/.config/ness/cases/`, running `ness policy check <candidate>`, and
-reporting the verdict diff; the user runs `ness policy apply`. A fix in one
-of the other files above is still a hand-patch for the user to apply.
+`scripts/agent-harnesses.py`, `scripts/agent_plugins.py`, `scripts/harness_policy.py`, `.agents/harness/hooks/`, `.agents/harness/generated-paths.json`, `.config/just/rust.just`, `~/dev/rust/ness/` (`phatblat/ness`), `~/.config/ness/policy.toml`, and `~/.local/state/ness/applied.json` are human-only (`[control_plane]` in `policy.toml`, floored by `REQUIRED_PROTECTED_PATHS` in `~/dev/rust/ness/src/active.rs`). Policy *content* is data: propose a change by writing a candidate to `~/.local/state/ness/proposals/<slug>/policy.toml`, adding cases under `~/.config/ness/cases/`, running `ness policy check <candidate>`, and reporting the verdict diff; the user runs `ness policy apply`. Engine fixes target `~/dev/rust/ness` and ship via a `phatblat/ness` release tag, a `ness_version` bump in `.config/just/rust.just`, and `just ness-install`. A fix in one of the other dotfiles control-plane files above is still a hand-patch for the user to apply.
 
 ## Execution shape
 

@@ -195,10 +195,7 @@ with new measurements, not with a fresh reading of the same config.
 - **2026-11-08 `[projects."…"]` tables in `.codex/config.toml` naming paths missing on this
   host belong to another machine**: never delete them. `mask-codex-state.sh` keeps each
   `trust_level` per machine, so the committed blob holds the headers and no grants.
-- **2026-11-08 Antigravity, Cursor, and crush hand a ness `prompt` to their native approval
-  flow by design** (`crates/ness/src/hook.rs` `run_antigravity`, `run_cursor`, `run_crush`),
-  and the Claude and Codex hooks emit nothing for `prompt`, deferring to their permission
-  rules. None is a guard gap. pi confirms through `ctx.ui.confirm` and blocks without a UI (`cb6ccde`, 2026-11-25).
+- **2026-11-08 Antigravity and crush hand a ness `prompt` to their native approval flow by design** (`~/dev/rust/ness/src/hook.rs` `run_antigravity`, `run_crush`), and the Claude and Codex hooks emit nothing for `prompt`, deferring to their permission rules. None is a guard gap. pi confirms through `ctx.ui.confirm` and blocks without a UI (`cb6ccde`, 2026-11-25).
 - **2026-11-08 `~/.config/opencode/service.json` is an app-written credential file** (one
   `password` key), untracked via `.gitignore:218`. The `$HOME` scan lists it under
   credential-bearing config: dismiss it, never track it.
@@ -211,11 +208,7 @@ with new measurements, not with a fresh reading of the same config.
 - **2026-11-25 OMP `skills.ignoredSkills: [codex/*]` is live, not dead config.** `75fa5a5` added it
   because OMP started in `~` loads `~/.codex/skills` as `codex/<name>` aliases (34 measured then).
   `~/.codex/skills` still holds `exa-search` and `.system`.
-- **2026-11-25 the Antigravity guard matcher `"*"` is deliberate.** `run_antigravity` in
-  `crates/ness/src/hook.rs` ignores the tool name and reads `CommandLine`/`TargetFile`/
-  `CodeContent`/`ReplacementContent`/`ReplacementChunks` plus `manage_task` `send_input`. The corpus
-  covers `run_command`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`, and
-  `manage_task`, but agy's full tool set is undocumented, so a name list could miss a writer.
+- **2026-11-25 the Antigravity guard matcher `"*"` is deliberate.** `run_antigravity` in `~/dev/rust/ness/src/hook.rs` ignores the tool name and reads `CommandLine`/`TargetFile`/`CodeContent`/`ReplacementContent`/`ReplacementChunks` plus `manage_task` `send_input`. The corpus covers `run_command`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`, and `manage_task`, but agy's full tool set is undocumented, so a name list could miss a writer.
 - **2026-11-25 the crush guard matcher needs no fetch tools.** ness has no URL policy
   (`policy.toml` has no fetch/URL section; web fetch is native approval, e.g.
   `opencode_webfetch = "ask"`). Crush's `fetch` and `agentic_fetch` call `permissions.Request`
