@@ -14,8 +14,15 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+
+@dataclass(frozen=True)
+class _InvalidJson:
+    raw: str
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POLICY_PATH = REPO_ROOT / ".config" / "ness" / "policy.toml"
@@ -35,7 +42,7 @@ SHIMS: dict[str, str] = {
 def resolve_ness_bin() -> Path:
     env_bin = os.environ.get("NESS_BIN", "")
     if env_bin:
-        return Path(env_bin)
+        return Path(env_bin).expanduser()
     return Path.home() / ".local" / "bin" / "ness"
 
 
@@ -88,8 +95,9 @@ def build_fake_home(tmp_dir: Path, ness_bin: Path | None) -> Path:
 
 
 def isolated_env(home: Path) -> dict[str, str]:
-    env = os.environ.copy()
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env["HOME"] = str(home)
+    env["XDG_CONFIG_HOME"] = str(home / ".config")
     env["XDG_STATE_HOME"] = str(home / ".local" / "state")
     return env
 
@@ -111,15 +119,18 @@ def run_shim(shim: str, payload: dict[str, Any], home: Path) -> tuple[int, Any, 
         try:
             parsed = json.loads(stdout_s)
         except json.JSONDecodeError:
-            parsed = None
+            parsed = _InvalidJson(stdout_s)
     return proc.returncode, parsed, proc.stderr.strip()
 
 
 def init_main_branch_repo(repo: Path) -> None:
     repo.mkdir(parents=True, exist_ok=True)
-    git_env = os.environ.copy()
+    git_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     git_env.update(
         {
+            "HOME": str(repo.parent),
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_AUTHOR_NAME": "ness-test",
             "GIT_AUTHOR_EMAIL": "ness-test@example.com",
             "GIT_COMMITTER_NAME": "ness-test",
@@ -130,7 +141,12 @@ def init_main_branch_repo(repo: Path) -> None:
         }
     )
     subprocess.run(
-        ["git", "init", "-q", "-b", "main"], cwd=repo, env=git_env, check=True
+        ["git", "init", "-q", "-b", "main"],
+        text=True,
+        capture_output=True,
+        cwd=repo,
+        env=git_env,
+        check=True,
     )
     empty_tree = subprocess.run(
         ["git", "mktree"],
@@ -157,11 +173,20 @@ def init_main_branch_repo(repo: Path) -> None:
     assert prev is not None
     subprocess.run(
         ["git", "update-ref", "refs/heads/main", prev],
+        text=True,
+        capture_output=True,
         cwd=repo,
         env=git_env,
         check=True,
     )
-    subprocess.run(["git", "checkout", "-q", "main"], cwd=repo, env=git_env, check=True)
+    subprocess.run(
+        ["git", "checkout", "-q", "main"],
+        text=True,
+        capture_output=True,
+        cwd=repo,
+        env=git_env,
+        check=True,
+    )
 
 
 class TestNessShimsFailClosed(unittest.TestCase):
@@ -177,17 +202,20 @@ class TestNessShimsFailClosed(unittest.TestCase):
                 "codex-bash",
                 "codex-write",
             ):
-                code, out, _ = run_shim(shim, bash_payload, home)
-                hook_out = (
-                    out.get("hookSpecificOutput", {}) if isinstance(out, dict) else {}
+                code, out, stderr = run_shim(shim, bash_payload, home)
+                raw_hook_out = (
+                    out.get("hookSpecificOutput") if isinstance(out, dict) else None
                 )
+                hook_out = raw_hook_out if isinstance(raw_hook_out, dict) else {}
                 if (
                     code != 0
                     or hook_out.get("permissionDecision") != "deny"
                     or "not installed"
                     not in str(hook_out.get("permissionDecisionReason", ""))
                 ):
-                    mismatches.append(f"{shim}: exit {code} stdout {out}")
+                    mismatches.append(
+                        f"{shim}: exit {code} stdout {out} stderr {stderr!r}"
+                    )
 
             code, out, stderr = run_shim("crush", bash_payload, home)
             if code != 2 or out is not None or "not installed" not in stderr:
@@ -199,14 +227,16 @@ class TestNessShimsFailClosed(unittest.TestCase):
                     "args": {"CommandLine": "git status"},
                 }
             }
-            code, out, _ = run_shim("antigravity", agy_payload, home)
+            code, out, stderr = run_shim("antigravity", agy_payload, home)
             if (
                 code != 0
                 or not isinstance(out, dict)
                 or out.get("decision") != "deny"
                 or "not installed" not in str(out.get("reason", ""))
             ):
-                mismatches.append(f"antigravity: exit {code} stdout {out}")
+                mismatches.append(
+                    f"antigravity: exit {code} stdout {out} stderr {stderr!r}"
+                )
 
             self.assertEqual(mismatches, [], "\n".join(mismatches))
 
@@ -250,14 +280,20 @@ class TestNessPolicyAndShims(unittest.TestCase):
             mismatches: list[str] = []
             for name, case in cases:
                 expected = case["expected"]
+                expected_stderr = expected.get("stderr")
                 code, out, stderr = run_shim(case["shim"], case["payload"], home)
                 bad = code != expected["exit"] or out != expected.get("stdout")
-                if "stderr" in expected and expected["stderr"] is not None:
-                    bad = bad or stderr != expected["stderr"]
+                if expected_stderr is not None:
+                    bad = bad or stderr != expected_stderr
                 if bad:
+                    stderr_part = (
+                        f" stderr {expected_stderr!r}"
+                        if expected_stderr is not None
+                        else ""
+                    )
                     mismatches.append(
                         f"{name}: expected exit {expected['exit']} "
-                        f"stdout {expected.get('stdout')}; "
+                        f"stdout {expected.get('stdout')}{stderr_part}; "
                         f"got exit {code} stdout {out} stderr {stderr!r}"
                     )
             self.assertEqual(mismatches, [], "\n".join(mismatches))
@@ -266,6 +302,7 @@ class TestNessPolicyAndShims(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="ness-reshaped-") as tmp:
             home = build_fake_home(Path(tmp), ness_bin=self.ness_bin)
             mismatches: list[str] = []
+            checked = 0
             for name, case in load_json_dir(CASES_DIR):
                 harness = case["harness"]
                 tool = case["tool"]
@@ -274,6 +311,7 @@ class TestNessPolicyAndShims(unittest.TestCase):
                     "write",
                 ):
                     continue
+                checked += 1
                 shim = f"{harness}-{tool}"
                 payload: dict[str, Any]
                 if tool == "bash":
@@ -306,12 +344,14 @@ class TestNessPolicyAndShims(unittest.TestCase):
                     expected_stdout = {"systemMessage": reason}
                 else:
                     expected_stdout = None
-                code, out, _ = run_shim(shim, payload, home)
+                code, out, stderr = run_shim(shim, payload, home)
                 if code != 0 or out != expected_stdout:
                     mismatches.append(
                         f"{name} via {shim}: expected exit 0 "
-                        f"stdout {expected_stdout}; got exit {code} stdout {out}"
+                        f"stdout {expected_stdout}; got exit {code} "
+                        f"stdout {out} stderr {stderr!r}"
                     )
+            self.assertGreater(checked, 0)
             self.assertEqual(mismatches, [], "\n".join(mismatches))
 
     def test_main_branch_commit_warning_forwards_cwd(self) -> None:
