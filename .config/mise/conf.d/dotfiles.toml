@@ -3954,28 +3954,8 @@ source = "~/dev/dotfiles/.config/ness/cases/151-allow-gh-auth-status-hostname.js
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/ness/cases/900-deny-controlplane-ness-policy.json"]
-source = "~/dev/dotfiles/.config/ness/cases/900-deny-controlplane-ness-policy.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/901-deny-controlplane-ness-crate-src.json"]
-source = "~/dev/dotfiles/.config/ness/cases/901-deny-controlplane-ness-crate-src.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/902-allow-ness-target-build-output.json"]
-source = "~/dev/dotfiles/.config/ness/cases/902-allow-ness-target-build-output.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/ness/cases/903-deny-controlplane-harness-policy.json"]
 source = "~/dev/dotfiles/.config/ness/cases/903-deny-controlplane-harness-policy.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/904-allow-bash-rm-ness-target.json"]
-source = "~/dev/dotfiles/.config/ness/cases/904-allow-bash-rm-ness-target.json"
 mode = "symlink"
 relative = false
 
