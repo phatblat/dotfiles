@@ -1,8 +1,9 @@
-# rust — toolchain management and the ness compiled guard
+# rust — toolchain management and the ness compiled guard (phatblat/ness)
 
-# Installs the Rust toolchain and llvm-tools component (rust-objcopy needs
-# libLLVM.dylib from llvm-tools to strip debug info; see profile.release.strip
-# in crates/ness/Cargo.toml)
+# renovate: datasource=github-releases depName=phatblat/ness
+ness_version := "0.5.0"
+
+# Installs the Rust toolchain and llvm-tools component
 [group('rust')]
 [script]
 install-rust-deps:
@@ -46,29 +47,41 @@ clean-rust:
         rustup toolchain uninstall "$toolchain"
     done
 
-# Builds the ness compiled guard (release profile)
+# Installs the pinned ness compiled guard (phatblat/ness) to ~/.local/bin via cargo-binstall and verifies it against dotfiles policy and shims
 [group('rust')]
-ness-build: install-rust-deps
-    cargo build --release --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml
+[script]
+ness-install:
+    set -euo pipefail
+    mkdir -p "{{ env("HOME") }}/.local/bin"
+    cargo binstall \
+        --git https://github.com/phatblat/ness \
+        --version "{{ ness_version }}" \
+        --install-path "{{ env("HOME") }}/.local/bin" \
+        --no-symlinks \
+        --locked \
+        --no-confirm \
+        ness
+    NESS_REQUIRE_INSTALLED=1 NESS_BIN="{{ env("HOME") }}/.local/bin/ness" \
+        bats --print-output-on-failure "{{ justfile_directory() }}/tests/ness-shims.bats"
 
-# Installs the ness compiled guard to ~/.local/bin, the path every harness hook execs, then checks it against the corpus. Requires an applied policy in $HOME first (on a first bootstrap the installed ness has no `policy` subcommand, so use the freshly built one): crates/ness/target/release/ness policy apply
+# Bumps ness_version in .config/just/rust.just and installs the new release (human-only; rust.just is control plane)
 [group('rust')]
-ness-install: ness-build && ness-check-installed
-    install -m 755 {{ justfile_directory() }}/crates/ness/target/release/ness {{ env("HOME") }}/.local/bin/.ness.new
-    mv -f {{ env("HOME") }}/.local/bin/.ness.new {{ env("HOME") }}/.local/bin/ness
+[script]
+upgrade-ness version:
+    set -euo pipefail
+    raw="{{ version }}"
+    ver="${raw#v}"
+    python3 -c '
+    import pathlib, re, sys
+    p = pathlib.Path(sys.argv[1])
+    new, count = re.subn(r"(?m)^ness_version := \"[^\"]+\"$", f"ness_version := \"{sys.argv[2]}\"", p.read_text())
+    if count != 1:
+        raise SystemExit(f"expected 1 ness_version line, replaced {count}")
+    p.write_text(new)
+    ' "{{ justfile_directory() }}/.config/just/rust.just" "$ver"
+    just ness-install
 
-# CI: agent-harness-parity.yml (ness job)
-# Runs the ness guard's corpus, shim, and fail-closed tests
-[group('rust')]
-ness-test: install-rust-deps
-    cargo test --locked --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml
-
-# Checks the installed ~/.local/bin/ness (the copy every harness hook runs) against the corpus
-[group('rust')]
-ness-check-installed: install-rust-deps
-    NESS_CHECK_INSTALLED=1 cargo test --locked --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml installed_copy_matches_corpus
-
-# Validates the active policy (~/.config/ness/policy.toml, e.g. after editing it in place) and prints the verdict diff against it (agent-runnable; `ness policy apply` is human-only)
+# Validates the active policy (~/.config/ness/policy.toml) and prints the verdict diff against it (agent-runnable; `ness policy apply` is human-only)
 [group('rust')]
 ness-policy-check:
     {{ env("HOME") }}/.local/bin/ness policy check

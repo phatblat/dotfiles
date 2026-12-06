@@ -58,7 +58,6 @@ REPO_ONLY = (
     "PLAN.md",
     "README.md",
     "build.gradle.kts",
-    "crates",
     "docs",
     "gradle",
     "gradle.properties",

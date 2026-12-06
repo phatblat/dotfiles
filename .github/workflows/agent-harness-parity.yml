@@ -64,12 +64,12 @@ jobs:
 
   ness:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     env:
       HOME: ${{ github.workspace }}
       # Allowlist only tools needed for the ness tests, matching the narrow
       # tool set convention in check.yml's MISE_ENABLE_TOOLS.
-      MISE_ENABLE_TOOLS: "aqua:casey/just,rust,aqua:mozilla/sccache"
+      MISE_ENABLE_TOOLS: "aqua:casey/just,aqua:bats-core/bats-core"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,7 +86,7 @@ jobs:
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           version: "2026.11.15"
-          install_args: "aqua:casey/just rust aqua:mozilla/sccache"
+          install_args: "aqua:casey/just aqua:bats-core/bats-core"
 
       # .config/mise/config.toml exports LC_ALL=en_US.UTF-8, which the runner
       # image does not generate; without it bash warns on stderr and the ness
@@ -96,6 +96,31 @@ jobs:
         timeout-minutes: 5
         run: sudo apt-get update && sudo apt-get install -y locales && sudo locale-gen en_US.UTF-8
 
-      - name: Run ness tests
+      - name: Download pinned ness release
         if: steps.changed.outputs.relevant == 'true'
-        run: just ness-test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ver="$(sed -n 's/^ness_version := "\(.*\)"/\1/p' .config/just/rust.just)"
+          case "$(uname -m)" in
+            x86_64) target="x86_64-unknown-linux-gnu" ;;
+            aarch64|arm64) target="aarch64-unknown-linux-gnu" ;;
+            *) echo "unsupported arch: $(uname -m)" >&2; exit 1 ;;
+          esac
+          asset="ness-${ver}-${target}.tar.gz"
+          tmp="$(mktemp -d)"
+          gh release download "v${ver}" --repo phatblat/ness --pattern "$asset" --pattern SHA256SUMS --dir "$tmp"
+          (cd "$tmp" && sha256sum -c --ignore-missing SHA256SUMS)
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf "${tmp}/${asset}" -C "$HOME/.local/bin" ness
+          chmod 755 "$HOME/.local/bin/ness"
+
+      - name: Run ness policy and shim conformance tests
+        if: steps.changed.outputs.relevant == 'true'
+        env:
+          NESS_REQUIRE_INSTALLED: "1"
+          NESS_BIN: ${{ github.workspace }}/.local/bin/ness
+        run: |
+          eval "$(mise activate bash)"
+          bats --print-output-on-failure tests/ness-shims.bats
