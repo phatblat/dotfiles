@@ -9,7 +9,7 @@
 Dangerous commands, protected writes, and secret-like content are blocked consistently.
 
 Canonical: `~/.config/ness/policy.toml`
-Verify: `just ness-test`
+Verify: `bats tests/ness-shims.bats`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|

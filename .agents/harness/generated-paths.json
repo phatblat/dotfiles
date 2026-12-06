@@ -209,9 +209,6 @@
   "~/.agents/harness/hooks/contract.json": {
     "source": ""
   },
-  "~/.agents/harness/hooks/safety-policy.json": {
-    "source": ""
-  },
   "~/.agents/harness/instructions.md": {
     "source": ""
   },

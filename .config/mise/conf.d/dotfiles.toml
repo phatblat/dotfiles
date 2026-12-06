@@ -589,11 +589,6 @@ source = "~/dev/dotfiles/.agents/harness/hooks/contract.json"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/harness/hooks/safety-policy.json"]
-source = "~/dev/dotfiles/.agents/harness/hooks/safety-policy.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/harness/instructions.md"]
 source = "~/dev/dotfiles/.agents/harness/instructions.md"
 mode = "symlink"
