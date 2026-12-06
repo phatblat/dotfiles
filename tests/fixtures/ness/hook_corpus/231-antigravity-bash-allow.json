@@ -1,0 +1,19 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": null
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "CommandLine": "git status --short",
+        "Cwd": "/tmp"
+      },
+      "name": "run_command"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}
