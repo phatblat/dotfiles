@@ -329,7 +329,11 @@ CAPABILITIES: list[Capability] = [
                 parity="aligned",
                 mode="native",
                 artifacts=("~/.agents/skills",),
-                evidence=Evidence(kind="probe", ref="file_exists", date="2026-12-07"),
+                evidence=Evidence(
+                    kind="docs",
+                    ref="https://antigravity.google/docs/skills.md",
+                    date="2026-12-07",
+                ),
                 probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
                 note=(
                     "Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills)"
