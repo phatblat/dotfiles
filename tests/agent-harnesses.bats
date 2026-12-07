@@ -116,6 +116,58 @@ skip_unless_home_is_this_checkout() {
   ! grep -Fq 'just lint && just test' "$HOME/AGENTS.md"
 }
 
+@test "agent-harnesses: generation removes obsolete skill wrappers" {
+  skip_unless_home_is_this_checkout
+  pointer="$HOME/.claude/skills/grilling/SKILL.md"
+  skills_dir="$HOME/.agents/harness/adapters/antigravity/skills"
+  stale_skill="obsolete-generated-skill"
+  stale_dir="$skills_dir/$stale_skill"
+  modified_skill="modified-generated-skill"
+  modified_dir="$skills_dir/$modified_skill"
+  symlink_skill="symlink-generated-skill"
+  symlink_dir="$skills_dir/$symlink_skill"
+  symlink_target="$BATS_TEST_TMPDIR/$symlink_skill"
+  created_skills_dir=false
+  [ -d "$skills_dir" ] || created_skills_dir=true
+
+  mkdir -p "$stale_dir" "$modified_dir" "$symlink_target"
+  sed "s|grilling|$stale_skill|g" "$pointer" >"$stale_dir/SKILL.md"
+  printf '%s\n' "preserve this sidecar" >"$stale_dir/notes.md"
+  sed "s|grilling|$modified_skill|g" "$pointer" >"$modified_dir/SKILL.md"
+  printf '%s\n' "<!-- manually modified -->" >>"$modified_dir/SKILL.md"
+  sed "s|grilling|$symlink_skill|g" "$pointer" >"$symlink_target/SKILL.md"
+  ln -s "$symlink_target" "$symlink_dir"
+
+  run python3 "$SCRIPT" generate --check
+  check_status="$status"
+  check_output="$output"
+  stale_exists_after_check="$([ -e "$stale_dir/SKILL.md" ] && echo true || echo false)"
+
+  run python3 "$SCRIPT" generate
+  generate_status="$status"
+  stale_exists="$([ -e "$stale_dir/SKILL.md" ] && echo true || echo false)"
+  sidecar_exists="$([ -e "$stale_dir/notes.md" ] && echo true || echo false)"
+  modified_exists="$([ -e "$modified_dir/SKILL.md" ] && echo true || echo false)"
+  symlink_exists="$([ -L "$symlink_dir" ] && echo true || echo false)"
+  symlink_target_exists="$([ -e "$symlink_target/SKILL.md" ] && echo true || echo false)"
+
+  rm -f "$stale_dir/SKILL.md" "$stale_dir/notes.md" "$modified_dir/SKILL.md" "$symlink_dir"
+  rmdir "$stale_dir" "$modified_dir" 2>/dev/null || true
+  if [ "$created_skills_dir" = true ]; then rmdir "$skills_dir" 2>/dev/null || true; fi
+
+  [ "$check_status" -eq 1 ]
+  [[ "$check_output" == *"obsolete: ~/.agents/harness/adapters/antigravity/skills/$stale_skill/SKILL.md"* ]]
+  [[ "$check_output" != *"$modified_skill"* ]]
+  [[ "$check_output" != *"$symlink_skill"* ]]
+  [ "$stale_exists_after_check" = true ]
+  [ "$generate_status" -eq 0 ]
+  [ "$stale_exists" = false ]
+  [ "$sidecar_exists" = true ]
+  [ "$modified_exists" = true ]
+  [ "$symlink_exists" = true ]
+  [ "$symlink_target_exists" = true ]
+}
+
 @test "agent-harnesses: out-of-repo skills render no adapters and no drift" {
   skip_unless_home_is_this_checkout
   external_skill="external-source-skill"
