@@ -52,7 +52,6 @@ if TYPE_CHECKING or not (len(sys.argv) >= 2 and sys.argv[1] in FAST_PATH_ACTIONS
         discover_skills,
         is_generated_pointer,
         is_procedural_skill,
-        render_antigravity_skill,
         render_claude_skill,
     )
     from harness_skills import (
@@ -274,23 +273,20 @@ def command_generate(*, check: bool) -> int:
 def find_obsolete_skill_wrappers(expected: dict[Path, str]) -> list[Path]:
     expected_paths = set(expected)
     obsolete: list[Path] = []
-    adapters = [
-        (ANTIGRAVITY_HARNESS / "skills", render_antigravity_skill),
-    ]
+    root = ANTIGRAVITY_HARNESS / "skills"
 
-    for root, render in adapters:
-        if not root.is_dir() or root.is_symlink():
+    if not root.is_dir() or root.is_symlink():
+        return obsolete
+    for path in root.glob("*/SKILL.md"):
+        if (
+            path in expected_paths
+            or path.is_symlink()
+            or path.parent.is_symlink()
+            or not path.is_file()
+        ):
             continue
-        for path in root.glob("*/SKILL.md"):
-            if (
-                path in expected_paths
-                or path.is_symlink()
-                or path.parent.is_symlink()
-                or not path.is_file()
-            ):
-                continue
-            if is_generated_pointer(path.read_text(), path.parent.name):
-                obsolete.append(path)
+        if is_generated_pointer(path.read_text(), path.parent.name):
+            obsolete.append(path)
 
     return sorted(obsolete)
 
@@ -303,7 +299,9 @@ def command_validate() -> int:
             f"expected 29 active commands, found {len(inventory['commands'])}"
         )
     if len(inventory["agents"]) != 15:
-        errors.append(f"expected 15 specialist agents, found {len(inventory['agents'])}")
+        errors.append(
+            f"expected 15 specialist agents, found {len(inventory['agents'])}"
+        )
     if inventory["skills"]["count"] < 1:
         errors.append("expected shared skills in .agents/skills")
     errors.extend(validate_registry())
@@ -867,11 +865,6 @@ def render_all() -> dict[Path, str]:
     for skill_name in inventory["skills"]["paths"]:
         source = SKILL_SOURCE / skill_name / "SKILL.md"
         emitted = set(rendered)
-        procedural = is_procedural_skill(skill_name)
-        if not procedural:
-            rendered[ANTIGRAVITY_HARNESS / "skills" / skill_name / "SKILL.md"] = (
-                render_antigravity_skill(skill_name)
-            )
         record_provenance(provenance, rendered, emitted, source)
     for skill_name in sorted(
         set(inventory["skills"]["paths"]) - CLAUDE_SKILL_EXCLUSIONS

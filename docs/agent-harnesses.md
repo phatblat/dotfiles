@@ -13,7 +13,7 @@ Coverage: 74/315 cells verified (23%)
 | opencode | new port | opencode v2.4.4 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.8.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.4.4 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.24 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
+| antigravity | tracked port | 1.5.24 | 2026-08-29 | 5 | 3 | 0 | 0 | 3 | 34 |
 | crush | new port | crush version v0.105.0 | 2026-08-29 | 4 | 2 | 0 | 1 | 2 | 36 |
 
 ## Domains
@@ -21,7 +21,7 @@ Coverage: 74/315 cells verified (23%)
 | Domain | Page | Capabilities | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|
 | Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 6 | 1 | 0 | 0 | 0 | 14 |
-| Skills | [harness/skills.md](harness/skills.md) | 7 | 5 | 3 | 0 | 0 | 1 | 40 |
+| Skills | [harness/skills.md](harness/skills.md) | 7 | 6 | 1 | 0 | 0 | 2 | 40 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 1 | 0 | 1 | 1 | 14 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 4 | 1 | 0 | 1 | 1 | 21 |
 | Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 3 | 4 | 0 | 0 | 0 | 21 |
@@ -48,8 +48,6 @@ Coverage: 74/315 cells verified (23%)
 | antigravity | hooks.safety | Verify Antigravity invokes hooks.json before shell/write/edit calls and blocks on deny |
 | antigravity | instructions.global | Install or import the Antigravity plugin and verify it loads shared harness instructions |
 | antigravity | sessions.compaction | Decide where Antigravity should receive the compact-preservation requirements, then verify conversation and artifact persistence |
-| antigravity | skills.manual_only | Verify Antigravity adapter excludes every procedural skill while continuing to emit ability skills |
-| antigravity | skills.shared | Verify agy imports and activates shared skill wrappers from the plugin |
 | crush | agents.specialists | Re-check crush releases for user-defined agent support |
 | crush | commands.active | Re-check crush releases for a user-defined command surface, or teach the shared skill renderer to emit crush-specific user-invocable frontmatter |
 | crush | hooks.safety | Configure a crush provider and verify a commands.obfuscated bash call is blocked through the generated crushrc PreToolUse hook |

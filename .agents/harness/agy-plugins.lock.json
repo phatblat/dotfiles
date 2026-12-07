@@ -21,8 +21,8 @@
     "data-agent-kit-plugin": {
       "enabled": false,
       "installed_version": "",
-      "skills": 22,
-      "version": "1.3.0"
+      "skills": 41,
+      "version": "1.3.1"
     },
     "firebase": {
       "enabled": false,
@@ -52,7 +52,7 @@
       "enabled": false,
       "installed_version": "",
       "skills": 1,
-      "version": "1.0.0"
+      "version": "1.0.2"
     },
     "scientific-literature": {
       "enabled": false,
@@ -63,8 +63,8 @@
     "shared-agent-harness": {
       "enabled": true,
       "installed_version": "",
-      "skills": 33,
-      "tree_sha256": "18d184a9a36286cc9b602e3dd035131ec45d406787e0a4aeddc6467b97c436f5",
+      "skills": 0,
+      "tree_sha256": "0ad02f21197e76c85773c06a4eed9396c063d80ca19af507c75b4ec332771f6c",
       "version": "1.0.0"
     },
     "structural-biology": {

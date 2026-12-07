@@ -18,7 +18,7 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 | opencode | aligned | shared | - | probe · opencode v2.4.4 · 2026-12-06 | - |
 | pi | aligned | shared | - | probe · 1.8.0 · 2026-12-06 | - |
 | omp | aligned | native | - | probe · omp/19.4.4 · 2026-12-06 | - |
-| antigravity | partial | adapter | - | probe · 1.5.24 · 2026-12-06 | generated Antigravity skill wrappers point to shared skills, but runtime import has not been verified |
+| antigravity | aligned | native | - | probe · 1.5.24 · 2026-12-06 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
 | crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-06 | generated crushrc adds ~/.agents/skills through option skill-path; crush's default global skill roots are ~/.config/crush/skills and ~/.config/agents/skills, so the shared root is named explicitly |
 
 ### skills.manual_only · p1
@@ -35,7 +35,7 @@ Note: Codex 0.162.1: `allow_implicit_invocation: false` removes the skill from t
 | opencode | absent | none | No per-skill invocation-policy field | docs · 1.18.25 · 2026-09-02 | Permissions are keyed by tool (bash/edit/skill/...) and match input patterns, not an invocation-policy flag; `skill` permission can only allow/ask/deny loading a named skill outright, it cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or gate it behind `[[skills.config]] enabled = false`-style per-project config; there is no Codex-equivalent policy toggle to port. |
 | pi | unknown | none | Local adapter or command wrapper | - | - |
 | omp | unknown | none | Local adapter or command wrapper | - | - |
-| antigravity | partial | adapter | Excluded from adapter skill emission by source openai.yaml policy | source · - · 2026-09-15 | Procedural skills carry agents/openai.yaml policy.allow_implicit_invocation: false; the antigravity skill-emission loop excludes them, so only ability skills auto-invoke. The adapter commands that used to expose procedural workflows were removed. No native per-skill invocation policy exists in agy 1.2.1. |
+| antigravity | absent | none | No per-skill invocation policy field | docs · - · 2026-12-07 | Native .agents/skills discovery loads all skills; no per-skill allow_implicit_invocation equivalent. |
 | crush | unknown | none | `disable-model-invocation: true` | - | - |
 
 ### Not yet researched
