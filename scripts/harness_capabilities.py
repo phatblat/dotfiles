@@ -866,7 +866,7 @@ CAPABILITIES: list[Capability] = [
             "blocked consistently."
         ),
         canonical=(_SAFETY,),
-        verify="just ness-test",
+        verify="bats tests/ness-shims.bats",
         cells={
             "claude": Cell(
                 parity="aligned",

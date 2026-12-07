@@ -589,11 +589,6 @@ source = "~/dev/dotfiles/.agents/harness/hooks/contract.json"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/harness/hooks/safety-policy.json"]
-source = "~/dev/dotfiles/.agents/harness/hooks/safety-policy.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/harness/instructions.md"]
 source = "~/dev/dotfiles/.agents/harness/instructions.md"
 mode = "symlink"
@@ -3954,28 +3949,8 @@ source = "~/dev/dotfiles/.config/ness/cases/151-allow-gh-auth-status-hostname.js
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/ness/cases/900-deny-controlplane-ness-policy.json"]
-source = "~/dev/dotfiles/.config/ness/cases/900-deny-controlplane-ness-policy.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/901-deny-controlplane-ness-crate-src.json"]
-source = "~/dev/dotfiles/.config/ness/cases/901-deny-controlplane-ness-crate-src.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/902-allow-ness-target-build-output.json"]
-source = "~/dev/dotfiles/.config/ness/cases/902-allow-ness-target-build-output.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/ness/cases/903-deny-controlplane-harness-policy.json"]
 source = "~/dev/dotfiles/.config/ness/cases/903-deny-controlplane-harness-policy.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/904-allow-bash-rm-ness-target.json"]
-source = "~/dev/dotfiles/.config/ness/cases/904-allow-bash-rm-ness-target.json"
 mode = "symlink"
 relative = false
 
@@ -4421,6 +4396,26 @@ relative = false
 
 [dotfiles."~/.config/ness/cases/993-allow-shell-mise-x-wrapper.json"]
 source = "~/dev/dotfiles/.config/ness/cases/993-allow-shell-mise-x-wrapper.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/994-deny-controlplane-ness-repo-src.json"]
+source = "~/dev/dotfiles/.config/ness/cases/994-deny-controlplane-ness-repo-src.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/995-allow-ness-repo-target.json"]
+source = "~/dev/dotfiles/.config/ness/cases/995-allow-ness-repo-target.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/996-deny-controlplane-rust-just.json"]
+source = "~/dev/dotfiles/.config/ness/cases/996-deny-controlplane-rust-just.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/997-allow-bash-rm-ness-repo-target.json"]
+source = "~/dev/dotfiles/.config/ness/cases/997-allow-bash-rm-ness-repo-target.json"
 mode = "symlink"
 relative = false
 

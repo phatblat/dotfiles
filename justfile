@@ -98,9 +98,9 @@ fix: generate agentlink-apply format
 # checks group recipes
 #
 
-# Runs lint, type checks, harness parity checks, ness tests, and test
+# Runs lint, type checks, harness parity checks, and bats tests (including ness shim conformance)
 [group('checks')]
-check: lint typecheck-python check-spelling harness-check agentlink-check home-spec-check ness-test test
+check: lint typecheck-python check-spelling harness-check agentlink-check home-spec-check test
 
 # CI: check.yml (lint job)
 # Runs every hk check step over all tracked files (steps live in hk.pkl)
@@ -133,6 +133,7 @@ test mode="parallel":
     echo "Running tests..."
     export MISE_DATA_DIR="${MISE_DATA_DIR:-$HOME/.local/share/mise}"
     export MISE_STATE_DIR="${MISE_STATE_DIR:-$HOME/.local/state/mise}"
+    export NESS_BIN="${NESS_BIN:-$HOME/.local/bin/ness}"
     export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false
     export HOME="{{ justfile_directory() }}"
     eval "$(mise activate bash)"

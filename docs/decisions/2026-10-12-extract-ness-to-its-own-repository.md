@@ -2,188 +2,89 @@
 
 ## Issue
 
-This decision is extended by [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md).
+This decision is extended by [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md) and [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md).
 
-`crates/ness` is the compiled PreToolUse guard every harness hook execs: 1,587
-lines of Rust (1,125 source, 462 test harness), 124 guard corpus cases under
-`tests/corpus/`, and 19 shim conformance cases under `tests/hook_corpus/`. Its
-`policy.rs` is the sole implementation of the shared safety policy (protected
-paths, secret-content patterns, dangerous commands, and the control-plane
-file list that keeps agents from editing the guard's own inputs). Every shim
-execs `$HOME/.local/bin/ness` by absolute path and fails closed when it is
-missing: `.claude/hooks/scripts/{bash,write}-guard.sh`,
-`.codex/hooks/scripts/{bash,write}-guard.sh`, `.grok/scripts/harness-guard.sh`,
-`.config/crush/hooks/harness-guard.sh`, `.config/opencode/plugins/harness.ts`,
-`.pi/agent/extensions/harness.ts`, and the hand-written
-`.omp/agent/hooks/pre/harness-guard.ts`.
+`crates/ness` is the last Rust crate embedded in this repository (`wt` moved to `phatblat/wt` under [2026-10-12-extract-wt-to-its-own-repository](./2026-10-12-extract-wt-to-its-own-repository.md)). It is the compiled PreToolUse guard every harness hook execs: 6,480 lines of Rust source (`crates/ness/src/*.rs`), a 657-line integration test harness (`crates/ness/tests/corpus.rs`), and 46 shim-conformance cases under `crates/ness/tests/hook_corpus/`. Since [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md) shipped, the policy tables and 216 guard cases already live in dotfiles under `.config/ness/policy.toml` and `.config/ness/cases/`, leaving `crates/ness` as the policy engine and harness hook adapter. Every shim execs `$HOME/.local/bin/ness` by absolute path and fails closed when it is missing: `.claude/hooks/scripts/{bash,write}-guard.sh`, `.codex/hooks/scripts/{bash,write}-guard.sh`, `.config/crush/hooks/harness-guard.sh`, `.agents/harness/adapters/antigravity/scripts/harness-guard.sh`, `.config/opencode/plugins/harness.ts`, `.pi/agent/extensions/harness.ts`, and `.omp/agent/hooks/pre/harness-guard.ts`.
 
-Three things couple the crate to this repository today:
+Three things still couple the crate to this repository today:
 
 | Coupling | Where |
 |---|---|
-| Shim conformance tests exec shim scripts at repo-relative paths with a fresh `$HOME` and `ness` symlinked into `.local/bin` | `crates/ness/tests/corpus.rs`, `shim_path()` and `run_shim()` |
-| The guard protects its own source as control plane | `CONTROL_PLANE_FRAGMENTS` includes `/crates/ness/(?!target)` |
-| Repository tooling knows the crate's paths | `.gitleaks.toml` allowlists `^crates/ness/tests/corpus/`; `.typos.toml` cites `policy.rs`; `.graphifyignore` un-ignores `/crates/` |
+| Tests read `.config/ness/policy.toml`, `.config/ness/cases/`, and repo-relative shim scripts via `CARGO_MANIFEST_DIR` + `../..` | `crates/ness/tests/corpus.rs` (`load`, `shim_path`, `run_shim`), `crates/ness/src/policy_file.rs` (`real_policy_compiles`), `crates/ness/src/shell.rs` |
+| The guard protects its own source as control plane | `.config/ness/policy.toml` `[control_plane]` includes `/crates/ness/(?!target(?:/|$))` |
+| Repository tooling knows the crate's paths | `.graphifyignore` un-ignores `/crates/`; `.config/just/rust.just`, `justfile`, and `.github/workflows/agent-harness-parity.yml` build and test `crates/ness` |
 
-The costs are the same as for `wt` (a Rust toolchain in `just check` and CI,
-and `just ness-install` as the only install path) plus one that is specific to
-a safety guard: the shims deny everything when the binary is absent, so a new
-machine cannot use any harness until it has compiled Rust. The crate changed 17
-times in the 90 days to 2026-10-12, about three times a week, which is why the
-release path has to be fast and why this decision follows
-[2026-10-12-extract-wt-to-its-own-repository](./2026-10-12-extract-wt-to-its-own-repository.md)
-rather than running alongside it.
+Keeping `crates/ness` in dotfiles costs a Rust toolchain in `just check` and CI (`.github/workflows/agent-harness-parity.yml` installs `rust`, `sccache`, and `llvm-tools` solely to compile and test `ness`), and a new machine cannot use any harness until it compiles Rust because every shim fails closed when `~/.local/bin/ness` is missing.
 
-This decision implements clause 6 of
-[2026-10-12-consolidate-harness-parity-on-omp-and-claude-code](./2026-10-12-consolidate-harness-parity-on-omp-and-claude-code.md)
-and amends it in one respect: `safety-policy.json` is deleted rather than
-regenerated from `ness`, because nothing reads it (see clause 7 below).
-
-This decision is extended by
-[2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md), which
-moves the policy tables the crate reads into `~/.config/ness/policy.toml` and
-amends two clauses below: clause 1 no longer moves `tests/corpus/` to the
-ness repository (the guard cases become `~/.config/ness/cases/` here), and
-clause 5 gains `~/.config/ness/policy.toml` and
-`~/.local/state/ness/applied.json` as control-plane entries.
+This decision implements clause 6 of [2026-10-12-consolidate-harness-parity-on-omp-and-claude-code](./2026-10-12-consolidate-harness-parity-on-omp-and-claude-code.md) and amends it in one respect: `safety-policy.json` is deleted rather than regenerated from `ness`, because nothing reads it (see clause 7 below).
 
 ## Status
 
-This is a proposal that is **proposed**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
-- Ordering. This decision is implemented only after clause 2 of the parity
-  decision has landed, so the shim set is final: the `antigravity` and
-  `cursor` shims are gone and their 4 hook-corpus cases with them, leaving 15
-  cases across `grok` (5), `codex-write` (4), `crush` (4), and `claude-bash`
-  (2). It also waits for `wt` to have shipped at least one release through the
-  same pipeline.
-- Hook latency. Claude Code hook runs measure about 95 to 113 ms at p50 in the
-  last 30 days (`just harness-sessions`). Resolving a binary through a mise
-  shim measures about 100 ms more, so the shims must keep executing a real
-  binary by absolute path, not a mise shim.
-- mise tool options include `postinstall`, and the `github:` backend picks
-  assets by OS and architecture from their names
-  ([mise.jdx.dev/dev-tools/backends/github](https://mise.jdx.dev/dev-tools/backends/github.html)).
-- `renovate.json` automerges minor and patch updates only for non-`0.x`
-  versions and waits 7 days before proposing any update.
-- `.agents/harness/hooks/safety-policy.json` is rendered by
-  `render_safety_policy()` in `scripts/agent-harnesses.py`. A search of the
-  tree finds no reader of the file: the only references are the generator and
-  its manifest entry in `generated-paths.json`. The string `safety-policy` in
-  `.agents/harness/self-improve-policy.json` is unrelated: it is an autonomy
-  category in the `never` list (also relied on by `docs/specs/README.md` and
-  `docs/specs/001-self-improvement-loop.md`) and is not a file reference.
-  `contract.json` is referenced by the shared instructions and stays.
-- `ness` has no `--version` flag. mise does not need one; the pin is the
-  version.
+- Prerequisites already landed: [2026-10-12-extract-wt-to-its-own-repository](./2026-10-12-extract-wt-to-its-own-repository.md) shipped `v1.0.1` and proved the 3-target GitHub release pipeline (`aarch64-apple-darwin`, `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`); [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md) moved policy data and the 216 guard cases to `.config/ness/`; and [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md) removed Cursor and Grok while keeping Antigravity active. The live shim set is 6 shell shims (`claude-bash`, `claude-write`, `codex-bash`, `codex-write`, `crush`, `antigravity`) covered by 46 `hook_corpus` cases, plus the 3 TypeScript adapters (`opencode`, `pi`, `omp`).
+- Hook latency: Claude Code hook runs measure about 95 to 113 ms at p50 (`just harness-sessions`). Resolving a binary through a mise shim adds ~100 ms, so the shims must keep executing a real binary at `$HOME/.local/bin/ness` by absolute path.
+- `cargo-binstall` (pinned at `1.27.0` in `.config/mise/config.toml`) supports `--git <URL> --version <ver> --install-path ~/.local/bin --no-symlinks --locked` using `[package.metadata.binstall]` in the crate's `Cargo.toml`, skipping crates.io and downloading prebuilt release tarballs (falling back to `cargo install --locked` only when no matching asset exists). `--no-symlinks` installs the binary as a regular file directly at `~/.local/bin/ness`, preserving lexical/canonical `[control_plane]` matching on `~/.local/bin/ness`.
+- `ness` keeps `publish = false` and has no `--version` flag; the pinned version in `.config/just/rust.just` is the source of truth.
+- `renovate.json` automerges minor and patch updates only for non-`0.x` versions and supports `customManagers` regex rules for non-mise version pins.
+- `.agents/harness/hooks/safety-policy.json` is rendered by `render_safety_policy()` in `scripts/agent-harnesses.py` from a stale hardcoded dict. No runtime code reads it: the only references are the generator and `generated-paths.json`. The string `safety-policy` in `.agents/harness/self-improve-policy.json` is an unrelated autonomy category in the `never` list and stays; `contract.json` stays.
+- `.gitleaks.toml` already allowlists `^\.config/ness/cases/` and keeps `^crates/ness/tests/corpus/` for historical scans; `.typos.toml` already references `~/.config/ness/policy.toml`.
+- Control-plane files (`crates/ness/**`, `.config/ness/policy.toml`, `scripts/agent-harnesses.py`, hook shims, and once added `.config/just/rust.just`) are modified by a human, not an agent.
 
 ## Argument
 
-Move `crates/ness` to `phatblat/ness` on the path `wt` proved, keep the shims
-executing `~/.local/bin/ness`, a copy of the mise-installed binary, so
-hook latency is unchanged, split the tests so each repository tests what it
-owns, and keep `0.x` versioning so every policy bump lands here through a
-reviewed pull request. **Chosen.** The guard is the one component where a
-human should see each version change arrive, and `0.x` gets that from the
-existing Renovate rules for free.
+Move `crates/ness` to `phatblat/ness` (local checkout `~/dev/rust/ness`) on the 3-target release pipeline `wt` proved, install and upgrade `~/.local/bin/ness` outside mise via `cargo binstall --git` pinned in `.config/just/rust.just` (adding `.config/just/rust.just` to `[control_plane]` instead of `.config/mise/config.toml`), decouple the crate's tests with local fixture cases so `phatblat/ness` tests standalone while dotfiles tests its own policy corpus and shims, delete dead `safety-policy.json`, and adapt the agent flywheel docs/skills for the split repo. **Chosen.** Managing `ness` with `cargo binstall` gives fast prebuilt binary installs without compiling Rust on every machine or in dotfiles CI, and avoids putting `.config/mise/config.toml` in `[control_plane]`.
 
-Keep `ness` here permanently and extract only `wt`. **Rejected**: the fail-closed
-shims make the Rust toolchain a prerequisite for using any harness on a new
-machine, which is the worst place for that dependency to sit.
+Pin `ness` in `.config/mise/config.toml` with a `postinstall` copy to `~/.local/bin/ness`. **Rejected**: any tool in `config.toml` can run arbitrary shell via `postinstall`, which forces all of `.config/mise/config.toml` into `[control_plane]` and blocks agent edits to unrelated tool pins.
 
-Extract `ness` now, together with `wt`. **Rejected**: the shim set is about to
-change under the parity decision, and the hook-corpus tests would have to be
-split twice.
+Use plain `cargo install --git` with no prebuilt releases. **Rejected**: compiles Rust on every machine bootstrap, upgrade, and dotfiles CI run, leaving the Rust toolchain dependency in place.
 
-Have the shims call `mise x -- ness` or the mise shim so no installed copy needs
-maintaining. **Rejected**: it roughly doubles per-tool-call hook latency on
-every harness, measured above.
+Keep `ness` in dotfiles permanently. **Rejected**: fail-closed shims make the Rust toolchain a prerequisite for using any harness on a new machine, and keep Rust compilation in `just check` and dotfiles CI.
+
+Have the shims call `mise x -- ness` or a mise shim so no installed copy needs maintaining. **Rejected**: roughly doubles per-tool-call hook latency on every harness.
 
 ## Architectural Decision
 
-1. **Repository.** `crates/ness` becomes `phatblat/ness`, seeded from
-   `git subtree split --prefix=crates/ness`. `tests/corpus/` (124 guard cases)
-   and `corpus.rs`'s guard tests move with it. `.gitleaks.toml`'s corpus
-   allowlist and the `.typos.toml` note move with the code they describe.
-2. **Versioning and release.** Versions stay `0.x` on purpose: under
-   `renovate.json` a `0.x` dependency is never automerged, so each policy
-   change reaches this repository as a pull request a human merges. Release
-   mechanics match `wt`: `v*` tags, a release workflow building
-   `aarch64-apple-darwin` and `x86_64-unknown-linux-gnu`, assets
-   `ness-<version>-<target>.tar.gz` plus `SHA256SUMS`.
-3. **Install and exec path.** `.config/mise/config.toml` pins
-   `"github:phatblat/ness"` with a `postinstall` that copies the installed
-   binary to `~/.local/bin/ness` with `install -m 755`, as `ness-install`
-   does today. It is a copy, not a symlink: a symlink into the
-   version-specific mise install directory dangles after a bump plus
-   `mise prune`, and a dangling link makes every shim fail closed, denying
-   every tool call on every harness. Every `mise install` of a new pin
-   refreshes the copy; between a pin bump and that install the shims keep
-   running the previous, intact binary. Every shim keeps executing
-   `$HOME/.local/bin/ness` by absolute path and keeps failing closed when it
-   is missing; their remedy text changes from `just ness-install` to
-   `mise install ness`. `ness-build` and `ness-install` are removed;
-   `ness-check-installed` is replaced by the shim tests in clause 4.
-4. **Tests split by ownership.** The `ness` repository tests verdicts: the
-   guard corpus, and hook-mode cases that feed each harness's native JSON on
-   stdin and assert the native verdict, with no shim scripts. This repository
-   tests its shims: the 15 remaining `hook_corpus` cases move to `tests/` and
-   run each shim script against `~/.local/bin/ness` under a fresh `$HOME`, the
-   same contract `run_shim()` enforces today. That suite replaces
-   `installed_copy_matches_corpus` as the proof that the installed binary and
-   the shims agree. The `ness` CI job in `agent-harness-parity.yml` becomes a
-   shim-test job that installs `ness` through mise and needs no Rust.
-5. **Control plane.** The checkout fragment is a precondition of the
-   extraction, not a follow-up: before `crates/ness` is removed, this
-   repository adds `CONTROL_PLANE_FRAGMENTS` entries (each with its `9xx`
-   corpus case, as `policy.rs` requires) for the `ness` checkout's path on this
-   machine and for `.config/mise/config.toml`, and only then drops
-   `/crates/ness/`. The checkout covers the policy source. The mise config
-   joins the control plane because after extraction its pin and `postinstall`
-   decide which binary runs as the guard, so an agent that can edit it can
-   swap the guard. The cost is that no agent edits any mise pin directly;
-   Renovate and the human-run `upgrade-*` recipes are unaffected. The checkout
-   location is fixed in the plan, under `~/dev/` per this repository's layout,
-   and the fragment names it exactly. There is no window in which the policy
-   source or its install pin is unprotected.
-6. **Toolchain leaves `check`.** With both crates gone, `install-rust-deps` is
-   no longer a dependency of anything in `just check`, and `rust.just` keeps
-   only toolchain maintenance (`install-rust-deps`, `update-rust`,
-   `clean-rust`). `.graphifyignore`'s `!/crates/` line goes with the directory.
-7. **`safety-policy.json` is deleted.** `render_safety_policy()`, the rendered
-   file, and its `generated-paths.json` entry are removed. The `safety-policy`
-   autonomy category in `self-improve-policy.json` stays: it is a different
-   thing that shares the name, and removing it would let the self-improvement
-   loop treat safety-policy changes as something other than human-only. This
-   amends clause 6 of the parity decision, which had `ness` emit the file:
-   with no reader, there is nothing to emit. `contract.json` is unaffected.
-8. **Renovate and urgent bumps.** The `github:phatblat/` package rule from the
-   `wt` decision applies (no 7-day wait, any-time schedule; `0.x` still never
-   automerges, so each bump arrives as a pull request). An `upgrade-ness`
-   recipe mirrors `upgrade-omp`: `mise upgrade --bump ness`, `hk fix` on the
-   mise config, and a commit, for a policy fix that cannot wait for the next
-   Renovate run.
+1. **Repository and standalone crate tests.** `crates/ness` becomes `phatblat/ness` (local checkout `~/dev/rust/ness`), seeded from `git subtree split --prefix=crates/ness`. `Cargo.toml` gains `license = "MIT"`, `repository = "https://github.com/phatblat/ness"`, and `[package.metadata.binstall]`, and keeps `publish = false`. Resolving `docs/backlog/ness-fixture-cases.md` is part of this work: add crate-local fixture cases under `tests/fixtures/cases/` and decouple `policy_file.rs::real_policy_compiles`, `shell.rs`, and crate integration tests from `../../.config/ness/` so `phatblat/ness` passes `cargo test --locked` standalone on `macos-15`, `ubuntu-24.04`, and `ubuntu-24.04-arm`. `.config/ness/policy.toml` and `.config/ness/cases/` (216 cases) stay in dotfiles.
+2. **Versioning and release.** Versions stay `0.x` so every engine bump arrives as a reviewed change rather than automerging. A release workflow in `phatblat/ness` triggers on `v*` tags and builds three targets matching `phatblat/wt`: `aarch64-apple-darwin` (`macos-15`), `x86_64-unknown-linux-gnu` (`ubuntu-24.04`), and `aarch64-unknown-linux-gnu` (`ubuntu-24.04-arm`), uploading `ness-<version>-<target>.tar.gz` (holding `ness` and `LICENSE.md` at the archive root) plus `SHA256SUMS`. `Cargo.toml` configures `cargo-binstall`:
+
+   ```toml
+   [package.metadata.binstall]
+   pkg-url = "{ repo }/releases/download/v{ version }/{ name }-{ version }-{ target }.tar.gz"
+   bin-dir = "{ bin }{ binary-ext }"
+   pkg-fmt = "tgz"
+   disabled-strategies = ["quick-install"]
+   ```
+
+3. **Install and exec path.** `ness` is managed outside mise via `.config/just/rust.just`, which pins `ness_version := "<version>"`. `just ness-install` installs `~/.local/bin/ness` with `cargo binstall --git https://github.com/phatblat/ness --version {{ ness_version }} --install-path ~/.local/bin --no-symlinks --locked --no-confirm ness` (using prebuilt release tarballs when available, falling back to `cargo install --locked` otherwise) and then runs the dotfiles shim and policy verification. Every shim keeps executing `$HOME/.local/bin/ness` by absolute path and failing closed with remedy text `just ness-install`. `ness-build`, `ness-test`, and `ness-check-installed` (the Cargo build/test recipes) are removed from `.config/just/rust.just`.
+4. **Tests split by ownership.** `phatblat/ness` tests the engine: unit tests, fixture-policy/fixture-case guard tests, and `ness hook` native stdin/stdout tests with no shim scripts or dotfiles layout dependency. Dotfiles tests its policy and shims: the 46 `hook_corpus` cases move to `tests/fixtures/ness/hook_corpus/`, and a dotfiles test suite (run by `just check` and CI) verifies `.config/ness/policy.toml` + `.config/ness/cases/` (`ness policy check` under a temp `$HOME` with an applied policy), all 46 shim-conformance cases, fail-closed behavior without `ness`, main-branch `cwd` forwarding, and reshaped claude/codex corpus parity against `~/.local/bin/ness`. The `ness` CI job in `.github/workflows/agent-harness-parity.yml` fetches the pinned `ness-<version>-<target>.tar.gz` from `phatblat/ness` GitHub Releases (verifying `SHA256SUMS`) and runs the dotfiles test suite with no Rust toolchain or `sccache`.
+5. **Control plane.** As a precondition before removing `crates/ness`, add `[control_plane]` entries in `.config/ness/policy.toml` (each pinned by a `9xx` case in `.config/ness/cases/`) for `~/dev/rust/ness` (excluding `target/`) and `.config/just/rust.just`, and only then remove `/crates/ness/(?!target(?:/|$))` (updating cases `900`–`902` and `904` to match). `.config/ness/policy.toml`, `.local/state/ness/applied.json`, and `.local/bin/ness` are already protected. `.config/mise/config.toml` stays out of `[control_plane]`.
+6. **Toolchain leaves `check`.** With `crates/ness` gone, `install-rust-deps` is no longer a dependency of `just check` or dotfiles CI. `.config/just/rust.just` keeps toolchain maintenance (`install-rust-deps`, `update-rust`, `clean-rust`) alongside `ness-install`, `ness-policy-check`, and `upgrade-ness`. `.graphifyignore` drops `!/crates/`. `.gitleaks.toml` keeps `^crates/ness/tests/corpus/` for full-history scans.
+7. **`safety-policy.json` is deleted.** `render_safety_policy()`, `.agents/harness/hooks/safety-policy.json`, and its `generated-paths.json` entry are removed. The `safety-policy` autonomy category in `.agents/harness/self-improve-policy.json` and `.agents/harness/hooks/contract.json` stay untouched.
+8. **Agent flywheel adaptation.** Update `docs/flywheel.md`, `.agents/skills/optimize-harness/SKILL.md`, and `.agents/skills/optimize-harness/references/harness-map.md` to split Apply by ownership: policy findings stay in dotfiles via `~/.local/state/ness/proposals/<slug>/policy.toml` + `.config/ness/cases/` + `ness policy check`/`apply`, while engine findings target `~/dev/rust/ness` (`phatblat/ness`) and reach dotfiles through a `v0.x.y` tag, a `ness_version` bump in `.config/just/rust.just`, and `just ness-install`.
+9. **Renovate and urgent bumps.** Add a `customManagers` regex rule in `renovate.json` tracking `ness_version` in `.config/just/rust.just` against `github-releases` for `phatblat/ness` (grouped under `phatblat tools` with `0 days` cooldown and `at any time` schedule; never automerged because `0.x`). An `upgrade-ness` recipe in `.config/just/rust.just` bumps `ness_version` and runs `just ness-install` for urgent fixes that cannot wait for Renovate.
+
+## Consequences
+
+- Dotfiles CI and `just check` no longer require `rustup`, `cargo`, `llvm-tools`, or `sccache`.
+- `.config/mise/config.toml` remains agent-editable; `.config/just/rust.just` joins `[control_plane]` so only a human can change the `ness` version pin or install command.
+- Any unapplied control-plane patch targeting `crates/ness/` (such as `~/.local/state/flywheel/dotfiles/patches/ness-write-path-read-and-tools.patch`) should be applied by a human before `git subtree split`, or rebased onto `~/dev/rust/ness` after extraction.
+- `docs/backlog/ness-fixture-cases.md` is deleted in the PR that completes clause 1.
 
 ## Positions
 
-- **Promote to `1.0.0` like `wt` so bumps automerge.** Rejected: this is the
-  safety policy; a version arriving unreviewed is the one outcome the guard
-  exists to prevent.
-- **Keep the hook-corpus tests in the `ness` repository and have it clone
-  dotfiles in CI.** Rejected: it couples the guard's CI to this repository's
-  layout and tests files it does not own.
-- **Have `ness` emit `safety-policy.json` as the parity decision said.**
-  Rejected: nothing reads the file, so emitting it from either place is work
-  with no consumer.
-- **Resolve the binary through `PATH` like `wt`.** Rejected: harness hook
-  processes do not run `mise activate`, and the absolute path is what makes
-  the fail-closed check unambiguous.
-- **A separate policy repository, independent of the engine.** Not chosen now:
-  the policy stays personal configuration in dotfiles per
-  [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md).
-  Recorded as a possible later evolution: once `ness` ships from its own
-  repository, a policy repository would be both the place a shared policy
-  lives and a test harness that exercises the extracted engine against
-  policies other than this machine's.
+- **Pin `ness` in `.config/mise/config.toml` with a `postinstall` copy.** Rejected: forces all of `.config/mise/config.toml` into `[control_plane]` because any tool's `postinstall` runs arbitrary shell outside the guard.
+- **Install with plain `cargo install --git` only.** Rejected: compiles from source on every machine and CI run instead of using prebuilt release binaries.
+- **Promote to `1.0.0` like `wt` so bumps automerge.** Rejected: this is the safety guard engine; every version bump should land via human review.
+- **Keep the hook-corpus tests in `phatblat/ness` and clone dotfiles in CI.** Rejected: couples the guard's CI to this repository's layout and tests files it does not own.
+- **Have `ness` emit `safety-policy.json` as the parity decision said.** Rejected: nothing reads the file, so emitting it from either place is work with no consumer.
+- **Resolve the binary through `PATH` like `wt`.** Rejected: harness hook processes do not run `mise activate`, and the absolute path makes the fail-closed check unambiguous.
+- **A separate policy repository, independent of the engine.** Not chosen now: personal policy stays in dotfiles per [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md).
+
+## References
+
+- [2026-10-12-extract-wt-to-its-own-repository](./2026-10-12-extract-wt-to-its-own-repository.md) — proved the 3-target release workflow reused here
+- [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md) — moved policy tables and guard cases to `.config/ness/`
+- [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md) — finalized the active shim set with Antigravity retained

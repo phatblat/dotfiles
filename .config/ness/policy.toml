@@ -23,7 +23,6 @@ patterns = [
   '/opencode/plugins/harness\.ts(?![\w.-])',
   '/agent/extensions/harness\.ts(?![\w.-])',
   '/harness-guard\.json(?![\w.-])',
-  '/crates/ness/(?!target(?:/|$))',
   '/dev/rust/ness/(?!target(?:/|$))',
   '/\.config/just/rust\.just(?![\w.-])',
   # The policy itself, the last-apply record, and the binary: active::REQUIRED_PROTECTED_PATHS; `ness policy check` refuses a candidate that drops any of them.

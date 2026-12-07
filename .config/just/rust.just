@@ -1,8 +1,9 @@
-# rust — toolchain management and the ness compiled guard
+# rust — toolchain management and the ness compiled guard (phatblat/ness)
 
-# Installs the Rust toolchain and llvm-tools component (rust-objcopy needs
-# libLLVM.dylib from llvm-tools to strip debug info; see profile.release.strip
-# in crates/ness/Cargo.toml)
+# renovate: datasource=github-releases depName=phatblat/ness
+ness_version := "0.5.0"
+
+# Installs the Rust toolchain and llvm-tools component
 [group('rust')]
 [script]
 install-rust-deps:
@@ -46,29 +47,64 @@ clean-rust:
         rustup toolchain uninstall "$toolchain"
     done
 
-# Builds the ness compiled guard (release profile)
+# Downloads the pinned ness release binary (phatblat/ness), verifies SHA256SUMS, installs atomically to ~/.local/bin/ness, and runs dotfiles shim tests
 [group('rust')]
-ness-build: install-rust-deps
-    cargo build --release --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml
+[script]
+ness-install:
+    set -euo pipefail
+    ver="{{ ness_version }}"
+    case "$(uname -s):$(uname -m)" in
+        Darwin:arm64) target="aarch64-apple-darwin" ;;
+        Linux:x86_64) target="x86_64-unknown-linux-gnu" ;;
+        Linux:aarch64 | Linux:arm64) target="aarch64-unknown-linux-gnu" ;;
+        *)
+            echo "unsupported platform: $(uname -s):$(uname -m)" >&2
+            exit 1
+            ;;
+    esac
+    asset="ness-${ver}-${target}.tar.gz"
+    tmp="$(mktemp -d)"
+    trap 'rm -rf "$tmp"' EXIT
+    gh release download "v${ver}" --repo phatblat/ness --pattern "$asset" --pattern SHA256SUMS --dir "$tmp"
+    expected="$(awk -v f="$asset" '$2 == f { print $1 }' "${tmp}/SHA256SUMS")"
+    if [[ -z "$expected" ]]; then
+        echo "checksum missing for $asset" >&2
+        exit 1
+    fi
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual="$(sha256sum "${tmp}/${asset}" | awk '{ print $1 }')"
+    else
+        actual="$(shasum -a 256 "${tmp}/${asset}" | awk '{ print $1 }')"
+    fi
+    if [[ "$actual" != "$expected" ]]; then
+        echo "checksum mismatch for $asset: expected $expected, got $actual" >&2
+        exit 1
+    fi
+    mkdir -p "{{ env("HOME") }}/.local/bin"
+    tar -xzf "${tmp}/${asset}" -C "$tmp" ness
+    install -m 755 "${tmp}/ness" "{{ env("HOME") }}/.local/bin/.ness.new"
+    mv -f "{{ env("HOME") }}/.local/bin/.ness.new" "{{ env("HOME") }}/.local/bin/ness"
+    NESS_REQUIRE_INSTALLED=1 NESS_BIN="{{ env("HOME") }}/.local/bin/ness" \
+        bats --print-output-on-failure "{{ justfile_directory() }}/tests/ness-shims.bats"
 
-# Installs the ness compiled guard to ~/.local/bin, the path every harness hook execs, then checks it against the corpus. Requires an applied policy in $HOME first (on a first bootstrap the installed ness has no `policy` subcommand, so use the freshly built one): crates/ness/target/release/ness policy apply
+# Bumps ness_version in .config/just/rust.just and installs the new release (human-only; rust.just is control plane)
 [group('rust')]
-ness-install: ness-build && ness-check-installed
-    install -m 755 {{ justfile_directory() }}/crates/ness/target/release/ness {{ env("HOME") }}/.local/bin/.ness.new
-    mv -f {{ env("HOME") }}/.local/bin/.ness.new {{ env("HOME") }}/.local/bin/ness
+[script]
+upgrade-ness version:
+    set -euo pipefail
+    raw="{{ version }}"
+    ver="${raw#v}"
+    python3 -c '
+    import pathlib, re, sys
+    p = pathlib.Path(sys.argv[1])
+    new, count = re.subn(r"(?m)^ness_version := \"[^\"]+\"$", f"ness_version := \"{sys.argv[2]}\"", p.read_text())
+    if count != 1:
+        raise SystemExit(f"expected 1 ness_version line, replaced {count}")
+    p.write_text(new)
+    ' "{{ justfile_directory() }}/.config/just/rust.just" "$ver"
+    just ness-install
 
-# CI: agent-harness-parity.yml (ness job)
-# Runs the ness guard's corpus, shim, and fail-closed tests
-[group('rust')]
-ness-test: install-rust-deps
-    cargo test --locked --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml
-
-# Checks the installed ~/.local/bin/ness (the copy every harness hook runs) against the corpus
-[group('rust')]
-ness-check-installed: install-rust-deps
-    NESS_CHECK_INSTALLED=1 cargo test --locked --manifest-path {{ justfile_directory() }}/crates/ness/Cargo.toml installed_copy_matches_corpus
-
-# Validates the active policy (~/.config/ness/policy.toml, e.g. after editing it in place) and prints the verdict diff against it (agent-runnable; `ness policy apply` is human-only)
+# Validates the active policy (~/.config/ness/policy.toml) and prints the verdict diff against it (agent-runnable; `ness policy apply` is human-only)
 [group('rust')]
 ness-policy-check:
     {{ env("HOME") }}/.local/bin/ness policy check

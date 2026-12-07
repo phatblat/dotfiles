@@ -2446,7 +2446,7 @@
       "porting": "",
       "priority": "p0",
       "title": "Shared safety guard",
-      "verify": "just ness-test"
+      "verify": "bats tests/ness-shims.bats"
     },
     {
       "canonical": [],
