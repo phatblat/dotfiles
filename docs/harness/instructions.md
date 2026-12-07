@@ -13,13 +13,13 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.337 (Claude Code) · 2026-12-06 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.174.0 · 2026-12-06 | - |
-| opencode | aligned | shared | - | probe · opencode v2.4.4 · 2026-12-06 | - |
-| pi | aligned | shared | - | probe · 1.8.0 · 2026-12-06 | - |
-| omp | aligned | native | - | probe · omp/19.4.4 · 2026-12-06 | inlined shared harness instructions + compaction contract + commit attribution |
-| antigravity | partial | adapter | - | probe · 1.5.24 · 2026-12-06 | generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading |
-| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-06 | inlined shared harness instructions + compaction contract + commit attribution; loaded through option global-context-path in the generated crushrc |
+| claude | aligned | adapter | - | probe · 2.1.337 (Claude Code) · 2026-12-07 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.174.0 · 2026-12-07 | - |
+| opencode | aligned | shared | - | probe · opencode v2.4.5 · 2026-12-07 | - |
+| pi | aligned | shared | - | probe · 1.8.0 · 2026-12-07 | - |
+| omp | aligned | native | - | probe · omp/19.4.6 · 2026-12-07 | inlined shared harness instructions + compaction contract + commit attribution |
+| antigravity | partial | adapter | - | probe · 1.5.25 · 2026-12-07 | generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading |
+| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-07 | inlined shared harness instructions + compaction contract + commit attribution; loaded through option global-context-path in the generated crushrc |
 
 ### Not yet researched
 
