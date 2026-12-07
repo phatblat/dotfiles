@@ -13,13 +13,13 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.335 (Claude Code) · 2026-12-04 | native Claude agents include these plus additional specialists |
-| codex | aligned | native | - | probe · codex-cli 0.173.0 · 2026-12-04 | native Codex TOML agents |
-| opencode | aligned | adapter | - | probe · opencode v2.4.4 · 2026-12-04 | generated agent config |
+| claude | aligned | native | - | probe · 2.1.337 (Claude Code) · 2026-12-06 | native Claude agents include these plus additional specialists |
+| codex | aligned | native | - | probe · codex-cli 0.174.0 · 2026-12-06 | native Codex TOML agents |
+| opencode | aligned | adapter | - | probe · opencode v2.4.4 · 2026-12-06 | generated agent config |
 | pi | absent | none | No agent registry or subagent support in Pi 1.2.0 | docs · 1.2.0 · 2026-10-16 | Pi 1.2.0 has no agent registry or subagent support; no adapter is generated |
-| omp | aligned | native | - | probe · omp/19.4.1 · 2026-12-04 | generated from shared specialist definitions |
-| antigravity | partial | emulated | - | probe · 1.5.22 · 2026-12-04 | generated Antigravity agent wrappers point to shared specialists, but isolated delegation has not been verified |
-| crush | blocked | native | - | probe · crush version v0.104.0 · 2026-12-04 | crush ships exactly two built-in agents (coder, task) and has no user-defined agent surface; upstream tracks this as charmbracelet/crush#3269 |
+| omp | aligned | native | - | probe · omp/19.4.4 · 2026-12-06 | generated from shared specialist definitions |
+| antigravity | partial | emulated | - | probe · 1.5.24 · 2026-12-06 | generated Antigravity agent wrappers point to shared specialists, but isolated delegation has not been verified |
+| crush | blocked | native | - | probe · crush version v0.105.0 · 2026-12-06 | crush ships exactly two built-in agents (coder, task) and has no user-defined agent surface; upstream tracks this as charmbracelet/crush#3269 |
 
 ### Not yet researched
 

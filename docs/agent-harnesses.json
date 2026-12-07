@@ -12,10 +12,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.22"
+            "version": "1.5.24"
           },
           "mode": "adapter",
           "next_action": "Install or import the Antigravity plugin and verify it loads shared harness instructions",
@@ -34,10 +34,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -57,10 +57,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -79,10 +79,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "",
@@ -100,10 +100,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "native",
           "next_action": "",
@@ -121,7 +121,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -143,10 +143,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -429,10 +429,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.22"
+            "version": "1.5.24"
           },
           "mode": "adapter",
           "next_action": "Verify agy imports and activates shared skill wrappers from the plugin",
@@ -451,10 +451,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "Run the real Claude session and confirm /skills lists the generated pointer plus resolving external links, then return the cell to aligned with that observation",
@@ -472,10 +472,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -493,10 +493,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "",
@@ -514,10 +514,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "native",
           "next_action": "",
@@ -535,7 +535,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -556,10 +556,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -1360,10 +1360,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1381,10 +1381,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "adapter",
           "next_action": "Re-check Codex release notes for stable command format",
@@ -1402,10 +1402,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "Re-check crush releases for a user-defined command surface, or teach the shared skill renderer to emit crush-specific user-invocable frontmatter",
@@ -1423,10 +1423,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "native",
           "next_action": "",
@@ -1444,7 +1444,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -1465,10 +1465,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1753,10 +1753,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.22"
+            "version": "1.5.24"
           },
           "mode": "emulated",
           "next_action": "Verify Antigravity can delegate to generated specialist wrappers with isolated context",
@@ -1774,10 +1774,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1795,10 +1795,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "native",
           "next_action": "",
@@ -1816,10 +1816,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "Re-check crush releases for user-defined agent support",
@@ -1837,10 +1837,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "native",
           "next_action": "",
@@ -1858,7 +1858,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -2288,10 +2288,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.5.22"
+            "version": "1.5.24"
           },
           "mode": "adapter",
           "next_action": "Verify Antigravity invokes hooks.json before shell/write/edit calls and blocks on deny",
@@ -2310,10 +2310,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2332,10 +2332,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2355,10 +2355,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "adapter",
           "next_action": "Configure a crush provider and verify a commands.obfuscated bash call is blocked through the generated crushrc PreToolUse hook",
@@ -2378,10 +2378,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "adapter",
           "next_action": "Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present",
@@ -2400,7 +2400,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
             "version": "opencode v2.4.4"
@@ -2422,10 +2422,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "adapter",
           "next_action": "",
@@ -4132,10 +4132,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -4153,10 +4153,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "native",
           "next_action": "",
@@ -4174,10 +4174,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "",
@@ -4195,10 +4195,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "native",
           "next_action": "",
@@ -4216,7 +4216,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -4237,10 +4237,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "native",
           "next_action": "",
@@ -5588,10 +5588,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "adapter",
           "next_action": "",
@@ -5658,10 +5658,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.22"
+            "version": "1.5.24"
           },
           "mode": "shared",
           "next_action": "",
@@ -5679,10 +5679,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.335 (Claude Code)"
+            "version": "2.1.337 (Claude Code)"
           },
           "mode": "shared",
           "next_action": "",
@@ -5700,10 +5700,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.173.0"
+            "version": "codex-cli 0.174.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -5721,10 +5721,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "crush version v0.104.0"
+            "version": "crush version v0.105.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -5742,10 +5742,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.1"
+            "version": "omp/19.4.4"
           },
           "mode": "shared",
           "next_action": "",
@@ -5763,7 +5763,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.4.4"
@@ -5784,10 +5784,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -5896,7 +5896,7 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "cli_exit_zero",
             "version": "opencode v2.4.4"
@@ -5915,10 +5915,10 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-04",
+            "date": "2026-12-06",
             "kind": "probe",
             "ref": "cli_exit_zero",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "native",
           "next_action": "",
@@ -6335,28 +6335,28 @@
   "versions": {
     "antigravity": {
       "first_seen": "2026-08-29",
-      "previous": "1.5.21",
-      "version": "1.5.22"
+      "previous": "1.5.22",
+      "version": "1.5.24"
     },
     "claude": {
       "first_seen": "2026-08-29",
-      "previous": "2.1.333 (Claude Code)",
-      "version": "2.1.335 (Claude Code)"
+      "previous": "2.1.336 (Claude Code)",
+      "version": "2.1.337 (Claude Code)"
     },
     "codex": {
       "first_seen": "2026-08-29",
-      "previous": "codex-cli 0.172.0",
-      "version": "codex-cli 0.173.0"
+      "previous": "codex-cli 0.173.0",
+      "version": "codex-cli 0.174.0"
     },
     "crush": {
       "first_seen": "2026-08-29",
-      "previous": "crush version v0.103.0",
-      "version": "crush version v0.104.0"
+      "previous": "crush version v0.104.0",
+      "version": "crush version v0.105.0"
     },
     "omp": {
       "first_seen": "2026-08-29",
-      "previous": "omp/19.4.0",
-      "version": "omp/19.4.1"
+      "previous": "omp/19.4.3",
+      "version": "omp/19.4.4"
     },
     "opencode": {
       "first_seen": "2026-08-29",
@@ -6365,8 +6365,8 @@
     },
     "pi": {
       "first_seen": "2026-08-29",
-      "previous": "1.6.1",
-      "version": "1.7.0"
+      "previous": "1.7.0",
+      "version": "1.8.0"
     }
   }
 }

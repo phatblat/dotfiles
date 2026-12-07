@@ -8,18 +8,26 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.335 (Claude Code) | 2026-08-29 | 2.1.333 (Claude Code) |
-| codex | codex-cli 0.173.0 | 2026-08-29 | codex-cli 0.172.0 |
+| claude | 2.1.337 (Claude Code) | 2026-08-29 | 2.1.336 (Claude Code) |
+| codex | codex-cli 0.174.0 | 2026-08-29 | codex-cli 0.173.0 |
 | opencode | opencode v2.4.4 | 2026-08-29 | opencode v2.4.3 |
-| pi | 1.7.0 | 2026-08-29 | 1.6.1 |
-| omp | omp/19.4.1 | 2026-08-29 | omp/19.4.0 |
-| antigravity | 1.5.22 | 2026-08-29 | 1.5.21 |
-| crush | crush version v0.104.0 | 2026-08-29 | crush version v0.103.0 |
+| pi | 1.8.0 | 2026-08-29 | 1.7.0 |
+| omp | omp/19.4.4 | 2026-08-29 | omp/19.4.3 |
+| antigravity | 1.5.24 | 2026-08-29 | 1.5.22 |
+| crush | crush version v0.105.0 | 2026-08-29 | crush version v0.104.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-06 | omp | - | version | omp/19.4.3 | omp/19.4.4 | omp/19.4.4 |
+| 2026-12-06 | claude | - | version | 2.1.336 (Claude Code) | 2.1.337 (Claude Code) | 2.1.337 (Claude Code) |
+| 2026-12-05 | pi | - | version | 1.7.0 | 1.8.0 | 1.8.0 |
+| 2026-12-05 | omp | - | version | omp/19.4.1 | omp/19.4.3 | omp/19.4.3 |
+| 2026-12-05 | crush | - | version | crush version v0.104.0 | crush version v0.105.0 | crush version v0.105.0 |
+| 2026-12-05 | codex | - | version | codex-cli 0.173.0 | codex-cli 0.174.0 | codex-cli 0.174.0 |
+| 2026-12-05 | claude | - | version | 2.1.335 (Claude Code) | 2.1.336 (Claude Code) | 2.1.336 (Claude Code) |
+| 2026-12-05 | antigravity | - | version | 1.5.22 | 1.5.24 | 1.5.24 |
 | 2026-12-04 | opencode | - | version | opencode v2.4.3 | opencode v2.4.4 | opencode v2.4.4 |
 | 2026-12-04 | omp | - | version | omp/19.4.0 | omp/19.4.1 | omp/19.4.1 |
 | 2026-12-04 | codex | - | version | codex-cli 0.172.0 | codex-cli 0.173.0 | codex-cli 0.173.0 |
@@ -212,11 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-17 | codex | - | version | codex-cli 0.162.1 | codex-cli 0.163.0 | codex-cli 0.163.0 |
 | 2026-10-17 | antigravity | - | version | 1.3.3 | 1.4.0 | 1.4.0 |
 | 2026-10-17 | pi | agents.specialists | surface | - | No agent registry or subagent support in Pi 1.2.0 | 1.3.0 |
-| 2026-10-17 | pi | agents.specialists | mode | emulated | none | 1.3.0 |
-| 2026-10-17 | pi | agents.specialists | parity | partial | absent | 1.3.0 |
-| 2026-10-17 | pi | agents.specialists | probe | pass | - | 1.3.0 |
-| 2026-10-17 | antigravity | mcp.dependencies | surface | Generated `mcp.json` | Generated `mcp_config.json` | 1.4.0 |
-| 2026-10-17 | antigravity | commands.active | surface | - | Plugins load skills, agents, rules, hooks, mcpServers | 1.4.0 |
-| 2026-10-17 | antigravity | commands.active | mode | adapter | none | 1.4.0 |
-| 2026-10-17 | antigravity | commands.active | parity | partial | absent | 1.4.0 |
-| 2026-10-17 | antigravity | commands.active | probe | pass | - | 1.4.0 |

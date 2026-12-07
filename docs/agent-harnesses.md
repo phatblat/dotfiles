@@ -8,13 +8,13 @@ Coverage: 74/315 cells verified (23%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.335 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.173.0 | 2026-08-29 | 7 | 1 | 0 | 1 | 1 | 35 |
+| claude | supported peer | 2.1.337 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
+| codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 7 | 1 | 0 | 1 | 1 | 35 |
 | opencode | new port | opencode v2.4.4 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
-| pi | new port | 1.7.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.4.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.22 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
-| crush | new port | crush version v0.104.0 | 2026-08-29 | 4 | 2 | 0 | 1 | 2 | 36 |
+| pi | new port | 1.8.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| omp | tracked port | omp/19.4.4 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.5.24 | 2026-08-29 | 4 | 5 | 0 | 0 | 2 | 34 |
+| crush | new port | crush version v0.105.0 | 2026-08-29 | 4 | 2 | 0 | 1 | 2 | 36 |
 
 ## Domains
 
@@ -58,16 +58,16 @@ Coverage: 74/315 cells verified (23%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-06 | omp | - | version | omp/19.4.3 | omp/19.4.4 |
+| 2026-12-06 | claude | - | version | 2.1.336 (Claude Code) | 2.1.337 (Claude Code) |
+| 2026-12-05 | pi | - | version | 1.7.0 | 1.8.0 |
+| 2026-12-05 | omp | - | version | omp/19.4.1 | omp/19.4.3 |
+| 2026-12-05 | crush | - | version | crush version v0.104.0 | crush version v0.105.0 |
+| 2026-12-05 | codex | - | version | codex-cli 0.173.0 | codex-cli 0.174.0 |
+| 2026-12-05 | claude | - | version | 2.1.335 (Claude Code) | 2.1.336 (Claude Code) |
+| 2026-12-05 | antigravity | - | version | 1.5.22 | 1.5.24 |
 | 2026-12-04 | opencode | - | version | opencode v2.4.3 | opencode v2.4.4 |
 | 2026-12-04 | omp | - | version | omp/19.4.0 | omp/19.4.1 |
-| 2026-12-04 | codex | - | version | codex-cli 0.172.0 | codex-cli 0.173.0 |
-| 2026-12-04 | claude | - | version | 2.1.333 (Claude Code) | 2.1.335 (Claude Code) |
-| 2026-12-04 | antigravity | - | version | 1.5.21 | 1.5.22 |
-| 2026-12-02 | claude | - | version | 2.1.334 (Claude Code) | 2.1.333 (Claude Code) |
-| 2026-12-02 | antigravity | - | version | 1.5.20 | 1.5.21 |
-| 2026-12-02 | claude | - | version | 2.1.333 (Claude Code) | 2.1.334 (Claude Code) |
-| 2026-12-02 | antigravity | - | version | 1.5.21 | 1.5.20 |
-| 2026-12-02 | opencode | sessions.compaction | parity | aligned | partial |
 
 ## Permanent divergences
 

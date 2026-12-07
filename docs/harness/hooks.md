@@ -13,13 +13,13 @@ Verify: `just ness-test`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.335 (Claude Code) · 2026-12-04 | - |
-| codex | aligned | adapter | - | probe · codex-cli 0.173.0 · 2026-12-04 | - |
-| opencode | partial | adapter | - | probe · opencode v2.4.4 · 2026-12-04 | V1 harness.ts fails to load in opencode 2.4.x (PluginModule.LoadError); tracked in proposed decision 2026-11-26-port-opencode-adapter-to-plugin-v2 |
-| pi | aligned | adapter | - | probe · 1.7.0 · 2026-12-04 | - |
-| omp | partial | adapter | - | probe · omp/19.4.1 · 2026-12-04 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
-| antigravity | partial | adapter | - | probe · 1.5.22 · 2026-12-04 | generated Antigravity hook shim execs the compiled guard, but native pre-tool blocking has not been verified |
-| crush | partial | adapter | - | probe · crush version v0.104.0 · 2026-12-04 | generated crush PreToolUse shim execs the compiled guard, which maps crush's snake_case payload and blocks with exit 2; crush's tool names matched the matcher when verified at v0.102.0, but no provider is configured, so live blocking is unverified |
+| claude | aligned | adapter | - | probe · 2.1.337 (Claude Code) · 2026-12-06 | - |
+| codex | aligned | adapter | - | probe · codex-cli 0.174.0 · 2026-12-06 | - |
+| opencode | partial | adapter | - | probe · opencode v2.4.4 · 2026-12-06 | V1 harness.ts fails to load in opencode 2.4.x (PluginModule.LoadError); tracked in proposed decision 2026-11-26-port-opencode-adapter-to-plugin-v2 |
+| pi | aligned | adapter | - | probe · 1.8.0 · 2026-12-06 | - |
+| omp | partial | adapter | - | probe · omp/19.4.4 · 2026-12-06 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
+| antigravity | partial | adapter | - | probe · 1.5.24 · 2026-12-06 | generated Antigravity hook shim execs the compiled guard, but native pre-tool blocking has not been verified |
+| crush | partial | adapter | - | probe · crush version v0.105.0 · 2026-12-06 | generated crush PreToolUse shim execs the compiled guard, which maps crush's snake_case payload and blocks with exit 2; crush's tool names matched the matcher when verified at v0.102.0, but no provider is configured, so live blocking is unverified |
 
 ### Not yet researched
 
