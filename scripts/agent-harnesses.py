@@ -303,7 +303,9 @@ def command_validate() -> int:
             f"expected 29 active commands, found {len(inventory['commands'])}"
         )
     if len(inventory["agents"]) != 15:
-        errors.append(f"expected 15 specialist agents, found {len(inventory['agents'])}")
+        errors.append(
+            f"expected 15 specialist agents, found {len(inventory['agents'])}"
+        )
     if inventory["skills"]["count"] < 1:
         errors.append("expected shared skills in .agents/skills")
     errors.extend(validate_registry())
@@ -868,11 +870,6 @@ def render_all() -> dict[Path, str]:
     for skill_name in inventory["skills"]["paths"]:
         source = SKILL_SOURCE / skill_name / "SKILL.md"
         emitted = set(rendered)
-        procedural = is_procedural_skill(skill_name)
-        if not procedural:
-            rendered[ANTIGRAVITY_HARNESS / "skills" / skill_name / "SKILL.md"] = (
-                render_antigravity_skill(skill_name)
-            )
         record_provenance(provenance, rendered, emitted, source)
     for skill_name in sorted(
         set(inventory["skills"]["paths"]) - CLAUDE_SKILL_EXCLUSIONS

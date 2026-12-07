@@ -326,22 +326,13 @@ CAPABILITIES: list[Capability] = [
                 probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
             ),
             "antigravity": Cell(
-                parity="partial",
-                mode="adapter",
-                artifacts=("~/.agents/harness/adapters/antigravity/skills",),
-                evidence=Evidence(
-                    kind="probe", ref="file_exists", date=_PROBED_2026_08_29
-                ),
-                probe=_exists(
-                    ".agents/harness/adapters/antigravity/skills/test-driven-development/SKILL.md"
-                ),
+                parity="aligned",
+                mode="native",
+                artifacts=("~/.agents/skills",),
+                evidence=Evidence(kind="probe", ref="file_exists", date="2026-12-07"),
+                probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
                 note=(
-                    "generated Antigravity skill wrappers point to shared skills, "
-                    "but runtime import has not been verified"
-                ),
-                next_action=(
-                    "Verify agy imports and activates shared skill wrappers from "
-                    "the plugin"
+                    "Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills)"
                 ),
             ),
             "crush": Cell(
@@ -395,7 +386,9 @@ CAPABILITIES: list[Capability] = [
             ),
             "pi": Cell(parity="unknown", surface="Local `skills` path adapter"),
             "omp": Cell(parity="unknown", surface="Shared skills path"),
-            "antigravity": Cell(parity="unknown", surface="Generated wrapper skill"),
+            "antigravity": Cell(
+                parity="unknown", surface="`name`, `description` in `SKILL.md`"
+            ),
             "crush": Cell(
                 parity="unknown", surface="`name`, `description` in `SKILL.md`"
             ),
@@ -452,26 +445,15 @@ CAPABILITIES: list[Capability] = [
             "pi": Cell(parity="unknown", surface="Local adapter or command wrapper"),
             "omp": Cell(parity="unknown", surface="Local adapter or command wrapper"),
             "antigravity": Cell(
-                parity="partial",
-                mode="adapter",
-                surface="Excluded from adapter skill emission by source openai.yaml policy",
+                parity="absent",
+                mode="none",
+                surface="No per-skill invocation policy field",
                 evidence=Evidence(
-                    kind="source",
-                    ref="agent-harnesses.py excludes procedural skills from ANTIGRAVITY_HARNESS/skills",
-                    date=_PROBED_2026_09_15,
+                    kind="docs",
+                    ref="https://antigravity.google/docs/skills.md",
+                    date="2026-12-07",
                 ),
-                note=(
-                    "Procedural skills carry agents/openai.yaml "
-                    "policy.allow_implicit_invocation: false; the antigravity "
-                    "skill-emission loop excludes them, so only ability skills "
-                    "auto-invoke. The adapter commands that used to expose "
-                    "procedural workflows were removed. No native per-skill "
-                    "invocation policy exists in agy 1.2.1."
-                ),
-                next_action=(
-                    "Verify Antigravity adapter excludes every procedural skill "
-                    "while continuing to emit ability skills"
-                ),
+                note="Native .agents/skills discovery loads all skills; no per-skill allow_implicit_invocation equivalent.",
             ),
             "crush": Cell(parity="unknown", surface="`disable-model-invocation: true`"),
         },

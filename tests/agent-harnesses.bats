@@ -116,72 +116,6 @@ skip_unless_home_is_this_checkout() {
   ! grep -Fq 'just lint && just test' "$HOME/AGENTS.md"
 }
 
-@test "agent-harnesses: generation removes obsolete skill wrappers" {
-  skip_unless_home_is_this_checkout
-  stale_skill="obsolete-generated-skill"
-  antigravity_dir="$HOME/.agents/harness/adapters/antigravity/skills/$stale_skill"
-  modified_skill="modified-generated-skill"
-  modified_dir="$HOME/.agents/harness/adapters/antigravity/skills/$modified_skill"
-  symlink_skill="symlink-generated-skill"
-  symlink_dir="$HOME/.agents/harness/adapters/antigravity/skills/$symlink_skill"
-  symlink_target="$BATS_TEST_TMPDIR/$symlink_skill"
-
-  mkdir -p "$antigravity_dir" "$modified_dir" "$symlink_target"
-  sed "s|grilling|$stale_skill|g" \
-    "$HOME/.agents/harness/adapters/antigravity/skills/grilling/SKILL.md" \
-    >"$antigravity_dir/SKILL.md"
-  printf '%s\n' "preserve this sidecar" >"$antigravity_dir/notes.md"
-  sed "s|grilling|$modified_skill|g" \
-    "$HOME/.agents/harness/adapters/antigravity/skills/grilling/SKILL.md" \
-    >"$modified_dir/SKILL.md"
-  printf '%s\n' "<!-- manually modified -->" >>"$modified_dir/SKILL.md"
-  sed "s|grilling|$symlink_skill|g" \
-    "$HOME/.agents/harness/adapters/antigravity/skills/grilling/SKILL.md" \
-    >"$symlink_target/SKILL.md"
-  ln -s "$symlink_target" "$symlink_dir"
-
-  antigravity_hash="$(shasum -a 256 "$antigravity_dir/SKILL.md")"
-
-  run python3 "$SCRIPT" generate --check
-  check_status="$status"
-  check_output="$output"
-  antigravity_hash_after_check="$(shasum -a 256 "$antigravity_dir/SKILL.md")"
-
-  run python3 "$SCRIPT" generate
-  generate_status="$status"
-  antigravity_skill_exists="$([ -e "$antigravity_dir/SKILL.md" ] && echo true || echo false)"
-  antigravity_sidecar_exists="$([ -e "$antigravity_dir/notes.md" ] && echo true || echo false)"
-  modified_exists="$([ -e "$modified_dir/SKILL.md" ] && echo true || echo false)"
-  symlink_exists="$([ -L "$symlink_dir" ] && echo true || echo false)"
-  symlink_target_exists="$([ -e "$symlink_target/SKILL.md" ] && echo true || echo false)"
-
-  run python3 "$SCRIPT" generate
-  second_generate_status="$status"
-  run python3 "$SCRIPT" generate --check
-  idempotent_check_status="$status"
-
-  rm -f \
-    "$antigravity_dir/SKILL.md" \
-    "$antigravity_dir/notes.md" \
-    "$modified_dir/SKILL.md" \
-    "$symlink_dir"
-  rmdir "$antigravity_dir" "$modified_dir" 2>/dev/null || true
-
-  [ "$check_status" -eq 1 ]
-  [[ "$check_output" == *"obsolete: ~/.agents/harness/adapters/antigravity/skills/$stale_skill/SKILL.md"* ]]
-  [[ "$check_output" != *"$modified_skill"* ]]
-  [[ "$check_output" != *"$symlink_skill"* ]]
-  [ "$antigravity_hash_after_check" = "$antigravity_hash" ]
-  [ "$generate_status" -eq 0 ]
-  [ "$antigravity_skill_exists" = false ]
-  [ "$antigravity_sidecar_exists" = true ]
-  [ "$modified_exists" = true ]
-  [ "$symlink_exists" = true ]
-  [ "$symlink_target_exists" = true ]
-  [ "$second_generate_status" -eq 0 ]
-  [ "$idempotent_check_status" -eq 0 ]
-}
-
 @test "agent-harnesses: out-of-repo skills render no adapters and no drift" {
   skip_unless_home_is_this_checkout
   external_skill="external-source-skill"
@@ -425,12 +359,9 @@ skip_unless_home_is_this_checkout() {
   grep -Fq "name: aven" "$canonical"
   grep -Fq "Use aven to find tasks" "$canonical"
 
-  for skill in \
-    "$HOME/.claude/skills/aven/SKILL.md" \
-    "$HOME/.agents/harness/adapters/antigravity/skills/aven/SKILL.md"; do
-    [ -f "$skill" ]
-    grep -Fq 'Load and follow the shared skill at `~/.agents/skills/aven/SKILL.md`.' "$skill"
-  done
+  skill="$HOME/.claude/skills/aven/SKILL.md"
+  [ -f "$skill" ]
+  grep -Fq 'Load and follow the shared skill at `~/.agents/skills/aven/SKILL.md`.' "$skill"
 
   ! grep -Fq "disable-model-invocation: true" \
     "$HOME/.claude/skills/aven/SKILL.md"
@@ -448,14 +379,11 @@ skip_unless_home_is_this_checkout() {
   [ -f "$skill_dir/references/protocol.md" ]
   [ -x "$skill_dir/scripts/bus.sh" ]
 
-  for pointer in \
-    "$HOME/.claude/skills/artifact-message-bus/SKILL.md" \
-    "$HOME/.agents/harness/adapters/antigravity/skills/artifact-message-bus/SKILL.md"; do
-    [ -f "$pointer" ]
-    grep -Fq 'Load and follow the shared skill at `~/.agents/skills/artifact-message-bus/SKILL.md`.' "$pointer"
-    run git -C "$HOME" ls-files --error-unmatch "$pointer"
-    [ "$status" -eq 0 ]
-  done
+  pointer="$HOME/.claude/skills/artifact-message-bus/SKILL.md"
+  [ -f "$pointer" ]
+  grep -Fq 'Load and follow the shared skill at `~/.agents/skills/artifact-message-bus/SKILL.md`.' "$pointer"
+  run git -C "$HOME" ls-files --error-unmatch "$pointer"
+  [ "$status" -eq 0 ]
 
   ! grep -Fq 'disable-model-invocation: true' \
     "$HOME/.claude/skills/artifact-message-bus/SKILL.md"
@@ -481,16 +409,13 @@ skip_unless_home_is_this_checkout() {
   grep -Fx '  allow_implicit_invocation: false' \
     "$HOME/.agents/skills/grill-me/agents/openai.yaml"
 
-  # grilling is an ability skill; Claude and Antigravity get generated pointers.
+  # grilling is an ability skill; Claude gets a generated pointer (Antigravity reads .agents/skills natively).
   for skill in grilling; do
-    for pointer in \
-      "$HOME/.claude/skills/$skill/SKILL.md" \
-      "$HOME/.agents/harness/adapters/antigravity/skills/$skill/SKILL.md"; do
-      [ -f "$pointer" ]
-      grep -Fq "Load and follow the shared skill at \`~/.agents/skills/$skill/SKILL.md\`." "$pointer"
-      run git -C "$HOME" ls-files --error-unmatch "$pointer"
-      [ "$status" -eq 0 ]
-    done
+    pointer="$HOME/.claude/skills/$skill/SKILL.md"
+    [ -f "$pointer" ]
+    grep -Fq "Load and follow the shared skill at \`~/.agents/skills/$skill/SKILL.md\`." "$pointer"
+    run git -C "$HOME" ls-files --error-unmatch "$pointer"
+    [ "$status" -eq 0 ]
   done
 
   # grill-me is procedural; only its Claude pointer is generated, because the
@@ -573,13 +498,10 @@ skip_unless_home_is_this_checkout() {
   [ -f "$adapter/mcp_config.json" ]
 
   agent_count=$(find "$adapter/agents" -type f -name '*.md' | wc -l | tr -d ' ')
-  skill_count=$(find "$adapter/skills" -type f -name 'SKILL.md' | wc -l | tr -d ' ')
-  inventory_skill_count=$(python3 "$SCRIPT" inventory --json | jq '.skills.count')
-  procedural_count=$(python3 "$SCRIPT" inventory --json | jq '.skills.procedural | length')
-  expected_skill_count=$((inventory_skill_count - procedural_count))
+  skill_count=$(find "$adapter/skills" -type f -name 'SKILL.md' 2>/dev/null | wc -l | tr -d ' ')
 
   [ "$agent_count" -eq 15 ]
-  [ "$skill_count" -eq "$expected_skill_count" ]
+  [ "$skill_count" -eq 0 ]
 
   jq . "$adapter/plugin.json" >/dev/null
   jq . "$adapter/mcp_config.json" >/dev/null
