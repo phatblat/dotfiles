@@ -277,7 +277,3 @@ def is_generated_pointer(text: str, skill_name: str) -> bool:
 def render_claude_skill(skill_name: str, *, manual_only: bool) -> str:
     extra = "\ndisable-model-invocation: true" if manual_only else ""
     return _pointer_body(skill_name, extra_frontmatter=extra)
-
-
-def render_antigravity_skill(skill_name: str) -> str:
-    return _pointer_body(skill_name)
