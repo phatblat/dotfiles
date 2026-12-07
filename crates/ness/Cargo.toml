@@ -13,7 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 fancy-regex = "0.20"
-brush-parser = "0.4"
+brush-parser = "0.5"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
