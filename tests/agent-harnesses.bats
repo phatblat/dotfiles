@@ -143,7 +143,7 @@ skip_unless_home_is_this_checkout() {
   [ "$resolving_status" -eq 0 ]
   [ "$dangling_status" -eq 0 ]
   [[ "$resolving_output" == *"skipped (source outside repo): ~/.agents/skills/$external_skill -> $target"* ]]
-  [ ! -e "$HOME/.agents/harness/adapters/antigravity/skills/$external_skill" ]
+  [ ! -e "$HOME/.claude/skills/$external_skill" ]
   [ "$(printf '%s' "$resolving_inventory" | jq -r --arg s "$external_skill" '.skills.paths | index($s) // "absent"')" = "absent" ]
   [ "$(printf '%s' "$resolving_inventory" | jq -r --arg s "$external_skill" '.skills.external | index($s) != null')" = "true" ]
   [ "$(printf '%s' "$resolving_inventory" | jq -c '.skills')" = "$(printf '%s' "$dangling_inventory" | jq -c '.skills')" ]
