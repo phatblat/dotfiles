@@ -483,6 +483,14 @@ fn walk_command(
                     loop_rule_while(p, wc, state, depth, false)
                 }
                 ast::CompoundCommand::UntilClause(uc) => loop_rule_while(p, uc, state, depth, true),
+                ast::CompoundCommand::ExtendedTest(et) => {
+                    // walk every Word in expr tree for substitutions
+                    let mut ext_words = Vec::new();
+                    collect_extended_test_words(&et.expr, &mut |w| ext_words.push(w.clone()));
+                    ext_words
+                        .iter()
+                        .find_map(|w| resolve_word(p, w, state, false).err())
+                }
                 ast::CompoundCommand::Coprocess(_) => {
                     Some("shell: unsupported construct: coprocess".to_string())
                 }
@@ -500,22 +508,6 @@ fn walk_command(
         ast::Command::Function(fd) => {
             let _ = fd;
             Some("shell: unsupported construct: function definition".to_string())
-        }
-        ast::Command::ExtendedTest(et, redirects) => {
-            // walk every Word in expr tree for substitutions
-            let mut ext_words = Vec::new();
-            collect_extended_test_words(&et.expr, &mut |w| ext_words.push(w.clone()));
-            for w in &ext_words {
-                if let Err(e) = resolve_word(p, w, state, false) {
-                    return Some(e);
-                }
-            }
-            if let Some(rl) = redirects {
-                if let Some(r) = walk_redirects(p, &rl.0, state) {
-                    return Some(r);
-                }
-            }
-            None
         }
     }
 }
