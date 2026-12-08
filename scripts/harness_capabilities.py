@@ -1096,8 +1096,9 @@ CAPABILITIES: list[Capability] = [
                 ),
                 next_action=(
                     "Render harness_policy deny_prefix into generated "
-                    "~/.config/crush/crushrc via `permissions deny` or confirm "
-                    "hook-only enforcement is sufficient"
+                    "~/.config/crush/crushrc via `permissions block` (if not "
+                    "already covered by Crush's built-in dangerous-command list) "
+                    "or confirm hook-only enforcement is sufficient"
                 ),
             ),
         },
@@ -1273,8 +1274,8 @@ CAPABILITIES: list[Capability] = [
                     "~/.config/crush/crush.json remains protected)"
                 ),
                 evidence=Evidence(
-                    kind="source",
-                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/internal/config/shellconfig_mcp_test.go",
+                    kind="docs",
+                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/integrations/01-mcps.md",
                     version="crush version v0.105.0",
                     date="2026-12-08",
                 ),

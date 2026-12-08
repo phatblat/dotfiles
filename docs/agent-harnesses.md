@@ -54,7 +54,7 @@ Coverage: 75/315 cells verified (24%)
 | crush | commands.active | Re-check crush releases for a user-defined command surface, or teach the shared skill renderer to emit crush-specific user-invocable frontmatter |
 | crush | hooks.safety | Configure a crush provider and verify a commands.obfuscated bash call is blocked through the generated crushrc PreToolUse hook |
 | crush | mcp.dependencies | Emit `mcp add filesystem` from harness_policy.MCP_SERVERS into generated ~/.config/crush/crushrc or document intentional omission |
-| crush | permissions.rules | Render harness_policy deny_prefix into generated ~/.config/crush/crushrc via `permissions deny` or confirm hook-only enforcement is sufficient |
+| crush | permissions.rules | Render harness_policy deny_prefix into generated ~/.config/crush/crushrc via `permissions block` (if not already covered by Crush's built-in dangerous-command list) or confirm hook-only enforcement is sufficient |
 
 ## Recent drift
 
