@@ -60,3 +60,14 @@ setup() {
     run python3 "$SCRIPT" check --repo "$REPO"
     [ "$status" -eq 0 ]
 }
+
+@test "home_spec generate: deploys .omp/plugins/omp-plugins.lock.json in copy mode" {
+    mkdir -p "$REPO/.omp/plugins"
+    echo '{}' > "$REPO/.omp/plugins/omp-plugins.lock.json"
+    git -C "$REPO" add -A
+    python3 "$SCRIPT" generate --repo "$REPO"
+
+    run grep -A 3 '\[dotfiles\."~/.omp/plugins/omp-plugins.lock.json"\]' "$REPO/.config/mise/conf.d/dotfiles.toml"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *'mode = "copy"'* ]]
+}
