@@ -12,7 +12,7 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
 ## Inputs
 
 - `<branch>`: the new branch name. If the user gave none, derive a short `<type>/<slug>` from the diff and state it; ask only if the diff has no clear single concern.
-- `--allow-home`: pass through to every `wt` call when the repo is the one at `$HOME`.
+- `--allow-home`: pass through to every `wt` call when the repo is the one at `$HOME`. The commands below pass it as `${allow_home:+--allow-home}`, so set `allow_home=1` in that case and leave it unset otherwise.
 
 ## Workflow
 
@@ -22,7 +22,7 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
    src=$(git rev-parse --show-toplevel)
    git -C "$src" status --porcelain=v1
    git -C "$src" branch --list "$branch"; git -C "$src" ls-remote --exit-code --heads origin "$branch"
-   wt resolve "$branch"
+   wt resolve "$branch" ${allow_home:+--allow-home}
    ```
 
    Stop and report if: the tree is clean (nothing to move); `<branch>` already exists locally or on the remote, or already has a worktree (`wt resolve` exits 0), since moving a diff onto existing work needs a human decision; a rebase, merge, or cherry-pick is in progress; or the diff contains unmerged paths.
@@ -39,7 +39,7 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
 
    ```bash
    git -C "$src" branch "$branch" HEAD
-   wt_path=$(wt create "$branch")
+   wt_path=$(wt create "$branch" ${allow_home:+--allow-home})
    ```
 
    `wt create` is the only place worktree paths come from; never derive one by hand. On failure, restore the diff with `git -C "$src" stash pop --index`, delete the branch if step 3 created it, and report.
