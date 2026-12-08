@@ -101,43 +101,54 @@ def diff(old: dict, new: dict) -> list[str]:
     return problems
 
 
-def extra_dirs(adapter: Path, installed: Path) -> list[Path]:
-    """Return directories in `installed` absent from `adapter` (ignoring `.DS_Store`-only dirs)."""
-    extras: list[Path] = []
-    for path in sorted(
-        p for p in installed.rglob("*") if p.is_dir() and not p.is_symlink()
-    ):
+def _entry_kind(path: Path) -> str | None:
+    if path.is_symlink():
+        return "symlink"
+    if path.is_dir():
+        return "dir"
+    if path.is_file():
+        return "file"
+    return None
+
+
+def stale_entries(
+    adapter: Path, installed: Path, *, ignore_ds_store: bool = False
+) -> list[Path]:
+    """Return relative paths in `installed` whose kind does not match `adapter`."""
+    stale: list[Path] = []
+    if not installed.is_dir():
+        return stale
+    for path in sorted(installed.rglob("*")):
+        if ignore_ds_store and path.name in IGNORED and not path.is_symlink():
+            continue
         rel = path.relative_to(installed)
-        if (adapter / rel).is_dir():
-            continue
-        children = list(path.rglob("*"))
-        if children and all(c.is_dir() or c.name in IGNORED for c in children):
-            continue
-        extras.append(rel)
-    return extras
+        if _entry_kind(path) != _entry_kind(adapter / rel):
+            stale.append(rel)
+    return stale
 
 
 def prune_stale(adapter: Path, installed: Path) -> list[Path]:
-    """Remove files, symlinks, and directories in `installed` absent from `adapter`."""
+    """Remove files, symlinks, and directories in `installed` whose kind mismatches `adapter`."""
     removed: list[Path] = []
-    if not installed.is_dir():
-        return removed
-    entries = sorted(
-        installed.rglob("*"),
-        key=lambda p: (p.is_dir() and not p.is_symlink(), -len(p.parts)),
+    stale = stale_entries(adapter, installed)
+    # Remove files and symlinks before directories, and directories deepest-first.
+    ordered = sorted(
+        stale,
+        key=lambda rel: (
+            _entry_kind(installed / rel) == "dir",
+            -len(rel.parts),
+        ),
     )
-    for path in entries:
-        if not path.exists() and not path.is_symlink():
+    for rel in ordered:
+        path = installed / rel
+        kind = _entry_kind(path)
+        if kind is None:
             continue
-        rel = path.relative_to(installed)
-        source = adapter / rel
-        if path.is_dir() and not path.is_symlink():
-            if not (source.is_dir() and not source.is_symlink()):
-                shutil.rmtree(path)
-                removed.append(rel)
-        elif not source.exists() or (source.is_dir() and not source.is_symlink()):
+        if kind == "dir":
+            shutil.rmtree(path)
+        else:
             path.unlink()
-            removed.append(rel)
+        removed.append(rel)
     return removed
 
 
@@ -149,7 +160,9 @@ def adapter_drift() -> list[str]:
         return [
             f"{ADAPTER_PLUGIN}: adapter not installed (run: just agy-plugins-install)"
         ]
-    if tree_sha256(ADAPTER) != tree_sha256(installed) or extra_dirs(ADAPTER, installed):
+    if tree_sha256(ADAPTER) != tree_sha256(installed) or stale_entries(
+        ADAPTER, installed, ignore_ds_store=True
+    ):
         return [
             (
                 f"{ADAPTER_PLUGIN}: installed copy differs from the generated adapter "

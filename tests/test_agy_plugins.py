@@ -300,6 +300,40 @@ class AdapterDriftTests(IsolatedTestCase):
 
         self.assertEqual(agy.adapter_drift(), [])
 
+    def test_extra_empty_directory_is_reported(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        write(installed / "plugin.json", "{}")
+        (installed / "skills").mkdir()
+
+        problems = agy.adapter_drift()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("differs from the generated adapter", problems[0])
+
+    def test_extra_directory_with_ds_store_is_reported(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        write(installed / "plugin.json", "{}")
+        write(installed / "skills" / ".DS_Store", "junk")
+
+        problems = agy.adapter_drift()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("differs from the generated adapter", problems[0])
+
+    def test_stale_dangling_and_dir_symlinks_are_reported(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        write(installed / "plugin.json", "{}")
+        (installed / "dangling").symlink_to(self.home / "missing-target")
+
+        self.assertEqual(len(agy.adapter_drift()), 1)
+
+        (installed / "dangling").unlink()
+        ext_dir = self.home / "ext"
+        ext_dir.mkdir()
+        (installed / "dirlink").symlink_to(ext_dir)
+        self.assertEqual(len(agy.adapter_drift()), 1)
+
 
 class CmdCheckTests(IsolatedTestCase):
     def sync_adapter(self) -> None:
@@ -472,15 +506,32 @@ class CmdInstallTests(IsolatedTestCase):
         self.assertEqual(code, 1)
         self.assertTrue(stale.is_file())
 
-    def test_adapter_drift_detects_extra_empty_directory(self) -> None:
-        write(self.adapter / "plugin.json", "{}")
-        installed = self.plugins / agy.ADAPTER_PLUGIN
-        write(installed / "plugin.json", "{}")
-        (installed / "skills").mkdir()
+    def test_prune_stale_handles_symlinks_and_kind_mismatches(self) -> None:
+        ext_dir = self.home / "external-dir"
+        ext_file = write(ext_dir / "keep.txt", "precious")
 
-        problems = agy.adapter_drift()
-        self.assertEqual(len(problems), 1)
-        self.assertIn("differs from the generated adapter", problems[0])
+        write(self.adapter / "as-file", "real file")
+        (self.adapter / "as-dangling").symlink_to(self.home / "nowhere")
+        (self.adapter / "as-dirlink").symlink_to(ext_dir)
+
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        installed.mkdir(parents=True)
+        # Matching dangling symlink must be kept
+        (installed / "as-dangling").symlink_to(self.home / "nowhere")
+        # Stale symlink where adapter has a regular file must be unlinked
+        (installed / "as-file").symlink_to(self.home / "nowhere")
+        # Regular file where adapter has a directory symlink must be unlinked
+        write(installed / "as-dirlink", "not a symlink")
+        # Stale directory symlink must be unlinked without deleting external target
+        (installed / "stale-dirlink").symlink_to(ext_dir)
+
+        agy.prune_stale(self.adapter, installed)
+
+        self.assertTrue((installed / "as-dangling").is_symlink())
+        self.assertFalse((installed / "as-file").is_symlink())
+        self.assertFalse((installed / "as-dirlink").exists())
+        self.assertFalse((installed / "stale-dirlink").is_symlink())
+        self.assertTrue(ext_file.is_file())
 
 
 if __name__ == "__main__":
