@@ -64,7 +64,7 @@ Caller directives take precedence over defaults in this skill (e.g. review-only 
    - **Resolve before spawning:** If the PR reference was omitted or is a bare `#N` (which depends on `cwd`), resolve it first to an explicit URL or `owner/repo#N` so the subagent targets the right repo unambiguously.
    - **Spawn cleanly:** Use the host's subagent tool with a fresh context (Claude Code: `Agent`/`Task` with `subagent_type: "general-purpose"`; OMP: `task` with one task item, `agent` omitted; Codex and other hosts: the default subagent tool).
    - **Prompt contract:** Instruct the subagent to read and follow `~/.agents/skills/review-pr/SKILL.md` with **`run inline`** (required recursion guard so the subagent does not spawn another outer wrapper). Pass only the resolved PR reference, any caller directives (base ref, review-only, supplied thread list/window), and any explicit user focus instructions. Strip prior conversation history, author rationale, and your own opinions about the change.
-   - **Return:** Present the subagent's severity-grouped report and verdict directly without re-reviewing in the parent session.
+   - **Return:** Present the subagent's severity-grouped report and verdict directly without re-reviewing in the parent session. Require the subagent's report to end with the `$diff_dir` path plus the base and head SHAs it reviewed (leave the directory in place). Honor `Interactivity` in the parent and answer follow-ups from that snapshot rather than re-fetching.
    - **Fallback:** If the host cannot spawn subagents, proceed inline through Steps 1–5 and note `Executed inline (no subagent available)` at the top of the report.
 
 1. **Freeze the diff.** Fetch the patch once into a per-run temp dir and work from that snapshot:
