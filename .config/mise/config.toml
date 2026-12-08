@@ -109,7 +109,7 @@
 "core:java" = "27.0.1.1+4"
 "core:python" = "3.15.2"
 "core:ruby" = "4.0.10"
-"github:can1357/oh-my-pi" = { version = "19.4.6", rename_exe = "omp" }
+"github:can1357/oh-my-pi" = { version = "19.4.8", rename_exe = "omp" }
 "github:cirruslabs/softnet" = "0.26.0"
 "github:DataDog/pup" = "3.0.1"
 "github:Dicklesworthstone/beads_rust" = "0.7.6"
