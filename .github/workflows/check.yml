@@ -45,7 +45,7 @@ jobs:
       # to install macOS-only tools (tart, cargo-based tools, etc.) on Linux CI.
       # node backs npm:prettier; the runner image ships no node/npm.
       # bun backs the hk ts-parse step.
-      MISE_ENABLE_TOOLS: "aqua:casey/just,aqua:koalaman/shellcheck,aqua:astral-sh/ruff,pypi:basedpyright,aqua:bats-core/bats-core,github:nushell/nushell,python,node,pypi:yamllint,npm:prettier,aqua:mvdan/sh,aqua:anordal/shellharden,packslip:github.com/jdx/hk,aqua:gitleaks/gitleaks,aqua:mikefarah/yq,bun"
+      MISE_ENABLE_TOOLS: "aqua:casey/just,aqua:koalaman/shellcheck,aqua:astral-sh/ruff,pypi:basedpyright,aqua:bats-core/bats-core,github:nushell/nushell,core:python,node,pypi:yamllint,npm:prettier,aqua:mvdan/sh,aqua:anordal/shellharden,packslip:github.com/jdx/hk,aqua:gitleaks/gitleaks,aqua:mikefarah/yq,core:bun"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +75,7 @@ jobs:
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           version: "2026.11.15"
-          install_args: "aqua:casey/just aqua:koalaman/shellcheck aqua:astral-sh/ruff pypi:basedpyright aqua:bats-core/bats-core github:nushell/nushell python node pypi:yamllint npm:prettier aqua:mvdan/sh aqua:anordal/shellharden packslip:github.com/jdx/hk aqua:gitleaks/gitleaks aqua:mikefarah/yq bun"
+          install_args: "aqua:casey/just aqua:koalaman/shellcheck aqua:astral-sh/ruff pypi:basedpyright aqua:bats-core/bats-core github:nushell/nushell core:python node pypi:yamllint npm:prettier aqua:mvdan/sh aqua:anordal/shellharden packslip:github.com/jdx/hk aqua:gitleaks/gitleaks aqua:mikefarah/yq core:bun"
 
       # Runs `check` minus the macOS-only halves: `just check` also pulls in
       # `test`, whose bats suites need xcrun/xcodebuild/brew and so belong to
@@ -97,6 +97,9 @@ jobs:
     env:
       # Repo root IS the home directory; remap HOME so ~ resolves to checkout
       HOME: ${{ github.workspace }}
+      # Allowlist only tools needed for tests so mise does not resolve all ~155
+      # tools from .config/mise/config.toml on every CI run.
+      MISE_ENABLE_TOOLS: "aqua:casey/just,aqua:koalaman/shellcheck,aqua:astral-sh/ruff,aqua:bats-core/bats-core,aqua:sharkdp/bat,aqua:starship/starship,aqua:shenwei356/rush,github:nushell/nushell,aqua:sharkdp/fd,aqua:mikefarah/yq"
       # Under the remapped HOME the repo's .config/git/config becomes the global git
       # config, and its commit.gpgsign points at an SSH key that only exists
       # on real machines — override so test fixture commits don't fail
