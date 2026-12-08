@@ -100,8 +100,10 @@ EOF
     [ "$status" -eq 0 ]
     [[ "$output" == *"<nixpkgs> -A hello"* ]]
 
-    nu_dir="$(dirname "$(command -v nu)")"
-    run env PATH="$nu_dir" nu --no-config-file -c 'if (which nix-instantiate | is-empty) { exit 1 }'
+    empty_dir="$BATS_TEST_TMPDIR/empty-bin"
+    mkdir -p "$empty_dir"
+    nu_bin="$(command -v nu)"
+    run env PATH="$empty_dir" "$nu_bin" --no-config-file -c 'if (which nix-instantiate | is-empty) { exit 1 }'
     [ "$status" -eq 1 ]
 }
 
