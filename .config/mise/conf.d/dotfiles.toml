@@ -1239,6 +1239,16 @@ source = "~/dev/dotfiles/.agents/skills/writing-plans/SKILL.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/wt-move/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/wt-move/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/wt-move/agents/openai.yaml"]
+source = "~/dev/dotfiles/.agents/skills/wt-move/agents/openai.yaml"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.android/repositories.cfg"]
 source = "~/dev/dotfiles/.android/repositories.cfg"
 mode = "symlink"
@@ -2606,6 +2616,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/writing-plans/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/writing-plans/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/wt-move/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/wt-move/SKILL.md"
 mode = "symlink"
 relative = false
 

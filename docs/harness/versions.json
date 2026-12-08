@@ -1,8 +1,8 @@
 {
   "antigravity": {
     "first_seen": "2026-08-29",
-    "previous": "1.5.22",
-    "version": "1.5.24"
+    "previous": "1.5.24",
+    "version": "1.5.25"
   },
   "claude": {
     "first_seen": "2026-08-29",
@@ -21,13 +21,13 @@
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.4.3",
-    "version": "omp/19.4.4"
+    "previous": "omp/19.4.4",
+    "version": "omp/19.4.6"
   },
   "opencode": {
     "first_seen": "2026-08-29",
-    "previous": "opencode v2.4.3",
-    "version": "opencode v2.4.4"
+    "previous": "opencode v2.4.4",
+    "version": "opencode v2.4.5"
   },
   "pi": {
     "first_seen": "2026-08-29",

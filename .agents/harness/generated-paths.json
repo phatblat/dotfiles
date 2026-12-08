@@ -437,6 +437,9 @@
   "~/.claude/skills/writing-plans/SKILL.md": {
     "source": "~/.agents/skills/writing-plans/SKILL.md"
   },
+  "~/.claude/skills/wt-move/SKILL.md": {
+    "source": "~/.agents/skills/wt-move/SKILL.md"
+  },
   "~/.config/crush/crushrc": {
     "source": ""
   },

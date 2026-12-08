@@ -10,16 +10,19 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 |---|---|---|---|
 | claude | 2.1.337 (Claude Code) | 2026-08-29 | 2.1.336 (Claude Code) |
 | codex | codex-cli 0.174.0 | 2026-08-29 | codex-cli 0.173.0 |
-| opencode | opencode v2.4.4 | 2026-08-29 | opencode v2.4.3 |
+| opencode | opencode v2.4.5 | 2026-08-29 | opencode v2.4.4 |
 | pi | 1.8.0 | 2026-08-29 | 1.7.0 |
-| omp | omp/19.4.4 | 2026-08-29 | omp/19.4.3 |
-| antigravity | 1.5.24 | 2026-08-29 | 1.5.22 |
+| omp | omp/19.4.6 | 2026-08-29 | omp/19.4.4 |
+| antigravity | 1.5.25 | 2026-08-29 | 1.5.24 |
 | crush | crush version v0.105.0 | 2026-08-29 | crush version v0.104.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-07 | opencode | - | version | opencode v2.4.4 | opencode v2.4.5 | opencode v2.4.5 |
+| 2026-12-07 | omp | - | version | omp/19.4.4 | omp/19.4.6 | omp/19.4.6 |
+| 2026-12-07 | antigravity | - | version | 1.5.24 | 1.5.25 | 1.5.25 |
 | 2026-12-06 | omp | - | version | omp/19.4.3 | omp/19.4.4 | omp/19.4.4 |
 | 2026-12-06 | claude | - | version | 2.1.336 (Claude Code) | 2.1.337 (Claude Code) | 2.1.337 (Claude Code) |
 | 2026-12-05 | pi | - | version | 1.7.0 | 1.8.0 | 1.8.0 |
@@ -217,6 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-17 | opencode | - | version | 1.19.0 | 1.19.3 | 1.19.3 |
 | 2026-10-17 | omp | - | version | omp/18.11.0 | omp/18.11.3 | omp/18.11.3 |
 | 2026-10-17 | grok | - | version | grok 1.0.52 (0920c8169e27) [alpha] | grok 1.0.62 (1474f9cbdd91) [alpha] | grok 1.0.62 (1474f9cbdd91) [alpha] |
-| 2026-10-17 | codex | - | version | codex-cli 0.162.1 | codex-cli 0.163.0 | codex-cli 0.163.0 |
-| 2026-10-17 | antigravity | - | version | 1.3.3 | 1.4.0 | 1.4.0 |
-| 2026-10-17 | pi | agents.specialists | surface | - | No agent registry or subagent support in Pi 1.2.0 | 1.3.0 |
