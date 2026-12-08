@@ -23,10 +23,6 @@ wire_api = "responses"
 # starts; measured stalls before the first real event: 1.9s, 7.6s, 83s, 85s.
 stream_idle_timeout_ms = 300000
 
-[mcp_servers.notion]
-enabled = false
-url = "https://mcp.notion.com/mcp"
-
 [mcp_servers.openaiDeveloperDocs]
 enabled = false
 url = "https://developers.openai.com/mcp"

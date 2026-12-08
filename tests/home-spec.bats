@@ -71,3 +71,36 @@ setup() {
     [ "$status" -eq 0 ]
     [[ "$output" == *'mode = "copy"'* ]]
 }
+
+@test "home_spec generate: deploys tracked .agents/skills subdirectories as directory symlinks" {
+    mkdir -p "$REPO/.agents/skills/demo-skill/references"
+    echo "# demo" > "$REPO/.agents/skills/demo-skill/SKILL.md"
+    echo "# ref" > "$REPO/.agents/skills/demo-skill/references/notes.md"
+    git -C "$REPO" add -A
+
+    python3 "$SCRIPT" generate --repo "$REPO"
+    spec="$REPO/.config/mise/conf.d/dotfiles.toml"
+    grep -Fq '[dotfiles."~/.agents/skills/demo-skill"]' "$spec"
+    grep -Fq 'source = "~/dev/dotfiles/.agents/skills/demo-skill"' "$spec"
+    ! grep -Fq 'demo-skill/SKILL.md' "$spec"
+    ! grep -Fq 'demo-skill/references/notes.md' "$spec"
+}
+
+@test "home_spec links: removes symlink-only pre-migration skill dir but preserves regular files" {
+    mkdir -p "$REPO/.agents/skills/migrated" "$REPO/.agents/skills/with-user-file"
+    echo "# m" > "$REPO/.agents/skills/migrated/SKILL.md"
+    echo "# u" > "$REPO/.agents/skills/with-user-file/SKILL.md"
+    git -C "$REPO" add -A
+
+    fake_home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$fake_home/.agents/skills/migrated" "$fake_home/.agents/skills/with-user-file"
+    ln -s "$REPO/.agents/skills/migrated/SKILL.md" "$fake_home/.agents/skills/migrated/SKILL.md"
+    ln -s "$REPO/.agents/skills/with-user-file/SKILL.md" "$fake_home/.agents/skills/with-user-file/SKILL.md"
+    echo "local" > "$fake_home/.agents/skills/with-user-file/local.txt"
+
+    # Skip dangling link creation by removing repo's DANGLING target absence concern
+    run env HOME="$fake_home" python3 "$SCRIPT" links --repo "$REPO"
+    # Note: DANGLING entry .config/iterm2/AppSupport doesn't exist in tmp repo, so check dir handling
+    [ ! -e "$fake_home/.agents/skills/migrated" ]
+    [ -f "$fake_home/.agents/skills/with-user-file/local.txt" ]
+}
