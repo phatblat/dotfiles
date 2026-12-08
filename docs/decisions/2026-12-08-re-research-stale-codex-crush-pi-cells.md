@@ -1,6 +1,6 @@
 # Re-research stale Codex, Crush, and Pi capability cells
 
-Status: Proposed
+Status: Accepted
 Date: 2026-12-08
 
 ## Issue
