@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "animations": true,
+  "diffs": {
+    "wrap": "word"
+  },
+  "plugins": [
+    "oh-my-openagent@4.19.4"
+  ],
+  "session": {
+    "scrollbar": false,
+    "sidebar": "auto",
+    "thinking": "hide"
+  },
+  "theme": {
+    "mode": "dark",
+    "name": "palenight"
+  }
+}

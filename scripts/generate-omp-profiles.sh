@@ -67,7 +67,7 @@ for overrides in "$root"/.omp/profiles/*/agent/overrides.yml; do
     # named profile without linking managed-skills, models.yml, config.yml, auth
     # stores, or profile plugin roots.
     dir="$(dirname "$overrides")"
-    for name in hooks extensions agents commands mcp.json SYSTEM_TEMPLATE.md; do
+    for name in hooks extensions agents commands mcp.json; do
         target="../../../agent/$name"
         if [[ $mode == check ]]; then
             # Generate mode keeps a regular file untouched, so check must too.

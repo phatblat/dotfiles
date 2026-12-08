@@ -104,3 +104,15 @@ setup() {
     [ ! -e "$fake_home/.agents/skills/migrated" ]
     [ -f "$fake_home/.agents/skills/with-user-file/local.txt" ]
 }
+
+@test "home_spec generate: links OMP profile extensions to ~/.omp/agent/extensions" {
+    mkdir -p "$REPO/.omp/agent/extensions" "$REPO/.omp/profiles/demo/agent"
+    ln -s ../../../agent/extensions "$REPO/.omp/profiles/demo/agent/extensions"
+    git -C "$REPO" add -A
+
+    python3 "$SCRIPT" generate --repo "$REPO"
+    spec="$REPO/.config/mise/conf.d/dotfiles.toml"
+    grep -Fq '[dotfiles."~/.omp/profiles/demo/agent/extensions"]' "$spec"
+    grep -Fq 'source = "~/.omp/agent/extensions"' "$spec"
+    ! grep -Fq 'source = "~/dev/dotfiles/.omp/profiles/demo/agent/extensions"' "$spec"
+}

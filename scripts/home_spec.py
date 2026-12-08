@@ -133,10 +133,43 @@ def dir_link_paths(repo: Path) -> list[str]:
     return sorted(dirs)
 
 
+def _home_link_source(path: str) -> str | None:
+    """Return a $HOME-local symlink target when a tracked relative link should
+    resolve inside $HOME rather than inside the dotfiles checkout.
+
+    OMP named profiles link `extensions -> ../../../agent/extensions`. Linking
+    through the checkout omits untracked $HOME extensions such as
+    `~/.omp/agent/extensions/cmux-omp-session.ts`; pointing directly at
+    `~/.omp/agent/extensions` (relative = true) lets profiles see both tracked
+    and machine-installed extensions.
+    """
+    parts = path.split("/")
+    if (
+        len(parts) == 5
+        and parts[0] == ".omp"
+        and parts[1] == "profiles"
+        and parts[3] == "agent"
+        and parts[4] == "extensions"
+    ):
+        return "~/.omp/agent/extensions"
+    return None
+
+
+def home_link_map(repo: Path) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for p in tracked(repo):
+        if excluded(p):
+            continue
+        target = _home_link_source(p)
+        if target is not None:
+            mapping[p] = target
+    return dict(sorted(mapping.items()))
+
+
 def link_paths(repo: Path) -> list[str]:
     paths: set[str] = set()
     for p in tracked(repo):
-        if excluded(p):
+        if excluded(p) or _home_link_source(p) is not None:
             continue
         collapsed = _dir_link_target(p)
         paths.add(collapsed if collapsed is not None else p)
@@ -179,7 +212,7 @@ def render(repo: Path, source_root: str = REPO_HOME) -> str:
             'permissions = "0600"',
             "",
         ]
-    for path, source in OUT_OF_REPO.items():
+    for path, source in {**OUT_OF_REPO, **home_link_map(repo)}.items():
         lines += [
             f"[dotfiles.{_q('~/' + path)}]",
             f"source = {_q(source)}",
