@@ -122,7 +122,7 @@
 "github:JetBrains/kotlin" = { version = "2.5.0", asset_pattern = "kotlin-compiler-*.zip", bin_path = "kotlinc/bin" }
 "github:jgm/pandoc" = "3.14"
 "github:kscripting/kscript" = "4.2.3"
-"github:nicklockwood/SwiftFormat" = { version = "0.64.7", no_app = "true", rename_exe = "swiftformat" }
+"github:nicklockwood/SwiftFormat" = { version = "0.64.8", no_app = "true", rename_exe = "swiftformat" }
 "github:nushell/nushell" = { version = "0.117.0", version_prefix = "" }
 "github:phatblat/wt" = "1.0.1"
 "github:raine/aven" = "0.1.56"
