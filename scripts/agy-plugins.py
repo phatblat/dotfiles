@@ -186,6 +186,22 @@ def cmd_check(_: argparse.Namespace) -> int:
     return 0
 
 
+def prune_stale(adapter: Path, installed: Path) -> None:
+    """Remove files and directories in installed that no longer exist in adapter."""
+    if not installed.is_dir():
+        return
+    for path in sorted(installed.rglob("*"), reverse=True):
+        if path.name in IGNORED:
+            continue
+        rel = path.relative_to(installed)
+        expected = adapter / rel
+        if path.is_symlink() or path.is_file():
+            if not expected.is_file():
+                path.unlink()
+        elif path.is_dir() and not expected.is_dir() and not any(path.iterdir()):
+            path.rmdir()
+
+
 def cmd_install(_: argparse.Namespace) -> int:
     if shutil.which("agy") is None:
         print("agy is not on PATH", file=sys.stderr)
