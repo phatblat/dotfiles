@@ -87,7 +87,7 @@ JSON guard cases that are the executable spec.
 - `bin/` -- user-facing executables (`nu-login`, `timeout`, `vi` dispatchers).
 - `tests/` -- Bats suite, Python unittest files, fixtures, helpers.
 - `docs/` -- Conventional Docs tree (charter, decisions, backlog, specs, generated harness pages).
-- `.github/workflows/` -- live CI. `.harness/` is inert (see Testing).
+- `.github/workflows/` -- live CI.
 
 ## Important Files
 
@@ -226,9 +226,6 @@ The Rust safety guard (`ness`) lives externally in `~/dev/rust/ness` (`github.co
 - Run `just lint` and only the Bats files relevant to the changed behavior.
   Run the repository-wide suite only when the user explicitly requests it.
 - **CI:** `.github/workflows/check.yml` (lint job on `arc-ubuntu-24.04-arm64` running `just lint typecheck-python`; test job on `macos-latest` running `just test`), `.github/workflows/agent-harness-parity.yml` (harness parity + `ness` job downloading the pinned `phatblat/ness` release tarball, verifying `SHA256SUMS`, and running `bats tests/ness-shims.bats`), `agentic-review.yml`, `human-approval.yml` (PRs labeled `agent-authored` need a `human-approved` label). `.github/scripts/changed.sh` decides per-workflow relevance by path regex and fails open.
-- `.harness/` describes an older pipeline (lint, tests, Nix build) but is inert:
-  it triggers on GitHub webhooks and the repo has none configured, so it cannot
-  run. Do not treat it as a gate or spend time maintaining it.
 
 ## Agent Response Language and Audience
 
