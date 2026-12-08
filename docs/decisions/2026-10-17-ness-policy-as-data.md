@@ -284,3 +284,8 @@ submodule. **Rejected**: see Positions.
   with an applied policy. The data-driven engine adds 2.6–3.0 ms p50
   (9.1–15.6 ms → 12.2–18.5 ms; absolute figures drift with machine load,
   the delta does not), within the 10 ms budget. The decision is unchanged.
+- 2026-12-08: Extended by
+  [2026-12-08-retire-rm-approval-roots](./2026-12-08-retire-rm-approval-roots.md).
+  The thirteen hand-written `/tmp` glob rules in `~/.omp/agent/config.yml`
+  mentioned in Consequences were superseded by `ness`'s `[shell].scratch_dirs`
+  AST classifier, and the deferred `[approval.rm]` table has been retired.
