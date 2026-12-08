@@ -11,6 +11,7 @@ import cleanly under ``unittest`` with stubbed ``spawn_agent`` /
 from __future__ import annotations
 
 import builtins
+import inspect
 import json
 from collections.abc import Callable, Sequence
 from typing import Any
@@ -79,16 +80,19 @@ REVIEWER_SCHEMA: dict[str, Any] = {
     },
 }
 
+# Bundled `security-reviewer` incrementally yields optional sections such as
+# `coverage_summary`, `reviewed_paths`, `deferred`, finding metadata
+# (`rule_id`, `confidence`, `category`, `cwe`, `evidence`, `anchor`), and
+# location fields (`end_line`, `role`). Keep `additionalProperties` open so
+# OMP's output-schema validator does not reject those sections.
 SECURITY_SCHEMA: dict[str, Any] = {
     "type": "object",
-    "additionalProperties": False,
     "required": ["findings"],
     "properties": {
         "findings": {
             "type": "array",
             "items": {
                 "type": "object",
-                "additionalProperties": False,
                 "required": ["severity", "title", "summary", "locations"],
                 "properties": {
                     "severity": {
@@ -108,7 +112,6 @@ SECURITY_SCHEMA: dict[str, Any] = {
                         "type": "array",
                         "items": {
                             "type": "object",
-                            "additionalProperties": False,
                             "required": ["path", "start_line"],
                             "properties": {
                                 "path": {"type": "string"},
@@ -341,7 +344,9 @@ def normalize_security_finding(raw: Any) -> dict[str, Any]:
     }
 
 
-def _coerce_dict(branch: str, result: Any, errors: list[dict[str, str]]) -> dict[str, Any] | None:
+def _coerce_dict(
+    branch: str, result: Any, errors: list[dict[str, str]]
+) -> dict[str, Any] | None:
     """Validate one branch result; isolate exceptions or non-dict payloads into errors."""
     if isinstance(result, BaseException):
         errors.append({"branch": branch, "error": str(result) or type(result).__name__})
@@ -371,6 +376,7 @@ def aggregate_review_wave(
     passed_checks: bool | None = None
     commands_run: list[str] = []
     check_failures: list[dict[str, str]] = []
+    reviewer_rejected = False
 
     tester = _coerce_dict("delivery-tester", tester_result, errors)
     if tester is not None:
@@ -404,11 +410,19 @@ def aggregate_review_wave(
 
     reviewer = _coerce_dict("delivery-reviewer", reviewer_result, errors)
     if reviewer is not None:
-        raw_findings = reviewer.get("findings")
-        if raw_findings is None:
-            raw_findings = []
-        if isinstance(raw_findings, list):
-            findings.extend(normalize_delivery_finding(item) for item in raw_findings)
+        if reviewer.get("verdict") == "changes_requested":
+            reviewer_rejected = True
+        if "findings" not in reviewer:
+            errors.append(
+                {
+                    "branch": "delivery-reviewer",
+                    "error": "missing required 'findings' field",
+                }
+            )
+        elif isinstance(reviewer["findings"], list):
+            findings.extend(
+                normalize_delivery_finding(item) for item in reviewer["findings"]
+            )
         else:
             errors.append(
                 {
@@ -442,7 +456,7 @@ def aggregate_review_wave(
     )
     blockers = [item for item in findings if item["severity"] == "blocker"]
 
-    if blockers or passed_checks is False:
+    if blockers or passed_checks is False or reviewer_rejected:
         verdict = "changes_requested"
     elif errors:
         verdict = "degraded"
@@ -464,15 +478,70 @@ def _resolve_eval_callable(
     explicit: Callable[..., Any] | None,
     name: str,
 ) -> Callable[..., Any]:
+    """Resolve an OMP ``eval`` prelude helper from explicit arg, globals, caller frames, or builtins."""
     if explicit is not None:
         return explicit
-    candidate = getattr(builtins, name, None)
-    if callable(candidate):
-        return candidate
+    local_candidate = globals().get(name)
+    if callable(local_candidate):
+        return local_candidate
+    frame = inspect.currentframe()
+    try:
+        cursor = frame.f_back if frame is not None else None
+        while cursor is not None:
+            candidate = cursor.f_globals.get(name)
+            if callable(candidate):
+                return candidate
+            cursor = cursor.f_back
+    finally:
+        del frame
+    builtin_candidate = getattr(builtins, name, None)
+    if callable(builtin_candidate):
+        return builtin_candidate
     raise RuntimeError(
         f"OMP eval prelude helper '{name}' is unavailable; pass it explicitly "
         "when running outside OMP eval."
     )
+
+
+def _collect_handles(
+    handles: list[Any],
+    *,
+    wait_fn: Callable[..., list[Any]],
+    timeout: float | None,
+) -> list[Any]:
+    """Wait on handles while isolating ``TimeoutError`` and ``ValueError`` per handle.
+
+    In ``omp/19.4.1`` ``prelude.py``, ``wait(..., raise_errors=False)`` catches
+    only ``RuntimeError`` (failed/cancelled). A timed-out handle raises
+    ``TimeoutError`` and a non-JSON permissive text payload raises
+    ``json.JSONDecodeError`` (``ValueError``), which would discard completed
+    sibling results unless caught and collected per handle.
+    """
+    try:
+        results = wait_fn(handles, timeout=timeout, raise_errors=False)
+    except (TimeoutError, ValueError) as wave_error:
+        collected: list[Any] = []
+        for handle in handles:
+            try:
+                single = wait_fn([handle], timeout=0, raise_errors=False)
+                if len(single) == 1:
+                    collected.append(single[0])
+                else:
+                    collected.append(
+                        RuntimeError(
+                            f"wait() returned {len(single)} results for 1 handle"
+                        )
+                    )
+            except (TimeoutError, ValueError, RuntimeError) as handle_error:
+                collected.append(handle_error)
+        if not any(isinstance(item, BaseException) for item in collected):
+            return [wave_error for _ in handles]
+        return collected
+    if len(results) != len(handles):
+        raise RuntimeError(
+            f"wait() returned {len(results)} results for {len(handles)} review-wave handles"
+        )
+    return results
 
 
 def run_review_wave(
@@ -492,8 +561,9 @@ def run_review_wave(
 
     Wave 1 spawns ``delivery-tester``, ``delivery-reviewer``, and
     ``security-reviewer`` concurrently via OMP's ``agent()`` helper and waits
-    with ``wait(handles, timeout=timeout, raise_errors=False)`` so a single
-    branch failure does not discard sibling results.
+    with ``wait(handles, timeout=timeout, raise_errors=False)`` plus per-handle
+    fallback on ``TimeoutError`` / ``ValueError`` so a single branch failure
+    does not discard sibling results.
     Wave 2 normalizes and aggregates findings and errors deterministically.
     """
     agent_fn = _resolve_eval_callable(spawn_agent, "agent")
@@ -536,13 +606,9 @@ def run_review_wave(
         schema_mode="permissive",
     )
 
-    results = wait_fn(
+    results = _collect_handles(
         [tester_handle, reviewer_handle, security_handle],
+        wait_fn=wait_fn,
         timeout=timeout,
-        raise_errors=False,
     )
-    if len(results) != 3:
-        raise RuntimeError(
-            f"wait() returned {len(results)} results for 3 review-wave handles"
-        )
     return aggregate_review_wave(results[0], results[1], results[2])
