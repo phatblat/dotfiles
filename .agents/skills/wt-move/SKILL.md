@@ -50,7 +50,7 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
    git -C "$wt_path" stash pop --index
    ```
 
-   The branch is at the same commit the stash was taken from, so conflicts are not expected. If the pop fails or conflicts, do not drop the stash: it is the only copy. Report the state of both checkouts and the stash ref, and leave recovery to the user.
+   The branch is at the same commit the stash was taken from, so conflicts are not expected; the realistic exception is an untracked file in the source that is already tracked on the destination. If the pop fails or conflicts, do not drop the stash: it is the only copy. Report the state of both checkouts and the stash ref, and leave recovery to the user.
 
 5. **Verify**: `git -C "$src" status --porcelain=v1` is empty, `git -C "$wt_path" status --porcelain=v1` lists the moved files, and `git stash list` no longer contains the `wt-move` entry.
 
