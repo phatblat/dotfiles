@@ -126,7 +126,7 @@ doctor:
 #
 
 # CI: check.yml (test job)
-# Runs bats tests in parallel; `just test abort` stops at the first failure
+# Runs bats tests in parallel across files; `just test abort` fails fast in parallel
 [group('tests')]
 [script]
 test mode="parallel":
@@ -140,18 +140,18 @@ test mode="parallel":
     eval "$(mise activate bash)"
     [[ -d /nix/var/nix/profiles/default/bin ]] && export PATH="$PATH:/nix/var/nix/profiles/default/bin" || true
     [[ -d "${orig_home}/.nix-profile/bin" ]] && export PATH="$PATH:${orig_home}/.nix-profile/bin" || true
+    # Tests within a file share fixtures (generated docs, SIGINT timing),
+    # so parallelize across files only -- within-file parallelism races.
+    # Fall back to a literal count: an empty --jobs makes bats run 0 tests.
+    jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
     case "{{ mode }}" in
     parallel)
-        # Tests within a file share fixtures (generated docs, SIGINT timing),
-        # so parallelize across files only -- within-file parallelism races.
-        # Fall back to a literal count: an empty --jobs makes bats run 0 tests.
-        jobs=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
         bats --print-output-on-failure --jobs "$jobs" --no-parallelize-within-files --parallel-binary-name rush {{ justfile_directory() }}/tests/
         ;;
     abort)
-        # --abort makes bats pass --halt to the parallel runner, which rush
-        # does not support, so fail-fast has to run serially.
-        bats --print-output-on-failure --abort {{ justfile_directory() }}/tests/
+        # --abort makes bats pass --halt now,fail=1 to the parallel runner;
+        # scripts/bats-rush-parallel translates --halt into rush --stop-on-error.
+        bats --print-output-on-failure --abort --jobs "$jobs" --no-parallelize-within-files --parallel-binary-name "{{ justfile_directory() }}/scripts/bats-rush-parallel" {{ justfile_directory() }}/tests/
         ;;
     *)
         echo "Unknown mode '{{ mode }}' (expected: parallel, abort)" >&2
