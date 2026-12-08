@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 paths: **/*.py, pyproject.toml, uv.lock
 ---
 

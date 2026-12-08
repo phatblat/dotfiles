@@ -33,9 +33,8 @@ target="$(python3 "$script_dir/commit_target.py" "$cmd" "$payload_cwd")" || targ
 repo_root="$(git -C "$target" rev-parse --show-toplevel 2>/dev/null || printf '')"
 [ -n "$repo_root" ] || exit 0
 [ -f "$repo_root/justfile" ] || exit 0
-if recipes="$(just --justfile "$repo_root/justfile" --summary 2>/dev/null)"; then
-  printf '%s\n' "$recipes" | tr ' ' '\n' | grep -qx format || exit 0
-fi
+recipes="$(just --justfile "$repo_root/justfile" --summary 2>/dev/null)" || exit 0
+printf '%s\n' "$recipes" | tr ' ' '\n' | grep -qx format || exit 0
 
 snapshot() {
   local root="$1"

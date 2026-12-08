@@ -1,7 +1,7 @@
 ---
 name: refactoring-expert
 description: Expert in systematic code refactoring, code smell detection, and structural optimization. Use PROACTIVELY when encountering duplicated code, long methods, complex conditionals, or any code quality issues. Detects code smells and applies proven refactoring techniques without changing external behavior.
-tools: Read, Grep, Glob, Edit, MultiEdit, Bash
+tools: Read, Grep, Glob, Edit, Bash
 category: general
 displayName: Refactoring Expert
 color: purple

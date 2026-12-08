@@ -81,11 +81,10 @@ EOF
 
 @test "commit format: plain git commit target runs locally" {
     stub_just_dir="$BATS_TEST_TMPDIR/stub-just"
+    real_just="$(command -v just)"
     mkdir -p "$stub_just_dir"
-    printf '#!/usr/bin/env bash\nexec "%s" --justfile "$JUST_JUSTFILE" "$@"\n' "$(command -v just || printf '/Users/phatblat/.local/share/mise/installs/just/1.59.0/bin/just')" > "$stub_just_dir/just"
+    printf '#!/usr/bin/env bash\nif [ "$3" = format ]; then printf "cwd=%%s\\n" "$JUST_CWD" >> "$FORMAT_LOG"; exit 0; fi\nexec "%s" "$@"\n' "$real_just" > "$stub_just_dir/just"
     chmod +x "$stub_just_dir/just"
-    printf '#!/usr/bin/env bash\nif [ "$3" = format ]; then printf "cwd=%%s\\n" "$JUST_CWD" >> "$FORMAT_LOG"; exit 0; fi\nexec /Users/phatblat/.local/share/mise/installs/just/1.59.0/bin/just --justfile "$JUST_JUSTFILE" "$@"\n' > "$stub_just_dir/just_real" && chmod +x "$stub_just_dir/just_real"
-    mv "$stub_just_dir/just_real" "$stub_just_dir/just"
     left="$BATS_TEST_TMPDIR/left"; right="$BATS_TEST_TMPDIR/right"
     mkdir -p "$left" "$right"; make_repo "$left"; make_repo "$right"
     stub_formatters "$left"
@@ -101,10 +100,11 @@ EOF
 
 @test "commit format: chained relative -C resolves from payload cwd" {
     stub_just_dir="$BATS_TEST_TMPDIR/stub-just"
+    real_just="$(command -v just)"
     left="$BATS_TEST_TMPDIR/left"; right="$BATS_TEST_TMPDIR/outside"
     mkdir -p "$right/outer dir/inner repo"
     mkdir -p "$stub_just_dir"
-    printf '#!/usr/bin/env bash\nif [ "$3" = format ]; then printf "cwd=%%s\\n" "$JUST_CWD" >> "$FORMAT_LOG"; exit 0; fi\nexec /Users/phatblat/.local/share/mise/installs/just/1.59.0/bin/just --justfile "$JUST_JUSTFILE" "$@"\n' > "$stub_just_dir/just"
+    printf '#!/usr/bin/env bash\nif [ "$3" = format ]; then printf "cwd=%%s\\n" "$JUST_CWD" >> "$FORMAT_LOG"; exit 0; fi\nexec "%s" "$@"\n' "$real_just" > "$stub_just_dir/just"
     chmod +x "$stub_just_dir/just"
     make_repo "$right/outer dir/inner repo"
     stub_formatters "$right/outer dir/inner repo"
@@ -112,6 +112,28 @@ EOF
     : > "$BATS_TEST_TMPDIR/format.log"
     printf '{"tool_input":{"command":"git -C \\"outer dir\\" -C \\"inner repo\\" commit"},"cwd":"%s"}\n' "$right" | env PATH="$stub_just_dir:$PATH" JUST_JUSTFILE="$right/outer dir/inner repo/justfile" JUST_CWD="$(realpath "$right/outer dir/inner repo")" FORMAT_LOG="$BATS_TEST_TMPDIR/format.log" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh"
     grep -q "^cwd=$(realpath "$right/outer dir/inner repo")" "$BATS_TEST_TMPDIR/format.log"
+}
+
+@test "commit format: exits 0 without formatting when just --summary fails" {
+    stub_just_dir="$BATS_TEST_TMPDIR/stub-just"
+    mkdir -p "$stub_just_dir"
+    cat > "$stub_just_dir/just" << 'EOF'
+#!/usr/bin/env bash
+for arg in "$@"; do
+  if [ "$arg" = "--summary" ]; then exit 1; fi
+done
+printf 'unexpected format call\n' >> "$FORMAT_LOG"
+exit 1
+EOF
+    chmod +x "$stub_just_dir/just"
+    repo="$BATS_TEST_TMPDIR/broken-just"
+    mkdir -p "$repo"
+    make_repo "$repo"
+    stub_formatters "$repo"
+    : > "$BATS_TEST_TMPDIR/format.log"
+    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env PATH="$2:$PATH" FORMAT_LOG="$3" bash "$4/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$stub_just_dir" "$BATS_TEST_TMPDIR/format.log" "$ROOT"
+    [ "$status" -eq 0 ]
+    [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
 }
 
 @test "commit format: dynamic git -C is inert" {

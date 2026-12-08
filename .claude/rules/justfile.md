@@ -1,6 +1,5 @@
 ---
 description: Apply shared Justfile conventions when creating or editing Just task-runner files
-alwaysApply: false
 paths: **/justfile, **/Justfile, **/*.just
 ---
 
