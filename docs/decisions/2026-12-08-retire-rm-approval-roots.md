@@ -44,3 +44,7 @@ Add `[approval.rm]` to `phatblat/ness` and `scripts/harness_policy.py`. **Reject
 
 - [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md) — deferred `[approval.rm]` and recorded the earlier `/tmp` glob rules in Consequences
 - [2026-11-26-port-opencode-adapter-to-plugin-v2](./2026-11-26-port-opencode-adapter-to-plugin-v2.md) — pending OpenCode V2 plugin port and `bash_rules("opencode")` wiring
+
+## Errata
+
+- 2026-12-08: Three factual corrections to the Issue section (the decision is unchanged): (1) OMP currently disables `hook:pre:harness-guard:harness-guard.ts` via `disabledExtensions` in `.omp/agent/config.yml` and all four profiles (since `b47ea03`), so `[shell].scratch_dirs` prompting applies when `harness-guard.ts` is re-enabled rather than at runtime today; (2) case `943` pins `ln -s` (`guarded`), not `rm` — the cases pinning `rm` scratch-dir behavior are `925`, `931`, `932`, `936`, `937`, and `963`; (3) the thirteen hand-written `/tmp` glob rules first moved into `scripts/harness_policy.py` in `ff824a3` (dropping the two `rm -rf`/`rm -fr` allows) before `b1777a4` and `e973fdf` removed them from `harness_policy.py` and the OMP configs.
