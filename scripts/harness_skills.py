@@ -28,9 +28,8 @@ from pathlib import Path
 
 # Skills that get no Claude pointer at all: they are ownership exclusions, not
 # a skill inclusion list. Only `omp-hooks` qualifies, because it documents
-# OMP-specific hook behavior. `boris` is Claude-Code-specific and the Paseo
-# skills are installed into Claude's skills directory by Paseo itself, so both
-# keep their Claude pointers.
+# OMP-specific hook behavior. The Paseo skills are installed into Claude's
+# skills directory by Paseo itself, so they keep their Claude pointers.
 CLAUDE_SKILL_EXCLUSIONS = {
     "omp-hooks",
 }

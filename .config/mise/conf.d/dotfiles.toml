@@ -489,16 +489,6 @@ source = "~/dev/dotfiles/.agents/skills/backlog-batch-delivery/agents/openai.yam
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/boris/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/boris/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/boris/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/boris/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/skills/brainstorm/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/brainstorm/SKILL.md"
 mode = "symlink"
@@ -2221,11 +2211,6 @@ relative = false
 
 [dotfiles."~/.claude/skills/backlog-batch-delivery/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/backlog-batch-delivery/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/skills/boris/SKILL.md"]
-source = "~/dev/dotfiles/.claude/skills/boris/SKILL.md"
 mode = "symlink"
 relative = false
 
