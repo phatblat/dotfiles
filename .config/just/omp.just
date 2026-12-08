@@ -118,7 +118,8 @@ upgrade-omp:
 omp-plugins-edit:
     ${VISUAL:-${EDITOR:-vi}} {{ justfile_directory() }}/.omp/plugins/package.json
 
-# Copies the live omp-plugins.lock.json back into the repo and formats it
+# Formats the live omp-plugins.lock.json and copies it back into the repo so
+# live and tracked copies stay byte-identical for `just home-capture` and `json-format`
 [private]
 [script]
 _omp-plugins-sync-lock:
@@ -126,15 +127,15 @@ _omp-plugins-sync-lock:
     live="$HOME/.omp/plugins/omp-plugins.lock.json"
     tracked="{{ justfile_directory() }}/.omp/plugins/omp-plugins.lock.json"
     if [[ -f "$live" ]]; then
+        python3 "{{ justfile_directory() }}/scripts/format-json.py" "$live"
         if [[ ! -e "$tracked" ]] || [[ ! "$live" -ef "$tracked" ]]; then
             cp "$live" "$tracked"
         fi
-        python3 {{ justfile_directory() }}/scripts/format-json.py "$tracked"
     fi
 
 # Reinstalls deployed omp plugins under ~/.omp/plugins, discarding node_modules
 [group('omp')]
-omp-plugins-reinstall:
+omp-plugins-reinstall: && _omp-plugins-sync-lock
     #!/usr/bin/env bash
     set -euo pipefail
     target="$HOME/.omp/plugins"
@@ -146,11 +147,10 @@ omp-plugins-reinstall:
     rm -rf node_modules
     bun install
     omp plugin doctor --fix
-    just --justfile {{ justfile_directory() }}/justfile _omp-plugins-sync-lock
 
 # Updates deployed omp plugins under ~/.omp/plugins and syncs omp-plugins.lock.json back to the repo
 [group('omp')]
-omp-plugins-update:
+omp-plugins-update: && _omp-plugins-sync-lock
     #!/usr/bin/env bash
     set -euo pipefail
     target="$HOME/.omp/plugins"
@@ -160,10 +160,9 @@ omp-plugins-update:
     fi
     cd "$target"
     bun update
-    specs=$(jq -r '.dependencies | to_entries[] | "\(.key)@\(.value)"' package.json)
+    specs=$(python3 -c 'import json; d = json.load(open("package.json")).get("dependencies") or {}; print("\n".join(f"{k}@{v}" for k, v in d.items()))')
     while IFS= read -r spec; do
         [[ -n "$spec" ]] || continue
         omp plugin install "$spec" --force </dev/null
     done <<<"$specs"
     omp plugin doctor --fix
-    just --justfile {{ justfile_directory() }}/justfile _omp-plugins-sync-lock
