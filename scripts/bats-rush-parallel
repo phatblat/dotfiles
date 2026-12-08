@@ -9,27 +9,41 @@ set -euo pipefail
 args=()
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --)
-            args+=("$@")
-            break
-            ;;
-        --halt)
-            if [[ $# -lt 2 ]]; then
-                echo "bats-rush-parallel: --halt requires an argument" >&2
-                exit 2
-            fi
+    --)
+        args+=("$@")
+        break
+        ;;
+    --halt)
+        if [[ $# -lt 2 || -z $2 || $2 == "--" ]]; then
+            echo "bats-rush-parallel: --halt requires an argument" >&2
+            exit 2
+        fi
+        halt_val="$2"
+        if [[ $halt_val != "never" && $halt_val != "0" ]]; then
             args+=(--stop-on-error)
-            shift 2
-            ;;
-        --halt=*)
+        fi
+        shift 2
+        ;;
+    --halt=*)
+        halt_val="${1#--halt=}"
+        if [[ -z $halt_val ]]; then
+            echo "bats-rush-parallel: --halt requires an argument" >&2
+            exit 2
+        fi
+        if [[ $halt_val != "never" && $halt_val != "0" ]]; then
             args+=(--stop-on-error)
-            shift
-            ;;
-        *)
-            args+=("$1")
-            shift
-            ;;
+        fi
+        shift
+        ;;
+    *)
+        args+=("$1")
+        shift
+        ;;
     esac
 done
 
-exec rush "${args[@]}"
+if ((${#args[@]} > 0)); then
+    exec rush "${args[@]}"
+else
+    exec rush
+fi
