@@ -73,7 +73,7 @@ Coverage: 75/315 cells verified (24%)
 
 ## Permanent divergences
 
-- `git.attribution_trailer` — Each harness stamps its own commit co-author identity ([details](harness/divergence.md))
+None recorded.
 
 ## Pages
 

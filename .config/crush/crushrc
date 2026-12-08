@@ -8,8 +8,8 @@ option global-context-path "$HOME/.config/crush/shared-harness.md"
 # kept so the shared root does not depend on that default.
 option skill-path "$HOME/.agents/skills"
 
-# The generated context file above carries the commit trailer. Keep crush from
-# appending a second one of its own.
+# Commits carry no agent attribution trailer. Keep crush from appending its
+# own.
 option attribution-trailer-style none
 option attribution-generated-with false
 

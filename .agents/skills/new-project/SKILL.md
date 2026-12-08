@@ -70,8 +70,7 @@ before step 2.
    and `.github/workflows/ci.yml` from the shared templates below.
 7. Write the stack's one real test (see the reference file).
 8. `git init -b main`, `git add -A`, and create the initial commit with
-   subject `feat: initial project scaffold`, appending the harness
-   attribution trailer required by `~/.agents/harness/instructions.md`.
+   subject `feat: initial project scaffold`.
 9. Run `just check` and report the result. A red `just check` is a scaffold
    failure, not a caveat — fix it before telling the user the project is
    ready.

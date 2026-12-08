@@ -86,7 +86,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "inlined shared harness instructions + compaction contract + commit attribution; loaded through option global-context-path in the generated crushrc",
+          "note": "inlined shared harness instructions + compaction contract; loaded through option global-context-path in the generated crushrc",
           "parity": "aligned",
           "probe": {
             "kind": "file_exists",
@@ -107,7 +107,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "inlined shared harness instructions + compaction contract + commit attribution",
+          "note": "inlined shared harness instructions + compaction contract",
           "parity": "aligned",
           "probe": {
             "kind": "file_exists",
@@ -5945,21 +5945,7 @@
     "total": 315,
     "verified": 75
   },
-  "divergences": [
-    {
-      "capability": "instructions.global",
-      "coping": "The generated per-harness context file is the single source of the trailer and names that harness's own identity; where the harness also has a native attribution setting it is switched off so exactly one mechanism emits one trailer (crush: `option attribution-trailer-style none` in the generated crushrc).",
-      "evidence": {
-        "date": "2026-08-29",
-        "kind": "local",
-        "ref": "~/.config/crush/shared-harness.md",
-        "version": ""
-      },
-      "id": "git.attribution_trailer",
-      "reason": "Every vendor ships a product identity in its commit trailer and has no reason to adopt another's: crush emits `Co-Authored-By: Crush <crush@charm.land>`, omp emits `Co-Authored-By: oh-my-pi <omp@can.ac>`, and Claude Code emits `Co-Authored-By: Claude <noreply@anthropic.com>`.",
-      "title": "Each harness stamps its own commit co-author identity"
-    }
-  ],
+  "divergences": [],
   "domains": {
     "agents": "Agents",
     "commands": "Commands",

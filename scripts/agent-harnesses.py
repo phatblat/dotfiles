@@ -1208,8 +1208,8 @@ option global-context-path "$HOME/.config/crush/shared-harness.md"
 # kept so the shared root does not depend on that default.
 option skill-path "$HOME/.agents/skills"
 
-# The generated context file above carries the commit trailer. Keep crush from
-# appending a second one of its own.
+# Commits carry no agent attribution trailer. Keep crush from appending its
+# own.
 option attribution-trailer-style none
 option attribution-generated-with false
 
@@ -1229,13 +1229,7 @@ def render_crush_context() -> str:
     instructions = render_instructions()
     return f"""{instructions}
 
-{COMPACTION_PRESERVATION}
-# Git Commit Attribution
-
-When creating any Git commit, append this trailer exactly once after a blank line:
-
-Co-Authored-By: Crush <crush@charm.land>
-"""
+{COMPACTION_PRESERVATION}"""
 
 
 def render_crush_guard() -> str:
@@ -1276,13 +1270,7 @@ def render_omp_append_system() -> str:
     instructions = render_instructions()
     return f"""{instructions}
 
-{COMPACTION_PRESERVATION}
-# Git Commit Attribution
-
-When creating any Git commit, append this trailer exactly once after a blank line:
-
-Co-Authored-By: oh-my-pi <omp@can.ac>
-"""
+{COMPACTION_PRESERVATION}"""
 
 
 def render_opencode_config() -> str:

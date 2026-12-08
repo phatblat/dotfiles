@@ -17,9 +17,9 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 | codex | aligned | shared | - | probe · codex-cli 0.174.0 · 2026-12-07 | - |
 | opencode | aligned | shared | - | probe · opencode v2.4.5 · 2026-12-07 | - |
 | pi | aligned | shared | - | probe · 1.8.0 · 2026-12-07 | - |
-| omp | aligned | native | - | probe · omp/19.4.6 · 2026-12-07 | inlined shared harness instructions + compaction contract + commit attribution |
+| omp | aligned | native | - | probe · omp/19.4.6 · 2026-12-07 | inlined shared harness instructions + compaction contract |
 | antigravity | partial | adapter | - | probe · 1.5.25 · 2026-12-07 | generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading |
-| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-07 | inlined shared harness instructions + compaction contract + commit attribution; loaded through option global-context-path in the generated crushrc |
+| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-07 | inlined shared harness instructions + compaction contract; loaded through option global-context-path in the generated crushrc |
 
 ### Not yet researched
 
