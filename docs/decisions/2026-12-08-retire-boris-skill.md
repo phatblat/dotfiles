@@ -1,6 +1,6 @@
 # Retire the boris skill
 
-Status: Proposed
+Status: Accepted
 Date: 2026-12-08
 
 ## Issue
