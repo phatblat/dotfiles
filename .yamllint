@@ -1,5 +1,5 @@
 # yamllint config — calibrated to existing tracked YAML (GitHub Actions
-# workflows, harness pipelines, app configs), not an arbitrary strict default.
+# workflows, app configs), not an arbitrary strict default.
 extends: default
 
 rules:
