@@ -31,7 +31,7 @@ harness-check:
 agy-plugins-check:
     python3 {{ justfile_directory() }}/scripts/agy-plugins.py check
 
-# Installs the generated antigravity adapter into agy (idempotent; agy copies it once)
+# Installs the generated antigravity adapter into agy and prunes removed files
 [group('agents')]
 agy-plugins-install:
     python3 {{ justfile_directory() }}/scripts/agy-plugins.py install
