@@ -44,3 +44,9 @@ load helpers/setup
 
   [ "$status" -eq 0 ]
 }
+
+@test "omp review-wave: prompt contracts, severity normalization and failure isolation" {
+  run python3 "${BATS_TEST_DIRNAME}/test_omp_review_wave.py"
+
+  [ "$status" -eq 0 ]
+}

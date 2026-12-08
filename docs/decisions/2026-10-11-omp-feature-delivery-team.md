@@ -263,3 +263,7 @@ output:
   `extensions:`.
 - [2026-09-07-adopt-conventional-docs](./2026-09-07-adopt-conventional-docs.md)
   — `PLAN.md` lifecycle used by the Plan phase.
+
+## Errata
+
+- 2026-12-08: Extended by [2026-12-08-scripted-omp-review-wave-workflow](./2026-12-08-scripted-omp-review-wave-workflow.md), which adds the scripted `/review-wave` Python `eval` workflow inside `.omp/agent/teams/feature-delivery/` as a deterministic alternative for running `delivery-tester`, `delivery-reviewer`, and `security-reviewer` concurrently.
