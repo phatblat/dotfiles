@@ -9554,31 +9554,6 @@ source = "~/dev/dotfiles/.hammerspoon/init.lua"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.harness/RUNNER-SETUP.md"]
-source = "~/dev/dotfiles/.harness/RUNNER-SETUP.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.harness/ci.yaml"]
-source = "~/dev/dotfiles/.harness/ci.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.harness/pipelines/lint.yaml"]
-source = "~/dev/dotfiles/.harness/pipelines/lint.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.harness/pipelines/nix-build.yaml"]
-source = "~/dev/dotfiles/.harness/pipelines/nix-build.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.harness/pipelines/test.yaml"]
-source = "~/dev/dotfiles/.harness/pipelines/test.yaml"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.hyper.js"]
 source = "~/dev/dotfiles/.hyper.js"
 mode = "symlink"
