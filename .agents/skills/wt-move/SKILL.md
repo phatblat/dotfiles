@@ -27,22 +27,22 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
 
    Stop and report if: the tree is clean (nothing to move); `<branch>` already exists locally or on the remote, or already has a worktree (`wt resolve` exits 0), since moving a diff onto existing work needs a human decision; a rebase, merge, or cherry-pick is in progress; or the diff contains unmerged paths.
 
-2. **Stash the diff**, including untracked files, preserving the staged/unstaged split:
-
-   ```bash
-   git -C "$src" stash push --include-untracked -m "wt-move: $branch"
-   ```
-
-   Capture the stash ref (`stash@{0}`) and confirm it is the one just made (`git stash list -1`). Stashes are shared by every worktree of the repo, so no patch file is needed. If the stash fails, stop; nothing has changed.
-
-3. **Create the branch and worktree** at the source's `HEAD`:
+2. **Create the branch and worktree** at the source's `HEAD`, before anything is stashed, so the step most likely to fail runs while the diff is still in place:
 
    ```bash
    git -C "$src" branch "$branch" HEAD
    wt_path=$(wt create "$branch" ${allow_home:+--allow-home})
    ```
 
-   `wt create` is the only place worktree paths come from; never derive one by hand. On failure, restore the diff with `git -C "$src" stash pop --index`, delete the branch if step 3 created it, and report.
+   `wt create` is the only place worktree paths come from; never derive one by hand. It prints only the path on stdout, so the capture is safe. On failure, delete the branch if this step created it and report; nothing else has changed.
+
+3. **Stash the diff**, including untracked files, preserving the staged/unstaged split:
+
+   ```bash
+   git -C "$src" stash push --include-untracked -m "wt-move: $branch"
+   ```
+
+   Capture the stash ref (`stash@{0}`) and confirm it is the one just made (`git stash list -1`). Stashes are shared by every worktree of the repo, so no patch file is needed. If the stash fails, remove the new worktree with `wt remove "$branch" ${allow_home:+--allow-home}`, delete the branch, and report; the diff is untouched.
 
 4. **Apply the diff in the new worktree**:
 
