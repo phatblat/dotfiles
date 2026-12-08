@@ -378,6 +378,7 @@ def run_omp_review(
     ]
     prompt = (
         f"/skill:review-pr Review {pr.url} against origin/{base_ref}. "
+        "run inline: already in a fresh review session. "
         "review-only: do not edit files, commit, push, or post GitHub comments. "
         "Suppress findings overlapping the supplied unresolved threads within "
         f"±{thread_window()} lines. Existing unresolved threads: "
