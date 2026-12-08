@@ -134,7 +134,7 @@ Run from the repo root; `just --list` shows the flat grouped index.
 - `just generate` -- regenerate harness artifacts, OMP profiles, and the home spec.
 - `just harness-generate` / `just harness-validate` / `just harness-audit` -- generator parity.
 - `just home-apply` / `just home-status` / `just home-capture` / `just home-deploy <ref>` -- deploy to `$HOME`.
-- `just test` -- full Bats suite in parallel (needs `rush`); `just test abort` -- serial, fail fast.
+- `just test` -- full Bats suite in parallel (needs `rush`); `just test abort` -- parallel, fail fast (via `scripts/bats-rush-parallel`).
 - `bats tests/<name>.bats` -- run only the Bats file relevant to the change (e.g. `bats tests/ness-shims.bats` for policy and shim conformance).
 - `just ness-install` / `just ness-policy-check` -- download and verify the pinned `phatblat/ness` release binary (`gh release download` + `SHA256SUMS`) and verify shims / validate `~/.config/ness/policy.toml`.
 - `just check` -- the aggregate gate: lint, typecheck, spelling, harness check, agentlink check, home-spec check, test.
@@ -209,7 +209,8 @@ The Rust safety guard (`ness`) lives externally in `~/dev/rust/ness` (`github.co
   `run_zsh_function()`, `command_exists()`.
 - **Command:** `just test` (parallel across files via `rush`,
   `--no-parallelize-within-files` -- never parallelize within a file; fixtures
-  race) and `just test abort` (serial, fail fast). `HOME` is remapped to the
+  race) and `just test abort` (parallel across files, fail fast via
+  `scripts/bats-rush-parallel`). `HOME` is remapped to the
   checkout inside the recipe, and `commit.gpgsign=false` is exported; several
   tests skip explicitly when `HOME` is not the checkout.
 - **Python tests** are `unittest` files at `tests/test_<module>.py`, mirroring

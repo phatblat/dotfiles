@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Translates GNU parallel's `--halt <arg>` (passed by `bats --abort --jobs N`)
+# into `rush --stop-on-error` so fail-fast Bats suites run in parallel with rush.
+#
+# Copyright: Ben Chatelain. MIT.
+
+set -euo pipefail
+
+args=()
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --)
+            args+=("$@")
+            break
+            ;;
+        --halt)
+            if [[ $# -lt 2 ]]; then
+                echo "bats-rush-parallel: --halt requires an argument" >&2
+                exit 2
+            fi
+            args+=(--stop-on-error)
+            shift 2
+            ;;
+        --halt=*)
+            args+=(--stop-on-error)
+            shift
+            ;;
+        *)
+            args+=("$1")
+            shift
+            ;;
+    esac
+done
+
+exec rush "${args[@]}"
