@@ -82,7 +82,7 @@ Also fetch metadata: `gh -R <owner>/<repo> pr view <number> --json title,body,ba
 
 3. **Scale the review.**
    - Under ~100 changed lines or ≤2 files → single-pass review.
-   - Larger diffs → fan out reviewer subagents in parallel (if the current execution context supports spawning subagents; if nested subagents are unavailable, fall back to a single-pass review), grouping by locality: same directory/module together, tests with their implementation files. Suggested agent count: <500 lines → 2, <2000 → 4, <5000 → 8, beyond → up to 16.
+   - Larger diffs → fan out reviewer subagents in parallel (if the current execution context supports spawning subagents; if nested subagents are unavailable, fall back to a single-pass review and note `Single-pass review (nested subagents unavailable)` at the top of the report, since the reviewer then reads the whole diff; for large PRs on hosts with a nested-spawn limit such as OMP's default `task.maxRecursionDepth` of 1, run `rpr` or `run inline` from a top-level session so the fan-out stays reachable), grouping by locality: same directory/module together, tests with their implementation files. Suggested agent count: <500 lines → 2, <2000 → 4, <5000 → 8, beyond → up to 16.
    - With many subagents, don't paste the whole diff into each prompt; assign file lists and have each agent slice the frozen patch from `$diff_dir/pr-review.diff` for its own files. Never re-derive the diff via local `git diff` — the frozen patch is the source of truth.
 
 4. **Review each file for:**
