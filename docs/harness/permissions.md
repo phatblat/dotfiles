@@ -14,12 +14,12 @@ Verify: `just harness-check`
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
 | claude | aligned | adapter | - | local · - · - | - |
-| codex | absent | none | `prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum | docs · - · - | - |
+| codex | partial | native | `prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum | local · codex-cli 0.174.0 · 2026-12-08 | Hand-maintained prefix_rule entries exist in ~/.codex/rules/default.rules; not generated from harness_policy.py |
 | opencode | aligned | adapter | - | local · - · - | - |
 | pi | absent | none | No native permission-rule surface; the shared guard runs via ~/.pi/agent/extensions/harness.ts | docs · - · - | - |
 | omp | aligned | adapter | tools.approvalMode + bash.patterns via just harness-perms-apply | local · - · - | - |
 | antigravity | aligned | adapter | - | local · - · - | - |
-| crush | absent | none | `permissions allow`/`deny` in crushrc, none configured; the shared guard runs via ~/.config/crush/hooks/harness-guard.sh | docs · - · - | - |
+| crush | partial | native | crushrc `permissions allow\|deny\|safe\|block\|unblock`, none configured; shared guard runs via ~/.config/crush/hooks/harness-guard.sh | docs · crush version v0.105.0 · 2026-12-08 | - |
 
 ### permissions.approval_modes · p1
 
@@ -36,7 +36,7 @@ Verify: `just harness-check`
 | pi | aligned | native | `defaultProjectTrust` | local · - · - | Resolved default: ask |
 | omp | aligned | adapter | `tools.approvalMode` | local · - · - | Resolved default: yolo |
 | antigravity | aligned | native | `toolPermission` | local · - · - | Resolved default: proceed-in-sandbox |
-| crush | unknown | none | - | - | - |
+| crush | aligned | native | CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode` | docs · crush version v0.105.0 · 2026-12-08 | Resolved default: normal (interactive prompts; option default-mode unset in crushrc) |
 
 ### Not yet researched
 

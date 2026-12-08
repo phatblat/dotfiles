@@ -344,14 +344,18 @@ CAPABILITIES: list[Capability] = [
                 mode="native",
                 artifacts=("~/.agents/skills",),
                 evidence=Evidence(
-                    kind="probe", ref="file_exists", date=_PROBED_2026_08_29
+                    kind="probe",
+                    ref="file_exists",
+                    version="crush version v0.105.0",
+                    date="2026-12-08",
                 ),
                 probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
                 note=(
-                    "generated crushrc adds ~/.agents/skills through option "
-                    "skill-path; crush's default global skill roots are "
-                    "~/.config/crush/skills and ~/.config/agents/skills, so the "
-                    "shared root is named explicitly"
+                    "Crush v0.105.0 (internal/config/load.go) already includes "
+                    "~/.agents/skills and ~/.claude/skills in its default global "
+                    "skill roots alongside ~/.config/crush/skills and "
+                    "~/.config/agents/skills; generated crushrc retains option "
+                    "skill-path so discovery stays explicit"
                 ),
             ),
         },
@@ -1049,9 +1053,24 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="just harness-perms-apply"),
             ),
             "codex": Cell(
-                parity="absent",
+                parity="partial",
+                mode="native",
                 surface="`prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum",
-                evidence=Evidence(kind="docs", ref="codex config.toml reference"),
+                artifacts=("~/.codex/rules/default.rules",),
+                evidence=Evidence(
+                    kind="local",
+                    ref="~/.codex/rules/default.rules",
+                    version="codex-cli 0.174.0",
+                    date="2026-12-08",
+                ),
+                note=(
+                    "Hand-maintained prefix_rule entries exist in "
+                    "~/.codex/rules/default.rules; not generated from harness_policy.py"
+                ),
+                next_action=(
+                    "Decide whether to render ~/.codex/rules/*.rules from "
+                    "harness_policy.py or record native hand-maintenance as aligned"
+                ),
             ),
             "pi": Cell(
                 parity="absent",
@@ -1062,12 +1081,25 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="docs", ref="pi CLI config reference"),
             ),
             "crush": Cell(
-                parity="absent",
+                parity="partial",
+                mode="native",
                 surface=(
-                    "`permissions allow`/`deny` in crushrc, none configured; the shared guard runs via "
+                    "crushrc `permissions allow|deny|safe|block|unblock`, none "
+                    "configured; shared guard runs via "
                     "~/.config/crush/hooks/harness-guard.sh"
                 ),
-                evidence=Evidence(kind="docs", ref="crush CLI config reference"),
+                evidence=Evidence(
+                    kind="docs",
+                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/configuration/03-permissions.md",
+                    version="crush version v0.105.0",
+                    date="2026-12-08",
+                ),
+                next_action=(
+                    "Render harness_policy deny_prefix into generated "
+                    "~/.config/crush/crushrc via `permissions block` (if not "
+                    "already covered by Crush's built-in dangerous-command list) "
+                    "or confirm hook-only enforcement is sufficient"
+                ),
             ),
         },
     ),
@@ -1140,6 +1172,24 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="just harness-check"),
                 note="Resolved default: ask",
             ),
+            "crush": Cell(
+                parity="aligned",
+                mode="native",
+                surface=(
+                    "CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; "
+                    "crushrc `option default-mode`"
+                ),
+                evidence=Evidence(
+                    kind="docs",
+                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/configuration/03-permissions.md",
+                    version="crush version v0.105.0",
+                    date="2026-12-08",
+                ),
+                note=(
+                    "Resolved default: normal (interactive prompts; option "
+                    "default-mode unset in crushrc)"
+                ),
+            ),
         },
     ),
     Capability(
@@ -1183,11 +1233,23 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="just harness-check"),
             ),
             "pi": Cell(
-                parity="aligned",
-                mode="adapter",
-                surface="Built-in MCP (`~/.pi/agent/mcp.json`), none configured",
-                artifacts=("~/.pi/agent/mcp.json",),
-                evidence=Evidence(kind="local", ref="just harness-check"),
+                parity="partial",
+                mode="native",
+                surface=(
+                    "Built-in MCP (`~/.pi/agent/mcp.json`, managed via "
+                    "`pi mcp add|remove|list`), none configured"
+                ),
+                evidence=Evidence(
+                    kind="runtime",
+                    ref="pi mcp --help",
+                    version="1.7.0",
+                    date="2026-12-08",
+                ),
+                note="~/.pi/agent/mcp.json does not exist yet",
+                next_action=(
+                    "Generate ~/.pi/agent/mcp.json from harness_policy.MCP_SERVERS "
+                    "or document intentional omission"
+                ),
             ),
             "omp": Cell(
                 parity="aligned",
@@ -1204,12 +1266,23 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="just harness-check"),
             ),
             "crush": Cell(
-                parity="absent",
+                parity="partial",
+                mode="native",
                 surface=(
-                    "~/.config/crush/crush.json is a protected credential path; "
-                    "no CLI mcp subcommand"
+                    "crushrc `mcp add <name> --type stdio|sse|http` and "
+                    "`mcp remove <name>` (no CLI `crush mcp` subcommand; "
+                    "~/.config/crush/crush.json remains protected)"
                 ),
-                evidence=Evidence(kind="runtime", ref="crush mcp"),
+                evidence=Evidence(
+                    kind="docs",
+                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/integrations/01-mcps.md",
+                    version="crush version v0.105.0",
+                    date="2026-12-08",
+                ),
+                next_action=(
+                    "Emit `mcp add filesystem` from harness_policy.MCP_SERVERS into "
+                    "generated ~/.config/crush/crushrc or document intentional omission"
+                ),
             ),
         },
     ),
