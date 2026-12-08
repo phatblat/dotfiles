@@ -54,10 +54,18 @@ If a caller passes additional directives, honor them:
   Requires a local clone; if none is available, clone first or fall back to `gh pr diff` and note the base override was not applied.
 - **Review-only mode**: "review-only: do not edit files, commit, push, or post GitHub comments" — strictly read-only: no file edits, no commits, no pushes, no `gh pr comment`/review submissions. Report findings in-conversation only.
 - **Interactivity**: "Present the report, then remain interactive for follow-up" — deliver the report, then stay in the session answering follow-up questions without re-running the review.
+- **Execution mode**: default is **isolated subagent** (see Step 0). `"run inline"` (e.g., `"run inline: already in a fresh review session"`) — execute Steps 1–5 directly in the current session without wrapping the review in an outer subagent.
 
 Caller directives take precedence over defaults in this skill (e.g. review-only overrides any temptation to fix things).
 
 ## Workflow
+
+0. **Isolate in a subagent (default).** If this invocation came from another agent's spawn prompt, treat it as `run inline`. Unless the caller passed `run inline`, do not execute Steps 1–5 in the current session — spawn **one** fresh reviewer subagent to perform the review so the diff, file reads, and prior conversation context stay isolated. Do not skip this because the diff is small or Step 3 would choose a single-pass review; Step 3 applies inside the subagent, and context isolation is the point.
+   - **Resolve before spawning:** If the PR reference was omitted or is a bare `#N` (which depends on `cwd`), resolve it first to an explicit URL or `owner/repo#N` so the subagent targets the right repo unambiguously.
+   - **Spawn cleanly:** Use the host's subagent tool with a fresh context (Claude Code: `Agent`/`Task` with `subagent_type: "general-purpose"`; OMP: `task` with one task item, `agent` omitted; Codex and other hosts: the default subagent tool).
+   - **Prompt contract:** Instruct the subagent to read and follow `~/.agents/skills/review-pr/SKILL.md` with **`run inline`** (required recursion guard so the subagent does not spawn another outer wrapper). Pass only the resolved PR reference, any caller directives (base ref, review-only, supplied thread list/window), and any explicit user focus instructions. Strip prior conversation history, author rationale, and your own opinions about the change.
+   - **Return:** Present the subagent's severity-grouped report and verdict directly without re-reviewing in the parent session. Require the subagent's report to end with the `$diff_dir` path plus the base and head SHAs it reviewed (leave the directory in place). Honor `Interactivity` in the parent and answer follow-ups from that snapshot rather than re-fetching.
+   - **Fallback:** If the host cannot, may not, or fails to spawn a subagent or obtain a report (including an empty report), proceed inline through Steps 1–5 and note `Executed inline (no subagent available)` at the top of the report.
 
 1. **Freeze the diff.** Fetch the patch once into a per-run temp dir and work from that snapshot:
 
@@ -74,7 +82,7 @@ Also fetch metadata: `gh -R <owner>/<repo> pr view <number> --json title,body,ba
 
 3. **Scale the review.**
    - Under ~100 changed lines or ≤2 files → single-pass review.
-   - Larger diffs → fan out reviewer subagents in parallel (if your harness supports subagents), grouping by locality: same directory/module together, tests with their implementation files. Suggested agent count: <500 lines → 2, <2000 → 4, <5000 → 8, beyond → up to 16.
+   - Larger diffs → fan out reviewer subagents in parallel (if the current execution context supports spawning subagents; if nested subagents are unavailable, fall back to a single-pass review and note `Single-pass review (nested subagents unavailable)` at the top of the report, since the reviewer then reads the whole diff; for large PRs on hosts with a nested-spawn limit such as OMP's default `task.maxRecursionDepth` of 1, run `rpr` or `run inline` from a top-level session so the fan-out stays reachable), grouping by locality: same directory/module together, tests with their implementation files. Suggested agent count: <500 lines → 2, <2000 → 4, <5000 → 8, beyond → up to 16.
    - With many subagents, don't paste the whole diff into each prompt; assign file lists and have each agent slice the frozen patch from `$diff_dir/pr-review.diff` for its own files. Never re-derive the diff via local `git diff` — the frozen patch is the source of truth.
 
 4. **Review each file for:**

@@ -317,6 +317,7 @@ EOF
 
   [ "$status" -eq 0 ]
   grep -q '^omp-arg:</skill:review-pr Review https://github.com/getditto/widgets/pull/123 against origin/release/4.0\.' "$REVIEW_PR_COMMAND_LOG"
+  grep -q 'run inline: already in a fresh review session' "$REVIEW_PR_COMMAND_LOG"
   grep -q 'review-only: do not edit files, commit, push, or post GitHub comments' "$REVIEW_PR_COMMAND_LOG"
   grep -Fq '"path":"src/quote file.ts","lines":[7,11,40]' "$REVIEW_PR_COMMAND_LOG"
   grep -Fq 'within ±5 lines' "$REVIEW_PR_COMMAND_LOG"
