@@ -12,6 +12,15 @@ metadata:
 
 # gh-stack
 
+## Local override (pr-style)
+
+**Never run `gh stack submit` in this environment.** It auto-generates PR titles and bodies from commits or branch names, bypassing `~/.agents/skills/pr-style/SKILL.md` and the house workflow in `~/.agents/skills/git-stack/SKILL.md`. Instead:
+
+- Use `gh stack push` to push stacked branches.
+- Create and update PRs with `pr-create` following `~/.agents/skills/pr-style/SKILL.md` (and use `~/.agents/skills/git-stack/SKILL.md` to align PR bases and stack metadata).
+
+The upstream `gh stack submit` reference below is retained for context only and must not be executed.
+
 `gh stack` is a [GitHub CLI](https://cli.github.com/) extension for managing **stacked branches and pull requests**. A stack is an ordered list of branches where each branch builds on the one below it, rooted on a trunk branch (typically the repo's default branch). Each branch maps to one PR whose base is the branch below it, so reviewers see only the diff for that layer.
 
 ```
@@ -54,7 +63,7 @@ git config remote.pushDefault origin     # if multiple remotes exist (skips remo
 
 1. **Always supply branch names as positional arguments** to `init`, `add`, and `checkout`. Running these commands without arguments triggers interactive prompts.
 2. **When a prefix is set, pass only the suffix to `add`.** `gh stack add auth` with prefix `feat` → `feat/auth`. Passing `feat/auth` creates `feat/feat/auth`.
-3. **Always use `--auto` with `gh stack submit`** to auto-generate PR titles. Without `--auto`, `submit` prompts for a title for each new PR.
+3. **Never run `gh stack submit`** (local override — see `## Local override (pr-style)` above). Push with `gh stack push` and create PRs via `pr-create` / `git-stack` so PR titles and bodies follow `pr-style`.
 4. **Always use `--json` with `gh stack view`.** Without `--json`, the command launches an interactive TUI that cannot be operated by agents. There is no other appropriate flag — always pass `--json`.
 5. **Use `--remote <name>` when multiple remotes are configured**, or pre-configure `git config remote.pushDefault origin`. Without this, `push`, `submit`, `sync`, and `checkout` trigger an interactive remote picker.
 6. **Avoid branches shared across multiple stacks.** If a branch belongs to multiple stacks, commands exit with code 6. Check out a non-shared branch first.
@@ -64,7 +73,7 @@ git config remote.pushDefault origin     # if multiple remotes exist (skips remo
 
 **Never do any of the following — each triggers an interactive prompt or TUI that will hang:**
 - ❌ `gh stack view` or `gh stack view --short` — always use `gh stack view --json`
-- ❌ `gh stack submit` without `--auto` — always use `gh stack submit --auto`
+- ❌ `gh stack submit` (with or without `--auto`) — forbidden by local `pr-style` override; use `gh stack push` and `pr-create` / `git-stack` instead
 - ❌ `gh stack init` without branch arguments — always provide branch names
 - ❌ `gh stack add` without a branch name — always provide a branch name
 - ❌ `gh stack checkout` without an argument — always provide a PR number or branch name
@@ -146,8 +155,8 @@ Small, incidental fixes (e.g., fixing a typo you noticed) can go in the current 
 | Add branch + stage all + commit | `gh stack add -Am "message" api-routes` |
 | Push branches to remote | `gh stack push` |
 | Push to specific remote | `gh stack push --remote origin` |
-| Push branches + create PRs | `gh stack submit --auto` |
-| Create PRs as drafts | `gh stack submit --auto --draft` |
+| Push branches + create PRs | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + the `pr-create` skill (`pr-style`) |
+| Create PRs as drafts | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + the `pr-create` skill (drafts by default per `pr-style`) |
 | Sync (fetch, rebase, push) | `gh stack sync` |
 | Sync with specific remote | `gh stack sync --remote origin` |
 | Rebase entire stack | `gh stack rebase` |
@@ -230,8 +239,8 @@ git commit -m "Add frontend dashboard"
 
 # ── Stack complete: feat/auth → feat/api-routes → feat/frontend ──
 
-# 7. Push everything and create draft PRs
-gh stack submit --auto --draft
+# 7. Push everything (create draft PRs separately with pr-create / git-stack per pr-style; never run `gh stack submit`)
+gh stack push
 
 # 8. Verify the stack
 gh stack view --json
@@ -508,7 +517,7 @@ gh stack push --remote upstream
 **Behavior:**
 
 - Pushes all active (non-merged) branches atomically (`--force-with-lease --atomic`)
-- Does **not** create or update pull requests — use `gh stack submit` for that
+- Does **not** create or update pull requests — create PRs separately with `pr-create` following `pr-style` (do not run `gh stack submit`)
 
 **Output (stderr):**
 
@@ -516,17 +525,11 @@ gh stack push --remote upstream
 
 ---
 
-### Submit branches and create PRs — `gh stack submit`
+### Submit branches and create PRs — `gh stack submit` (disabled by local override)
 
-Push all stack branches and create PRs on GitHub. **Always pass `--auto`** — without it, `submit` prompts for a PR title for each new branch.
+> **Local override:** Do **not** run `gh stack submit` (even with `--auto`). It auto-generates PR titles and bodies, violating `~/.agents/skills/pr-style/SKILL.md` and `~/.agents/skills/git-stack/SKILL.md`. Push with `gh stack push` and create/update PRs with `pr-create` instead.
 
-```bash
-# Submit and auto-title new PRs (required for non-interactive use)
-gh stack submit --auto
-
-# Submit and create PRs as drafts
-gh stack submit --auto --draft
-```
+Upstream behavior (for reference only): pushes all stack branches and creates PRs on GitHub (`--auto` avoids interactive title prompts).
 
 | Flag | Description |
 |------|-------------|
@@ -791,4 +794,4 @@ gh stack unstack feature-auth
 3. **Multiple remotes require `--remote` or config.** If more than one remote is configured, pass `--remote <name>` or set `remote.pushDefault` in git config before running `push`, `sync`, or `rebase`.
 4. **Merging PRs:** Merging Stacked PRs from the CLI is not supported yet. Direct users to open the PR URL in a browser to merge PRs.
 5. **Remote stack checkout requires a PR number.** `checkout` with a branch name only works with locally tracked stacks. Use a PR number (e.g. `gh stack checkout 123`) to pull stacks from GitHub.
-6. **PR title and body are auto-generated.** There is no flag to set a custom PR title or body during `submit`. The title and body are generated from commit messages plus a footer. Use `gh pr edit` to modify PR title and body after creation.
+6. **PR title and body are auto-generated (and `submit` is forbidden locally).** There is no flag to set a custom PR title or body during `submit`. Because this violates `~/.agents/skills/pr-style/SKILL.md`, do not run `gh stack submit` and patch titles afterward with `gh pr edit`; push with `gh stack push` and create PRs with `pr-create` / `git-stack` instead.
