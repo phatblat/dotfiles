@@ -131,13 +131,15 @@ doctor:
 [script]
 test mode="parallel":
     echo "Running tests..."
-    export MISE_DATA_DIR="${MISE_DATA_DIR:-$HOME/.local/share/mise}"
-    export MISE_STATE_DIR="${MISE_STATE_DIR:-$HOME/.local/state/mise}"
-    export NESS_BIN="${NESS_BIN:-$HOME/.local/bin/ness}"
+    orig_home="$HOME"
+    export MISE_DATA_DIR="${MISE_DATA_DIR:-$orig_home/.local/share/mise}"
+    export MISE_STATE_DIR="${MISE_STATE_DIR:-$orig_home/.local/state/mise}"
+    export NESS_BIN="${NESS_BIN:-$orig_home/.local/bin/ness}"
     export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=commit.gpgsign GIT_CONFIG_VALUE_0=false
     export HOME="{{ justfile_directory() }}"
     eval "$(mise activate bash)"
-    [[ -d /nix/var/nix/profiles/default/bin ]] && export PATH="$PATH:/nix/var/nix/profiles/default/bin:${HOME}/.nix-profile/bin" || true
+    [[ -d /nix/var/nix/profiles/default/bin ]] && export PATH="$PATH:/nix/var/nix/profiles/default/bin" || true
+    [[ -d "${orig_home}/.nix-profile/bin" ]] && export PATH="$PATH:${orig_home}/.nix-profile/bin" || true
     case "{{ mode }}" in
     parallel)
         # Tests within a file share fixtures (generated docs, SIGINT timing),

@@ -75,12 +75,34 @@ AUTOLOAD="$HOME/.config/nushell/autoload"
 # ---------------------------------------------------------------------------
 
 @test "nixtest: smoke — runs nix-instantiate and exits 0" {
-    command -v nix-instantiate >/dev/null || skip "nix not installed"
+    nu --no-config-file -c 'if (which nix-instantiate | is-empty) { exit 1 }' >/dev/null 2>&1 || skip "nix-instantiate not available in nu"
     run nu --no-config-file -c "
         source '$AUTOLOAD/nixtest.nu'
         nixtest
     "
     [ "$status" -eq 0 ]
+}
+
+@test "nixtest: nu availability guard matches nu execution PATH" {
+    stub_dir="$BATS_TEST_TMPDIR/nix-stub"
+    mkdir -p "$stub_dir"
+    cat >"$stub_dir/nix-instantiate" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "$*"
+EOF
+    chmod +x "$stub_dir/nix-instantiate"
+
+    run env PATH="$stub_dir:$PATH" nu --no-config-file -c "
+        if (which nix-instantiate | is-empty) { exit 1 }
+        source '$AUTOLOAD/nixtest.nu'
+        nixtest
+    "
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"<nixpkgs> -A hello"* ]]
+
+    nu_dir="$(dirname "$(command -v nu)")"
+    run env PATH="$nu_dir" nu --no-config-file -c 'if (which nix-instantiate | is-empty) { exit 1 }'
+    [ "$status" -eq 1 ]
 }
 
 # ---------------------------------------------------------------------------
