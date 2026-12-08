@@ -8,7 +8,7 @@ OMP's Python `eval` runtime (verified against `omp/19.4.1`, `packages/coding-age
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
