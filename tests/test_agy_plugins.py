@@ -438,6 +438,50 @@ class CmdInstallTests(IsolatedTestCase):
         self.assertEqual(code, 2)
         self.assertFalse(self.lock.exists())
 
+    def test_install_prunes_stale_files_and_empty_dirs_on_success(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        write(self.adapter / "agents" / "kept.md", "kept")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        write(installed / "plugin.json", "{}")
+        write(installed / "agents" / "kept.md", "kept")
+        write(installed / "skills" / "git-commit" / "SKILL.md", "stale")
+        (installed / "empty-dir").mkdir()
+
+        with (
+            patch.object(agy.shutil, "which", return_value="/usr/bin/agy"),
+            patch.object(agy.subprocess, "run", return_value=MagicMock(returncode=0)),
+        ):
+            code = self.run_quiet(agy.cmd_install, NS)
+
+        self.assertEqual(code, 0)
+        self.assertTrue((installed / "agents" / "kept.md").is_file())
+        self.assertFalse((installed / "skills").exists())
+        self.assertFalse((installed / "empty-dir").exists())
+
+    def test_install_does_not_prune_when_agy_install_fails(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        stale = write(installed / "skills" / "git-commit" / "SKILL.md", "stale")
+
+        with (
+            patch.object(agy.shutil, "which", return_value="/usr/bin/agy"),
+            patch.object(agy.subprocess, "run", return_value=MagicMock(returncode=1)),
+        ):
+            code = self.run_quiet(agy.cmd_install, NS)
+
+        self.assertEqual(code, 1)
+        self.assertTrue(stale.is_file())
+
+    def test_adapter_drift_detects_extra_empty_directory(self) -> None:
+        write(self.adapter / "plugin.json", "{}")
+        installed = self.plugins / agy.ADAPTER_PLUGIN
+        write(installed / "plugin.json", "{}")
+        (installed / "skills").mkdir()
+
+        problems = agy.adapter_drift()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("differs from the generated adapter", problems[0])
+
 
 if __name__ == "__main__":
     unittest.main()

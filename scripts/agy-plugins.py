@@ -10,7 +10,7 @@ This script closes both gaps:
 
   check    exit 1 if the installed plugins differ from the tracked lock file,
            or the installed shared-agent-harness copy differs from the adapter
-  install  `agy plugin install` the adapter (idempotent; it copies verbatim)
+  install  `agy plugin install` the adapter, then prune stale installed files
   update   install, then refresh the lock file
   lock     refresh the lock file from what is installed right now
 
@@ -101,6 +101,46 @@ def diff(old: dict, new: dict) -> list[str]:
     return problems
 
 
+def extra_dirs(adapter: Path, installed: Path) -> list[Path]:
+    """Return directories in `installed` absent from `adapter` (ignoring `.DS_Store`-only dirs)."""
+    extras: list[Path] = []
+    for path in sorted(
+        p for p in installed.rglob("*") if p.is_dir() and not p.is_symlink()
+    ):
+        rel = path.relative_to(installed)
+        if (adapter / rel).is_dir():
+            continue
+        children = list(path.rglob("*"))
+        if children and all(c.is_dir() or c.name in IGNORED for c in children):
+            continue
+        extras.append(rel)
+    return extras
+
+
+def prune_stale(adapter: Path, installed: Path) -> list[Path]:
+    """Remove files, symlinks, and directories in `installed` absent from `adapter`."""
+    removed: list[Path] = []
+    if not installed.is_dir():
+        return removed
+    entries = sorted(
+        installed.rglob("*"),
+        key=lambda p: (p.is_dir() and not p.is_symlink(), -len(p.parts)),
+    )
+    for path in entries:
+        if not path.exists() and not path.is_symlink():
+            continue
+        rel = path.relative_to(installed)
+        source = adapter / rel
+        if path.is_dir() and not path.is_symlink():
+            if not (source.is_dir() and not source.is_symlink()):
+                shutil.rmtree(path)
+                removed.append(rel)
+        elif not source.exists() or (source.is_dir() and not source.is_symlink()):
+            path.unlink()
+            removed.append(rel)
+    return removed
+
+
 def adapter_drift() -> list[str]:
     if not ADAPTER.is_dir():
         return [f"adapter missing: {ADAPTER}"]
@@ -109,7 +149,7 @@ def adapter_drift() -> list[str]:
         return [
             f"{ADAPTER_PLUGIN}: adapter not installed (run: just agy-plugins-install)"
         ]
-    if tree_sha256(ADAPTER) != tree_sha256(installed):
+    if tree_sha256(ADAPTER) != tree_sha256(installed) or extra_dirs(ADAPTER, installed):
         return [
             (
                 f"{ADAPTER_PLUGIN}: installed copy differs from the generated adapter "
@@ -143,6 +183,10 @@ def cmd_install(_: argparse.Namespace) -> int:
         )
         return 1
     result = subprocess.run(["agy", "plugin", "install", str(ADAPTER)], check=False)
+    if result.returncode == 0:
+        removed = prune_stale(ADAPTER, PLUGINS_DIR / ADAPTER_PLUGIN)
+        if removed:
+            print(f"pruned {len(removed)} stale path(s) from {ADAPTER_PLUGIN}")
     return result.returncode
 
 
