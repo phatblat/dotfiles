@@ -155,8 +155,8 @@ Small, incidental fixes (e.g., fixing a typo you noticed) can go in the current 
 | Add branch + stage all + commit | `gh stack add -Am "message" api-routes` |
 | Push branches to remote | `gh stack push` |
 | Push to specific remote | `gh stack push --remote origin` |
-| Push branches + create PRs | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + `pr-create` (`pr-style`) |
-| Create PRs as drafts | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + `pr-create --draft` (`pr-style`) |
+| Push branches + create PRs | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + the `pr-create` skill (`pr-style`) |
+| Create PRs as drafts | **Forbidden locally (`gh stack submit`)** — use `gh stack push` + the `pr-create` skill (drafts by default per `pr-style`) |
 | Sync (fetch, rebase, push) | `gh stack sync` |
 | Sync with specific remote | `gh stack sync --remote origin` |
 | Rebase entire stack | `gh stack rebase` |
@@ -794,4 +794,4 @@ gh stack unstack feature-auth
 3. **Multiple remotes require `--remote` or config.** If more than one remote is configured, pass `--remote <name>` or set `remote.pushDefault` in git config before running `push`, `sync`, or `rebase`.
 4. **Merging PRs:** Merging Stacked PRs from the CLI is not supported yet. Direct users to open the PR URL in a browser to merge PRs.
 5. **Remote stack checkout requires a PR number.** `checkout` with a branch name only works with locally tracked stacks. Use a PR number (e.g. `gh stack checkout 123`) to pull stacks from GitHub.
-6. **PR title and body are auto-generated.** There is no flag to set a custom PR title or body during `submit`. The title and body are generated from commit messages plus a footer. Use `gh pr edit` to modify PR title and body after creation.
+6. **PR title and body are auto-generated (and `submit` is forbidden locally).** There is no flag to set a custom PR title or body during `submit`. Because this violates `~/.agents/skills/pr-style/SKILL.md`, do not run `gh stack submit` and patch titles afterward with `gh pr edit`; push with `gh stack push` and create PRs with `pr-create` / `git-stack` instead.
