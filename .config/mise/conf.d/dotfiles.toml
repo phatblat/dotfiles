@@ -10444,11 +10444,6 @@ source = "~/dev/dotfiles/.pi/agent/extensions/harness.ts"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.pi/agent/models-store.json"]
-source = "~/dev/dotfiles/.pi/agent/models-store.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.pi/agent/models.json"]
 source = "~/dev/dotfiles/.pi/agent/models.json"
 mode = "symlink"
@@ -11356,11 +11351,6 @@ relative = false
 
 [dotfiles."~/scripts/mask-oc-config.sh"]
 source = "~/dev/dotfiles/scripts/mask-oc-config.sh"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/scripts/mask-pi-models-store.sh"]
-source = "~/dev/dotfiles/scripts/mask-pi-models-store.sh"
 mode = "symlink"
 relative = false
 
