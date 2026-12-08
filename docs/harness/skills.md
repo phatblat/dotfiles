@@ -19,7 +19,7 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 | pi | aligned | shared | - | probe · 1.8.0 · 2026-12-07 | - |
 | omp | aligned | native | - | probe · omp/19.4.6 · 2026-12-07 | - |
 | antigravity | aligned | native | - | probe · 1.5.25 · 2026-12-07 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
-| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-07 | generated crushrc adds ~/.agents/skills through option skill-path; crush's default global skill roots are ~/.config/crush/skills and ~/.config/agents/skills, so the shared root is named explicitly |
+| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-07 | Crush v0.105.0 (internal/config/load.go) already includes ~/.agents/skills and ~/.claude/skills in its default global skill roots alongside ~/.config/crush/skills and ~/.config/agents/skills; generated crushrc retains option skill-path so discovery stays explicit |
 
 ### skills.manual_only · p1
 

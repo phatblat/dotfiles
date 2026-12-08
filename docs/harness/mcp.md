@@ -18,10 +18,10 @@ Note: Dependency metadata is advisory unless the harness enforces it.
 | claude | aligned | adapter | `.mcp.json`, settings, or agent `mcpServers` | local · - · - | - |
 | codex | partial | none | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | local · - · - | - |
 | opencode | aligned | adapter | `mcp` config | local · - · - | - |
-| pi | aligned | adapter | Built-in MCP (`~/.pi/agent/mcp.json`), none configured | local · - · - | - |
+| pi | partial | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.7.0 · 2026-12-08 | ~/.pi/agent/mcp.json does not exist yet |
 | omp | aligned | adapter | ~/.omp/agent/mcp.json | local · - · - | - |
 | antigravity | aligned | adapter | Generated `mcp_config.json` | local · - · - | - |
-| crush | absent | none | ~/.config/crush/crush.json is a protected credential path; no CLI mcp subcommand | runtime · - · - | - |
+| crush | partial | native | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | source · crush version v0.105.0 · 2026-12-08 | - |
 
 ### Not yet researched
 
