@@ -9994,8 +9994,18 @@ source = "~/dev/dotfiles/.omp/agent/teams/feature-delivery/commands/deliver.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.omp/agent/teams/feature-delivery/commands/review-wave.md"]
+source = "~/dev/dotfiles/.omp/agent/teams/feature-delivery/commands/review-wave.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.omp/agent/teams/feature-delivery/package.json"]
 source = "~/dev/dotfiles/.omp/agent/teams/feature-delivery/package.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.omp/agent/teams/feature-delivery/workflows/review_wave.py"]
+source = "~/dev/dotfiles/.omp/agent/teams/feature-delivery/workflows/review_wave.py"
 mode = "symlink"
 relative = false
 

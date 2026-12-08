@@ -174,6 +174,12 @@ The unit of work is one `### Task N` of `PLAN.md`, in order. For each:
 
 ## Phase 4 — Review
 
+> **Scripted alternative:** To run `delivery-tester`, `delivery-reviewer`, and
+> `security-reviewer` concurrently inside a single Python `eval` wave with
+> deterministic severity normalization and `wait(..., raise_errors=False)`
+> failure isolation, use `/review-wave`
+> (`~/.omp/agent/teams/feature-delivery/workflows/review_wave.py`).
+
 1. Read `skill://requesting-code-review`.
 2. Tree snapshot. List `CHANGED`: `git diff --name-only --diff-filter=d BASE -- ':!PLAN.md'`
    plus `git ls-files --others --exclude-standard` without `PLAN.md`
