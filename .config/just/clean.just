@@ -117,7 +117,11 @@ clean-deps:
     set -euo pipefail
     cd {{ justfile_directory() }}
     for dir in {{ bun_manifest_dirs }}; do
-        if [[ -d "$dir/node_modules" ]]; then
+        if [[ -d "$HOME/$dir/node_modules" ]]; then
+            echo "removing: $HOME/$dir/node_modules"
+            rm -rf "$HOME/$dir/node_modules"
+        fi
+        if [[ "$HOME" != "{{ justfile_directory() }}" ]] && [[ -d "$dir/node_modules" ]]; then
             echo "removing: $dir/node_modules"
             rm -rf "$dir/node_modules"
         fi

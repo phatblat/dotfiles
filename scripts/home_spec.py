@@ -74,6 +74,7 @@ COPY_CLASS = (
     ".gemini/antigravity-cli/settings.json",
     ".gemini/config/config.json",
     ".oc/config.json",
+    ".omp/plugins/omp-plugins.lock.json",
     "Library/Application Support/Claude/claude_desktop_config.json",
 )
 OUT_OF_REPO = {

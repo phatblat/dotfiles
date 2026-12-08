@@ -60,15 +60,15 @@ omp-plugins-outdated:
         echo "All omp plugins are up to date"
     fi
 
-# Installs bun dependency trees for tracked package.json manifests
+# Installs bun dependency trees for deployed package.json manifests under $HOME
 [group('omp')]
 [script]
 install-bun-deps:
     set -euo pipefail
     for dir in {{ bun_manifest_dirs }}; do
-        target="{{ justfile_directory() }}/$dir"
+        target="$HOME/$dir"
         if [[ ! -f "$target/package.json" ]]; then continue; fi
-        echo "Installing bun dependencies in $dir..."
+        echo "Installing bun dependencies in $target..."
         (cd "$target" && bun install)
     done
     if command -v omp >/dev/null 2>&1; then omp plugin doctor --fix; fi
@@ -118,25 +118,51 @@ upgrade-omp:
 omp-plugins-edit:
     ${VISUAL:-${EDITOR:-vi}} {{ justfile_directory() }}/.omp/plugins/package.json
 
-# Reinstalls omp plugins from the manifest, discarding node_modules
+# Formats the live omp-plugins.lock.json and copies it back into the repo so
+# live and tracked copies stay byte-identical for `just home-capture` and `json-format`
+[private]
+[script]
+_omp-plugins-sync-lock:
+    set -euo pipefail
+    live="$HOME/.omp/plugins/omp-plugins.lock.json"
+    tracked="{{ justfile_directory() }}/.omp/plugins/omp-plugins.lock.json"
+    if [[ -f "$live" ]]; then
+        python3 "{{ justfile_directory() }}/scripts/format-json.py" "$live"
+        if [[ ! -e "$tracked" ]] || [[ ! "$live" -ef "$tracked" ]]; then
+            cp "$live" "$tracked"
+        fi
+    fi
+
+# Reinstalls deployed omp plugins under ~/.omp/plugins, discarding node_modules
 [group('omp')]
-omp-plugins-reinstall:
+omp-plugins-reinstall: && _omp-plugins-sync-lock
     #!/usr/bin/env bash
     set -euo pipefail
-    cd {{ justfile_directory() }}/.omp/plugins
+    target="$HOME/.omp/plugins"
+    if [[ ! -f "$target/package.json" ]]; then
+        echo "Missing $target/package.json — run 'just home-apply' first" >&2
+        exit 1
+    fi
+    cd "$target"
     rm -rf node_modules
     bun install
     omp plugin doctor --fix
 
-# Updates omp plugins in bun.lock to their latest allowed version and syncs the plugin manifest
+# Updates deployed omp plugins under ~/.omp/plugins and syncs omp-plugins.lock.json back to the repo
 [group('omp')]
-omp-plugins-update:
+omp-plugins-update: && _omp-plugins-sync-lock
     #!/usr/bin/env bash
     set -euo pipefail
-    cd {{ justfile_directory() }}/.omp/plugins
+    target="$HOME/.omp/plugins"
+    if [[ ! -f "$target/package.json" ]]; then
+        echo "Missing $target/package.json — run 'just home-apply' first" >&2
+        exit 1
+    fi
+    cd "$target"
     bun update
-    specs=$(jq -r '.dependencies | to_entries[] | "\(.key)@\(.value)"' package.json)
+    specs=$(python3 -c 'import json; d = json.load(open("package.json")).get("dependencies") or {}; print("\n".join(f"{k}@{v}" for k, v in d.items()))')
     while IFS= read -r spec; do
+        [[ -n "$spec" ]] || continue
         omp plugin install "$spec" --force </dev/null
     done <<<"$specs"
     omp plugin doctor --fix
