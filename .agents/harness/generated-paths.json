@@ -215,9 +215,6 @@
   "~/.claude/skills/backlog-batch-delivery/SKILL.md": {
     "source": "~/.agents/skills/backlog-batch-delivery/SKILL.md"
   },
-  "~/.claude/skills/boris/SKILL.md": {
-    "source": "~/.agents/skills/boris/SKILL.md"
-  },
   "~/.claude/skills/brainstorm/SKILL.md": {
     "source": "~/.agents/skills/brainstorm/SKILL.md"
   },

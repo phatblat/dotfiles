@@ -287,7 +287,6 @@ skip_unless_home_is_this_checkout() {
   skip_unless_home_is_this_checkout
   procedural_skills=(
     backlog-batch-delivery
-    boris
     branch-finish
     dupe
     git-cleanup
