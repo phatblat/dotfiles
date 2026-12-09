@@ -47,3 +47,8 @@ Switch the symlinks to absolute `/Users/phatblat/dev/agents/...` targets. **Reje
 ## References
 
 - [2026-09-11-exclude-out-of-repo-skills](./2026-09-11-exclude-out-of-repo-skills.md) — superseded with respect to these five skills
+- [2026-09-07-adopt-conventional-docs](./2026-09-07-adopt-conventional-docs.md) — clause 8's symlink installation of `conventional-docs` is superseded here
+
+## Errata
+
+- 2026-12-09: Rollout note for already-deployed machines — because `mise dot apply` does not prune removed entries, existing `$HOME` checkouts still hold the 10 directory symlinks (`~/.agents/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills}` and their `~/.claude/skills/*` twins) pointing into `~/dev/agents/`. Unlink those 10 symlinks before running `just home-apply` (never run `mise dot apply --force` while they exist, or `mise` will follow them into `~/dev/agents/`).

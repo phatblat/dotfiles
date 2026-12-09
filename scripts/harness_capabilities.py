@@ -284,8 +284,8 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="static adapter coverage only"),
                 next_action=(
                     "Run the real Claude session and confirm /skills lists the "
-                    "generated pointer plus resolving external links, then return "
-                    "the cell to aligned with that observation"
+                    "generated pointers, then return the cell to aligned with "
+                    "that observation"
                 ),
                 probe=_exists(".claude/skills/test-driven-development/SKILL.md"),
             ),

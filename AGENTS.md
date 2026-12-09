@@ -261,8 +261,8 @@ are in `~/.claude/skills/exa-search/references/search-tuning.md`.
 ## Documentation Convention
 
 This repo follows [Conventional Docs](https://github.com/phatblat/conventional-docs)
-(skill installed at `~/.agents/skills/conventional-docs`, symlinked from
-`~/dev/agents/conventional-docs`).
+(skill vendored at `.agents/skills/conventional-docs`, deployed to
+`~/.agents/skills/conventional-docs`).
 
 - `docs/charter.md`'s Artifacts table is authoritative for where each
   document lives.
