@@ -11279,11 +11279,6 @@ source = "~/dev/dotfiles/settings/config.json"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/skills-lock.json"]
-source = "~/dev/dotfiles/skills-lock.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.claude.json"]
 source = "~/dev/dotfiles/.claude.json"
 mode = "copy"

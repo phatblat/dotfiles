@@ -66,6 +66,7 @@ REPO_ONLY = (
     "justfile",
     "pyproject.toml",
     "renovate.json",
+    "skills-lock.json",
     "tests",
 )
 LAUNCHD = ("Library/LaunchAgents", "Library/LaunchDaemons")
