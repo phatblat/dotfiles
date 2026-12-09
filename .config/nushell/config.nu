@@ -716,6 +716,6 @@ $env.config.hooks.pre_prompt ++= [{||
 source "~/.cargo/env.nu"
 
 # Load macOS Keychain SSH keys into ssh-agent if empty (needed for Docker BuildKit --ssh default)
-if (ssh-add -l | complete).exit_code != 0 {
-    ssh-add --apple-load-keychain | ignore
+if (^/usr/bin/ssh-add -l | complete).exit_code == 1 {
+    ^/usr/bin/ssh-add --apple-load-keychain | complete | ignore
 }
