@@ -3234,6 +3234,11 @@ source = "~/dev/dotfiles/.config/just/rust.just"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/just/skills.just"]
+source = "~/dev/dotfiles/.config/just/skills.just"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/karabiner/assets/complex_modifications/1597531675.json"]
 source = "~/dev/dotfiles/.config/karabiner/assets/complex_modifications/1597531675.json"
 mode = "symlink"

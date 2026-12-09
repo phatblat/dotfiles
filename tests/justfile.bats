@@ -411,3 +411,13 @@ EOF
     grep -Fq -e "import '.config/just/$name'" -e "mod ${name%.just} '.config/just/$name'" "$BATS_TEST_DIRNAME/../justfile"
   done
 }
+@test "skills just group: recipes exist and skills-check is not part of check" {
+  run just --justfile "$BATS_TEST_DIRNAME/../justfile" --dump --dump-format json
+  [ "$status" -eq 0 ]
+  dump="$output"
+
+  for r in skills-check skills-update skills-restore; do
+    [ "$(jq -r --arg r "$r" '.recipes[$r].attributes | map(select(type == "object" and has("group"))) | .[0].group' <<<"$dump")" = "skills" ]
+  done
+  [ "$(jq -r '.recipes.check.dependencies | map(.recipe) | index("skills-check") // "absent"' <<<"$dump")" = "absent" ]
+}

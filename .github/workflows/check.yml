@@ -139,3 +139,32 @@ jobs:
         run: |
           eval "$(mise activate bash)"
           just test
+
+  # Weekly only: `just skills-check` needs the network to compare skills-lock.json
+  # against each upstream, so it stays out of `just check` and the push/PR jobs.
+  # A failure here means a lock-tracked skill has a newer upstream commit; run
+  # `just skills-update` locally and commit the result.
+  skills-drift:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Repo root IS the home directory; remap HOME so ~ resolves to checkout
+      HOME: ${{ github.workspace }}
+      # node backs npm:skills; the runner image ships no node/npm.
+      MISE_ENABLE_TOOLS: "aqua:casey/just,node,npm:skills"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install mise and tools
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: "2026.11.15"
+          install_args: "aqua:casey/just node npm:skills"
+
+      - name: Check lock-tracked skills for upstream drift
+        run: |
+          eval "$(mise activate bash)"
+          just skills-check

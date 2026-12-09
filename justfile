@@ -35,6 +35,7 @@ import '.config/just/nix.just'
 import '.config/just/omp.just'
 import '.config/just/python.just'
 import '.config/just/rust.just'
+import '.config/just/skills.just'
 
 # Lists open backlog items by priority and files new ones
 [group('backlog')]
