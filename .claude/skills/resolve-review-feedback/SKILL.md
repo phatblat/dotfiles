@@ -1,6 +1,6 @@
 ---
 name: resolve-review-feedback
-description: "Use when given a PR URL, review-comment URL, or PR-level comment URL, or asked to address PR feedback; fetches, fixes, commits, and resolves line, file, and PR-level comments."
+description: "Use when invoked as `$resolve-review-feedback`, given a PR, review-comment, or PR-level comment URL, or asked to address PR feedback; fetches, fixes, commits, and resolves line, file, and PR-level comments."
 disable-model-invocation: true
 ---
 

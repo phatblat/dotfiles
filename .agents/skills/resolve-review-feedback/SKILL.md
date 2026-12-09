@@ -1,6 +1,6 @@
 ---
 name: resolve-review-feedback
-description: Use when given a PR URL, review-comment URL, or PR-level comment URL, or asked to address PR feedback; fetches, fixes, commits, and resolves line, file, and PR-level comments.
+description: Use when invoked as `$resolve-review-feedback`, given a PR, review-comment, or PR-level comment URL, or asked to address PR feedback; fetches, fixes, commits, and resolves line, file, and PR-level comments.
 ---
 
 # Resolve PR Feedback
@@ -21,6 +21,17 @@ URL points to the PR itself — iterate every unresolved line-level thread, file
 
 URL contains `#issuecomment-<id>` (a PR-level comment) or `#pullrequestreview-<id>`
 (a review body) — address one PR-level finding via the PR-Level Flow below.
+
+### Mode 4: No target
+
+Invoked with no URL (for example `$resolve-review-feedback` or "resolve the PR feedback") —
+detect the current branch's PR and treat it as Mode 2:
+
+```bash
+gh pr view --json url --jq '.url'
+```
+
+If no open PR exists for the current branch, stop and ask for a target.
 
 ## Single Comment Flow
 

@@ -368,9 +368,6 @@
   "~/.claude/skills/pr-post-review-findings/SKILL.md": {
     "source": "~/.agents/skills/pr-post-review-findings/SKILL.md"
   },
-  "~/.claude/skills/pr-resolve-review-feedback/SKILL.md": {
-    "source": "~/.agents/skills/pr-resolve-review-feedback/SKILL.md"
-  },
   "~/.claude/skills/pr-style/SKILL.md": {
     "source": "~/.agents/skills/pr-style/SKILL.md"
   },

@@ -1049,16 +1049,6 @@ source = "~/dev/dotfiles/.agents/skills/pr-post-review-findings/agents/openai.ya
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/pr-resolve-review-feedback/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-resolve-review-feedback/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/skills/pr-style/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/pr-style/SKILL.md"
 mode = "symlink"
@@ -2491,11 +2481,6 @@ relative = false
 
 [dotfiles."~/.claude/skills/pr-post-review-findings/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/pr-post-review-findings/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/skills/pr-resolve-review-feedback/SKILL.md"]
-source = "~/dev/dotfiles/.claude/skills/pr-resolve-review-feedback/SKILL.md"
 mode = "symlink"
 relative = false
 
