@@ -18,7 +18,7 @@
   "extensions": [
     "~/.pi/agent/extensions/harness.ts"
   ],
-  "lastChangelogVersion": "0.84.1",
+  "lastChangelogVersion": "1.7.0",
   "prompts": [
     "~/.pi/agent/prompts"
   ],
