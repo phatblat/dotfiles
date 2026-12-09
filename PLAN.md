@@ -580,7 +580,8 @@ git rm PLAN.md
 - [ ] **Step 2: Commit**
 
 ```bash
-git commit -m "plan: done 2026-12-08-track-every-skill-source-in-the-skills-lock-file" -- PLAN.md
+id=2026-12-08-track-every-skill-source-in-the-skills-lock-file
+git commit -m "plan: done $id" -- PLAN.md
 ```
 
 - [ ] **Step 3: Record what shipped**
