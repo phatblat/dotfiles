@@ -598,5 +598,7 @@ The repo keeps no `CHANGELOG.md`. Nothing further.
 
 ## Status
 
-Ready to implement on `claude/youthful-almeida-353145`. Tasks 1 and 2 are
-independent; 3 depends on 2; 4 on 3; 5 and 6 on 4; 7 on 1 and 3; 8 on all.
+Ready to implement on `claude/youthful-almeida-353145`.
+
+Tasks 1 and 2 are independent; 3 depends on 2; 4 on 3; 5 and 6 on 4;
+7 on 1 and 3; 8 on all.
