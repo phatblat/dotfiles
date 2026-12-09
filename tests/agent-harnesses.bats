@@ -168,7 +168,7 @@ skip_unless_home_is_this_checkout() {
   [ "$symlink_target_exists" = true ]
 }
 
-@test "agent-harnesses: out-of-repo skills render no adapters and no drift" {
+@test "agent-harnesses: out-of-repo skills fail generate --check and render no adapters" {
   skip_unless_home_is_this_checkout
   external_skill="external-source-skill"
   link="$HOME/.agents/skills/$external_skill"
@@ -192,9 +192,9 @@ skip_unless_home_is_this_checkout() {
 
   rm -f "$link"
 
-  [ "$resolving_status" -eq 0 ]
-  [ "$dangling_status" -eq 0 ]
-  [[ "$resolving_output" == *"skipped (source outside repo): ~/.agents/skills/$external_skill -> $target"* ]]
+  [ "$resolving_status" -eq 1 ]
+  [ "$dangling_status" -eq 1 ]
+  [[ "$resolving_output" == *"out-of-repo skill: ~/.agents/skills/$external_skill -> $target"* ]]
   [ ! -e "$HOME/.claude/skills/$external_skill" ]
   [ "$(printf '%s' "$resolving_inventory" | jq -r --arg s "$external_skill" '.skills.paths | index($s) // "absent"')" = "absent" ]
   [ "$(printf '%s' "$resolving_inventory" | jq -r --arg s "$external_skill" '.skills.external | index($s) != null')" = "true" ]

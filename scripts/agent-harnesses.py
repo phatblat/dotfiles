@@ -221,14 +221,22 @@ def find_orphans(expected: dict[Path, str]) -> list[Path]:
 
 
 def command_generate(*, check: bool) -> int:
-    # Surfaced on both paths so a maintainer who symlinks a skill out of the
-    # repo learns why it renders no adapters, instead of learning it from CI.
+    # Fails both paths: rendering around an out-of-repo symlink would produce
+    # machine-dependent output, so the entry has to be fixed, not skipped.
     _, external_skills = discover_skills(SKILL_SOURCE, ROOT)
     for name, target in sorted(external_skills.items()):
         print(
-            f"skipped (source outside repo): ~/.agents/skills/{name} -> {target}",
+            f"out-of-repo skill: ~/.agents/skills/{name} -> {target}",
             file=sys.stderr,
         )
+    if external_skills:
+        print(
+            "every .agents/skills entry must live in this repository; install it "
+            "with `skills add` (see docs/decisions/"
+            "2026-12-08-track-every-skill-source-in-the-skills-lock-file.md)",
+            file=sys.stderr,
+        )
+        return 1
     expected = render_all()
     stale: list[Path] = []
     obsolete = find_obsolete_skill_wrappers(expected)

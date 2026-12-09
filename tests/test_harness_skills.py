@@ -102,6 +102,33 @@ class DiscoverSkillsTests(unittest.TestCase):
         )
         self.assertEqual(dangling, resolving)
 
+    def test_gitignored_cache_dir_without_skill_md_is_not_external(self) -> None:
+        """A gitignored plain directory that is neither a symlink nor a skill
+        (the `.ruff_cache/` a local `ruff check` leaves behind) is not a skill
+        entry at all: it must appear in neither `names` nor `external`, or every
+        pre-commit run after a ruff invocation would fail generation.
+        """
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            repo = root / "repo"
+            skills = repo / ".agents" / "skills"
+            skills.mkdir(parents=True)
+            subprocess.run(
+                ["git", "init", "-q", str(repo)], check=True, capture_output=True
+            )
+            (repo / ".gitignore").write_text(".ruff_cache/\n")
+            cache = skills / ".ruff_cache"
+            cache.mkdir()
+            (cache / "CACHEDIR.TAG").write_text("Signature: 8a477f597d28d172789f06886806bc55\n")
+            (skills / "in-repo").mkdir()
+            (skills / "in-repo" / "SKILL.md").write_text("---\nname: in-repo\n---\n")
+
+            names, external = discover_skills(skills, repo)
+
+        self.assertEqual(names, ["in-repo"])
+        self.assertNotIn(".ruff_cache", names)
+        self.assertEqual(external, {})
+
     def test_negated_gitignore_rule_is_not_treated_as_ignore(self) -> None:
         """A path matched by an ignore pattern and then whitelisted by a later
         negation ("!...") must be discovered as in-repo, not external.
