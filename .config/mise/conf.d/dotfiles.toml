@@ -39,11 +39,6 @@ source = "~/dev/dotfiles/.agentlink/providers/pi.toml"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/.skill-lock.json"]
-source = "~/dev/dotfiles/.agents/.skill-lock.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/AGENTS.md"]
 source = "~/dev/dotfiles/.agents/AGENTS.md"
 mode = "symlink"
@@ -601,6 +596,21 @@ relative = false
 
 [dotfiles."~/.agents/skills/gh-stack/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/gh-stack/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/gh-stack/references/commands.md"]
+source = "~/dev/dotfiles/.agents/skills/gh-stack/references/commands.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/gh-stack/references/stack-design.md"]
+source = "~/dev/dotfiles/.agents/skills/gh-stack/references/stack-design.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/gh-stack/references/troubleshooting.md"]
+source = "~/dev/dotfiles/.agents/skills/gh-stack/references/troubleshooting.md"
 mode = "symlink"
 relative = false
 
@@ -11266,6 +11276,11 @@ relative = false
 
 [dotfiles."~/settings/config.json"]
 source = "~/dev/dotfiles/settings/config.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/skills-lock.json"]
+source = "~/dev/dotfiles/skills-lock.json"
 mode = "symlink"
 relative = false
 
