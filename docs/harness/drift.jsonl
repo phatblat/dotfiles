@@ -463,3 +463,10 @@
 {"capability":"-","date":"2026-12-07","detail":"","field":"version","from":"1.5.24","harness":"antigravity","to":"1.5.25","version_from":"1.5.24","version_to":"1.5.25"}
 {"capability":"-","date":"2026-12-07","detail":"","field":"version","from":"omp/19.4.4","harness":"omp","to":"omp/19.4.6","version_from":"omp/19.4.4","version_to":"omp/19.4.6"}
 {"capability":"-","date":"2026-12-07","detail":"","field":"version","from":"opencode v2.4.4","harness":"opencode","to":"opencode v2.4.5","version_from":"opencode v2.4.4","version_to":"opencode v2.4.5"}
+{"capability":"skills.identity","date":"2026-12-08","detail":"","field":"surface","from":"Generated wrapper skill","harness":"antigravity","to":"`name`, `description` in `SKILL.md`","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"skills.manual_only","date":"2026-12-08","detail":"","field":"parity","from":"partial","harness":"antigravity","to":"absent","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"skills.manual_only","date":"2026-12-08","detail":"","field":"mode","from":"adapter","harness":"antigravity","to":"none","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"skills.manual_only","date":"2026-12-08","detail":"","field":"surface","from":"Excluded from adapter skill emission by source openai.yaml policy","harness":"antigravity","to":"No per-skill invocation policy field","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"skills.shared","date":"2026-12-08","detail":".agents/skills/test-driven-development/SKILL.md","field":"parity","from":"partial","harness":"antigravity","to":"aligned","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"skills.shared","date":"2026-12-08","detail":".agents/skills/test-driven-development/SKILL.md","field":"mode","from":"adapter","harness":"antigravity","to":"native","version_from":"1.5.25","version_to":"1.5.25"}
+{"capability":"-","date":"2026-12-08","detail":"","field":"version","from":"omp/19.4.6","harness":"omp","to":"omp/19.4.8","version_from":"omp/19.4.6","version_to":"omp/19.4.8"}

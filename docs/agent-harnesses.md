@@ -12,7 +12,7 @@ Coverage: 75/315 cells verified (24%)
 | codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 7 | 2 | 0 | 1 | 0 | 35 |
 | opencode | new port | opencode v2.4.5 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.8.0 | 2026-08-29 | 8 | 1 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.4.6 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| omp | tracked port | omp/19.4.8 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.5.25 | 2026-08-29 | 5 | 3 | 0 | 0 | 3 | 34 |
 | crush | new port | crush version v0.105.0 | 2026-08-29 | 5 | 4 | 0 | 1 | 0 | 35 |
 
@@ -60,16 +60,16 @@ Coverage: 75/315 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-08 | omp | - | version | omp/19.4.6 | omp/19.4.8 |
+| 2026-12-08 | antigravity | skills.shared | mode | adapter | native |
+| 2026-12-08 | antigravity | skills.shared | parity | partial | aligned |
+| 2026-12-08 | antigravity | skills.manual_only | surface | Excluded from adapter skill emission by source openai.yaml policy | No per-skill invocation policy field |
+| 2026-12-08 | antigravity | skills.manual_only | mode | adapter | none |
+| 2026-12-08 | antigravity | skills.manual_only | parity | partial | absent |
+| 2026-12-08 | antigravity | skills.identity | surface | Generated wrapper skill | `name`, `description` in `SKILL.md` |
 | 2026-12-07 | opencode | - | version | opencode v2.4.4 | opencode v2.4.5 |
 | 2026-12-07 | omp | - | version | omp/19.4.4 | omp/19.4.6 |
 | 2026-12-07 | antigravity | - | version | 1.5.24 | 1.5.25 |
-| 2026-12-06 | omp | - | version | omp/19.4.3 | omp/19.4.4 |
-| 2026-12-06 | claude | - | version | 2.1.336 (Claude Code) | 2.1.337 (Claude Code) |
-| 2026-12-05 | pi | - | version | 1.7.0 | 1.8.0 |
-| 2026-12-05 | omp | - | version | omp/19.4.1 | omp/19.4.3 |
-| 2026-12-05 | crush | - | version | crush version v0.104.0 | crush version v0.105.0 |
-| 2026-12-05 | codex | - | version | codex-cli 0.173.0 | codex-cli 0.174.0 |
-| 2026-12-05 | claude | - | version | 2.1.335 (Claude Code) | 2.1.336 (Claude Code) |
 
 ## Permanent divergences
 
