@@ -311,6 +311,7 @@ skip_unless_home_is_this_checkout() {
     resolve-review-feedback
     retro
     session-save
+    setup-phatblat-skills
     work-end-day
     work-runners
     work-start-day

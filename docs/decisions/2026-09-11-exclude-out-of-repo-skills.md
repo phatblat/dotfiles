@@ -84,3 +84,12 @@ the only reason they are symlinked there.
 - **Gitignore the five symlinks instead.** Rejected on its own: an untracked
   symlink still resolves locally, so `generate` would still render adapters no
   other checkout can reproduce. Only the discovery rule fixes that.
+
+## References
+
+- [2026-09-07-adopt-conventional-docs](./2026-09-07-adopt-conventional-docs.md) — original adoption decision whose clause 8 this decision partially superseded
+- [2026-12-09-vendor-shared-agent-skills](./2026-12-09-vendor-shared-agent-skills.md) — supersedes this decision for the five external skills by vendoring them inside `.agents/skills/`
+
+## Errata
+
+- 2026-12-09: Superseded for the five skills (`authoring-skills`, `conventional-docs`, `recording-changes`, `semantic-versioning`, `setup-phatblat-skills`) by [2026-12-09-vendor-shared-agent-skills](./2026-12-09-vendor-shared-agent-skills.md), which replaces the external symlinks with vendored copies inside `.agents/skills/` so every skill resolves inside the checkout and in CI. `discover_skills()` in `scripts/harness_skills.py` retains its out-of-repo exclusion guard for any future external symlink.
