@@ -769,16 +769,6 @@ source = "~/dev/dotfiles/.agents/skills/graphify/references/update.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grill-me/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/grill-me/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/grill-me/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/grill-me/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/skills/grilling/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/grilling/SKILL.md"
 mode = "symlink"
@@ -2376,11 +2366,6 @@ relative = false
 
 [dotfiles."~/.claude/skills/graphify/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/graphify/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/skills/grill-me/SKILL.md"]
-source = "~/dev/dotfiles/.claude/skills/grill-me/SKILL.md"
 mode = "symlink"
 relative = false
 

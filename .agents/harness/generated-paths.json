@@ -293,9 +293,6 @@
   "~/.claude/skills/graphify/SKILL.md": {
     "source": "~/.agents/skills/graphify/SKILL.md"
   },
-  "~/.claude/skills/grill-me/SKILL.md": {
-    "source": "~/.agents/skills/grill-me/SKILL.md"
-  },
   "~/.claude/skills/grilling/SKILL.md": {
     "source": "~/.agents/skills/grilling/SKILL.md"
   },
