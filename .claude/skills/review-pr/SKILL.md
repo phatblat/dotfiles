@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: "Use for structured, risk-aware review of a GitHub PR via gh, ending in severity-grouped findings and an approve/request-changes verdict; finds the current branch's PR if none is given."
+description: "Use for structured, risk-aware review of a GitHub PR via gh, ending in severity-grouped findings and an approve/request-changes verdict; finds the current branch's PR if none is given. Not for reviewing local commits against a plan (requesting-code-review)."
 disable-model-invocation: true
 ---
 
