@@ -307,7 +307,6 @@ skip_unless_home_is_this_checkout() {
     pr-merge
     pr-open-for-review
     pr-post-review-findings
-    pr-resolve-review-feedback
     pr-update-desc
     resolve-review-feedback
     retro
@@ -443,23 +442,17 @@ skip_unless_home_is_this_checkout() {
     "$HOME/.agents/skills/artifact-message-bus/agents/openai.yaml"
 }
 
-@test "grill-me front door and grilling primitive are wired across harnesses" {
+@test "grilling primitive is wired across harnesses" {
   skip_unless_home_is_this_checkout
   run python3 "$SCRIPT" generate --check
   [ "$status" -eq 0 ]
 
   primitive="$HOME/.agents/skills/grilling/SKILL.md"
-  front_door="$HOME/.agents/skills/grill-me/SKILL.md"
 
   grep -Fq 'name: grilling' "$primitive"
   grep -Fq 'Work the tree in **rounds**.' "$primitive"
   grep -Fq '➡️ <your recommended answer>' "$primitive"
   ! grep -Fq 'disable-model-invocation: true' "$primitive"
-
-  grep -Fx 'disable-model-invocation: true' "$front_door"
-  grep -Fq '~/.agents/skills/grilling/SKILL.md' "$front_door"
-  grep -Fx '  allow_implicit_invocation: false' \
-    "$HOME/.agents/skills/grill-me/agents/openai.yaml"
 
   # grilling is an ability skill; Claude gets a generated pointer (Antigravity reads .agents/skills natively).
   for skill in grilling; do
@@ -470,18 +463,6 @@ skip_unless_home_is_this_checkout() {
     [ "$status" -eq 0 ]
   done
 
-  # grill-me is procedural; only its Claude pointer is generated, because the
-  # Antigravity adapter excludes procedural skills (no per-skill
-  # implicit-invocation policy) and the other harnesses read the shared skill.
-  for skill in grill-me; do
-    pointer="$HOME/.claude/skills/$skill/SKILL.md"
-    [ -f "$pointer" ]
-    grep -Fq "Load and follow the shared skill at \`~/.agents/skills/$skill/SKILL.md\`." "$pointer"
-    run git -C "$HOME" ls-files --error-unmatch "$pointer"
-    [ "$status" -eq 0 ]
-  done
-
-  grep -Fx 'disable-model-invocation: true' "$HOME/.claude/skills/grill-me/SKILL.md"
   ! grep -Fq 'disable-model-invocation: true' "$HOME/.claude/skills/grilling/SKILL.md"
   ! grep -sFqx '  allow_implicit_invocation: false' \
     "$HOME/.agents/skills/grilling/agents/openai.yaml"
