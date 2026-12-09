@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: "Use only when explicitly invoked as `$handoff` or when the user explicitly requests a handoff. Commits a durable document giving a fresh agent context to continue the work."
+description: "Use only when invoked as `$handoff` or the user explicitly asks for a handoff document. Writes and commits docs/handoffs/<date>-<topic>.md so a fresh session can resume; not for dispatching work to a Paseo agent (paseo-handoff)."
 disable-model-invocation: true
 ---
 
