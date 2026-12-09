@@ -144,6 +144,11 @@ source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/plugin.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/harness/adapters/antigravity/rules/AGENTS.md"]
+source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/rules/AGENTS.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/harness/adapters/antigravity/scripts/harness-guard.sh"]
 source = "~/dev/dotfiles/.agents/harness/adapters/antigravity/scripts/harness-guard.sh"
 mode = "symlink"
@@ -7081,11 +7086,6 @@ relative = false
 
 [dotfiles."~/.config/opencode/opencode.jsonc"]
 source = "~/dev/dotfiles/.config/opencode/opencode.jsonc"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/opencode/package.json"]
-source = "~/dev/dotfiles/.config/opencode/package.json"
 mode = "symlink"
 relative = false
 

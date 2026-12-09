@@ -3,15 +3,25 @@
 # Shared harness instructions, loaded for every session.
 option global-context-path "$HOME/.config/crush/shared-harness.md"
 
-# Shared skills. Crush v0.102.0 already scans ~/.agents/skills and
-# ~/.claude/skills as global roots (README, "Agent Skills"); the option is
-# kept so the shared root does not depend on that default.
-option skill-path "$HOME/.agents/skills"
+# Shared skills. global-skill-path replaces Crush's default global roots
+# (~/.config/crush/skills, ~/.config/agents/skills, ~/.agents/skills,
+# ~/.claude/skills) so ~/.agents/skills is scanned once without Claude wrappers.
+option global-skill-path "$HOME/.agents/skills"
+
+# Explicit default approval mode rather than relying on upstream default.
+option default-mode normal
 
 # Commits carry no agent attribution trailer. Keep crush from appending its
 # own.
 option attribution-trailer-style none
 option attribution-generated-with false
+
+# Crush PreToolUse runs on top-level tool calls only (not subagent calls), and
+# lsp_rename rewrites files across a directory without enumerating targets.
+# Disable subagents and deny those tools until Crush intercepts subagent and
+# multi-file LSP edits.
+option subagents false
+permissions deny agent agent_dispatch lsp_rename
 
 # Normalized safety guard. Crush resolves a hook command against the process
 # working directory rather than the config file, so a global hook needs an
@@ -19,6 +29,6 @@ option attribution-generated-with false
 # the generated file carrying an exec bit.
 hook add PreToolUse \
   --name shared-harness-guard \
-  --matcher "^(bash|edit|write|multiedit|download)$" \
+  --matcher "^(bash|edit|write|multiedit|download|lsp_replace_symbol)$" \
   --command "bash $HOME/.config/crush/hooks/harness-guard.sh" \
   --timeout 10

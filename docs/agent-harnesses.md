@@ -10,7 +10,7 @@ Coverage: 75/315 cells verified (24%)
 |---|---|---|---|---|---|---|---|---|---|
 | claude | supported peer | 2.1.337 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 7 | 2 | 0 | 1 | 0 | 35 |
-| opencode | new port | opencode v2.4.5 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
+| opencode | new port | opencode v2.4.5 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.8.0 | 2026-08-29 | 8 | 1 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.4.8 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.5.25 | 2026-08-29 | 5 | 3 | 0 | 0 | 3 | 34 |
@@ -24,11 +24,11 @@ Coverage: 75/315 cells verified (24%)
 | Skills | [harness/skills.md](harness/skills.md) | 7 | 6 | 1 | 0 | 0 | 2 | 40 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 1 | 0 | 1 | 1 | 14 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 4 | 1 | 0 | 1 | 1 | 21 |
-| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 3 | 4 | 0 | 0 | 0 | 21 |
+| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 3 | 0 | 0 | 0 | 21 |
 | Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 11 | 2 | 0 | 0 | 1 | 7 |
 | MCP | [harness/mcp.md](harness/mcp.md) | 3 | 4 | 3 | 0 | 0 | 0 | 14 |
 | Models | [harness/models.md](harness/models.md) | 4 | 0 | 0 | 0 | 0 | 0 | 28 |
-| Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 5 | 1 | 0 | 0 | 1 | 21 |
+| Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 6 | 0 | 0 | 0 | 1 | 21 |
 | Providers | [harness/providers.md](harness/providers.md) | 2 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Profiles | [harness/profiles.md](harness/profiles.md) | 2 | 0 | 0 | 0 | 0 | 0 | 14 |
 | UI | [harness/ui.md](harness/ui.md) | 4 | 1 | 0 | 0 | 0 | 0 | 27 |
@@ -42,8 +42,6 @@ Coverage: 75/315 cells verified (24%)
 | codex | commands.active | Re-check Codex release notes for stable command format |
 | codex | mcp.dependencies | hand-add [mcp_servers.filesystem]; validated by just harness-check |
 | codex | permissions.rules | Decide whether to render ~/.codex/rules/*.rules from harness_policy.py or record native hand-maintenance as aligned |
-| opencode | hooks.safety | Port .config/opencode/plugins/harness.ts to V2 {id, setup} plugin API and replace the probe with a live load check |
-| opencode | sessions.compaction | Restore compaction hook when porting opencode harness.ts to the V2 plugin API |
 | pi | mcp.dependencies | Generate ~/.pi/agent/mcp.json from harness_policy.MCP_SERVERS or document intentional omission |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
 | antigravity | agents.specialists | Verify Antigravity can delegate to generated specialist wrappers with isolated context |

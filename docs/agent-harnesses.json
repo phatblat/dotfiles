@@ -2402,17 +2402,18 @@
           "evidence": {
             "date": "2026-12-08",
             "kind": "probe",
-            "ref": "file_contains",
+            "ref": "cli_output_contains",
             "version": "opencode v2.4.5"
           },
           "mode": "adapter",
-          "next_action": "Port .config/opencode/plugins/harness.ts to V2 {id, setup} plugin API and replace the probe with a live load check",
-          "note": "V1 harness.ts fails to load in opencode 2.4.x (PluginModule.LoadError); tracked in proposed decision 2026-11-26-port-opencode-adapter-to-plugin-v2",
-          "parity": "partial",
+          "next_action": "",
+          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list",
+          "parity": "aligned",
           "probe": {
-            "kind": "file_contains",
-            "path": ".config/opencode/plugins/harness.ts",
-            "pattern": "\\bness\\b"
+            "args": "plugin list",
+            "cmd": "opencode",
+            "kind": "cli_output_contains",
+            "pattern": "\\bshared-harness-guard\\b"
           },
           "surface": ""
         },
@@ -4218,16 +4219,17 @@
           "evidence": {
             "date": "2026-12-08",
             "kind": "probe",
-            "ref": "file_exists",
+            "ref": "file_contains",
             "version": "opencode v2.4.5"
           },
           "mode": "adapter",
-          "next_action": "Restore compaction hook when porting opencode harness.ts to the V2 plugin API",
-          "note": "V1 harness.ts fails to load in opencode 2.4.x and experimental.session.compacting is absent; tracked in 2026-11-26-port-opencode-adapter-to-plugin-v2",
-          "parity": "partial",
+          "next_action": "",
+          "note": "V2 session compaction hook in ~/.config/opencode/plugins/harness.ts",
+          "parity": "aligned",
           "probe": {
-            "kind": "file_exists",
-            "path": ".config/opencode/plugins/harness.ts"
+            "kind": "file_contains",
+            "path": ".config/opencode/plugins/harness.ts",
+            "pattern": "session\\.hook\\(\"compaction\""
           },
           "surface": ""
         },

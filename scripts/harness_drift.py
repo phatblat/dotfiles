@@ -41,7 +41,13 @@ from harness_paths import CLI_BINARIES, CONFIG_ROOTS, resolve_cli
 # Probe kinds a Cell may declare. `file_*` carry a HOME-relative `path`,
 # `*_contains` carry a regex `pattern`, and `cli_*` carry a space-separated
 # `args` string appended to CLI_BINARIES[slug].
-PROBE_KINDS = ("file_exists", "file_contains", "cli_help_contains", "cli_exit_zero")
+PROBE_KINDS = (
+    "file_exists",
+    "file_contains",
+    "cli_help_contains",
+    "cli_exit_zero",
+    "cli_output_contains",
+)
 
 # Fields diff_states() compares for one cell, mapped to their ledger field name.
 _CELL_FIELDS = (
@@ -64,7 +70,7 @@ def run_probe(slug: str, probe: dict[str, str], *, home: Path) -> dict[str, str]
     kind = probe.get("kind", "")
     if kind in {"file_exists", "file_contains"}:
         return _run_file_probe(slug, probe, home=home)
-    if kind in {"cli_exit_zero", "cli_help_contains"}:
+    if kind in {"cli_exit_zero", "cli_help_contains", "cli_output_contains"}:
         return _run_cli_probe(slug, probe)
     return {"result": "unavailable", "detail": f"unknown probe kind {kind!r}"}
 

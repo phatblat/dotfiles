@@ -15,7 +15,7 @@ Verify: `bats tests/ness-shims.bats`
 |---|---|---|---|---|---|
 | claude | aligned | adapter | - | probe · 2.1.337 (Claude Code) · 2026-12-08 | - |
 | codex | aligned | adapter | - | probe · codex-cli 0.174.0 · 2026-12-08 | - |
-| opencode | partial | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V1 harness.ts fails to load in opencode 2.4.x (PluginModule.LoadError); tracked in proposed decision 2026-11-26-port-opencode-adapter-to-plugin-v2 |
+| opencode | aligned | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list |
 | pi | aligned | adapter | - | probe · 1.8.0 · 2026-12-08 | - |
 | omp | partial | adapter | - | probe · omp/19.4.8 · 2026-12-08 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
 | antigravity | partial | adapter | - | probe · 1.5.25 · 2026-12-08 | generated Antigravity hook shim execs the compiled guard, but native pre-tool blocking has not been verified |

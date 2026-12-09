@@ -2,17 +2,27 @@
 // Copyright: Ben Chatelain. Apache 2.0.
 
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 type GuardResult = { decision: "allow" | "warn" | "deny" | "prompt"; reason?: string };
 
+function normalizePiPath(raw: string, cwd: string): string {
+  const stripped = raw.startsWith("@") ? raw.slice(1) : raw;
+  if (!stripped) return "";
+  if (stripped === "~") return homedir();
+  if (stripped.startsWith("~/")) return join(homedir(), stripped.slice(2));
+  return isAbsolute(stripped) ? stripped : resolve(cwd || homedir(), stripped);
+}
+
 function guard(cwd: string, args: string[]): GuardResult {
   const ness = join(homedir(), ".local", "bin", "ness");
+  const spawnCwd = cwd && existsSync(cwd) ? cwd : homedir();
   try {
-    const output = execFileSync(ness, ["guard", "--harness", "pi", "--cwd", cwd, ...args], {
-      cwd,
+    const output = execFileSync(ness, ["guard", "--harness", "pi", "--cwd", cwd || spawnCwd, ...args], {
+      cwd: spawnCwd,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
       timeout: 5000,
@@ -40,12 +50,17 @@ export default function (pi: ExtensionAPI) {
     let result: GuardResult = { decision: "allow" };
     if (event.toolName === "bash") {
       result = guard(ctx.cwd, ["--tool", "bash", "--command", String(event.input.command || "")]);
+    } else if (event.toolName === "read") {
+      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
+      result = guard(ctx.cwd, ["--tool", "read", "--path", target]);
     } else if (event.toolName === "write") {
-      result = guard(ctx.cwd, ["--tool", "write", "--path", String(event.input.path || ""), "--content", String(event.input.content || "")]);
+      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
+      result = guard(ctx.cwd, ["--tool", "write", "--path", target, "--content", String(event.input.content || "")]);
     } else if (event.toolName === "edit") {
+      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
       const edits = Array.isArray(event.input.edits) ? event.input.edits : [];
       const content = edits.map((e: any) => String(e?.newText ?? "")).join("\n");
-      result = guard(ctx.cwd, ["--tool", "edit", "--path", String(event.input.path || ""), "--content", content]);
+      result = guard(ctx.cwd, ["--tool", "edit", "--path", target, "--content", content]);
     }
     if (result.decision === "deny") return { block: true, reason: result.reason || "Blocked by shared harness guard" };
     if (result.decision === "prompt") {
@@ -53,7 +68,13 @@ export default function (pi: ExtensionAPI) {
       const ok = await ctx.ui.confirm("Shared harness guard", result.reason || "Allow this command?");
       if (!ok) return { block: true, reason: result.reason || "Not approved" };
     }
-    if (result.decision === "warn" && ctx.hasUI) ctx.ui.notify(result.reason || "Shared harness guard warning", "warning");
+    if (result.decision === "warn") {
+      if (ctx.hasUI) ctx.ui.notify(result.reason || "Shared harness guard warning", "warning");
+      return undefined;
+    }
+    if (result.decision !== "allow") {
+      return { block: true, reason: result.reason || "Shared guard returned unknown decision" };
+    }
     return undefined;
   });
 }

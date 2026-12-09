@@ -15,7 +15,7 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 |---|---|---|---|---|---|
 | claude | aligned | native | - | probe · 2.1.337 (Claude Code) · 2026-12-08 | native PreCompact hook |
 | codex | aligned | native | - | probe · codex-cli 0.174.0 · 2026-12-08 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
-| opencode | partial | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V1 harness.ts fails to load in opencode 2.4.x and experimental.session.compacting is absent; tracked in 2026-11-26-port-opencode-adapter-to-plugin-v2 |
+| opencode | aligned | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
 | pi | aligned | native | - | probe · 1.8.0 · 2026-12-08 | native compaction settings plus extension status |
 | omp | aligned | native | - | probe · omp/19.4.8 · 2026-12-08 | compaction preservation contract inlined with shared harness instructions |
 | antigravity | absent | none | No generated compaction guidance | source · - · 2026-10-18 | The generated hooks.json now holds only the PreToolUse guard, so nothing in the Antigravity adapter carries the compaction preservation contract. |

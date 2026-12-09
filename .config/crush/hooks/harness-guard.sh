@@ -8,9 +8,8 @@
 set -euo pipefail
 
 deny() {
-    printf '%s
-' "$1" >&2
-    exit 2
+  printf '%s\n' "$1" >&2
+  exit 2
 }
 trap 'deny "shared guard failed closed: hook error"' ERR
 
