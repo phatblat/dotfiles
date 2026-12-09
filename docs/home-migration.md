@@ -96,7 +96,7 @@ git -C ~/dev/dotfiles log --oneline -1
 
 ### The repo-only paths
 
-`REPO_ONLY` in `scripts/home_spec.py` lists the paths that never belong in `$HOME`: `.adr-dir`, `.gitattributes`, `.github`, `.gitignore`, `LICENSE.md`, `PLAN.md`, `README.md`, `build.gradle.kts`, `crates`, `docs`, `gradle`, `gradle.properties`, `gradlew`, `hk.pkl`, `justfile`, `pyproject.toml`, `renovate.json`, `tests`.
+`REPO_ONLY` in `scripts/home_spec.py` lists the paths that never belong in `$HOME`; see `REPO_ONLY` in `scripts/home_spec.py` for the current list.
 
 They were tracked in `$HOME` and are now only in `~/dev/dotfiles`. Remove the stale copies from `$HOME`.
 
@@ -172,16 +172,9 @@ From here on, `just home-apply` is the canonical way to re-deploy (it runs `home
 - `bin/vim` (also a symlink to `/opt/homebrew/bin/nvim`) was dropped. On an already-deployed machine `mise dot apply` does not prune, so `~/bin/vim` stays behind as a stale link to Homebrew's neovim; delete it by hand (`rm ~/bin/vim`) if you want `vim` to resolve to the system vim, or recreate it as a script like `bin/vi` if you want it to keep opening neovim.
 - `~/Library/Application Support/nushell/autoload` — a tracked relative symlink (`../../../.config/nushell/autoload`) that keeps working after the move because the link is deployed into `$HOME`, not into the repo.
 
-### The out-of-repo skill sources
+### The published skill sources
 
-```bash
-git clone https://github.com/phatblat/skills.git ~/dev/agents/skills
-git clone https://github.com/phatblat/conventional-docs.git ~/dev/agents/conventional-docs
-```
-
-The layout must be `~/dev/agents/skills/skills/<skill>` and `~/dev/agents/conventional-docs/skills/conventional-docs`; `phatblat/skills` has its skills under `skills/`, so cloning into `~/dev/agents/skills` gives `~/dev/agents/skills/skills/<name>` as the spec expects.
-
-Re-run `mise --cd "$HOME" dot apply --yes` afterwards to create those five links.
+The skills that used to be symlinks to sibling checkouts under `~/dev/agents` are now ordinary tracked directories under `.agents/skills`, installed from GitHub and pinned in `skills-lock.json` (decision 2026-12-08-track-every-skill-source-in-the-skills-lock-file). Nothing outside the repo is needed; `mise exec -- skills install` restores them from the lock.
 
 ## Phase 3 — Reinstall the git hooks and filters
 

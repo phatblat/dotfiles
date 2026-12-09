@@ -1,0 +1,3 @@
+# Skills installed from skills-lock.json are vendored upstream content; keep
+# them byte-identical to the lock's computedHash instead of linting them.
+extend-exclude = ["conventional-docs", "semantic-versioning"]

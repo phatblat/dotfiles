@@ -1,5 +1,19 @@
 {
   "skills": {
+    "authoring-skills": {
+      "commit": "80a00d01553671be12df4e0ceeb92eabb5a373a7",
+      "computedHash": "d0bb1cef22efe4d29235af36478736053874cd8624ad9e37fc8ce14de0e8ebaf",
+      "skillPath": "skills/authoring-skills/SKILL.md",
+      "source": "phatblat/skills",
+      "sourceType": "github"
+    },
+    "conventional-docs": {
+      "commit": "926490559608d1415bb0f3c2c500119dd1e05037",
+      "computedHash": "3a082204061271737424459894f3277d4cd6c72f833e77515f147c5cb44d8760",
+      "skillPath": "skills/conventional-docs/SKILL.md",
+      "source": "phatblat/conventional-docs",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "b8bd9835b665fc434c9ed54247a5f320a4208707",
       "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
@@ -12,6 +26,27 @@
       "computedHash": "4ff26e30a0103af77552e5eebbabfbf80734fd23b1485f0c513a0b35a3126613",
       "skillPath": "skills/gh-stack/SKILL.md",
       "source": "github/gh-stack",
+      "sourceType": "github"
+    },
+    "recording-changes": {
+      "commit": "80a00d01553671be12df4e0ceeb92eabb5a373a7",
+      "computedHash": "beb0e58feb1142445a06fd08a9ae6dd49355120f39f1aeb0576dcba4bbd5f661",
+      "skillPath": "skills/recording-changes/SKILL.md",
+      "source": "phatblat/skills",
+      "sourceType": "github"
+    },
+    "semantic-versioning": {
+      "commit": "80a00d01553671be12df4e0ceeb92eabb5a373a7",
+      "computedHash": "c7b93bb86d3b63ea8aad61eabce00807c0f925ea58839ec82761a4d0bab707d5",
+      "skillPath": "skills/semantic-versioning/SKILL.md",
+      "source": "phatblat/skills",
+      "sourceType": "github"
+    },
+    "setup-phatblat-skills": {
+      "commit": "80a00d01553671be12df4e0ceeb92eabb5a373a7",
+      "computedHash": "c55176ebb00c7f0aebfade8c5cc7e2d59852395a7799163d6f22e46654a7e963",
+      "skillPath": "skills/setup-phatblat-skills/SKILL.md",
+      "source": "phatblat/skills",
       "sourceType": "github"
     }
   },

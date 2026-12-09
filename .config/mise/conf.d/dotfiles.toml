@@ -469,6 +469,41 @@ source = "~/dev/dotfiles/.agents/skills/artifact-message-bus/scripts/bus.sh"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/authoring-skills/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/assets/SKILL-template.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/assets/SKILL-template.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/references/compatibility-matrix.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/compatibility-matrix.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/references/description-writing.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/description-writing.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/references/setup-skill-pattern.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/setup-skill-pattern.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/references/spec-fields.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/spec-fields.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/authoring-skills/references/validation.md"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/validation.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/aven/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/aven/SKILL.md"
 mode = "symlink"
@@ -536,6 +571,31 @@ relative = false
 
 [dotfiles."~/.agents/skills/container/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/container/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/conventional-docs/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/conventional-docs/backlog.just"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs/backlog.just"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/conventional-docs/backlog.py"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs/backlog.py"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/conventional-docs/references/backlog-just.md"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs/references/backlog-just.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/conventional-docs/test_backlog.py"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs/test_backlog.py"
 mode = "symlink"
 relative = false
 
@@ -1079,6 +1139,21 @@ source = "~/dev/dotfiles/.agents/skills/receiving-code-review/SKILL.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/recording-changes/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/recording-changes/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/recording-changes/references/format.md"]
+source = "~/dev/dotfiles/.agents/skills/recording-changes/references/format.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/recording-changes/references/workflows.md"]
+source = "~/dev/dotfiles/.agents/skills/recording-changes/references/workflows.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/requesting-code-review/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/requesting-code-review/SKILL.md"
 mode = "symlink"
@@ -1114,6 +1189,11 @@ source = "~/dev/dotfiles/.agents/skills/review-pr/agents/openai.yaml"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/ruff.toml"]
+source = "~/dev/dotfiles/.agents/skills/ruff.toml"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/security-audit/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/security-audit/SKILL.md"
 mode = "symlink"
@@ -1124,6 +1204,21 @@ source = "~/dev/dotfiles/.agents/skills/security-audit/agents/openai.yaml"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/semantic-versioning/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/semantic-versioning/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/semantic-versioning/references/spec-v2.0.0.md"]
+source = "~/dev/dotfiles/.agents/skills/semantic-versioning/references/spec-v2.0.0.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/semantic-versioning/scripts/semver.py"]
+source = "~/dev/dotfiles/.agents/skills/semantic-versioning/scripts/semver.py"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/session-save/SKILL.md"]
 source = "~/dev/dotfiles/.agents/skills/session-save/SKILL.md"
 mode = "symlink"
@@ -1131,6 +1226,16 @@ relative = false
 
 [dotfiles."~/.agents/skills/session-save/agents/openai.yaml"]
 source = "~/dev/dotfiles/.agents/skills/session-save/agents/openai.yaml"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/setup-phatblat-skills/SKILL.md"]
+source = "~/dev/dotfiles/.agents/skills/setup-phatblat-skills/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/setup-phatblat-skills/agents/openai.yaml"]
+source = "~/dev/dotfiles/.agents/skills/setup-phatblat-skills/agents/openai.yaml"
 mode = "symlink"
 relative = false
 
@@ -2204,6 +2309,11 @@ source = "~/dev/dotfiles/.claude/skills/artifact-message-bus/SKILL.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.claude/skills/authoring-skills/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/authoring-skills/SKILL.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.claude/skills/aven/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/aven/SKILL.md"
 mode = "symlink"
@@ -2241,6 +2351,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/container/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/container/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/conventional-docs/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/conventional-docs/SKILL.md"
 mode = "symlink"
 relative = false
 
@@ -2509,6 +2624,11 @@ source = "~/dev/dotfiles/.claude/skills/receiving-code-review/SKILL.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.claude/skills/recording-changes/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/recording-changes/SKILL.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.claude/skills/requesting-code-review/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/requesting-code-review/SKILL.md"
 mode = "symlink"
@@ -2534,8 +2654,18 @@ source = "~/dev/dotfiles/.claude/skills/security-audit/SKILL.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.claude/skills/semantic-versioning/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/semantic-versioning/SKILL.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.claude/skills/session-save/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/session-save/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/setup-phatblat-skills/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/setup-phatblat-skills/SKILL.md"
 mode = "symlink"
 relative = false
 
@@ -11308,53 +11438,3 @@ source = "~/dev/dotfiles/Library/Application Support/Claude/claude_desktop_confi
 mode = "copy"
 create_if_missing = true
 permissions = "0600"
-
-[dotfiles."~/.agents/skills/authoring-skills"]
-source = "~/dev/agents/skills/skills/authoring-skills"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.agents/skills/conventional-docs"]
-source = "~/dev/agents/conventional-docs/skills/conventional-docs"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.agents/skills/recording-changes"]
-source = "~/dev/agents/skills/skills/recording-changes"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.agents/skills/semantic-versioning"]
-source = "~/dev/agents/skills/skills/semantic-versioning"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.agents/skills/setup-phatblat-skills"]
-source = "~/dev/agents/skills/skills/setup-phatblat-skills"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.claude/skills/authoring-skills"]
-source = "~/dev/agents/skills/skills/authoring-skills"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.claude/skills/conventional-docs"]
-source = "~/dev/agents/conventional-docs/skills/conventional-docs"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.claude/skills/recording-changes"]
-source = "~/dev/agents/skills/skills/recording-changes"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.claude/skills/semantic-versioning"]
-source = "~/dev/agents/skills/skills/semantic-versioning"
-mode = "symlink"
-relative = true
-
-[dotfiles."~/.claude/skills/setup-phatblat-skills"]
-source = "~/dev/agents/skills/skills/setup-phatblat-skills"
-mode = "symlink"
-relative = true

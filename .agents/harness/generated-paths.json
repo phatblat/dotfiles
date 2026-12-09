@@ -209,6 +209,9 @@
   "~/.claude/skills/artifact-message-bus/SKILL.md": {
     "source": "~/.agents/skills/artifact-message-bus/SKILL.md"
   },
+  "~/.claude/skills/authoring-skills/SKILL.md": {
+    "source": "~/.agents/skills/authoring-skills/SKILL.md"
+  },
   "~/.claude/skills/aven/SKILL.md": {
     "source": "~/.agents/skills/aven/SKILL.md"
   },
@@ -232,6 +235,9 @@
   },
   "~/.claude/skills/container/SKILL.md": {
     "source": "~/.agents/skills/container/SKILL.md"
+  },
+  "~/.claude/skills/conventional-docs/SKILL.md": {
+    "source": "~/.agents/skills/conventional-docs/SKILL.md"
   },
   "~/.claude/skills/dispatching-parallel-agents/SKILL.md": {
     "source": "~/.agents/skills/dispatching-parallel-agents/SKILL.md"
@@ -377,6 +383,9 @@
   "~/.claude/skills/receiving-code-review/SKILL.md": {
     "source": "~/.agents/skills/receiving-code-review/SKILL.md"
   },
+  "~/.claude/skills/recording-changes/SKILL.md": {
+    "source": "~/.agents/skills/recording-changes/SKILL.md"
+  },
   "~/.claude/skills/requesting-code-review/SKILL.md": {
     "source": "~/.agents/skills/requesting-code-review/SKILL.md"
   },
@@ -392,8 +401,14 @@
   "~/.claude/skills/security-audit/SKILL.md": {
     "source": "~/.agents/skills/security-audit/SKILL.md"
   },
+  "~/.claude/skills/semantic-versioning/SKILL.md": {
+    "source": "~/.agents/skills/semantic-versioning/SKILL.md"
+  },
   "~/.claude/skills/session-save/SKILL.md": {
     "source": "~/.agents/skills/session-save/SKILL.md"
+  },
+  "~/.claude/skills/setup-phatblat-skills/SKILL.md": {
+    "source": "~/.agents/skills/setup-phatblat-skills/SKILL.md"
   },
   "~/.claude/skills/small-change/SKILL.md": {
     "source": "~/.agents/skills/small-change/SKILL.md"
