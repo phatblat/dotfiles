@@ -77,18 +77,7 @@ COPY_CLASS = (
     ".omp/plugins/omp-plugins.lock.json",
     "Library/Application Support/Claude/claude_desktop_config.json",
 )
-OUT_OF_REPO = {
-    ".agents/skills/authoring-skills": "~/dev/agents/skills/skills/authoring-skills",
-    ".agents/skills/conventional-docs": "~/dev/agents/conventional-docs/skills/conventional-docs",
-    ".agents/skills/recording-changes": "~/dev/agents/skills/skills/recording-changes",
-    ".agents/skills/semantic-versioning": "~/dev/agents/skills/skills/semantic-versioning",
-    ".agents/skills/setup-phatblat-skills": "~/dev/agents/skills/skills/setup-phatblat-skills",
-    ".claude/skills/authoring-skills": "~/dev/agents/skills/skills/authoring-skills",
-    ".claude/skills/conventional-docs": "~/dev/agents/conventional-docs/skills/conventional-docs",
-    ".claude/skills/recording-changes": "~/dev/agents/skills/skills/recording-changes",
-    ".claude/skills/semantic-versioning": "~/dev/agents/skills/skills/semantic-versioning",
-    ".claude/skills/setup-phatblat-skills": "~/dev/agents/skills/skills/setup-phatblat-skills",
-}
+OUT_OF_REPO: dict[str, str] = {}
 DANGLING = (
     ".config/iterm2/AppSupport",
 )

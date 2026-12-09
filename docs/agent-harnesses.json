@@ -457,7 +457,7 @@
             "version": "2.1.337 (Claude Code)"
           },
           "mode": "adapter",
-          "next_action": "Run the real Claude session and confirm /skills lists the generated pointer plus resolving external links, then return the cell to aligned with that observation",
+          "next_action": "Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation",
           "note": "",
           "parity": "partial",
           "probe": {

@@ -101,3 +101,8 @@ until the triggering condition exists, per the Architectural Decision below.
   [2026-09-11-exclude-out-of-repo-skills](./2026-09-11-exclude-out-of-repo-skills.md);
   skills whose source resolves outside the repository are no longer rendered.
   The adoption decision is otherwise unchanged.
+- 2026-12-09: Clause 8's symlink installation of `conventional-docs` into
+  `~/dev/agents/conventional-docs` is superseded by
+  [2026-12-09-vendor-shared-agent-skills](./2026-12-09-vendor-shared-agent-skills.md),
+  which vendors `conventional-docs` directly inside `.agents/skills/`. The
+  adoption decision is otherwise unchanged.

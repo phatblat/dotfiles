@@ -38,7 +38,7 @@ Coverage: 75/315 cells verified (24%)
 
 | Harness | Capability | Next action |
 |---|---|---|
-| claude | skills.shared | Run the real Claude session and confirm /skills lists the generated pointer plus resolving external links, then return the cell to aligned with that observation |
+| claude | skills.shared | Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation |
 | codex | commands.active | Re-check Codex release notes for stable command format |
 | codex | mcp.dependencies | hand-add [mcp_servers.filesystem]; validated by just harness-check |
 | codex | permissions.rules | Decide whether to render ~/.codex/rules/*.rules from harness_policy.py or record native hand-maintenance as aligned |

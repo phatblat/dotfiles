@@ -166,22 +166,23 @@ From here on, `just home-apply` is the canonical way to re-deploy (it runs `home
 
 ### Files that cannot be deployed automatically
 
-- `~/.agents/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills}` — the spec deploys these as direct relative links to `~/dev/agents/...`, but those source checkouts do not exist on this machine yet. Clone them first (see below), then re-apply.
 - `~/.config/iterm2/AppSupport` — a tracked symlink to an absolute path that does not exist here (`~/Library/Application Support/iTerm2`). `mise` refuses to link a non-existent source. The repo's `scripts/home_spec.py` recreates it with the repo's own link text via `just home-apply` (which runs `home_spec.py links` first). Install iTerm2, or accept the link as dangling.
 - `bin/vi` used to be in the same class (a symlink to `/opt/homebrew/bin/nvim`, which is not on every machine). It is now a regular script that dispatches to the mise-managed neovim with `mise exec`, the same pattern as `bin/timeout`, so it deploys as an ordinary link and always resolves.
 - `bin/vim` (also a symlink to `/opt/homebrew/bin/nvim`) was dropped. On an already-deployed machine `mise dot apply` does not prune, so `~/bin/vim` stays behind as a stale link to Homebrew's neovim; delete it by hand (`rm ~/bin/vim`) if you want `vim` to resolve to the system vim, or recreate it as a script like `bin/vi` if you want it to keep opening neovim.
 - `~/Library/Application Support/nushell/autoload` — a tracked relative symlink (`../../../.config/nushell/autoload`) that keeps working after the move because the link is deployed into `$HOME`, not into the repo.
 
-### The out-of-repo skill sources
+### Upgrading from the old external skill symlinks
+
+`authoring-skills`, `conventional-docs`, `recording-changes`, `semantic-versioning`, and `setup-phatblat-skills` are now vendored directly under `.agents/skills/` (decision `2026-12-09-vendor-shared-agent-skills`), so fresh machines deploy them automatically with no sibling clones under `~/dev/agents/`.
+
+On an already-deployed machine that still has the old directory symlinks in `$HOME`, **unlink all ten symlinks before running `just home-apply` or `mise dot apply`** (never run `mise dot apply --force` while those directory symlinks exist, or `mise` will follow them and overwrite files inside `~/dev/agents/`):
 
 ```bash
-git clone https://github.com/phatblat/skills.git ~/dev/agents/skills
-git clone https://github.com/phatblat/conventional-docs.git ~/dev/agents/conventional-docs
+rm -f \
+  ~/.agents/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills} \
+  ~/.claude/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills}
+just home-apply
 ```
-
-The layout must be `~/dev/agents/skills/skills/<skill>` and `~/dev/agents/conventional-docs/skills/conventional-docs`; `phatblat/skills` has its skills under `skills/`, so cloning into `~/dev/agents/skills` gives `~/dev/agents/skills/skills/<name>` as the spec expects.
-
-Re-run `mise --cd "$HOME" dot apply --yes` afterwards to create those five links.
 
 ## Phase 3 — Reinstall the git hooks and filters
 
