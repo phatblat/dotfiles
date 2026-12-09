@@ -1,3 +1,4 @@
 # Skills installed from skills-lock.json are vendored upstream content; keep
 # them byte-identical to the lock's computedHash instead of linting them.
+# Add any new lock-managed skill that ships Python here.
 extend-exclude = ["conventional-docs", "semantic-versioning"]

@@ -77,9 +77,9 @@ COPY_CLASS = (
     ".oc/config.json",
     "Library/Application Support/Claude/claude_desktop_config.json",
 )
-# Tracked symlinks whose target lives outside the repo. Kept for a future
-# out-of-repo path; empty by decision
-# 2026-12-08-track-every-skill-source-in-the-skills-lock-file.
+# Tracked symlinks whose target lives outside the repo (path -> source). Empty
+# since decision 2026-12-08-track-every-skill-source-in-the-skills-lock-file;
+# kept for a future out-of-repo path.
 OUT_OF_REPO: dict[str, str] = {}
 DANGLING = (
     ".config/iterm2/AppSupport",

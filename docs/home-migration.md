@@ -96,7 +96,7 @@ git -C ~/dev/dotfiles log --oneline -1
 
 ### The repo-only paths
 
-`REPO_ONLY` in `scripts/home_spec.py` lists the paths that never belong in `$HOME`; see `REPO_ONLY` in `scripts/home_spec.py` for the current list.
+The paths in `REPO_ONLY` (`scripts/home_spec.py`) never belong in `$HOME`.
 
 They were tracked in `$HOME` and are now only in `~/dev/dotfiles`. Remove the stale copies from `$HOME`.
 
@@ -166,7 +166,7 @@ From here on, `just home-apply` is the canonical way to re-deploy (it runs `home
 
 ### Files that cannot be deployed automatically
 
-- `~/.agents/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills}` — the spec deploys these as direct relative links to `~/dev/agents/...`, but those source checkouts do not exist on this machine yet. Clone them first (see below), then re-apply.
+- `~/.agents/skills/{authoring-skills,conventional-docs,recording-changes,semantic-versioning,setup-phatblat-skills}` — formerly links into `~/dev/agents`, these are now ordinary tracked directories restored by the lock; see "The published skill sources" below.
 - `~/.config/iterm2/AppSupport` — a tracked symlink to an absolute path that does not exist here (`~/Library/Application Support/iTerm2`). `mise` refuses to link a non-existent source. The repo's `scripts/home_spec.py` recreates it with the repo's own link text via `just home-apply` (which runs `home_spec.py links` first). Install iTerm2, or accept the link as dangling.
 - `bin/vi` used to be in the same class (a symlink to `/opt/homebrew/bin/nvim`, which is not on every machine). It is now a regular script that dispatches to the mise-managed neovim with `mise exec`, the same pattern as `bin/timeout`, so it deploys as an ordinary link and always resolves.
 - `bin/vim` (also a symlink to `/opt/homebrew/bin/nvim`) was dropped. On an already-deployed machine `mise dot apply` does not prune, so `~/bin/vim` stays behind as a stale link to Homebrew's neovim; delete it by hand (`rm ~/bin/vim`) if you want `vim` to resolve to the system vim, or recreate it as a script like `bin/vi` if you want it to keep opening neovim.
@@ -174,7 +174,7 @@ From here on, `just home-apply` is the canonical way to re-deploy (it runs `home
 
 ### The published skill sources
 
-The skills that used to be symlinks to sibling checkouts under `~/dev/agents` are now ordinary tracked directories under `.agents/skills`, installed from GitHub and pinned in `skills-lock.json` (decision 2026-12-08-track-every-skill-source-in-the-skills-lock-file). Nothing outside the repo is needed; `mise exec -- skills install` restores them from the lock.
+The skills that used to be symlinks to sibling checkouts under `~/dev/agents` are now ordinary tracked directories under `.agents/skills`, installed from GitHub and pinned in `skills-lock.json` (decision 2026-12-08-track-every-skill-source-in-the-skills-lock-file). Nothing outside the repo is needed; `mise exec -- skills install --frozen-lockfile` restores them from the lock.
 
 ## Phase 3 — Reinstall the git hooks and filters
 

@@ -84,9 +84,11 @@ def discover_skills(source: Path, root: Path) -> tuple[list[str], dict[str, str]
     each excluded directory name to the target its symlink names.
 
     "Part of the repository" is not the same as "inside `root`'s directory
-    tree": the five skills this exists for are symlinked into `~/dev/agents/skills`
-    and `~/dev/agents/conventional-docs`, which are nested *underneath* this
-    repository's root (`root` is `$HOME`) but are separate git checkouts
+    tree": the five skills this was written for were symlinked into
+    `~/dev/agents/skills` and `~/dev/agents/conventional-docs` until decision
+    2026-12-08-track-every-skill-source-in-the-skills-lock-file; the rule stays
+    for any future out-of-repo entry. Those checkouts are nested *underneath*
+    this repository's root (`root` is `$HOME`) but are separate git checkouts
     excluded by the `dev/*` rule in `root`'s `.gitignore`. A plain
     `is_relative_to(root)` check treats them as internal in every environment,
     since they are structurally nested either way -- so this defers to `git
