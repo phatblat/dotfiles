@@ -8,7 +8,7 @@ Five tracked symlinks under `.agents/skills/` and five matching symlinks under `
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
