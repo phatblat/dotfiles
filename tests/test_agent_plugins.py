@@ -363,6 +363,40 @@ class LivePluginTests(unittest.TestCase):
             )
         self.assertEqual(result["drift"], [])
 
+    @patch("agent_plugins.shutil.which", return_value="/usr/bin/harness")
+    @patch("agent_plugins.subprocess.run")
+    def test_audit_ignores_claude_builtin_and_uses_neutral_cwd(
+        self, run: object, _which: object
+    ) -> None:
+        run.side_effect = [
+            subprocess.CompletedProcess(
+                args=[],
+                returncode=0,
+                stdout=json.dumps(
+                    [
+                        {
+                            "id": "cc-plugin-agents-md@builtin",
+                            "scope": "user",
+                            "enabled": True,
+                        }
+                    ]
+                ),
+                stderr="",
+            ),
+            subprocess.CompletedProcess(
+                args=[],
+                returncode=0,
+                stdout=json.dumps({"installed": []}),
+                stderr="",
+            ),
+        ]
+
+        result = audit_plugins({"claude": [], "codex": []})
+
+        self.assertEqual(result["drift"], [])
+        claude_call = run.call_args_list[0]
+        self.assertEqual(claude_call.kwargs.get("cwd"), tempfile.gettempdir())
+
 
 if __name__ == "__main__":
     unittest.main()
