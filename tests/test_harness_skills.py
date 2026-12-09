@@ -105,8 +105,9 @@ class DiscoverSkillsTests(unittest.TestCase):
     def test_gitignored_cache_dir_without_skill_md_is_not_external(self) -> None:
         """A gitignored plain directory that is neither a symlink nor a skill
         (the `.ruff_cache/` a local `ruff check` leaves behind) is not a skill
-        entry at all: it must appear in neither `names` nor `external`, or every
-        pre-commit run after a ruff invocation would fail generation.
+        entry at all (regardless of the ignore rule): it must appear in neither
+        `names` nor `external`, or every pre-commit run after a ruff invocation
+        would fail generation.
         """
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -119,7 +120,9 @@ class DiscoverSkillsTests(unittest.TestCase):
             (repo / ".gitignore").write_text(".ruff_cache/\n")
             cache = skills / ".ruff_cache"
             cache.mkdir()
-            (cache / "CACHEDIR.TAG").write_text("Signature: 8a477f597d28d172789f06886806bc55\n")
+            (cache / "CACHEDIR.TAG").write_text(
+                "Signature: 8a477f597d28d172789f06886806bc55\n"
+            )
             (skills / "in-repo").mkdir()
             (skills / "in-repo" / "SKILL.md").write_text("---\nname: in-repo\n---\n")
 

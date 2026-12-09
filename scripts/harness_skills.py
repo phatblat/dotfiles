@@ -76,17 +76,6 @@ def is_procedural_skill(skill_name: str) -> bool:
     )
 
 
-def is_skill_entry(path: Path) -> bool:
-    """Report whether an `.agents/skills` entry is a skill at all.
-
-    A symlink counts whatever it points at (its target may dangle, and the
-    out-of-repo verdict must not depend on that); a plain directory counts only
-    when it carries a `SKILL.md`. Anything else -- a tool cache, a stray file --
-    is ignored silently rather than classified as external.
-    """
-    return path.is_symlink() or (path / "SKILL.md").is_file()
-
-
 def discover_skills(source: Path, root: Path) -> tuple[list[str], dict[str, str]]:
     """Split `source`'s entries into rendered skill names and out-of-repo ones.
 
@@ -115,7 +104,7 @@ def discover_skills(source: Path, root: Path) -> tuple[list[str], dict[str, str]
     what exists -- rendered adapters locally that CI reported as obsolete,
     three times over, before this rule existed.
 
-    Only skill entries are classified at all -- see `is_skill_entry()` -- so a
+    Only skill entries are classified at all -- see `_is_skill_entry()` -- so a
     gitignored scratch directory such as the `.ruff_cache/` a local `ruff check`
     leaves under `source` is neither rendered nor reported as external.
 
@@ -126,7 +115,9 @@ def discover_skills(source: Path, root: Path) -> tuple[list[str], dict[str, str]
     names: list[str] = []
     external: dict[str, str] = {}
     try:
-        entries = [entry for entry in sorted(source.iterdir()) if is_skill_entry(entry)]
+        entries = [
+            entry for entry in sorted(source.iterdir()) if _is_skill_entry(entry)
+        ]
     except OSError:
         return names, external
 
@@ -151,6 +142,16 @@ def discover_skills(source: Path, root: Path) -> tuple[list[str], dict[str, str]
         if (entry / "SKILL.md").is_file():
             names.append(entry.name)
     return names, external
+
+
+def _is_skill_entry(path: Path) -> bool:
+    """Report whether an `.agents/skills` entry is a skill at all.
+
+    A symlink counts whatever it points at (its target may dangle, and the
+    out-of-repo verdict must not depend on that); a plain directory counts only
+    when it carries a `SKILL.md`.
+    """
+    return path.is_symlink() or (path / "SKILL.md").is_file()
 
 
 def _git_ignored(root: Path, candidates: Iterable[Path]) -> set[Path]:
