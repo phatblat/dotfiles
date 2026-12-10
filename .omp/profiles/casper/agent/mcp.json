@@ -1,1 +1,15 @@
-../../../agent/mcp.json
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "disabledServers": [
+    "node_repl",
+    "openaiDeveloperDocs"
+  ],
+  "mcpServers": {
+    "notion": {
+      "enabled": false,
+      "instructions": true,
+      "type": "http",
+      "url": "https://mcp.notion.com/mcp"
+    }
+  }
+}
