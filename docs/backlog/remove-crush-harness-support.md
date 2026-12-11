@@ -1,7 +1,5 @@
 # Remove Crush harness support
 
-Priority: Medium
-
 ## Problem
 
 Crush is unused on this workstation, yet the repository still generates and maintains `.config/crush/crushrc`, `.config/crush/shared-harness.md`, `.config/crush/hooks/harness-guard.sh`, a full `crush` column in `scripts/harness_capabilities.py`, `crush` entries in `scripts/harness_paths.py` and `scripts/agent-harnesses.py`, and the `crush` adapter in `phatblat/ness` and `tests/fixtures/ness/hook_corpus/`.
