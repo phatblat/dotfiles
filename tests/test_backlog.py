@@ -38,6 +38,12 @@ class SlugifyTest(unittest.TestCase):
             with self.assertRaises(ValueError, msg=title):
                 backlog.slugify(title)
 
+    def test_treats_typographic_punctuation_as_separator(self) -> None:
+        self.assertEqual(
+            backlog.slugify("Don\u2019t drop X \u2014 keep Y\u2026 \U0001F680"),
+            "don-t-drop-x-keep-y",
+        )
+
     def test_rejects_multiline_title(self) -> None:
         with self.assertRaises(ValueError):
             backlog.slugify("one\ntwo")

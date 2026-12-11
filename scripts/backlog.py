@@ -27,7 +27,7 @@ def slugify(title: str) -> str:
     if "\n" in title or "\r" in title:
         raise ValueError(f"title {title!r} must be a single line")
     folded = "".join(
-        char
+        " " if not char.isascii() and unicodedata.category(char)[0] in "PS" else char
         for char in unicodedata.normalize("NFKD", title)
         if not unicodedata.combining(char)
     )
