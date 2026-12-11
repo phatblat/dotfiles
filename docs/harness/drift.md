@@ -10,16 +10,22 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 |---|---|---|---|
 | claude | 2.1.337 (Claude Code) | 2026-08-29 | 2.1.336 (Claude Code) |
 | codex | codex-cli 0.174.0 | 2026-08-29 | codex-cli 0.173.0 |
-| opencode | opencode v2.4.5 | 2026-08-29 | opencode v2.4.4 |
+| opencode | opencode v2.4.6 | 2026-08-29 | opencode v2.4.5 |
 | pi | 1.8.0 | 2026-08-29 | 1.7.0 |
-| omp | omp/19.4.8 | 2026-08-29 | omp/19.4.6 |
-| antigravity | 1.5.25 | 2026-08-29 | 1.5.24 |
+| omp | omp/19.4.9 | 2026-08-29 | omp/19.4.8 |
+| antigravity | 1.5.26 | 2026-08-29 | 1.5.25 |
 | crush | crush version v0.105.0 | 2026-08-29 | crush version v0.104.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-09 | opencode | - | version | opencode v2.4.5 | opencode v2.4.6 | opencode v2.4.6 |
+| 2026-12-09 | omp | - | version | omp/19.4.8 | omp/19.4.9 | omp/19.4.9 |
+| 2026-12-09 | antigravity | - | version | 1.5.25 | 1.5.26 | 1.5.26 |
+| 2026-12-09 | opencode | sessions.compaction | parity | partial | aligned | opencode v2.4.6 |
+| 2026-12-09 | opencode | hooks.safety | parity | partial | aligned | opencode v2.4.6 |
+| 2026-12-09 | opencode | hooks.safety | probe | pass | fail | opencode v2.4.6 |
 | 2026-12-08 | omp | - | version | omp/19.4.6 | omp/19.4.8 | omp/19.4.8 |
 | 2026-12-08 | antigravity | skills.shared | mode | adapter | native | 1.5.25 |
 | 2026-12-08 | antigravity | skills.shared | parity | partial | aligned | 1.5.25 |
@@ -214,9 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-22 | omp | - | version | omp/18.12.5 | omp/18.12.6 | omp/18.12.6 |
 | 2026-10-22 | grok | - | version | grok 1.0.62 (1474f9cbdd91) [alpha] | grok 1.0.67 (2fe064390d07) [alpha] | grok 1.0.67 (2fe064390d07) [alpha] |
 | 2026-10-21 | omp | - | version | omp/18.12.3 | omp/18.12.5 | omp/18.12.5 |
-| 2026-10-21 | claude | - | version | 2.1.285 (Claude Code) | 2.1.306 (Claude Code) | 2.1.306 (Claude Code) |
-| 2026-10-20 | omp | - | version | omp/18.12.0 | omp/18.12.3 | omp/18.12.3 |
-| 2026-10-19 | cursor | - | version | 2026.10.01-e373342 | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
-| 2026-10-18 | omp | - | version | omp/18.11.3 | omp/18.12.0 | omp/18.12.0 |
-| 2026-10-18 | antigravity | - | version | 1.4.0 | 1.4.2 | 1.4.2 |
-| 2026-10-18 | antigravity | sessions.compaction | surface | - | No generated compaction guidance | 1.4.2 |

@@ -470,3 +470,9 @@
 {"capability":"skills.shared","date":"2026-12-08","detail":".agents/skills/test-driven-development/SKILL.md","field":"parity","from":"partial","harness":"antigravity","to":"aligned","version_from":"1.5.25","version_to":"1.5.25"}
 {"capability":"skills.shared","date":"2026-12-08","detail":".agents/skills/test-driven-development/SKILL.md","field":"mode","from":"adapter","harness":"antigravity","to":"native","version_from":"1.5.25","version_to":"1.5.25"}
 {"capability":"-","date":"2026-12-08","detail":"","field":"version","from":"omp/19.4.6","harness":"omp","to":"omp/19.4.8","version_from":"omp/19.4.6","version_to":"omp/19.4.8"}
+{"capability":"hooks.safety","date":"2026-12-09","detail":"opencode plugin list output lacks \\bshared-harness-guard\\b","field":"probe","from":"pass","harness":"opencode","to":"fail","version_from":"opencode v2.4.5","version_to":"opencode v2.4.6"}
+{"capability":"hooks.safety","date":"2026-12-09","detail":"opencode plugin list output lacks \\bshared-harness-guard\\b","field":"parity","from":"partial","harness":"opencode","to":"aligned","version_from":"opencode v2.4.5","version_to":"opencode v2.4.6"}
+{"capability":"sessions.compaction","date":"2026-12-09","detail":".config/opencode/plugins/harness.ts matches session\\.hook\\(\"compaction\"","field":"parity","from":"partial","harness":"opencode","to":"aligned","version_from":"opencode v2.4.5","version_to":"opencode v2.4.6"}
+{"capability":"-","date":"2026-12-09","detail":"","field":"version","from":"1.5.25","harness":"antigravity","to":"1.5.26","version_from":"1.5.25","version_to":"1.5.26"}
+{"capability":"-","date":"2026-12-09","detail":"","field":"version","from":"omp/19.4.8","harness":"omp","to":"omp/19.4.9","version_from":"omp/19.4.8","version_to":"omp/19.4.9"}
+{"capability":"-","date":"2026-12-09","detail":"","field":"version","from":"opencode v2.4.5","harness":"opencode","to":"opencode v2.4.6","version_from":"opencode v2.4.5","version_to":"opencode v2.4.6"}
