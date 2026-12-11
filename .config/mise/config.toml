@@ -40,7 +40,7 @@
 "aqua:direnv/direnv" = "2.38.2"
 "aqua:dlvhdr/gh-dash" = "4.27.0"
 "aqua:ducaale/xh" = "0.26.3"
-"aqua:earendil-works/pi" = "1.8.0"
+"aqua:earendil-works/pi" = "1.9.0"
 "aqua:fastfetch-cli/fastfetch" = "2.72.0"
 "aqua:FiloSottile/mkcert" = "1.4.4"
 "aqua:git-lfs/git-lfs" = "3.8.1"
