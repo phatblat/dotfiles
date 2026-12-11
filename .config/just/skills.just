@@ -2,21 +2,29 @@
 
 skills_cli := "mise exec -- skills"
 
-# Reports lock-tracked skills with a newer upstream commit; exits 1 when any (network, not part of `just check`)
+# CI: check.yml (skills-drift job)
+# Fails when a lock-tracked skill has an upstream update, drifted locally from its lock hash, or could not be fetched (network, not part of `just check`)
 [group('skills')]
 skills-check:
-    {{ skills_cli }} check
+    {{ skills_cli }} check -p
 
-# Updates lock-tracked skills (all, or the named ones), undoes the agent-dir symlinks the CLI plants under .claude/skills, regenerates pointers, and shows the diff to review before committing
+# Updates lock-tracked skills (all, or the named ones) and shows the diff to review before committing
 [group('skills')]
 skills-update *names:
     {{ skills_cli }} update -p -y {{ names }}
+    # `skills update` has no -a flag: it detects Claude Code from the .claude dir and
+    # replaces each updated .claude/skills/<name>/ pointer dir with a symlink into
+    # .agents/skills. Delete those symlinks BEFORE `git checkout`, otherwise checkout
+    # and harness-generate would write through them onto the real skills.
     find {{ justfile_directory() }}/.claude/skills -maxdepth 1 -type l -delete
     git -C {{ justfile_directory() }} checkout -- .claude/skills
-    just harness-generate
+    {{ just_executable() }} harness-generate
     git -C {{ justfile_directory() }} --no-pager diff --stat -- .agents/skills .claude/skills skills-lock.json
+    git -C {{ justfile_directory() }} status --short
 
 # Restores every lock-tracked skill from skills-lock.json without changing it
 [group('skills')]
 skills-restore:
+    # -a codex limits the install to the universal .agents/skills tree; without it the
+    # CLI also detects Claude Code and plants .claude/skills symlinks.
     {{ skills_cli }} install --frozen-lockfile -a codex

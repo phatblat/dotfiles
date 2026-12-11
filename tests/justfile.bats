@@ -411,19 +411,60 @@ EOF
     grep -Fq -e "import '.config/just/$name'" -e "mod ${name%.just} '.config/just/$name'" "$BATS_TEST_DIRNAME/../justfile"
   done
 }
+
 @test "skills just group: recipes exist and skills-check is not part of check" {
   run just --justfile "$BATS_TEST_DIRNAME/../justfile" --dump --dump-format json
   [ "$status" -eq 0 ]
   dump="$output"
 
   for r in skills-check skills-update skills-restore; do
-    [ "$(jq -r --arg r "$r" '.recipes[$r].attributes | map(select(type == "object" and has("group"))) | .[0].group' <<<"$dump")" = "skills" ]
+    [ "$(jq -r --arg r "$r" '(.recipes[$r].attributes | index({"group":"skills"})) != null' <<<"$dump")" = true ]
   done
-  [ "$(jq -r '.recipes.check.dependencies | map(.recipe) | index("skills-check") // "absent"' <<<"$dump")" = "absent" ]
+  [ "$(jq -r '(.recipes.check.dependencies | map(.recipe) | index("skills-check")) == null' <<<"$dump")" = true ]
+}
 
-  # skills update replaces generated .claude/skills/<name> dirs with symlinks into
-  # .agents/skills; the recipe must undo that before harness-generate writes through them
-  body="$(jq -c '.recipes["skills-update"].body' <<<"$dump")"
-  [[ "$body" == *"-type l -delete"* ]]
-  [[ "$body" == *"harness-generate"* ]]
+# `skills update` detects Claude Code from the .claude dir and replaces each updated
+# .claude/skills/<name>/ pointer dir with a symlink into .agents/skills. The recipe
+# must remove those symlinks before `git checkout` and harness-generate, or both
+# write through them onto the real skills.
+@test "skills-update: undoes the CLI's .claude/skills symlinks before regenerating pointers" {
+  local repo="$BATS_TEST_TMPDIR/repo"
+  local bindir="$BATS_TEST_TMPDIR/bin"
+  mkdir -p "$repo/.agents/skills/foo" "$repo/.agents/skills/bar" "$repo/.claude/skills/foo" "$bindir"
+  echo real >"$repo/.agents/skills/foo/SKILL.md"
+  echo real >"$repo/.agents/skills/bar/SKILL.md"
+  echo pointer >"$repo/.claude/skills/foo/SKILL.md"
+  cp "$BATS_TEST_DIRNAME/../.config/just/skills.just" "$repo/skills.just"
+  cat >"$repo/justfile" <<'JUST'
+set ignore-comments
+
+import 'skills.just'
+
+harness-generate:
+    for d in {{ justfile_directory() }}/.agents/skills/*/; do n="$(basename "$d")"; mkdir -p {{ justfile_directory() }}/.claude/skills/"$n"; echo pointer >{{ justfile_directory() }}/.claude/skills/"$n"/SKILL.md; done
+JUST
+
+  # Fake `mise exec -- skills update ...`: plant the symlinks the real CLI leaves behind,
+  # over a tracked pointer dir (foo) and where no pointer dir exists yet (bar).
+  cat >"$bindir/mise" <<'SH'
+#!/usr/bin/env bash
+set -eu
+rm -rf .claude/skills/foo
+ln -s ../../.agents/skills/foo .claude/skills/foo
+ln -s ../../.agents/skills/bar .claude/skills/bar
+SH
+  chmod +x "$bindir/mise"
+
+  git -C "$repo" init -q
+  git -C "$repo" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false add -A
+  git -C "$repo" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false commit -q -m base
+
+  run env PATH="$bindir:$PATH" just --justfile "$repo/justfile" skills-update
+  [ "$status" -eq 0 ]
+  [ ! -L "$repo/.claude/skills/foo" ]
+  [ ! -L "$repo/.claude/skills/bar" ]
+  [ "$(cat "$repo/.agents/skills/foo/SKILL.md")" = real ]
+  [ "$(cat "$repo/.agents/skills/bar/SKILL.md")" = real ]
+  [ "$(cat "$repo/.claude/skills/foo/SKILL.md")" = pointer ]
+  [ "$(cat "$repo/.claude/skills/bar/SKILL.md")" = pointer ]
 }

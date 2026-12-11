@@ -142,7 +142,8 @@ jobs:
 
   # Weekly only: `just skills-check` needs the network to compare skills-lock.json
   # against each upstream, so it stays out of `just check` and the push/PR jobs.
-  # A failure here means a lock-tracked skill has a newer upstream commit; run
+  # It fails when a lock-tracked skill has an upstream update, has drifted
+  # locally from its lock hash, or could not be fetched; for an update, run
   # `just skills-update` locally and commit the result.
   skills-drift:
     if: github.event_name == 'schedule'
@@ -155,8 +156,6 @@ jobs:
       MISE_ENABLE_TOOLS: "aqua:casey/just,node,npm:skills"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
 
       - name: Install mise and tools
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
@@ -165,6 +164,9 @@ jobs:
           install_args: "aqua:casey/just node npm:skills"
 
       - name: Check lock-tracked skills for upstream drift
+        env:
+          # The skills CLI reads GITHUB_TOKEN for its authenticated GitHub API fast path
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           eval "$(mise activate bash)"
           just skills-check
