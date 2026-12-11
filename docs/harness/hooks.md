@@ -10,6 +10,7 @@ Dangerous commands, protected writes, and secret-like content are blocked consis
 
 Canonical: `~/.config/ness/policy.toml`
 Verify: `bats tests/ness-shims.bats`
+Divergence: [`crush-guard-unconfigured-retiring`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
@@ -18,8 +19,8 @@ Verify: `bats tests/ness-shims.bats`
 | opencode | partial | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block |
 | pi | aligned | adapter | - | probe · 1.8.0 · 2026-12-08 | - |
 | omp | partial | adapter | - | probe · omp/19.4.8 · 2026-12-08 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
-| antigravity | partial | adapter | - | probe · 1.5.25 · 2026-12-08 | generated Antigravity hook shim execs the compiled guard, but native pre-tool blocking has not been verified |
-| crush | partial | adapter | - | probe · crush version v0.105.0 · 2026-12-08 | generated crush PreToolUse shim execs the compiled guard, which maps crush's snake_case payload and blocks with exit 2; crush's tool names matched the matcher when verified at v0.102.0, but no provider is configured, so live blocking is unverified |
+| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.25 · 2026-12-08 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
+| crush | divergent | adapter | - | probe · crush version v0.105.0 · 2026-12-08 | generated crush PreToolUse shim execs `ness` and passes `tests/ness-shims.bats`, but no crush provider is configured because Crush harness support is queued for removal |
 
 ### Not yet researched
 

@@ -35,11 +35,6 @@ Whitespace-split `$ARGUMENTS`, order-independent:
    changes in `scripts/harness_docs.py`; probe kinds in
    `scripts/harness_drift.py`. A change that truly needs the control-plane
    module is reported as a hand-patch for the user.
-3. **First standing target: `hooks.safety` for crush.** Its `next_action`
-   still says "Install crush and verify it blocks a denied shell command
-   through the generated crushrc PreToolUse hook", but the crush binary is
-   now on `PATH`. Verify the live block, then either mark the cell `aligned`
-   with `runtime` evidence or record what actually happened.
 
 ## Steps
 
