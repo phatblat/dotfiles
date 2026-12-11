@@ -8,7 +8,7 @@ The Antigravity plugin generator in `scripts/agent-harnesses.py` (`render_antigr
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
