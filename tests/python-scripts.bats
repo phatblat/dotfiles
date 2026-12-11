@@ -33,6 +33,12 @@ load helpers/setup
   [ "$status" -eq 0 ]
 }
 
+@test "agent-harnesses: verify checks OMP agent frontmatter and zero-prompt RPC readiness" {
+  run python3 "${BATS_TEST_DIRNAME}/test_agent_harnesses_verify.py"
+
+  [ "$status" -eq 0 ]
+}
+
 @test "flywheel: ledger privacy bound and worst-outcome collapse" {
   run python3 "${BATS_TEST_DIRNAME}/test_flywheel.py"
 

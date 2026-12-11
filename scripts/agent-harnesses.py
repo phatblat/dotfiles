@@ -570,7 +570,70 @@ def write_json(path: Path, payload: Any) -> None:
 def command_verify(*, harness: str | None = None) -> int:
     """Verify harness artifacts are discoverable by each CLI."""
     import shutil
+
+    return _run_verify(harness=harness, which=shutil.which)
+
+
+def _verify_omp_agents(
+    *,
+    agents_dir: Path,
+    expected_ids: set[str],
+    omp_binary: str | None,
+    rpc_timeout: float = 10.0,
+) -> tuple[bool, list[str]]:
+    """Check OMP generated agent files and verify omp boots cleanly in RPC mode."""
     import subprocess
+
+    lines: list[str] = []
+    ok = True
+
+    discovered: set[str] = set()
+    if agents_dir.is_dir():
+        for path in sorted(agents_dir.glob("*.md")):
+            meta, _ = parse_frontmatter(
+                path.read_text(encoding="utf-8", errors="ignore")
+            )
+            name = meta.get("name", "").strip()
+            if name:
+                discovered.add(name)
+
+    missing = sorted(expected_ids - discovered)
+    if missing:
+        ok = False
+        lines.append(f"  ❌ omp missing {len(missing)} agent(s): {', '.join(missing)}")
+    else:
+        lines.append(f"  ✅ omp discovers all {len(expected_ids)} generated agents")
+
+    if omp_binary:
+        try:
+            result = subprocess.run(
+                [omp_binary, "--mode", "rpc", "--no-session"],
+                input='{"id":"1","type":"get_available_commands"}\n',
+                capture_output=True,
+                text=True,
+                timeout=rpc_timeout,
+                check=False,
+            )
+        except (subprocess.TimeoutExpired, OSError) as exc:
+            ok = False
+            lines.append(f"  ❌ omp rpc readiness check failed: {exc}")
+        else:
+            ready = any(
+                '"type":"ready"' in line or '"type": "ready"' in line
+                for line in result.stdout.splitlines()
+            )
+            if ready:
+                lines.append("  ✅ omp rpc mode initialized cleanly (no model turn)")
+            else:
+                ok = False
+                lines.append(
+                    f"  ❌ omp rpc mode did not emit ready frame (exit {result.returncode})"
+                )
+
+    return ok, lines
+
+
+def _run_verify(*, harness: str | None, which: Any) -> int:
 
     # Check file existence and CLI discovery per harness
     checks = {
@@ -595,6 +658,7 @@ def command_verify(*, harness: str | None = None) -> int:
     # Only verify requested harness or all if none specified
     harnesses_to_check = [harness] if harness else checks.keys()
 
+    overall_ok = True
     for hname in harnesses_to_check:
         if hname not in checks:
             print(f"Unknown harness: {hname}")
@@ -606,26 +670,22 @@ def command_verify(*, harness: str | None = None) -> int:
                 print(f"  ✅ {description}")
             else:
                 print(f"  ❌ {description} (missing)")
+                overall_ok = False
 
-    # For omp, also check if agents are discoverable
-    if (not harness or harness == "omp") and shutil.which("omp"):
-        result = subprocess.run(
-            ["omp", "task-agent", "list"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-            check=False,
+    # For omp, verify generated agent frontmatter and zero-prompt RPC readiness
+    if not harness or harness == "omp":
+        expected_ids = {item["id"] for item in build_inventory()["agents"]}
+        omp_ok, omp_lines = _verify_omp_agents(
+            agents_dir=OMP_AGENT / "agents",
+            expected_ids=expected_ids,
+            omp_binary=which("omp"),
         )
-        if result.returncode == 0:
-            # Count agents in output
-            output = result.stdout
-            agent_count = output.count("Expert") if "Expert" in output else 0
-            if agent_count >= 6:
-                print(f"  ✅ omp discovers {agent_count}+ agents")
-            else:
-                print(f"  ⚠️  omp discovered only {agent_count} agents (expected 6+)")
+        for line in omp_lines:
+            print(line)
+        if not omp_ok:
+            overall_ok = False
 
-    return 0
+    return 0 if overall_ok else 1
 
 
 def load_generated_manifest() -> dict[str, dict[str, str]]:
