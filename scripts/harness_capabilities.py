@@ -351,8 +351,9 @@ CAPABILITIES: list[Capability] = [
                     "Crush v0.105.0 (internal/config/load.go) already includes "
                     "~/.agents/skills and ~/.claude/skills in its default global "
                     "skill roots alongside ~/.config/crush/skills and "
-                    "~/.config/agents/skills; generated crushrc retains option "
-                    "skill-path so discovery stays explicit"
+                    "~/.config/agents/skills; generated crushrc sets option "
+                    "global-skill-path to ~/.agents/skills, replacing those "
+                    "default roots so discovery stays explicit and single-rooted"
                 ),
             ),
         },
@@ -842,6 +843,25 @@ CAPABILITIES: list[Capability] = [
             "A delegated subagent runs in its own context window and returns a "
             "summary rather than inlining into the parent transcript."
         ),
+        cells={
+            "crush": Cell(
+                parity="absent",
+                mode="native",
+                surface="crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename`",
+                artifacts=("~/.config/crush/crushrc",),
+                evidence=Evidence(kind="probe", ref="file_contains", date="2026-12-10"),
+                note=(
+                    "subagents are disabled on purpose: Crush PreToolUse runs on "
+                    "top-level tool calls only, so subagent tool calls would "
+                    "bypass the shared guard; option/permission syntax is as "
+                    "generated, not verified against Crush docs"
+                ),
+                next_action=(
+                    "Re-enable once Crush intercepts subagent and multi-file LSP edits"
+                ),
+                probe=_contains(".config/crush/crushrc", r"option subagents false"),
+            ),
+        },
     ),
     Capability(
         id="hooks.safety",
@@ -888,7 +908,13 @@ CAPABILITIES: list[Capability] = [
                     "args": "plugin list",
                     "pattern": r"\bshared-harness-guard\b",
                 },
-                note="V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list",
+                note=(
+                    "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts "
+                    "verified loaded via opencode plugin list; the V2 hook names "
+                    "(ctx.tool.hook execute.before, ctx.session.hook compaction) "
+                    "and config keys follow the decision's cited V2 docs and are "
+                    "not runtime-verified; guard `prompt` verdicts block"
+                ),
             ),
             "pi": Cell(
                 parity="aligned",
@@ -1180,8 +1206,8 @@ CAPABILITIES: list[Capability] = [
                     date="2026-12-08",
                 ),
                 note=(
-                    "Resolved default: normal (interactive prompts; option "
-                    "default-mode unset in crushrc)"
+                    "Resolved default: normal (interactive prompts; crushrc "
+                    "sets option default-mode normal explicitly)"
                 ),
             ),
         },

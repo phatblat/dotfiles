@@ -11274,6 +11274,16 @@ source = "~/dev/dotfiles/scripts/harness_capabilities.py"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/scripts/harness_capabilities.py"]
+source = "~/dev/dotfiles/scripts/harness_capabilities.py"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/scripts/harness_capabilities.py"]
+source = "~/dev/dotfiles/scripts/harness_capabilities.py"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/scripts/harness_docs.py"]
 source = "~/dev/dotfiles/scripts/harness_docs.py"
 mode = "symlink"
