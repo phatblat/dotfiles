@@ -8,12 +8,12 @@ Coverage: 76/315 cells verified (24%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.337 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
-| opencode | new port | opencode v2.4.6 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
-| pi | new port | 1.8.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.4.9 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.26 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| claude | supported peer | 2.1.341 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
+| codex | supported peer | codex-cli 0.175.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
+| opencode | new port | opencode v2.5.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
+| pi | new port | 1.9.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| omp | tracked port | omp/19.4.10 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.5.27 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | crush | new port | crush version v0.105.0 | 2026-08-29 | 6 | 0 | 4 | 0 | 1 | 34 |
 
 ## Domains
@@ -48,16 +48,16 @@ Coverage: 76/315 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-11 | pi | - | version | 1.8.0 | 1.9.0 |
+| 2026-12-11 | opencode | - | version | opencode v2.4.6 | opencode v2.5.1 |
+| 2026-12-11 | omp | - | version | omp/19.4.9 | omp/19.4.10 |
+| 2026-12-11 | codex | - | version | codex-cli 0.174.0 | codex-cli 0.175.0 |
+| 2026-12-11 | claude | - | version | 2.1.337 (Claude Code) | 2.1.341 (Claude Code) |
+| 2026-12-11 | antigravity | - | version | 1.5.26 | 1.5.27 |
 | 2026-12-10 | pi | mcp.dependencies | surface | Built-in MCP (`~/.pi/agent/mcp.json`), none configured | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured |
 | 2026-12-10 | pi | mcp.dependencies | mode | adapter | native |
 | 2026-12-10 | opencode | hooks.safety | parity | aligned | partial |
 | 2026-12-10 | crush | permissions.rules | surface | `permissions allow`/`deny` in crushrc, none configured; the shared guard runs via ~/.config/crush/hooks/harness-guard.sh | crushrc `permissions allow\|deny\|safe\|block\|unblock`, none configured; shared guard runs via ~/.config/crush/hooks/harness-guard.sh |
-| 2026-12-10 | crush | permissions.rules | mode | none | native |
-| 2026-12-10 | crush | permissions.rules | parity | absent | divergent |
-| 2026-12-10 | crush | mcp.dependencies | surface | ~/.config/crush/crush.json is a protected credential path; no CLI mcp subcommand | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) |
-| 2026-12-10 | crush | mcp.dependencies | mode | none | native |
-| 2026-12-10 | crush | mcp.dependencies | parity | absent | aligned |
-| 2026-12-10 | crush | hooks.safety | parity | partial | divergent |
 
 ## Permanent divergences
 

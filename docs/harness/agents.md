@@ -14,12 +14,12 @@ Divergence: [`crush-no-custom-agents`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.337 (Claude Code) · 2026-12-10 | native Claude agents include these plus additional specialists |
-| codex | aligned | native | - | probe · codex-cli 0.174.0 · 2026-12-10 | native Codex TOML agents |
-| opencode | aligned | adapter | - | probe · opencode v2.4.6 · 2026-12-10 | generated agent config |
+| claude | aligned | native | - | probe · 2.1.341 (Claude Code) · 2026-12-11 | native Claude agents include these plus additional specialists |
+| codex | aligned | native | - | probe · codex-cli 0.175.0 · 2026-12-11 | native Codex TOML agents |
+| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-11 | generated agent config |
 | pi | absent | none | No agent registry or subagent support in Pi 1.2.0 | docs · 1.2.0 · 2026-10-16 | Pi 1.2.0 has no agent registry or subagent support; no adapter is generated |
-| omp | aligned | native | - | probe · omp/19.4.9 · 2026-12-10 | generated from shared specialist definitions |
-| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.5.26 · 2026-12-10 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
+| omp | aligned | native | - | probe · omp/19.4.10 · 2026-12-11 | generated from shared specialist definitions |
+| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.5.27 · 2026-12-11 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
 | crush | divergent | native | - | local · crush version v0.105.0 · 2026-12-10 | crush ships only built-in agents (coder, task) with no user-defined agent surface (charmbracelet/crush#3269); Crush harness support is queued for removal |
 
 ### agents.delegation_isolation · p1
@@ -34,7 +34,7 @@ A delegated subagent runs in its own context window and returns a summary rather
 | pi | unknown | none | - | - | - |
 | omp | unknown | none | - | - | - |
 | antigravity | unknown | none | - | - | - |
-| crush | absent | native | crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename` | probe · crush version v0.105.0 · 2026-12-10 | subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs |
+| crush | absent | native | crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename` | probe · crush version v0.105.0 · 2026-12-11 | subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs |
 
 ### Not yet researched
 

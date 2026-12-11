@@ -14,13 +14,13 @@ Divergence: [`crush-guard-unconfigured-retiring`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.337 (Claude Code) · 2026-12-10 | - |
-| codex | aligned | adapter | - | probe · codex-cli 0.174.0 · 2026-12-10 | - |
-| opencode | partial | adapter | - | probe · opencode v2.4.6 · 2026-12-10 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \bshared-harness-guard\b |
-| pi | aligned | adapter | - | probe · 1.8.0 · 2026-12-10 | - |
-| omp | partial | adapter | - | probe · omp/19.4.9 · 2026-12-10 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
-| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.26 · 2026-12-10 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
-| crush | divergent | adapter | - | probe · crush version v0.105.0 · 2026-12-10 | generated crush PreToolUse shim execs `ness` and passes `tests/ness-shims.bats`, but no crush provider is configured because Crush harness support is queued for removal |
+| claude | aligned | adapter | - | probe · 2.1.341 (Claude Code) · 2026-12-11 | - |
+| codex | aligned | adapter | - | probe · codex-cli 0.175.0 · 2026-12-11 | - |
+| opencode | partial | adapter | - | probe · opencode v2.5.1 · 2026-12-11 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \bshared-harness-guard\b |
+| pi | aligned | adapter | - | probe · 1.9.0 · 2026-12-11 | - |
+| omp | partial | adapter | - | probe · omp/19.4.10 · 2026-12-11 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
+| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.27 · 2026-12-11 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
+| crush | divergent | adapter | - | probe · crush version v0.105.0 · 2026-12-11 | generated crush PreToolUse shim execs `ness` and passes `tests/ness-shims.bats`, but no crush provider is configured because Crush harness support is queued for removal |
 
 ### Not yet researched
 
