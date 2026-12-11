@@ -86,8 +86,6 @@ type(scope): short description
 
 - bullet detail
 - bullet detail
-
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 EOF
 )"
 ```

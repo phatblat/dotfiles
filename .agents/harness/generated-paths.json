@@ -56,6 +56,9 @@
   "~/.agents/harness/adapters/antigravity/plugin.json": {
     "source": ""
   },
+  "~/.agents/harness/adapters/antigravity/rules/AGENTS.md": {
+    "source": ""
+  },
   "~/.agents/harness/adapters/antigravity/scripts/harness-guard.sh": {
     "source": ""
   },

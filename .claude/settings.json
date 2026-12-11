@@ -1,5 +1,9 @@
 {
   "agentPushNotifEnabled": true,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "effortLevel": "xhigh",
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,

@@ -21,8 +21,8 @@
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.4.4",
-    "version": "omp/19.4.6"
+    "previous": "omp/19.4.6",
+    "version": "omp/19.4.8"
   },
   "opencode": {
     "first_seen": "2026-08-29",

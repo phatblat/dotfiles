@@ -121,10 +121,10 @@ The skill may run from any worktree, so always resolve the primary explicitly an
    git rev-list --count "${comparison_branch}..${today}"
    ```
 
-   If the count is `0`, create an empty marker commit so today's branch remains distinct after the source PR merges. Use plumbing so no checkout is needed; include the running harness's `Co-Authored-By` trailer per the shared commit-attribution rule:
+   If the count is `0`, create an empty marker commit so today's branch remains distinct after the source PR merges. Use plumbing so no checkout is needed:
 
    ```bash
-   sha=$(git commit-tree "${today}^{tree}" -p "${today}" -m "chore: start ${today} ${today_date}" -m "<harness Co-Authored-By trailer>")
+   sha=$(git commit-tree "${today}^{tree}" -p "${today}" -m "chore: start ${today} ${today_date}")
    git update-ref "refs/heads/${today}" "${sha}"
    git push "${remote}" "${today}:${today}"
    ```

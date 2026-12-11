@@ -46,7 +46,7 @@
       "enabled": true,
       "installed_version": "",
       "skills": 2,
-      "version": "1.0.3"
+      "version": "1.0.4"
     },
     "science-overview": {
       "enabled": false,
@@ -64,7 +64,7 @@
       "enabled": true,
       "installed_version": "",
       "skills": 0,
-      "tree_sha256": "0ad02f21197e76c85773c06a4eed9396c063d80ca19af507c75b4ec332771f6c",
+      "tree_sha256": "2df5c98491692c26b4b5fff2c90f6f3afafd103d3ad495b483a071a4f68b707b",
       "version": "1.0.0"
     },
     "structural-biology": {

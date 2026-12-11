@@ -12,7 +12,7 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | codex | codex-cli 0.174.0 | 2026-08-29 | codex-cli 0.173.0 |
 | opencode | opencode v2.4.5 | 2026-08-29 | opencode v2.4.4 |
 | pi | 1.8.0 | 2026-08-29 | 1.7.0 |
-| omp | omp/19.4.6 | 2026-08-29 | omp/19.4.4 |
+| omp | omp/19.4.8 | 2026-08-29 | omp/19.4.6 |
 | antigravity | 1.5.25 | 2026-08-29 | 1.5.24 |
 | crush | crush version v0.105.0 | 2026-08-29 | crush version v0.104.0 |
 
@@ -20,6 +20,13 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-08 | omp | - | version | omp/19.4.6 | omp/19.4.8 | omp/19.4.8 |
+| 2026-12-08 | antigravity | skills.shared | mode | adapter | native | 1.5.25 |
+| 2026-12-08 | antigravity | skills.shared | parity | partial | aligned | 1.5.25 |
+| 2026-12-08 | antigravity | skills.manual_only | surface | Excluded from adapter skill emission by source openai.yaml policy | No per-skill invocation policy field | 1.5.25 |
+| 2026-12-08 | antigravity | skills.manual_only | mode | adapter | none | 1.5.25 |
+| 2026-12-08 | antigravity | skills.manual_only | parity | partial | absent | 1.5.25 |
+| 2026-12-08 | antigravity | skills.identity | surface | Generated wrapper skill | `name`, `description` in `SKILL.md` | 1.5.25 |
 | 2026-12-07 | opencode | - | version | opencode v2.4.4 | opencode v2.4.5 | opencode v2.4.5 |
 | 2026-12-07 | omp | - | version | omp/19.4.4 | omp/19.4.6 | omp/19.4.6 |
 | 2026-12-07 | antigravity | - | version | 1.5.24 | 1.5.25 | 1.5.25 |
@@ -213,10 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-18 | omp | - | version | omp/18.11.3 | omp/18.12.0 | omp/18.12.0 |
 | 2026-10-18 | antigravity | - | version | 1.4.0 | 1.4.2 | 1.4.2 |
 | 2026-10-18 | antigravity | sessions.compaction | surface | - | No generated compaction guidance | 1.4.2 |
-| 2026-10-18 | antigravity | sessions.compaction | mode | native | none | 1.4.2 |
-| 2026-10-18 | antigravity | sessions.compaction | parity | partial | absent | 1.4.2 |
-| 2026-10-18 | antigravity | sessions.compaction | probe | pass | - | 1.4.2 |
-| 2026-10-17 | pi | - | version | 1.2.0 | 1.3.0 | 1.3.0 |
-| 2026-10-17 | opencode | - | version | 1.19.0 | 1.19.3 | 1.19.3 |
-| 2026-10-17 | omp | - | version | omp/18.11.0 | omp/18.11.3 | omp/18.11.3 |
-| 2026-10-17 | grok | - | version | grok 1.0.52 (0920c8169e27) [alpha] | grok 1.0.62 (1474f9cbdd91) [alpha] | grok 1.0.62 (1474f9cbdd91) [alpha] |

@@ -714,3 +714,8 @@ $env.config.hooks.pre_prompt ++= [{||
 
 # All custom aliases and functions are now autoloaded from ~/.config/nushell/autoload/
 source "~/.cargo/env.nu"
+
+# Load macOS Keychain SSH keys into ssh-agent if empty (needed for Docker BuildKit --ssh default)
+if (^/usr/bin/ssh-add -l | complete).exit_code == 1 {
+    ^/usr/bin/ssh-add --apple-load-keychain | complete | ignore
+}

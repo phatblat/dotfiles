@@ -202,10 +202,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="probe", ref="file_exists", date=_PROBED_2026_08_29
                 ),
-                note=(
-                    "inlined shared harness instructions + compaction contract "
-                    "+ commit attribution"
-                ),
+                note="inlined shared harness instructions + compaction contract",
                 probe=_exists(".omp/agent/APPEND_SYSTEM.md"),
             ),
             "antigravity": Cell(
@@ -237,9 +234,9 @@ CAPABILITIES: list[Capability] = [
                     kind="probe", ref="file_exists", date=_PROBED_2026_08_29
                 ),
                 note=(
-                    "inlined shared harness instructions + compaction contract "
-                    "+ commit attribution; loaded through option "
-                    "global-context-path in the generated crushrc"
+                    "inlined shared harness instructions + compaction contract; "
+                    "loaded through option global-context-path in the generated "
+                    "crushrc"
                 ),
                 probe=_exists(".config/crush/shared-harness.md"),
             ),
@@ -877,24 +874,21 @@ CAPABILITIES: list[Capability] = [
                 probe=_contains(".codex/hooks.json", r"bash-guard\.sh"),
             ),
             "opencode": Cell(
-                parity="partial",
+                parity="aligned",
                 mode="adapter",
                 artifacts=(_SAFETY,),
                 evidence=Evidence(
-                    kind="runtime",
-                    ref="opencode.log PluginModule.LoadError",
-                    date="2026-12-02",
+                    kind="probe",
+                    ref="cli_output_contains",
+                    date="2026-12-08",
                 ),
-                probe=_contains(".config/opencode/plugins/harness.ts", r"\bness\b"),
-                note=(
-                    "V1 harness.ts fails to load in opencode 2.4.x "
-                    "(PluginModule.LoadError); tracked in proposed decision "
-                    "2026-11-26-port-opencode-adapter-to-plugin-v2"
-                ),
-                next_action=(
-                    "Port .config/opencode/plugins/harness.ts to V2 {id, setup} "
-                    "plugin API and replace the probe with a live load check"
-                ),
+                probe={
+                    "kind": "cli_output_contains",
+                    "cmd": "opencode",
+                    "args": "plugin list",
+                    "pattern": r"\bshared-harness-guard\b",
+                },
+                note="V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list",
             ),
             "pi": Cell(
                 parity="aligned",
@@ -1402,24 +1396,19 @@ CAPABILITIES: list[Capability] = [
                 ),
             ),
             "opencode": Cell(
-                parity="partial",
+                parity="aligned",
                 mode="adapter",
                 artifacts=("~/.config/opencode/plugins/harness.ts",),
                 evidence=Evidence(
-                    kind="runtime",
-                    ref="opencode.log PluginModule.LoadError",
-                    date="2026-12-02",
+                    kind="probe",
+                    ref="file_contains",
+                    date="2026-12-08",
                 ),
-                probe=_exists(".config/opencode/plugins/harness.ts"),
-                note=(
-                    "V1 harness.ts fails to load in opencode 2.4.x and "
-                    "experimental.session.compacting is absent; tracked in "
-                    "2026-11-26-port-opencode-adapter-to-plugin-v2"
+                probe=_contains(
+                    ".config/opencode/plugins/harness.ts",
+                    r'session\.hook\("compaction"',
                 ),
-                next_action=(
-                    "Restore compaction hook when porting opencode harness.ts "
-                    "to the V2 plugin API"
-                ),
+                note="V2 session compaction hook in ~/.config/opencode/plugins/harness.ts",
             ),
             "pi": Cell(
                 parity="aligned",
@@ -1663,30 +1652,7 @@ CAPABILITIES: list[Capability] = [
     ),
 ]
 
-DIVERGENCES: list[Divergence] = [
-    Divergence(
-        id="git.attribution_trailer",
-        title="Each harness stamps its own commit co-author identity",
-        capability="instructions.global",
-        reason=(
-            "Every vendor ships a product identity in its commit trailer and has no "
-            "reason to adopt another's: crush emits `Co-Authored-By: Crush "
-            "<crush@charm.land>`, omp emits `Co-Authored-By: oh-my-pi "
-            "<omp@can.ac>`, and Claude Code emits "
-            "`Co-Authored-By: Claude <noreply@anthropic.com>`."
-        ),
-        coping=(
-            "The generated per-harness context file is the single source of the "
-            "trailer and names that harness's own identity; where the harness also "
-            "has a native attribution setting it is switched off so exactly one "
-            "mechanism emits one trailer (crush: `option "
-            "attribution-trailer-style none` in the generated crushrc)."
-        ),
-        evidence=Evidence(
-            kind="local", ref="~/.config/crush/shared-harness.md", date="2026-08-29"
-        ),
-    ),
-]
+DIVERGENCES: list[Divergence] = []
 
 
 def cell_for(capability: Capability, slug: str) -> Cell:
