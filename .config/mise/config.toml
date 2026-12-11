@@ -104,7 +104,7 @@
 "conda:clang-format" = "23.1.7"
 "conda:poppler" = "26.12.0"
 "core:bun" = "1.4.5"
-"core:dotnet" = "11.0.100"
+"core:dotnet" = "11.0.101"
 "core:go" = "1.27.5"
 "core:java" = "27.0.1.1+4"
 "core:ruby" = "4.0.10"
