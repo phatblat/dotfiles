@@ -16,7 +16,7 @@
 "aqua:ast-grep/ast-grep" = "0.51.3"
 "aqua:astral-sh/ruff" = "0.17.6"
 "aqua:astral-sh/uv" = "0.13.13"
-"aqua:aws/aws-cli" = { version = "2.43.4", symlink_bins = "true" }
+"aqua:aws/aws-cli" = { version = "2.43.6", symlink_bins = "true" }
 "aqua:bats-core/bats-core" = "1.14.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
 "aqua:bazelbuild/buildtools/buildifier" = "10.2.0"
