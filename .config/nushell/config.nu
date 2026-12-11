@@ -715,7 +715,8 @@ $env.config.hooks.pre_prompt ++= [{||
 # All custom aliases and functions are now autoloaded from ~/.config/nushell/autoload/
 source "~/.cargo/env.nu"
 
-# Load macOS Keychain SSH keys into ssh-agent if empty (needed for Docker BuildKit --ssh default)
-if (^/usr/bin/ssh-add -l | complete).exit_code == 1 {
+# Load macOS Keychain SSH keys into the launchd ssh-agent if empty (needed for Docker BuildKit --ssh default).
+# Skipped for other agents (for example 1Password), which also exit 1 on an empty identity list.
+if ($env.SSH_AUTH_SOCK? | default "" | str contains "com.apple.launchd") and (^/usr/bin/ssh-add -l | complete).exit_code == 1 {
     ^/usr/bin/ssh-add --apple-load-keychain | complete | ignore
 }
