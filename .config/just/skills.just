@@ -14,8 +14,9 @@ skills-update *names:
     {{ skills_cli }} update -p -y {{ names }}
     # `skills update` has no -a flag: it detects Claude Code from the .claude dir and
     # replaces each updated .claude/skills/<name>/ pointer dir with a symlink into
-    # .agents/skills. Delete those symlinks BEFORE `git checkout`, otherwise checkout
-    # and harness-generate would write through them onto the real skills.
+    # .agents/skills. Delete those symlinks before harness-generate, which would write
+    # through them onto the real skills; checkout only restores tracked pointer dirs and
+    # never touches untracked symlinks (new upstream skills).
     find {{ justfile_directory() }}/.claude/skills -maxdepth 1 -type l -delete
     git -C {{ justfile_directory() }} checkout -- .claude/skills
     {{ just_executable() }} harness-generate

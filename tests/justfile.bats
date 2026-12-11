@@ -425,8 +425,9 @@ EOF
 
 # `skills update` detects Claude Code from the .claude dir and replaces each updated
 # .claude/skills/<name>/ pointer dir with a symlink into .agents/skills. The recipe
-# must remove those symlinks before `git checkout` and harness-generate, or both
-# write through them onto the real skills.
+# must remove those symlinks before harness-generate, which would write through them
+# onto the real skills; `git checkout` restores tracked pointer dirs but never touches
+# untracked symlinks (new upstream skills).
 @test "skills-update: undoes the CLI's .claude/skills symlinks before regenerating pointers" {
   local repo="$BATS_TEST_TMPDIR/repo"
   local bindir="$BATS_TEST_TMPDIR/bin"
