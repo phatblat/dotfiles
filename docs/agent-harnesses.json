@@ -2211,7 +2211,7 @@
             "date": "2026-12-10",
             "kind": "probe",
             "ref": "file_contains",
-            "version": ""
+            "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "Re-enable once Crush intercepts subagent and multi-file LSP edits",
@@ -2412,9 +2412,9 @@
             "version": "opencode v2.4.5"
           },
           "mode": "adapter",
-          "next_action": "",
-          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys follow the decision's cited V2 docs and are not runtime-verified; guard `prompt` verdicts block",
-          "parity": "aligned",
+          "next_action": "Runtime-verify that the V2 execute.before hook fires and blocks in opencode",
+          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block",
+          "parity": "partial",
           "probe": {
             "args": "plugin list",
             "cmd": "opencode",

@@ -33,7 +33,7 @@ A delegated subagent runs in its own context window and returns a summary rather
 | pi | unknown | none | - | - | - |
 | omp | unknown | none | - | - | - |
 | antigravity | unknown | none | - | - | - |
-| crush | absent | native | crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename` | probe · - · 2026-12-10 | subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs |
+| crush | absent | native | crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename` | probe · crush version v0.105.0 · 2026-12-10 | subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs |
 
 ### Not yet researched
 

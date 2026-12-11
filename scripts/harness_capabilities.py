@@ -849,7 +849,12 @@ CAPABILITIES: list[Capability] = [
                 mode="native",
                 surface="crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename`",
                 artifacts=("~/.config/crush/crushrc",),
-                evidence=Evidence(kind="probe", ref="file_contains", date="2026-12-10"),
+                evidence=Evidence(
+                    kind="probe",
+                    ref="file_contains",
+                    version="crush version v0.105.0",
+                    date="2026-12-10",
+                ),
                 note=(
                     "subagents are disabled on purpose: Crush PreToolUse runs on "
                     "top-level tool calls only, so subagent tool calls would "
@@ -894,7 +899,7 @@ CAPABILITIES: list[Capability] = [
                 probe=_contains(".codex/hooks.json", r"bash-guard\.sh"),
             ),
             "opencode": Cell(
-                parity="aligned",
+                parity="partial",
                 mode="adapter",
                 artifacts=(_SAFETY,),
                 evidence=Evidence(
@@ -912,8 +917,13 @@ CAPABILITIES: list[Capability] = [
                     "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts "
                     "verified loaded via opencode plugin list; the V2 hook names "
                     "(ctx.tool.hook execute.before, ctx.session.hook compaction) "
-                    "and config keys follow the decision's cited V2 docs and are "
-                    "not runtime-verified; guard `prompt` verdicts block"
+                    "and config keys were seen only as strings in the opencode 2.4.1 "
+                    "binary and are not runtime-verified, so a wrong hook name "
+                    "would load but never fire; guard `prompt` verdicts block"
+                ),
+                next_action=(
+                    "Runtime-verify that the V2 execute.before hook fires and "
+                    "blocks in opencode"
                 ),
             ),
             "pi": Cell(

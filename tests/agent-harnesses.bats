@@ -641,3 +641,8 @@ print('\n'.join(sorted(set(hits))))
   [ "$status" -eq 0 ]
   [ "$output" = "$HOME/scripts/harness_paths.py" ]
 }
+
+@test "agent-harnesses: generated opencode plugin blocks guard prompt verdicts" {
+  run bash -c "grep -A6 'decision === \"prompt\"' '$BATS_TEST_DIRNAME/../.config/opencode/plugins/harness.ts' | grep -q 'throw new Error'"
+  [ "$status" -eq 0 ]
+}
