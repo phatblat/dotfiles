@@ -36,3 +36,7 @@ Replace `omp task-agent list` with a helper (`_verify_omp_agents()`) that (1) pa
 
 - **Wait for an upstream `omp agents list` CLI command.** Rejected: leaves `just harness-verify` broken and firing unguarded prompts whenever run.
 - **Drop CLI checks from `command_verify()` completely.** Rejected: verifying that the installed `omp` binary boots cleanly without errors catches broken configs and extensions early.
+
+## Errata
+
+- **2026-12-10:** In `## Positions`, `just harness-verify` should read `python3 scripts/agent-harnesses.py verify` (there is no `harness-verify` just recipe).
