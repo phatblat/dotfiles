@@ -16,12 +16,12 @@ Note: Dependency metadata is advisory unless the harness enforces it.
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
 | claude | aligned | adapter | `.mcp.json`, settings, or agent `mcpServers` | local · - · - | - |
-| codex | partial | none | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | local · - · - | - |
+| codex | aligned | native | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | local · - · 2026-12-10 | `~/.codex/config.toml` declares `[mcp_servers.*]` natively (`openaiDeveloperDocs`); `[mcp_servers.filesystem]` was intentionally dropped in commit 5574124 because its write tools bypassed `hooks.json` and `sandbox_mode` |
 | opencode | aligned | adapter | `mcp` config | local · - · - | - |
-| pi | partial | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.7.0 · 2026-12-08 | ~/.pi/agent/mcp.json does not exist yet |
+| pi | aligned | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.7.0 · 2026-12-10 | no shared MCP servers are configured after commit 5574124 dropped the `$HOME`-wide filesystem server; `~/.pi/agent/mcp.json` is omitted until a server is needed |
 | omp | aligned | adapter | ~/.omp/agent/mcp.json | local · - · - | - |
 | antigravity | aligned | adapter | Generated `mcp_config.json` | local · - · - | - |
-| crush | partial | native | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | docs · crush version v0.105.0 · 2026-12-08 | - |
+| crush | aligned | native | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | docs · crush version v0.105.0 · 2026-12-10 | no shared MCP servers are configured after commit 5574124 dropped the `$HOME`-wide filesystem server, and Crush harness support is queued for removal |
 
 ### Not yet researched
 

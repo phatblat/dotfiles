@@ -4,4 +4,47 @@
 
 A divergence is a product-level difference that will never be closed. It is not a gap and never carries a next action; a cell that names one is `divergent`, not `partial`.
 
-None recorded.
+### codex-commands-replaced-by-skills
+
+Codex removed custom slash commands in favor of skills
+
+- Capability: `commands.active`
+- Reason: Codex deprecated and removed custom prompts (~/.codex/prompts) starting in codex-cli 0.117.0 (openai/codex#16115, #15941), directing users to invoke shared workflows as `$skill` instead.
+- How we cope: Shared workflows reach Codex through `~/.agents/skills` (`$skill` invocation) rather than generated slash-command prompt files.
+- Evidence: source · codex-cli 0.174.0 · 2026-12-10 (https://github.com/openai/codex/pull/16115)
+
+### crush-no-custom-commands
+
+Crush lacks user-defined slash commands and is queued for removal
+
+- Capability: `commands.active`
+- Reason: Crush exposes no user-defined slash-command surface without forking shared SKILL.md frontmatter, and Crush harness support is unused and queued for removal.
+- How we cope: Do not fork shared skills for Crush; retire Crush in a dedicated control-plane removal change modeled after `2026-11-08-remove-cursor-and-grok-harness-support`.
+- Evidence: local · - · 2026-12-10 (docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md)
+
+### crush-no-custom-agents
+
+Crush lacks user-defined agents and is queued for removal
+
+- Capability: `agents.specialists`
+- Reason: Crush ships only built-in coder and task agents (charmbracelet/crush#3269), and Crush harness support is unused and queued for removal.
+- How we cope: Do not track Crush agent parity further; retire Crush in a dedicated control-plane removal change.
+- Evidence: local · - · 2026-12-10 (docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md)
+
+### crush-guard-unconfigured-retiring
+
+Crush live guard verification deferred to Crush removal
+
+- Capability: `hooks.safety`
+- Reason: No Crush provider is configured because Crush is unused, and the owner decided to remove Crush harness support rather than provision and maintain it.
+- How we cope: Keep the generated Crush PreToolUse shim covered by `tests/ness-shims.bats` until Crush is removed in its own control-plane change.
+- Evidence: local · - · 2026-12-10 (docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md)
+
+### crush-permissions-retiring
+
+Crush native permission blocklists omitted while retiring Crush
+
+- Capability: `permissions.rules`
+- Reason: Adding crushrc `permissions block` generation is unnecessary work for an unused harness queued for removal.
+- How we cope: Rely on the existing `harness-guard.sh` hook until Crush is removed from the generator and registry.
+- Evidence: local · - · 2026-12-10 (docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md)

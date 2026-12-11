@@ -9,12 +9,12 @@ Coverage: 76/315 cells verified (24%)
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
 | claude | supported peer | 2.1.337 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 7 | 2 | 0 | 1 | 0 | 35 |
+| codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
 | opencode | new port | opencode v2.4.5 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
-| pi | new port | 1.8.0 | 2026-08-29 | 8 | 1 | 0 | 0 | 2 | 34 |
+| pi | new port | 1.8.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.4.8 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.25 | 2026-08-29 | 7 | 2 | 0 | 0 | 2 | 34 |
-| crush | new port | crush version v0.105.0 | 2026-08-29 | 5 | 4 | 0 | 1 | 1 | 34 |
+| antigravity | tracked port | 1.5.25 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| crush | new port | crush version v0.105.0 | 2026-08-29 | 6 | 0 | 4 | 0 | 1 | 34 |
 
 ## Domains
 
@@ -22,11 +22,11 @@ Coverage: 76/315 cells verified (24%)
 |---|---|---|---|---|---|---|---|---|
 | Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 7 | 0 | 0 | 0 | 0 | 14 |
 | Skills | [harness/skills.md](harness/skills.md) | 7 | 6 | 1 | 0 | 0 | 2 | 40 |
-| Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 1 | 0 | 1 | 1 | 14 |
-| Agents | [harness/agents.md](harness/agents.md) | 4 | 4 | 1 | 0 | 1 | 2 | 20 |
-| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 3 | 4 | 0 | 0 | 0 | 21 |
-| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 11 | 2 | 0 | 0 | 1 | 7 |
-| MCP | [harness/mcp.md](harness/mcp.md) | 3 | 4 | 3 | 0 | 0 | 0 | 14 |
+| Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 0 | 2 | 0 | 1 | 14 |
+| Agents | [harness/agents.md](harness/agents.md) | 4 | 5 | 0 | 1 | 0 | 2 | 20 |
+| Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 2 | 1 | 0 | 0 | 21 |
+| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 11 | 1 | 1 | 0 | 1 | 7 |
+| MCP | [harness/mcp.md](harness/mcp.md) | 3 | 7 | 0 | 0 | 0 | 0 | 14 |
 | Models | [harness/models.md](harness/models.md) | 4 | 0 | 0 | 0 | 0 | 0 | 28 |
 | Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 7 | 0 | 0 | 0 | 0 | 21 |
 | Providers | [harness/providers.md](harness/providers.md) | 2 | 0 | 0 | 0 | 0 | 0 | 14 |
@@ -39,20 +39,10 @@ Coverage: 76/315 cells verified (24%)
 | Harness | Capability | Next action |
 |---|---|---|
 | claude | skills.shared | Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation |
-| codex | commands.active | Re-check Codex release notes for stable command format |
-| codex | mcp.dependencies | hand-add [mcp_servers.filesystem]; validated by just harness-check |
 | codex | permissions.rules | Decide whether to render ~/.codex/rules/*.rules from harness_policy.py or record native hand-maintenance as aligned |
 | opencode | hooks.safety | Runtime-verify that the V2 execute.before hook fires and blocks in opencode |
-| pi | mcp.dependencies | Generate ~/.pi/agent/mcp.json from harness_policy.MCP_SERVERS or document intentional omission |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
-| antigravity | agents.specialists | Verify Antigravity can delegate to generated specialist wrappers with isolated context |
-| antigravity | hooks.safety | Verify Antigravity invokes hooks.json before shell/write/edit calls and blocks on deny |
 | crush | agents.delegation_isolation | Re-enable once Crush intercepts subagent and multi-file LSP edits |
-| crush | agents.specialists | Re-check crush releases for user-defined agent support |
-| crush | commands.active | Re-check crush releases for a user-defined command surface, or teach the shared skill renderer to emit crush-specific user-invocable frontmatter |
-| crush | hooks.safety | Configure a crush provider and verify a commands.obfuscated bash call is blocked through the generated crushrc PreToolUse hook |
-| crush | mcp.dependencies | Emit `mcp add filesystem` from harness_policy.MCP_SERVERS into generated ~/.config/crush/crushrc or document intentional omission |
-| crush | permissions.rules | Render harness_policy deny_prefix into generated ~/.config/crush/crushrc via `permissions block` (if not already covered by Crush's built-in dangerous-command list) or confirm hook-only enforcement is sufficient |
 
 ## Recent drift
 
@@ -71,7 +61,11 @@ Coverage: 76/315 cells verified (24%)
 
 ## Permanent divergences
 
-None recorded.
+- `codex-commands-replaced-by-skills` — Codex removed custom slash commands in favor of skills ([details](harness/divergence.md))
+- `crush-no-custom-commands` — Crush lacks user-defined slash commands and is queued for removal ([details](harness/divergence.md))
+- `crush-no-custom-agents` — Crush lacks user-defined agents and is queued for removal ([details](harness/divergence.md))
+- `crush-guard-unconfigured-retiring` — Crush live guard verification deferred to Crush removal ([details](harness/divergence.md))
+- `crush-permissions-retiring` — Crush native permission blocklists omitted while retiring Crush ([details](harness/divergence.md))
 
 ## Pages
 
