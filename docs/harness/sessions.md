@@ -13,13 +13,13 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.337 (Claude Code) · 2026-12-10 | native PreCompact hook |
-| codex | aligned | native | - | probe · codex-cli 0.174.0 · 2026-12-10 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
-| opencode | aligned | adapter | - | probe · opencode v2.4.6 · 2026-12-10 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
-| pi | aligned | native | - | probe · 1.8.0 · 2026-12-10 | native compaction settings plus extension status |
-| omp | aligned | native | - | probe · omp/19.4.9 · 2026-12-10 | compaction preservation contract inlined with shared harness instructions |
-| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.26 · 2026-12-10 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
-| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-10 | compaction preservation contract inlined in the generated crush context file |
+| claude | aligned | native | - | probe · 2.1.341 (Claude Code) · 2026-12-11 | native PreCompact hook |
+| codex | aligned | native | - | probe · codex-cli 0.175.0 · 2026-12-11 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
+| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-11 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
+| pi | aligned | native | - | probe · 1.9.0 · 2026-12-11 | native compaction settings plus extension status |
+| omp | aligned | native | - | probe · omp/19.4.10 · 2026-12-11 | compaction preservation contract inlined with shared harness instructions |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.27 · 2026-12-11 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
+| crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-11 | compaction preservation contract inlined in the generated crush context file |
 
 ### Not yet researched
 

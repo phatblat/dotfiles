@@ -8,18 +8,24 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.337 (Claude Code) | 2026-08-29 | 2.1.336 (Claude Code) |
-| codex | codex-cli 0.174.0 | 2026-08-29 | codex-cli 0.173.0 |
-| opencode | opencode v2.4.6 | 2026-08-29 | opencode v2.4.5 |
-| pi | 1.8.0 | 2026-08-29 | 1.7.0 |
-| omp | omp/19.4.9 | 2026-08-29 | omp/19.4.8 |
-| antigravity | 1.5.26 | 2026-08-29 | 1.5.25 |
+| claude | 2.1.341 (Claude Code) | 2026-08-29 | 2.1.337 (Claude Code) |
+| codex | codex-cli 0.175.0 | 2026-08-29 | codex-cli 0.174.0 |
+| opencode | opencode v2.5.1 | 2026-08-29 | opencode v2.4.6 |
+| pi | 1.9.0 | 2026-08-29 | 1.8.0 |
+| omp | omp/19.4.10 | 2026-08-29 | omp/19.4.9 |
+| antigravity | 1.5.27 | 2026-08-29 | 1.5.26 |
 | crush | crush version v0.105.0 | 2026-08-29 | crush version v0.104.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-11 | pi | - | version | 1.8.0 | 1.9.0 | 1.9.0 |
+| 2026-12-11 | opencode | - | version | opencode v2.4.6 | opencode v2.5.1 | opencode v2.5.1 |
+| 2026-12-11 | omp | - | version | omp/19.4.9 | omp/19.4.10 | omp/19.4.10 |
+| 2026-12-11 | codex | - | version | codex-cli 0.174.0 | codex-cli 0.175.0 | codex-cli 0.175.0 |
+| 2026-12-11 | claude | - | version | 2.1.337 (Claude Code) | 2.1.341 (Claude Code) | 2.1.341 (Claude Code) |
+| 2026-12-11 | antigravity | - | version | 1.5.26 | 1.5.27 | 1.5.27 |
 | 2026-12-10 | pi | mcp.dependencies | surface | Built-in MCP (`~/.pi/agent/mcp.json`), none configured | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | 1.8.0 |
 | 2026-12-10 | pi | mcp.dependencies | mode | adapter | native | 1.8.0 |
 | 2026-12-10 | opencode | hooks.safety | parity | aligned | partial | opencode v2.4.6 |
@@ -214,9 +220,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-10-30 | cursor | - | version | 2026.10.16-e3cb207 | - | - |
 | 2026-10-30 | claude | - | version | 2.1.306 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |
 | 2026-10-30 | antigravity | - | version | 1.4.6 | 1.2.3 | 1.2.3 |
-| 2026-10-30 | opencode | - | version | opencode v2.2.0 | - | - |
-| 2026-10-30 | omp | - | version | omp/18.13.3 | omp/18.14.0 | omp/18.14.0 |
-| 2026-10-30 | grok | - | version | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) [alpha] |
-| 2026-10-30 | cursor | - | version | - | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
-| 2026-10-30 | codex | - | version | codex-cli 0.164.0 | codex-cli 0.165.0 | codex-cli 0.165.0 |
-| 2026-10-30 | claude | - | version | 2.1.251 (Claude Code) | 2.1.306 (Claude Code) | 2.1.306 (Claude Code) |
