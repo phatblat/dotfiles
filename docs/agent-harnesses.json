@@ -7,8 +7,8 @@
       "cells": {
         "antigravity": {
           "artifacts": [
-            "~/.agents/harness/adapters/antigravity/plugin.json",
-            "~/.gemini/antigravity-cli/settings.json"
+            "~/.agents/harness/adapters/antigravity/rules/AGENTS.md",
+            "~/.agents/harness/adapters/antigravity/plugin.json"
           ],
           "divergence": "",
           "evidence": {
@@ -18,14 +18,14 @@
             "version": "1.5.25"
           },
           "mode": "adapter",
-          "next_action": "Install or import the Antigravity plugin and verify it loads shared harness instructions",
-          "note": "generated Antigravity plugin manifest exists, but no installed/imported context surface has verified instruction loading",
-          "parity": "partial",
+          "next_action": "",
+          "note": "generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into <user_rules>",
+          "parity": "aligned",
           "probe": {
             "kind": "file_exists",
-            "path": ".agents/harness/adapters/antigravity/plugin.json"
+            "path": ".agents/harness/adapters/antigravity/rules/AGENTS.md"
           },
-          "surface": ""
+          "surface": "rules/AGENTS.md"
         },
         "claude": {
           "artifacts": [

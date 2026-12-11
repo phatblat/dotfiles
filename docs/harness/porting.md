@@ -6,6 +6,7 @@ Use this table when porting shared skills, commands, agents, and safety rules be
 
 | Capability | Portable guidance | Claude | Codex | OpenCode | Pi | OMP | Antigravity | Crush | Notes |
 |---|---|---|---|---|---|---|---|---|---|
+| `instructions.global` | - | - | - | - | - | - | rules/AGENTS.md | - | - |
 | `skills.identity` | Keep `SKILL.md` to standard `name` and `description` first. | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | Local `skills` path adapter | Shared skills path | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | Most portable part of a skill. |
 | `skills.manual_only` | Represent intent per harness; do not copy one vendor key everywhere. | `disable-model-invocation: true` | `agents/openai.yaml` `policy.allow_implicit_invocation: false` | No per-skill invocation-policy field | Local adapter or command wrapper | Local adapter or command wrapper | No per-skill invocation policy field | `disable-model-invocation: true` | Codex 0.162.1: `allow_implicit_invocation: false` removes the skill from the model-visible skill list; the user can still run it as `$<name>`. |
 | `skills.path_scope` | Use only where the target harness documents path scoping. | `paths` frontmatter | Prefer nested repo skills or concise descriptions | Directory discovery plus permissions | Local adapter only | Local adapter only | Local adapter only | No documented equivalent; scope through the description | Not part of the shared Agent Skills core. |

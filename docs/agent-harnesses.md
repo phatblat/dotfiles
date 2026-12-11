@@ -13,14 +13,14 @@ Coverage: 75/315 cells verified (24%)
 | opencode | new port | opencode v2.4.5 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.8.0 | 2026-08-29 | 8 | 1 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.4.8 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.25 | 2026-08-29 | 5 | 3 | 0 | 0 | 3 | 34 |
+| antigravity | tracked port | 1.5.25 | 2026-08-29 | 6 | 2 | 0 | 0 | 3 | 34 |
 | crush | new port | crush version v0.105.0 | 2026-08-29 | 5 | 4 | 0 | 1 | 0 | 35 |
 
 ## Domains
 
 | Domain | Page | Capabilities | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|
-| Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 6 | 1 | 0 | 0 | 0 | 14 |
+| Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 7 | 0 | 0 | 0 | 0 | 14 |
 | Skills | [harness/skills.md](harness/skills.md) | 7 | 6 | 1 | 0 | 0 | 2 | 40 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 1 | 0 | 1 | 1 | 14 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 4 | 1 | 0 | 1 | 1 | 21 |
@@ -46,7 +46,6 @@ Coverage: 75/315 cells verified (24%)
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
 | antigravity | agents.specialists | Verify Antigravity can delegate to generated specialist wrappers with isolated context |
 | antigravity | hooks.safety | Verify Antigravity invokes hooks.json before shell/write/edit calls and blocks on deny |
-| antigravity | instructions.global | Install or import the Antigravity plugin and verify it loads shared harness instructions |
 | antigravity | sessions.compaction | Decide where Antigravity should receive the compact-preservation requirements, then verify conversation and artifact persistence |
 | crush | agents.specialists | Re-check crush releases for user-defined agent support |
 | crush | commands.active | Re-check crush releases for a user-defined command surface, or teach the shared skill renderer to emit crush-specific user-invocable frontmatter |

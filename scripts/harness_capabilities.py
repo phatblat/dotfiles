@@ -206,25 +206,25 @@ CAPABILITIES: list[Capability] = [
                 probe=_exists(".omp/agent/APPEND_SYSTEM.md"),
             ),
             "antigravity": Cell(
-                parity="partial",
+                parity="aligned",
                 mode="adapter",
+                surface="rules/AGENTS.md",
                 artifacts=(
+                    "~/.agents/harness/adapters/antigravity/rules/AGENTS.md",
                     "~/.agents/harness/adapters/antigravity/plugin.json",
-                    "~/.gemini/antigravity-cli/settings.json",
                 ),
                 evidence=Evidence(
-                    kind="probe", ref="file_exists", date=_PROBED_2026_08_29
+                    kind="runtime",
+                    ref="agy plugin validate (rules 1) + live <user_rules> load",
+                    date="2026-12-10",
                 ),
                 note=(
-                    "generated Antigravity plugin manifest exists, but no "
-                    "installed/imported context surface has verified instruction "
-                    "loading"
+                    "generated Antigravity plugin emits rules/AGENTS.md from "
+                    "shared harness instructions and compaction contract; agy "
+                    "plugin validate reports rules 1 and live sessions load it "
+                    "into <user_rules>"
                 ),
-                next_action=(
-                    "Install or import the Antigravity plugin and verify it loads "
-                    "shared harness instructions"
-                ),
-                probe=_exists(".agents/harness/adapters/antigravity/plugin.json"),
+                probe=_exists(".agents/harness/adapters/antigravity/rules/AGENTS.md"),
             ),
             "crush": Cell(
                 parity="aligned",
