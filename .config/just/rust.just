@@ -1,7 +1,7 @@
 # rust — toolchain management and the ness compiled guard (phatblat/ness)
 
 # renovate: datasource=github-releases depName=phatblat/ness
-ness_version := "0.5.0"
+ness_version := "0.5.1"
 
 # Installs the Rust toolchain and llvm-tools component
 [group('rust')]
