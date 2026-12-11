@@ -1,18 +1,18 @@
 {
   "antigravity": {
     "first_seen": "2026-08-29",
-    "previous": "1.5.25",
-    "version": "1.5.26"
+    "previous": "1.5.26",
+    "version": "1.5.27"
   },
   "claude": {
     "first_seen": "2026-08-29",
-    "previous": "2.1.336 (Claude Code)",
-    "version": "2.1.337 (Claude Code)"
+    "previous": "2.1.337 (Claude Code)",
+    "version": "2.1.341 (Claude Code)"
   },
   "codex": {
     "first_seen": "2026-08-29",
-    "previous": "codex-cli 0.173.0",
-    "version": "codex-cli 0.174.0"
+    "previous": "codex-cli 0.174.0",
+    "version": "codex-cli 0.175.0"
   },
   "crush": {
     "first_seen": "2026-08-29",
@@ -21,17 +21,17 @@
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.4.8",
-    "version": "omp/19.4.9"
+    "previous": "omp/19.4.9",
+    "version": "omp/19.4.10"
   },
   "opencode": {
     "first_seen": "2026-08-29",
-    "previous": "opencode v2.4.5",
-    "version": "opencode v2.4.6"
+    "previous": "opencode v2.4.6",
+    "version": "opencode v2.5.1"
   },
   "pi": {
     "first_seen": "2026-08-29",
-    "previous": "1.7.0",
-    "version": "1.8.0"
+    "previous": "1.8.0",
+    "version": "1.9.0"
   }
 }
