@@ -1,6 +1,6 @@
 ---
 name: backlog-batch-delivery
-description: "Use when asked to work through the backlog or implement all items of a priority in a Conventional Docs repo: one branch, worktree, draft PR, review and merge per item."
+description: "Use when asked to work through the backlog or implement all items in a Conventional Docs repo: one branch, worktree, draft PR, review and merge per item."
 ---
 
 # Backlog batch delivery
@@ -81,5 +81,5 @@ Only when the user asked for a release or a deploy; otherwise the batch ends at 
 - One batch per approved plan; the plan is the source of truth and the inline copy is authoritative until it is compressed.
 - Parallelize across items only when the shared-surface table shows no collision; otherwise serialize and rebase.
 - A decision that turns out to be wrong after accept is never edited: add an erratum or write a new decision.
-- File follow-up work as `docs/backlog/<slug>.md` (with `Priority:`), not in the roadmap and not in decision bodies.
+- File follow-up work as `docs/backlog/<slug>.md`, not in the roadmap and not in decision bodies.
 - Finish each session with `git pull --rebase` and `git push`.

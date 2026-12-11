@@ -36,7 +36,7 @@ import '.config/just/omp.just'
 import '.config/just/python.just'
 import '.config/just/rust.just'
 
-# Lists open backlog items by priority and files new ones
+# Lists open backlog items and files new ones
 [group('backlog')]
 mod backlog '.config/just/backlog.just'
 
