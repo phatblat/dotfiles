@@ -71,7 +71,7 @@
 "aqua:mvdan/sh" = "3.15.0"
 "aqua:nektos/act" = "0.2.99"
 "aqua:ninja-build/ninja" = "1.13.2"
-"aqua:openai/codex" = "0.174.0"
+"aqua:openai/codex" = "0.175.0"
 "aqua:orf/gping" = "1.21.0"
 "aqua:PowerShell/PowerShell" = "7.7.1"
 "aqua:protocolbuffers/protobuf/protoc" = "36.2"
