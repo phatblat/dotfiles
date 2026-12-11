@@ -1,0 +1,19 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": null
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "Content": "hello\n",
+        "Path": "/tmp/notes.txt"
+      },
+      "name": "write_file"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}

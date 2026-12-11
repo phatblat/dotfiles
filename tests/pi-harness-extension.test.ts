@@ -105,7 +105,7 @@ describe("Pi harness guard extension", () => {
     expect(res).toEqual({ block: true, reason: "Shared guard failed closed" });
   });
 
-  test("maps bash, write, and edit edits[] arguments and allows clean calls", async () => {
+  test("maps bash, read, write, and edit edits[] arguments (normalizing Pi paths) and allows clean calls", async () => {
     makeFakeNess(tmpHome, argvLog);
     process.env.FAKE_NESS_OUT = JSON.stringify({ decision: "allow" });
     const handlers = registerExtension();
@@ -131,6 +131,24 @@ describe("Pi harness guard extension", () => {
 
     expect(
       await onTool(
+        { toolName: "read", input: { path: "@notes.md" } },
+        { cwd: tmpHome, hasUI: false, ui: {} },
+      ),
+    ).toBeUndefined();
+    expect(readFileSync(argvLog, "utf8").trim().split("\n")).toEqual([
+      "guard",
+      "--harness",
+      "pi",
+      "--cwd",
+      tmpHome,
+      "--tool",
+      "read",
+      "--path",
+      join(tmpHome, "notes.md"),
+    ]);
+
+    expect(
+      await onTool(
         { toolName: "write", input: { path: "foo.txt", content: "hello" } },
         { cwd: tmpHome, hasUI: false, ui: {} },
       ),
@@ -144,7 +162,7 @@ describe("Pi harness guard extension", () => {
       "--tool",
       "write",
       "--path",
-      "foo.txt",
+      join(tmpHome, "foo.txt"),
       "--content",
       "hello",
     ]);
@@ -173,7 +191,7 @@ describe("Pi harness guard extension", () => {
       "--tool",
       "edit",
       "--path",
-      "bar.txt",
+      join(tmpHome, "bar.txt"),
       "--content",
       "line1",
       "line2",

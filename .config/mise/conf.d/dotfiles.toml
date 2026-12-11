@@ -3914,6 +3914,21 @@ source = "~/dev/dotfiles/.config/ness/cases/997-allow-bash-rm-ness-repo-target.j
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/ness/cases/998-deny-protected-write-pi-mcp-auth.json"]
+source = "~/dev/dotfiles/.config/ness/cases/998-deny-protected-write-pi-mcp-auth.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999-deny-protected-write-opencode-service.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999-deny-protected-write-opencode-service.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999a-deny-protected-write-opencode-auth.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999a-deny-protected-write-opencode-auth.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/ness/policy.toml"]
 source = "~/dev/dotfiles/.config/ness/policy.toml"
 mode = "symlink"

@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": "{}",
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.pi/agent/mcp-auth.json"
+  },
+  "harness": "pi",
+  "path": "/Users/phatblat/.pi/agent/mcp-auth.json",
+  "tool": "write"
+}
