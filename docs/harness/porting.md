@@ -19,7 +19,7 @@ Use this table when porting shared skills, commands, agents, and safety rules be
 | `permissions.approval_modes` | - | `permissions.defaultMode` | `sandbox_mode` | `permission.edit` | `defaultProjectTrust` | `tools.approvalMode` | `toolPermission` | CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode` | - |
 | `mcp.dependencies` | Declare dependencies near the harness that can enforce or install them. | `.mcp.json`, settings, or agent `mcpServers` | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | `mcp` config | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | ~/.omp/agent/mcp.json | Generated `mcp_config.json` | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | Dependency metadata is advisory unless the harness enforces it. |
 | `models.effort` | Map separately for skills, agents, and global config. | Skill/agent `model`, `effort` | Agent TOML `model`, `model_reasoning_effort` | Global or agent `model`; `small_model` | `defaultModel`, `defaultThinkingLevel` | modelRoles, defaultThinkingLevel | Not verified in adapter | `model large`/`model small` with `--reasoning-effort` | Never assume model aliases mean the same provider/model. |
-| `sessions.compaction` | - | - | - | - | - | - | No generated compaction guidance | - | - |
+| `sessions.compaction` | - | - | - | - | - | - | rules/AGENTS.md | - | - |
 | `ui.notifications` | - | - | - | - | - | completion.notify / error.notify / ask.notify settings; terminal.programStatus (OSC 7501) | - | - | - |
 | `maintenance.config_validation` | - | - | - | opencode debug config | pi list --no-approve | - | - | - | - |
 

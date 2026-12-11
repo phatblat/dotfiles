@@ -18,7 +18,7 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 | opencode | aligned | adapter | - | probe · opencode v2.4.5 · 2026-12-08 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
 | pi | aligned | native | - | probe · 1.8.0 · 2026-12-08 | native compaction settings plus extension status |
 | omp | aligned | native | - | probe · omp/19.4.8 · 2026-12-08 | compaction preservation contract inlined with shared harness instructions |
-| antigravity | absent | none | No generated compaction guidance | source · - · 2026-10-18 | The generated hooks.json now holds only the PreToolUse guard, so nothing in the Antigravity adapter carries the compaction preservation contract. |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · - · 2026-12-10 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
 | crush | aligned | native | - | probe · crush version v0.105.0 · 2026-12-08 | compaction preservation contract inlined in the generated crush context file |
 
 ### Not yet researched

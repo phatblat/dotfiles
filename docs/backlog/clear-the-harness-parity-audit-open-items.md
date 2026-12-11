@@ -4,7 +4,7 @@ Priority: Unprioritized
 
 ## Problem
 
-`just harness-audit` reports 9 open items besides the `instructions.global` entry, which is filed as `load-shared-instructions-in-antigravity.md`. Each is a capability cell marked `partial` or `blocked` in `docs/agent-harnesses.json` (74 of the 315 registry cells are verified). The audit as of 2026-10-31:
+`just harness-audit` reports 9 open items besides the `instructions.global` entry (closed in `docs/decisions/2026-12-10-load-shared-instructions-in-antigravity.md`). Each is a capability cell marked `partial` or `blocked` in `docs/agent-harnesses.json` (74 of the 315 registry cells are verified). The audit as of 2026-10-31:
 
 ```text
 - skills.shared (antigravity): Verify agy imports and activates shared skill wrappers from the plugin

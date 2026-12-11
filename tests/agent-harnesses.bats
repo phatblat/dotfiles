@@ -545,6 +545,8 @@ skip_unless_home_is_this_checkout() {
   adapter="$HOME/.agents/harness/adapters/antigravity"
   [ -f "$adapter/plugin.json" ]
   [ -f "$adapter/rules/AGENTS.md" ]
+  grep -Fq 'Shared Harness Instructions' "$adapter/rules/AGENTS.md"
+  grep -Fq 'Context Compaction Preservation' "$adapter/rules/AGENTS.md"
   [ -f "$adapter/agents/triage-expert.md" ]
   [ -f "$adapter/hooks.json" ]
   [ -f "$adapter/scripts/harness-guard.sh" ]
@@ -571,6 +573,7 @@ skip_unless_home_is_this_checkout() {
   run agy plugin validate "$HOME/.agents/harness/adapters/antigravity"
 
   [ "$status" -eq 0 ]
+  [[ "$output" == *"rules 1"* ]]
 }
 
 @test "agent-harnesses: generated-paths manifest resolves and covers header-less artifacts" {

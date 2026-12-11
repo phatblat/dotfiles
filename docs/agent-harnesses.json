@@ -19,7 +19,7 @@
           },
           "mode": "adapter",
           "next_action": "",
-          "note": "generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into <user_rules>",
+          "note": "generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>`",
           "parity": "aligned",
           "probe": {
             "kind": "file_exists",
@@ -4112,20 +4112,26 @@
       ],
       "cells": {
         "antigravity": {
-          "artifacts": [],
+          "artifacts": [
+            "~/.agents/harness/adapters/antigravity/rules/AGENTS.md"
+          ],
           "divergence": "",
           "evidence": {
-            "date": "2026-10-18",
-            "kind": "source",
-            "ref": "agent-harnesses.py renders no compaction guidance into ANTIGRAVITY_HARNESS",
+            "date": "2026-12-10",
+            "kind": "probe",
+            "ref": "file_contains",
             "version": ""
           },
-          "mode": "none",
-          "next_action": "Decide where Antigravity should receive the compact-preservation requirements, then verify conversation and artifact persistence",
-          "note": "The generated hooks.json now holds only the PreToolUse guard, so nothing in the Antigravity adapter carries the compaction preservation contract.",
-          "parity": "absent",
-          "probe": null,
-          "surface": "No generated compaction guidance"
+          "mode": "adapter",
+          "next_action": "",
+          "note": "compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md",
+          "parity": "aligned",
+          "probe": {
+            "kind": "file_contains",
+            "path": ".agents/harness/adapters/antigravity/rules/AGENTS.md",
+            "pattern": "# Context Compaction Preservation"
+          },
+          "surface": "rules/AGENTS.md"
         },
         "claude": {
           "artifacts": [

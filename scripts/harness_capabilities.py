@@ -215,14 +215,14 @@ CAPABILITIES: list[Capability] = [
                 ),
                 evidence=Evidence(
                     kind="runtime",
-                    ref="agy plugin validate (rules 1) + live <user_rules> load",
+                    ref="agy plugin validate (rules 1) + live `<user_rules>` load",
                     date="2026-12-10",
                 ),
                 note=(
                     "generated Antigravity plugin emits rules/AGENTS.md from "
                     "shared harness instructions and compaction contract; agy "
                     "plugin validate reports rules 1 and live sessions load it "
-                    "into <user_rules>"
+                    "into `<user_rules>`"
                 ),
                 probe=_exists(".agents/harness/adapters/antigravity/rules/AGENTS.md"),
             ),
@@ -1434,22 +1434,22 @@ CAPABILITIES: list[Capability] = [
                 ),
             ),
             "antigravity": Cell(
-                parity="absent",
-                mode="none",
-                surface="No generated compaction guidance",
+                parity="aligned",
+                mode="adapter",
+                surface="rules/AGENTS.md",
+                artifacts=("~/.agents/harness/adapters/antigravity/rules/AGENTS.md",),
                 evidence=Evidence(
-                    kind="source",
-                    ref="agent-harnesses.py renders no compaction guidance into ANTIGRAVITY_HARNESS",
-                    date="2026-10-18",
+                    kind="probe",
+                    ref="file_contains",
+                    date="2026-12-10",
+                ),
+                probe=_contains(
+                    ".agents/harness/adapters/antigravity/rules/AGENTS.md",
+                    r"# Context Compaction Preservation",
                 ),
                 note=(
-                    "The generated hooks.json now holds only the PreToolUse guard, "
-                    "so nothing in the Antigravity adapter carries the compaction "
-                    "preservation contract."
-                ),
-                next_action=(
-                    "Decide where Antigravity should receive the compact-preservation "
-                    "requirements, then verify conversation and artifact persistence"
+                    "compaction preservation contract inlined in generated "
+                    "Antigravity plugin rules/AGENTS.md"
                 ),
             ),
             "crush": Cell(
