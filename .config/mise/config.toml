@@ -105,6 +105,7 @@
 "conda:poppler" = "26.12.0"
 "core:bun" = "1.4.5"
 "core:dotnet" = "11.0.100"
+"core:go" = "1.27.5"
 "core:java" = "27.0.1.1+4"
 "core:python" = "3.15.2"
 "core:ruby" = "4.0.10"
@@ -165,7 +166,6 @@
 "vfox:jdx/vfox-neovim" = "0.12.7"
 "vfox:mise-plugins/vfox-gcloud" = "594.0.1"
 dart = "3.14.3"
-go = "1.27.5"
 node = "26.15.0"
 rust = "1.100.1"
 

@@ -10,10 +10,10 @@ Coverage: 76/315 cells verified (24%)
 |---|---|---|---|---|---|---|---|---|---|
 | claude | supported peer | 2.1.337 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.174.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
-| opencode | new port | opencode v2.4.5 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
+| opencode | new port | opencode v2.4.6 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.8.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.4.8 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.25 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| omp | tracked port | omp/19.4.9 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.5.26 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | crush | new port | crush version v0.105.0 | 2026-08-29 | 6 | 0 | 4 | 0 | 1 | 34 |
 
 ## Domains
@@ -48,16 +48,16 @@ Coverage: 76/315 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-09 | opencode | - | version | opencode v2.4.5 | opencode v2.4.6 |
+| 2026-12-09 | omp | - | version | omp/19.4.8 | omp/19.4.9 |
+| 2026-12-09 | antigravity | - | version | 1.5.25 | 1.5.26 |
+| 2026-12-09 | opencode | sessions.compaction | parity | partial | aligned |
+| 2026-12-09 | opencode | hooks.safety | parity | partial | aligned |
+| 2026-12-09 | opencode | hooks.safety | probe | pass | fail |
 | 2026-12-08 | omp | - | version | omp/19.4.6 | omp/19.4.8 |
 | 2026-12-08 | antigravity | skills.shared | mode | adapter | native |
 | 2026-12-08 | antigravity | skills.shared | parity | partial | aligned |
 | 2026-12-08 | antigravity | skills.manual_only | surface | Excluded from adapter skill emission by source openai.yaml policy | No per-skill invocation policy field |
-| 2026-12-08 | antigravity | skills.manual_only | mode | adapter | none |
-| 2026-12-08 | antigravity | skills.manual_only | parity | partial | absent |
-| 2026-12-08 | antigravity | skills.identity | surface | Generated wrapper skill | `name`, `description` in `SKILL.md` |
-| 2026-12-07 | opencode | - | version | opencode v2.4.4 | opencode v2.4.5 |
-| 2026-12-07 | omp | - | version | omp/19.4.4 | omp/19.4.6 |
-| 2026-12-07 | antigravity | - | version | 1.5.24 | 1.5.25 |
 
 ## Permanent divergences
 
