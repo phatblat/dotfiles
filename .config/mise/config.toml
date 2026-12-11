@@ -25,7 +25,7 @@
 "aqua:caddyserver/caddy" = "2.11.9"
 "aqua:cargo-bins/cargo-binstall" = "1.29.0"
 "aqua:casey/just" = "1.59.0"
-"aqua:charmbracelet/crush" = "0.105.0"
+"aqua:charmbracelet/crush" = "1.0.0"
 "aqua:charmbracelet/glow" = "3.1.0"
 "aqua:cheat/cheat" = "5.1.0"
 "aqua:chmln/sd" = "1.1.0"
