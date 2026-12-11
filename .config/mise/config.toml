@@ -73,7 +73,7 @@
 "aqua:ninja-build/ninja" = "1.13.2"
 "aqua:openai/codex" = "0.174.0"
 "aqua:orf/gping" = "1.21.0"
-"aqua:PowerShell/PowerShell" = "7.7.0"
+"aqua:PowerShell/PowerShell" = "7.7.1"
 "aqua:protocolbuffers/protobuf/protoc" = "36.2"
 "aqua:pypa/pipx" = "1.19.3"
 "aqua:rancher/cli" = "2.16.0"
