@@ -50,3 +50,8 @@ Re-add `[mcp_servers.filesystem]` to `~/.codex/config.toml` to satisfy the stale
 - [2026-12-10-load-shared-instructions-in-antigravity](./2026-12-10-load-shared-instructions-in-antigravity.md) — companion decision closing `instructions.global (antigravity)`
 - [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md) — template for retiring unused harnesses
 - https://github.com/openai/codex/pull/16115 — upstream removal of `~/.codex/prompts` custom slash commands
+
+## Errata
+
+- **2026-12-10:** Clarifying `## Assumptions and Constraints` and `## Architectural Decision` clause 3: commit `5574124` removed `[mcp_servers.filesystem]` from `~/.codex/config.toml` and no generated per-harness MCP config deploys it, while the legacy `MCP_SERVERS["filesystem"]` dict in control-plane `scripts/harness_policy.py` (used by `just harness-mcp-apply`) still awaits human-gated cleanup.
+- **2026-12-10:** Reciprocal link for still-proposed [2026-10-12-consolidate-harness-parity-on-omp-and-claude-code](./2026-10-12-consolidate-harness-parity-on-omp-and-claude-code.md), which records that Crush is queued for removal under this decision.

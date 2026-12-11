@@ -1399,19 +1399,16 @@
           ],
           "divergence": "crush-no-custom-commands",
           "evidence": {
-            "date": "2026-12-08",
-            "kind": "probe",
-            "ref": "file_exists",
+            "date": "2026-12-10",
+            "kind": "local",
+            "ref": "docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
             "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "",
           "note": "crush has no user-defined slash-command surface; Crush harness support is queued for removal rather than forking shared SKILL.md frontmatter",
           "parity": "divergent",
-          "probe": {
-            "kind": "file_exists",
-            "path": ".agents/skills/test-driven-development/SKILL.md"
-          },
+          "probe": null,
           "surface": ""
         },
         "omp": {
@@ -1813,19 +1810,16 @@
           ],
           "divergence": "crush-no-custom-agents",
           "evidence": {
-            "date": "2026-12-08",
-            "kind": "probe",
-            "ref": "file_exists",
+            "date": "2026-12-10",
+            "kind": "local",
+            "ref": "docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
             "version": "crush version v0.105.0"
           },
           "mode": "native",
           "next_action": "",
           "note": "crush ships only built-in agents (coder, task) with no user-defined agent surface (charmbracelet/crush#3269); Crush harness support is queued for removal",
           "parity": "divergent",
-          "probe": {
-            "kind": "file_exists",
-            "path": ".agents/harness/agents/cli-expert.toml"
-          },
+          "probe": null,
           "surface": ""
         },
         "omp": {
@@ -3274,7 +3268,7 @@
             "date": "2026-12-10",
             "kind": "local",
             "ref": "commit 5574124 + ~/.codex/config.toml [mcp_servers.*]",
-            "version": ""
+            "version": "codex-cli 0.174.0"
           },
           "mode": "native",
           "next_action": "",
@@ -3294,7 +3288,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "no shared MCP servers are configured after commit 5574124 dropped the `$HOME`-wide filesystem server, and Crush harness support is queued for removal",
+          "note": "no generated harness MCP config deploys `filesystem` after commit 5574124 (the stale `MCP_SERVERS[\"filesystem\"]` entry in `harness_policy.py` awaits human control-plane cleanup), and Crush harness support is queued for removal",
           "parity": "aligned",
           "probe": null,
           "surface": "crushrc `mcp add <name> --type stdio|sse|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected)"
@@ -3342,11 +3336,11 @@
             "date": "2026-12-10",
             "kind": "runtime",
             "ref": "pi mcp --help + commit 5574124",
-            "version": "1.7.0"
+            "version": "1.8.0"
           },
           "mode": "native",
           "next_action": "",
-          "note": "no shared MCP servers are configured after commit 5574124 dropped the `$HOME`-wide filesystem server; `~/.pi/agent/mcp.json` is omitted until a server is needed",
+          "note": "no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124 (the stale `MCP_SERVERS[\"filesystem\"]` entry in `harness_policy.py` awaits human control-plane cleanup); `~/.pi/agent/mcp.json` is omitted until a server is needed",
           "parity": "aligned",
           "probe": null,
           "surface": "Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add|remove|list`), none configured"

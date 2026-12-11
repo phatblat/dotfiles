@@ -648,8 +648,12 @@ CAPABILITIES: list[Capability] = [
                 parity="divergent",
                 mode="native",
                 artifacts=("~/.agents/skills",),
-                evidence=Evidence(kind="probe", ref="file_exists", date="2026-12-10"),
-                probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
+                evidence=Evidence(
+                    kind="local",
+                    ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
+                    version="crush version v0.105.0",
+                    date="2026-12-10",
+                ),
                 note=(
                     "crush has no user-defined slash-command surface; Crush "
                     "harness support is queued for removal rather than forking "
@@ -749,6 +753,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="live cli-expert isolated subagent delegation probe",
+                    version="1.5.25",
                     date="2026-12-10",
                 ),
                 probe=_exists(
@@ -763,8 +768,12 @@ CAPABILITIES: list[Capability] = [
                 parity="divergent",
                 mode="native",
                 artifacts=("~/.agents/harness/agents",),
-                evidence=Evidence(kind="probe", ref="file_exists", date="2026-12-10"),
-                probe=_exists(".agents/harness/agents/cli-expert.toml"),
+                evidence=Evidence(
+                    kind="local",
+                    ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
+                    version="crush version v0.105.0",
+                    date="2026-12-10",
+                ),
                 note=(
                     "crush ships only built-in agents (coder, task) with no "
                     "user-defined agent surface (charmbracelet/crush#3269); "
@@ -967,6 +976,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="live PreToolUse ness hook denies observed in session",
+                    version="1.5.25",
                     date="2026-12-10",
                 ),
                 note=(
@@ -1240,6 +1250,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="local",
                     ref="commit 5574124 + ~/.codex/config.toml [mcp_servers.*]",
+                    version="codex-cli 0.174.0",
                     date="2026-12-10",
                 ),
                 note=(
@@ -1266,13 +1277,15 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="pi mcp --help + commit 5574124",
-                    version="1.7.0",
+                    version="1.8.0",
                     date="2026-12-10",
                 ),
                 note=(
-                    "no shared MCP servers are configured after commit 5574124 "
-                    "dropped the `$HOME`-wide filesystem server; "
-                    "`~/.pi/agent/mcp.json` is omitted until a server is needed"
+                    "no generated harness MCP config deploys the `$HOME`-wide "
+                    "`filesystem` server after commit 5574124 (the stale "
+                    '`MCP_SERVERS["filesystem"]` entry in `harness_policy.py` '
+                    "awaits human control-plane cleanup); `~/.pi/agent/mcp.json` "
+                    "is omitted until a server is needed"
                 ),
             ),
             "omp": Cell(
@@ -1304,9 +1317,10 @@ CAPABILITIES: list[Capability] = [
                     date="2026-12-10",
                 ),
                 note=(
-                    "no shared MCP servers are configured after commit 5574124 "
-                    "dropped the `$HOME`-wide filesystem server, and Crush "
-                    "harness support is queued for removal"
+                    "no generated harness MCP config deploys `filesystem` after "
+                    'commit 5574124 (the stale `MCP_SERVERS["filesystem"]` '
+                    "entry in `harness_policy.py` awaits human control-plane "
+                    "cleanup), and Crush harness support is queued for removal"
                 ),
             ),
         },

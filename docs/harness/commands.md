@@ -20,7 +20,7 @@ Divergence: [`codex-commands-replaced-by-skills`](divergence.md), [`crush-no-cus
 | pi | aligned | adapter | - | probe · 1.8.0 · 2026-12-08 | generated prompt templates |
 | omp | aligned | native | - | probe · omp/19.4.8 · 2026-12-08 | - |
 | antigravity | absent | none | Plugins load skills, agents, rules, hooks, mcpServers | docs · 1.3.3 · 2026-10-16 | agy 1.3.3 plugins load skills, agents, rules, hooks, mcpServers and sidecars only; command wrappers are not generated because flattening them into skills would make user-run workflows implicitly invocable |
-| crush | divergent | native | - | probe · crush version v0.105.0 · 2026-12-08 | crush has no user-defined slash-command surface; Crush harness support is queued for removal rather than forking shared SKILL.md frontmatter |
+| crush | divergent | native | - | local · crush version v0.105.0 · 2026-12-10 | crush has no user-defined slash-command surface; Crush harness support is queued for removal rather than forking shared SKILL.md frontmatter |
 
 ### Not yet researched
 

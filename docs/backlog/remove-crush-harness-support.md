@@ -8,10 +8,10 @@ Crush is unused on this workstation, yet the repository still generates and main
 
 ## Outcome
 
-Crush is retired from the harness generator, capability registry, `ness` adapter/corpus, agentlink/CI/ignore configs, and tool pins following the exact pattern of [2026-11-08-remove-cursor-and-grok-harness-support](../decisions/2026-11-08-remove-cursor-and-grok-harness-support.md), while preserving secret-path protections (`.config/crush/crush.json`) and `[shell] guarded` entries in `.config/ness/policy.toml`.
+Crush is retired from the harness generator, capability registry, `ness` adapter/corpus, agentlink/CI/ignore configs, and tool pins following the exact pattern of [2026-11-08-remove-cursor-and-grok-harness-support](../decisions/2026-11-08-remove-cursor-and-grok-harness-support.md), while preserving secret-path protections (`.config/crush/crush.json`, `.local/share/crush/crush.json`, `.local/share/crush/crush.db`) and `[shell] guarded` entries in `.config/ness/policy.toml`.
 
 ## Notes
 
 - Modeled directly on [2026-11-08-remove-cursor-and-grok-harness-support](../decisions/2026-11-08-remove-cursor-and-grok-harness-support.md).
-- Touches `[control_plane]` files (`scripts/agent-harnesses.py`, `scripts/harness_paths.py`, `.config/ness/policy.toml`, `.config/crush/hooks/harness-guard.sh`, and `phatblat/ness`), so control-plane edits require human review and application.
+- Touches `[control_plane]` files (`scripts/agent-harnesses.py`, `.agents/harness/generated-paths.json`, `.config/ness/policy.toml`, `.config/crush/hooks/harness-guard.sh`, and `phatblat/ness`), so control-plane edits require human review and application.
 - Filed when closing `clear-the-harness-parity-audit-open-items` per [2026-12-10-clear-harness-parity-audit-open-items](../decisions/2026-12-10-clear-harness-parity-audit-open-items.md).
