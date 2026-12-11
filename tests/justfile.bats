@@ -420,4 +420,10 @@ EOF
     [ "$(jq -r --arg r "$r" '.recipes[$r].attributes | map(select(type == "object" and has("group"))) | .[0].group' <<<"$dump")" = "skills" ]
   done
   [ "$(jq -r '.recipes.check.dependencies | map(.recipe) | index("skills-check") // "absent"' <<<"$dump")" = "absent" ]
+
+  # skills update replaces generated .claude/skills/<name> dirs with symlinks into
+  # .agents/skills; the recipe must undo that before harness-generate writes through them
+  body="$(jq -c '.recipes["skills-update"].body' <<<"$dump")"
+  [[ "$body" == *"-type l -delete"* ]]
+  [[ "$body" == *"harness-generate"* ]]
 }
