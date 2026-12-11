@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -168,6 +169,8 @@ def audit_plugins(
                     }
                 )
         for plugin_id in sorted(actual.keys() - expected_plugins.keys()):
+            if harness == "claude" and plugin_id.endswith("@builtin"):
+                continue
             drift.append(
                 {
                     "harness": harness,
@@ -198,11 +201,18 @@ def _load_live_plugins(harness: str) -> dict[str, Any]:
             "error": f"{harness} command not found",
         }
     try:
+        run_kwargs: dict[str, Any] = {
+            "capture_output": True,
+            "text": True,
+        }
+        if harness == "claude":
+            # Run from a neutral directory so repo-local .claude/settings.local.json
+            # does not shadow user-scope plugin enablement.
+            run_kwargs["cwd"] = tempfile.gettempdir()
         result = subprocess.run(
             [harness, "plugin", "list", "--json"],
-            capture_output=True,
-            text=True,
             check=False,
+            **run_kwargs,
         )
     except OSError as exc:
         return {

@@ -16,6 +16,36 @@
     "warp"
   ],
   "skills": {
+    "block-kit": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.740Z",
+      "skillFolderHash": "ab9d7156e2cb786d1c7be012e132359d554abee4",
+      "skillPath": "skills/block-kit/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.740Z"
+    },
+    "create-slack-app": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.743Z",
+      "skillFolderHash": "62c1dbb62aeb977de804b68f2d0e8d14de42c7b5",
+      "skillPath": "skills/create-slack-app/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.743Z"
+    },
+    "deploy-slack-app": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.744Z",
+      "skillFolderHash": "1141b04a3b681f46ab3bad3c1bf48fe2c7c6a184",
+      "skillPath": "skills/deploy-slack-app/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.744Z"
+    },
     "find-skills": {
       "installedAt": "2026-04-13T23:39:11.545Z",
       "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
@@ -33,6 +63,66 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/github/gh-stack.git",
       "updatedAt": "2026-04-13T23:39:07.162Z"
+    },
+    "slack-api": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.744Z",
+      "skillFolderHash": "954be76abd7835790cacfbc097670ebf4f6e2771",
+      "skillPath": "skills/slack-api/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.744Z"
+    },
+    "slack-cli": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.745Z",
+      "skillFolderHash": "0fb50eb0c34b0e44101c6bf4d67f2c7455b2638a",
+      "skillPath": "skills/slack-cli/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.745Z"
+    },
+    "slack-docs": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.746Z",
+      "skillFolderHash": "af8027d216bcb6d347078ef9d58f10ca1c7fd2c5",
+      "skillPath": "skills/slack-docs/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.746Z"
+    },
+    "slack-messaging": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.746Z",
+      "skillFolderHash": "99c3e69a29c7abae734788dd20c7542085128714",
+      "skillPath": "skills/slack-messaging/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.746Z"
+    },
+    "slack-search": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.747Z",
+      "skillFolderHash": "cdba737b6070b6759435080436e2f9c436784d7e",
+      "skillPath": "skills/slack-search/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.747Z"
+    },
+    "test-slack-app": {
+      "commit": "47529df18f7bf368d37934452b3ee239ae2d10d2",
+      "installedAt": "2026-12-09T15:11:43.748Z",
+      "skillFolderHash": "735465085bda4ecca8829f0510f009cb38add010",
+      "skillPath": "skills/test-slack-app/SKILL.md",
+      "source": "slackapi/slack-skills-plugin",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slackapi/slack-skills-plugin.git",
+      "updatedAt": "2026-12-09T15:11:43.748Z"
     }
   },
   "version": 3
