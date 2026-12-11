@@ -449,898 +449,428 @@ source = "~/dev/dotfiles/.agents/scripts/skills-check.py"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/2ndbrain/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/2ndbrain/SKILL.md"
+[dotfiles."~/.agents/skills/2ndbrain"]
+source = "~/dev/dotfiles/.agents/skills/2ndbrain"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/2ndbrain/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/2ndbrain/agents/openai.yaml"
+[dotfiles."~/.agents/skills/adversarial-review"]
+source = "~/dev/dotfiles/.agents/skills/adversarial-review"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/adversarial-review/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/adversarial-review/SKILL.md"
+[dotfiles."~/.agents/skills/artifact-message-bus"]
+source = "~/dev/dotfiles/.agents/skills/artifact-message-bus"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/artifact-message-bus/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/artifact-message-bus/SKILL.md"
+[dotfiles."~/.agents/skills/authoring-skills"]
+source = "~/dev/dotfiles/.agents/skills/authoring-skills"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/artifact-message-bus/references/protocol.md"]
-source = "~/dev/dotfiles/.agents/skills/artifact-message-bus/references/protocol.md"
+[dotfiles."~/.agents/skills/aven"]
+source = "~/dev/dotfiles/.agents/skills/aven"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/artifact-message-bus/scripts/bus.sh"]
-source = "~/dev/dotfiles/.agents/skills/artifact-message-bus/scripts/bus.sh"
+[dotfiles."~/.agents/skills/backlog-batch-delivery"]
+source = "~/dev/dotfiles/.agents/skills/backlog-batch-delivery"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/SKILL.md"
+[dotfiles."~/.agents/skills/brainstorm"]
+source = "~/dev/dotfiles/.agents/skills/brainstorm"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/assets/SKILL-template.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/assets/SKILL-template.md"
+[dotfiles."~/.agents/skills/branch-finish"]
+source = "~/dev/dotfiles/.agents/skills/branch-finish"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/references/compatibility-matrix.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/compatibility-matrix.md"
+[dotfiles."~/.agents/skills/ci-fix"]
+source = "~/dev/dotfiles/.agents/skills/ci-fix"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/references/description-writing.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/description-writing.md"
+[dotfiles."~/.agents/skills/cmux-workspace-status"]
+source = "~/dev/dotfiles/.agents/skills/cmux-workspace-status"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/references/setup-skill-pattern.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/setup-skill-pattern.md"
+[dotfiles."~/.agents/skills/container"]
+source = "~/dev/dotfiles/.agents/skills/container"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/references/spec-fields.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/spec-fields.md"
+[dotfiles."~/.agents/skills/conventional-docs"]
+source = "~/dev/dotfiles/.agents/skills/conventional-docs"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/authoring-skills/references/validation.md"]
-source = "~/dev/dotfiles/.agents/skills/authoring-skills/references/validation.md"
+[dotfiles."~/.agents/skills/dispatching-parallel-agents"]
+source = "~/dev/dotfiles/.agents/skills/dispatching-parallel-agents"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/aven/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/aven/SKILL.md"
+[dotfiles."~/.agents/skills/dupe"]
+source = "~/dev/dotfiles/.agents/skills/dupe"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/backlog-batch-delivery/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/backlog-batch-delivery/SKILL.md"
+[dotfiles."~/.agents/skills/executing-plans"]
+source = "~/dev/dotfiles/.agents/skills/executing-plans"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/backlog-batch-delivery/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/backlog-batch-delivery/agents/openai.yaml"
+[dotfiles."~/.agents/skills/find-docs"]
+source = "~/dev/dotfiles/.agents/skills/find-docs"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/brainstorm/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/brainstorm/SKILL.md"
+[dotfiles."~/.agents/skills/find-skills"]
+source = "~/dev/dotfiles/.agents/skills/find-skills"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/brainstorm/references/decision-review.md"]
-source = "~/dev/dotfiles/.agents/skills/brainstorm/references/decision-review.md"
+[dotfiles."~/.agents/skills/flywheel"]
+source = "~/dev/dotfiles/.agents/skills/flywheel"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/brainstorm/references/decision-template.md"]
-source = "~/dev/dotfiles/.agents/skills/brainstorm/references/decision-template.md"
+[dotfiles."~/.agents/skills/gh-stack"]
+source = "~/dev/dotfiles/.agents/skills/gh-stack"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/branch-finish/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/branch-finish/SKILL.md"
+[dotfiles."~/.agents/skills/gha-checks"]
+source = "~/dev/dotfiles/.agents/skills/gha-checks"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/branch-finish/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/branch-finish/agents/openai.yaml"
+[dotfiles."~/.agents/skills/gha-log-reader"]
+source = "~/dev/dotfiles/.agents/skills/gha-log-reader"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/ci-fix/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/ci-fix/SKILL.md"
+[dotfiles."~/.agents/skills/git-cleanup"]
+source = "~/dev/dotfiles/.agents/skills/git-cleanup"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/ci-fix/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/ci-fix/agents/openai.yaml"
+[dotfiles."~/.agents/skills/git-commit"]
+source = "~/dev/dotfiles/.agents/skills/git-commit"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/cmux-workspace-status/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/cmux-workspace-status/SKILL.md"
+[dotfiles."~/.agents/skills/git-push"]
+source = "~/dev/dotfiles/.agents/skills/git-push"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/container/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/container/SKILL.md"
+[dotfiles."~/.agents/skills/git-rebase"]
+source = "~/dev/dotfiles/.agents/skills/git-rebase"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/conventional-docs/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/conventional-docs/SKILL.md"
+[dotfiles."~/.agents/skills/git-resolve-conflicts"]
+source = "~/dev/dotfiles/.agents/skills/git-resolve-conflicts"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/conventional-docs/backlog.just"]
-source = "~/dev/dotfiles/.agents/skills/conventional-docs/backlog.just"
+[dotfiles."~/.agents/skills/git-split"]
+source = "~/dev/dotfiles/.agents/skills/git-split"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/conventional-docs/backlog.py"]
-source = "~/dev/dotfiles/.agents/skills/conventional-docs/backlog.py"
+[dotfiles."~/.agents/skills/git-stack"]
+source = "~/dev/dotfiles/.agents/skills/git-stack"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/conventional-docs/references/backlog-just.md"]
-source = "~/dev/dotfiles/.agents/skills/conventional-docs/references/backlog-just.md"
+[dotfiles."~/.agents/skills/git-status"]
+source = "~/dev/dotfiles/.agents/skills/git-status"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/conventional-docs/test_backlog.py"]
-source = "~/dev/dotfiles/.agents/skills/conventional-docs/test_backlog.py"
+[dotfiles."~/.agents/skills/git-value-scrubbing"]
+source = "~/dev/dotfiles/.agents/skills/git-value-scrubbing"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/dispatching-parallel-agents/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/dispatching-parallel-agents/SKILL.md"
+[dotfiles."~/.agents/skills/git-worktree"]
+source = "~/dev/dotfiles/.agents/skills/git-worktree"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/dupe/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/dupe/SKILL.md"
+[dotfiles."~/.agents/skills/graphify"]
+source = "~/dev/dotfiles/.agents/skills/graphify"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/dupe/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/dupe/agents/openai.yaml"
+[dotfiles."~/.agents/skills/grill-me"]
+source = "~/dev/dotfiles/.agents/skills/grill-me"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/executing-plans/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/executing-plans/SKILL.md"
+[dotfiles."~/.agents/skills/grilling"]
+source = "~/dev/dotfiles/.agents/skills/grilling"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/find-docs/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/find-docs/SKILL.md"
+[dotfiles."~/.agents/skills/handoff"]
+source = "~/dev/dotfiles/.agents/skills/handoff"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/find-skills/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/find-skills/SKILL.md"
+[dotfiles."~/.agents/skills/harness-research"]
+source = "~/dev/dotfiles/.agents/skills/harness-research"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/flywheel/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/flywheel/SKILL.md"
+[dotfiles."~/.agents/skills/homebrew"]
+source = "~/dev/dotfiles/.agents/skills/homebrew"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/flywheel/assets/flywheel-template.md"]
-source = "~/dev/dotfiles/.agents/skills/flywheel/assets/flywheel-template.md"
+[dotfiles."~/.agents/skills/implement-plan"]
+source = "~/dev/dotfiles/.agents/skills/implement-plan"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/flywheel/references/harness-signals.md"]
-source = "~/dev/dotfiles/.agents/skills/flywheel/references/harness-signals.md"
+[dotfiles."~/.agents/skills/ios-device-qa"]
+source = "~/dev/dotfiles/.agents/skills/ios-device-qa"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/flywheel/references/setup-prompts.md"]
-source = "~/dev/dotfiles/.agents/skills/flywheel/references/setup-prompts.md"
+[dotfiles."~/.agents/skills/justfile"]
+source = "~/dev/dotfiles/.agents/skills/justfile"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/flywheel/references/stages.md"]
-source = "~/dev/dotfiles/.agents/skills/flywheel/references/stages.md"
+[dotfiles."~/.agents/skills/linear-plan"]
+source = "~/dev/dotfiles/.agents/skills/linear-plan"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gh-stack/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/gh-stack/SKILL.md"
+[dotfiles."~/.agents/skills/new-project"]
+source = "~/dev/dotfiles/.agents/skills/new-project"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-checks/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/gha-checks/SKILL.md"
+[dotfiles."~/.agents/skills/ocr"]
+source = "~/dev/dotfiles/.agents/skills/ocr"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-checks/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/gha-checks/agents/openai.yaml"
+[dotfiles."~/.agents/skills/omp-hooks"]
+source = "~/dev/dotfiles/.agents/skills/omp-hooks"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-log-reader/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/gha-log-reader/SKILL.md"
+[dotfiles."~/.agents/skills/optimize-harness"]
+source = "~/dev/dotfiles/.agents/skills/optimize-harness"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-log-reader/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/gha-log-reader/agents/openai.yaml"
+[dotfiles."~/.agents/skills/paseo"]
+source = "~/dev/dotfiles/.agents/skills/paseo"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-log-reader/references/ditto-ci.md"]
-source = "~/dev/dotfiles/.agents/skills/gha-log-reader/references/ditto-ci.md"
+[dotfiles."~/.agents/skills/paseo-advisor"]
+source = "~/dev/dotfiles/.agents/skills/paseo-advisor"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/gha-log-reader/references/preflight-recovery.md"]
-source = "~/dev/dotfiles/.agents/skills/gha-log-reader/references/preflight-recovery.md"
+[dotfiles."~/.agents/skills/paseo-committee"]
+source = "~/dev/dotfiles/.agents/skills/paseo-committee"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-cleanup/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-cleanup/SKILL.md"
+[dotfiles."~/.agents/skills/paseo-handoff"]
+source = "~/dev/dotfiles/.agents/skills/paseo-handoff"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-cleanup/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-cleanup/agents/openai.yaml"
+[dotfiles."~/.agents/skills/paseo-help"]
+source = "~/dev/dotfiles/.agents/skills/paseo-help"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-commit/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-commit/SKILL.md"
+[dotfiles."~/.agents/skills/paseo-plugin"]
+source = "~/dev/dotfiles/.agents/skills/paseo-plugin"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-push/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-push/SKILL.md"
+[dotfiles."~/.agents/skills/plan-design-review"]
+source = "~/dev/dotfiles/.agents/skills/plan-design-review"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-push/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-push/agents/openai.yaml"
+[dotfiles."~/.agents/skills/plan-worktree"]
+source = "~/dev/dotfiles/.agents/skills/plan-worktree"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-rebase/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-rebase/SKILL.md"
+[dotfiles."~/.agents/skills/pr-approve"]
+source = "~/dev/dotfiles/.agents/skills/pr-approve"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-rebase/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-rebase/agents/openai.yaml"
+[dotfiles."~/.agents/skills/pr-create"]
+source = "~/dev/dotfiles/.agents/skills/pr-create"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-resolve-conflicts/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-resolve-conflicts/SKILL.md"
+[dotfiles."~/.agents/skills/pr-daily"]
+source = "~/dev/dotfiles/.agents/skills/pr-daily"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-split/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-split/SKILL.md"
+[dotfiles."~/.agents/skills/pr-merge"]
+source = "~/dev/dotfiles/.agents/skills/pr-merge"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-split/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-split/agents/openai.yaml"
+[dotfiles."~/.agents/skills/pr-open-for-review"]
+source = "~/dev/dotfiles/.agents/skills/pr-open-for-review"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-stack/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-stack/SKILL.md"
+[dotfiles."~/.agents/skills/pr-post-review-findings"]
+source = "~/dev/dotfiles/.agents/skills/pr-post-review-findings"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-stack/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-stack/agents/openai.yaml"
+[dotfiles."~/.agents/skills/pr-resolve-review-feedback"]
+source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-status/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-status/SKILL.md"
+[dotfiles."~/.agents/skills/pr-style"]
+source = "~/dev/dotfiles/.agents/skills/pr-style"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-status/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-status/agents/openai.yaml"
+[dotfiles."~/.agents/skills/pr-update-desc"]
+source = "~/dev/dotfiles/.agents/skills/pr-update-desc"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-value-scrubbing/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-value-scrubbing/SKILL.md"
+[dotfiles."~/.agents/skills/receiving-code-review"]
+source = "~/dev/dotfiles/.agents/skills/receiving-code-review"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-worktree/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/git-worktree/SKILL.md"
+[dotfiles."~/.agents/skills/recording-changes"]
+source = "~/dev/dotfiles/.agents/skills/recording-changes"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/git-worktree/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/git-worktree/agents/openai.yaml"
+[dotfiles."~/.agents/skills/requesting-code-review"]
+source = "~/dev/dotfiles/.agents/skills/requesting-code-review"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/.graphify_version"]
-source = "~/dev/dotfiles/.agents/skills/graphify/.graphify_version"
+[dotfiles."~/.agents/skills/resolve-review-feedback"]
+source = "~/dev/dotfiles/.agents/skills/resolve-review-feedback"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/SKILL.md"
+[dotfiles."~/.agents/skills/retro"]
+source = "~/dev/dotfiles/.agents/skills/retro"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/add-watch.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/add-watch.md"
+[dotfiles."~/.agents/skills/review-pr"]
+source = "~/dev/dotfiles/.agents/skills/review-pr"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/exports.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/exports.md"
+[dotfiles."~/.agents/skills/security-audit"]
+source = "~/dev/dotfiles/.agents/skills/security-audit"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/extraction-spec.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/extraction-spec.md"
+[dotfiles."~/.agents/skills/semantic-versioning"]
+source = "~/dev/dotfiles/.agents/skills/semantic-versioning"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/github-and-merge.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/github-and-merge.md"
+[dotfiles."~/.agents/skills/session-save"]
+source = "~/dev/dotfiles/.agents/skills/session-save"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/hooks.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/hooks.md"
+[dotfiles."~/.agents/skills/setup-phatblat-skills"]
+source = "~/dev/dotfiles/.agents/skills/setup-phatblat-skills"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/query.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/query.md"
+[dotfiles."~/.agents/skills/small-change"]
+source = "~/dev/dotfiles/.agents/skills/small-change"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/transcribe.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/transcribe.md"
+[dotfiles."~/.agents/skills/subagent-driven-development"]
+source = "~/dev/dotfiles/.agents/skills/subagent-driven-development"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/graphify/references/update.md"]
-source = "~/dev/dotfiles/.agents/skills/graphify/references/update.md"
+[dotfiles."~/.agents/skills/test-driven-development"]
+source = "~/dev/dotfiles/.agents/skills/test-driven-development"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grill-me/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/grill-me/SKILL.md"
+[dotfiles."~/.agents/skills/typesafe-ai"]
+source = "~/dev/dotfiles/.agents/skills/typesafe-ai"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grill-me/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/grill-me/agents/openai.yaml"
+[dotfiles."~/.agents/skills/using-git-worktrees"]
+source = "~/dev/dotfiles/.agents/skills/using-git-worktrees"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grilling/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/grilling/SKILL.md"
+[dotfiles."~/.agents/skills/wayfinder"]
+source = "~/dev/dotfiles/.agents/skills/wayfinder"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grilling/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/grilling/agents/openai.yaml"
+[dotfiles."~/.agents/skills/work-end-day"]
+source = "~/dev/dotfiles/.agents/skills/work-end-day"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/handoff/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/handoff/SKILL.md"
+[dotfiles."~/.agents/skills/work-runners"]
+source = "~/dev/dotfiles/.agents/skills/work-runners"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/handoff/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/handoff/agents/openai.yaml"
+[dotfiles."~/.agents/skills/work-start-day"]
+source = "~/dev/dotfiles/.agents/skills/work-start-day"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/harness-research/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/harness-research/SKILL.md"
+[dotfiles."~/.agents/skills/work-track-item"]
+source = "~/dev/dotfiles/.agents/skills/work-track-item"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/harness-research/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/harness-research/agents/openai.yaml"
+[dotfiles."~/.agents/skills/write-plan"]
+source = "~/dev/dotfiles/.agents/skills/write-plan"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/homebrew/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/homebrew/SKILL.md"
+[dotfiles."~/.agents/skills/writing-plans"]
+source = "~/dev/dotfiles/.agents/skills/writing-plans"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/implement-plan/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/implement-plan/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/implement-plan/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/implement-plan/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/implement-plan/references/design-decisions.md"]
-source = "~/dev/dotfiles/.agents/skills/implement-plan/references/design-decisions.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/implement-plan/references/workflow.md"]
-source = "~/dev/dotfiles/.agents/skills/implement-plan/references/workflow.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/ios-device-qa/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/ios-device-qa/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/ios-device-qa/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/ios-device-qa/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/justfile/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/justfile/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/justfile/evals/evals.json"]
-source = "~/dev/dotfiles/.agents/skills/justfile/evals/evals.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/linear-plan/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/linear-plan/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/linear-plan/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/linear-plan/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/new-project/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/new-project/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/references/go.md"]
-source = "~/dev/dotfiles/.agents/skills/new-project/references/go.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/references/python.md"]
-source = "~/dev/dotfiles/.agents/skills/new-project/references/python.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/references/rust.md"]
-source = "~/dev/dotfiles/.agents/skills/new-project/references/rust.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/new-project/references/typescript.md"]
-source = "~/dev/dotfiles/.agents/skills/new-project/references/typescript.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/ocr/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/ocr/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/omp-hooks/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/omp-hooks/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/omp-hooks/references/configuration.md"]
-source = "~/dev/dotfiles/.agents/skills/omp-hooks/references/configuration.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/omp-hooks/references/event-catalog.md"]
-source = "~/dev/dotfiles/.agents/skills/omp-hooks/references/event-catalog.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/optimize-harness/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/optimize-harness/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/optimize-harness/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/optimize-harness/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/optimize-harness/references/agent-harness-portability.md"]
-source = "~/dev/dotfiles/.agents/skills/optimize-harness/references/agent-harness-portability.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/optimize-harness/references/harness-map.md"]
-source = "~/dev/dotfiles/.agents/skills/optimize-harness/references/harness-map.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/optimize-harness/references/session-usage-evidence.md"]
-source = "~/dev/dotfiles/.agents/skills/optimize-harness/references/session-usage-evidence.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-advisor/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo-advisor/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-advisor/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/paseo-advisor/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-committee/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo-committee/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-handoff/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo-handoff/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-handoff/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/paseo-handoff/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-help/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo-help/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo-plugin/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo-plugin/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/paseo/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/paseo/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/plan-design-review/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/plan-design-review/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/plan-design-review/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/plan-design-review/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/plan-worktree/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/plan-worktree/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/plan-worktree/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/plan-worktree/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-approve/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-approve/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-approve/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-approve/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-create/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-create/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-create/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-create/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-daily/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-daily/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-daily/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-daily/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-merge/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-merge/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-merge/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-merge/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-open-for-review/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-open-for-review/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-open-for-review/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-open-for-review/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-post-review-findings/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-post-review-findings/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-post-review-findings/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-post-review-findings/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-resolve-review-feedback/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-resolve-review-feedback/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-style/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-style/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-update-desc/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/pr-update-desc/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-update-desc/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/pr-update-desc/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/receiving-code-review/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/receiving-code-review/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/recording-changes/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/recording-changes/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/recording-changes/references/format.md"]
-source = "~/dev/dotfiles/.agents/skills/recording-changes/references/format.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/recording-changes/references/workflows.md"]
-source = "~/dev/dotfiles/.agents/skills/recording-changes/references/workflows.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/requesting-code-review/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/requesting-code-review/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/resolve-review-feedback/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/resolve-review-feedback/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/resolve-review-feedback/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/resolve-review-feedback/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/retro/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/retro/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/retro/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/retro/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/review-pr/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/review-pr/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/review-pr/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/review-pr/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/security-audit/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/security-audit/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/security-audit/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/security-audit/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/semantic-versioning/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/semantic-versioning/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/semantic-versioning/references/spec-v2.0.0.md"]
-source = "~/dev/dotfiles/.agents/skills/semantic-versioning/references/spec-v2.0.0.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/semantic-versioning/scripts/semver.py"]
-source = "~/dev/dotfiles/.agents/skills/semantic-versioning/scripts/semver.py"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/session-save/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/session-save/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/session-save/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/session-save/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/setup-phatblat-skills/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/setup-phatblat-skills/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/setup-phatblat-skills/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/setup-phatblat-skills/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/small-change/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/small-change/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/small-change/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/small-change/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/subagent-driven-development/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/subagent-driven-development/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/test-driven-development/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/test-driven-development/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/typesafe-ai/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/typesafe-ai/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/using-git-worktrees/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/using-git-worktrees/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/wayfinder/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/wayfinder/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/wayfinder/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/wayfinder/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-end-day/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/work-end-day/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-end-day/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/work-end-day/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-runners/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/work-runners/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-runners/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/work-runners/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-start-day/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/work-start-day/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-start-day/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/work-start-day/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-track-item/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/work-track-item/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/work-track-item/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/work-track-item/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/write-plan/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/write-plan/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/write-plan/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/write-plan/agents/openai.yaml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/writing-plans/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/writing-plans/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/wt-move/SKILL.md"]
-source = "~/dev/dotfiles/.agents/skills/wt-move/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/wt-move/agents/openai.yaml"]
-source = "~/dev/dotfiles/.agents/skills/wt-move/agents/openai.yaml"
+[dotfiles."~/.agents/skills/wt-move"]
+source = "~/dev/dotfiles/.agents/skills/wt-move"
 mode = "symlink"
 relative = false
 
@@ -7064,6 +6594,11 @@ source = "~/dev/dotfiles/.config/opencode/agents/triage-expert.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/opencode/cli.json"]
+source = "~/dev/dotfiles/.config/opencode/cli.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/opencode/commands/2ndbrain.md"]
 source = "~/dev/dotfiles/.config/opencode/commands/2ndbrain.md"
 mode = "symlink"
@@ -7221,11 +6756,6 @@ relative = false
 
 [dotfiles."~/.config/opencode/plugins/paseo-terminal-activity.js"]
 source = "~/dev/dotfiles/.config/opencode/plugins/paseo-terminal-activity.js"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/opencode/tui.json"]
-source = "~/dev/dotfiles/.config/opencode/tui.json"
 mode = "symlink"
 relative = false
 
@@ -9794,11 +9324,6 @@ source = "~/dev/dotfiles/.omp/agent/RULES.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.omp/agent/SYSTEM_TEMPLATE.md"]
-source = "~/dev/dotfiles/.omp/agent/SYSTEM_TEMPLATE.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.omp/agent/agents/ai-sdk-expert.md"]
 source = "~/dev/dotfiles/.omp/agent/agents/ai-sdk-expert.md"
 mode = "symlink"
@@ -10154,11 +9679,6 @@ source = "~/dev/dotfiles/.omp/profiles/baseten/agent/RULES.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.omp/profiles/baseten/agent/SYSTEM_TEMPLATE.md"]
-source = "~/dev/dotfiles/.omp/profiles/baseten/agent/SYSTEM_TEMPLATE.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.omp/profiles/baseten/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/baseten/agent/agents"
 mode = "symlink"
@@ -10171,11 +9691,6 @@ relative = false
 
 [dotfiles."~/.omp/profiles/baseten/agent/config.yml"]
 source = "~/dev/dotfiles/.omp/profiles/baseten/agent/config.yml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.omp/profiles/baseten/agent/extensions"]
-source = "~/dev/dotfiles/.omp/profiles/baseten/agent/extensions"
 mode = "symlink"
 relative = false
 
@@ -10219,11 +9734,6 @@ source = "~/dev/dotfiles/.omp/profiles/casper/agent/RULES.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.omp/profiles/casper/agent/SYSTEM_TEMPLATE.md"]
-source = "~/dev/dotfiles/.omp/profiles/casper/agent/SYSTEM_TEMPLATE.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.omp/profiles/casper/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/casper/agent/agents"
 mode = "symlink"
@@ -10236,11 +9746,6 @@ relative = false
 
 [dotfiles."~/.omp/profiles/casper/agent/config.yml"]
 source = "~/dev/dotfiles/.omp/profiles/casper/agent/config.yml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.omp/profiles/casper/agent/extensions"]
-source = "~/dev/dotfiles/.omp/profiles/casper/agent/extensions"
 mode = "symlink"
 relative = false
 
@@ -10289,11 +9794,6 @@ source = "~/dev/dotfiles/.omp/profiles/reflection/agent/RULES.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.omp/profiles/reflection/agent/SYSTEM_TEMPLATE.md"]
-source = "~/dev/dotfiles/.omp/profiles/reflection/agent/SYSTEM_TEMPLATE.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.omp/profiles/reflection/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/reflection/agent/agents"
 mode = "symlink"
@@ -10306,11 +9806,6 @@ relative = false
 
 [dotfiles."~/.omp/profiles/reflection/agent/config.yml"]
 source = "~/dev/dotfiles/.omp/profiles/reflection/agent/config.yml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.omp/profiles/reflection/agent/extensions"]
-source = "~/dev/dotfiles/.omp/profiles/reflection/agent/extensions"
 mode = "symlink"
 relative = false
 
@@ -10359,11 +9854,6 @@ source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/RULES.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.omp/profiles/subconscious/agent/SYSTEM_TEMPLATE.md"]
-source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/SYSTEM_TEMPLATE.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.omp/profiles/subconscious/agent/agents"]
 source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/agents"
 mode = "symlink"
@@ -10376,11 +9866,6 @@ relative = false
 
 [dotfiles."~/.omp/profiles/subconscious/agent/config.yml"]
 source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/config.yml"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.omp/profiles/subconscious/agent/extensions"]
-source = "~/dev/dotfiles/.omp/profiles/subconscious/agent/extensions"
 mode = "symlink"
 relative = false
 
@@ -11444,3 +10929,23 @@ source = "~/dev/dotfiles/Library/Application Support/Claude/claude_desktop_confi
 mode = "copy"
 create_if_missing = true
 permissions = "0600"
+
+[dotfiles."~/.omp/profiles/baseten/agent/extensions"]
+source = "~/.omp/agent/extensions"
+mode = "symlink"
+relative = true
+
+[dotfiles."~/.omp/profiles/casper/agent/extensions"]
+source = "~/.omp/agent/extensions"
+mode = "symlink"
+relative = true
+
+[dotfiles."~/.omp/profiles/reflection/agent/extensions"]
+source = "~/.omp/agent/extensions"
+mode = "symlink"
+relative = true
+
+[dotfiles."~/.omp/profiles/subconscious/agent/extensions"]
+source = "~/.omp/agent/extensions"
+mode = "symlink"
+relative = true
