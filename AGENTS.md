@@ -179,8 +179,7 @@ The Rust safety guard (`ness`) lives externally in `~/dev/rust/ness` (`github.co
 - Naming: lowercase; hyphens for scripts/docs/slugs, `snake_case` for Python identifiers, `camelCase`/`PascalCase` for TypeScript.
 - Docs: one H1, short intro paragraph, tables, relative links. Decision records
   `docs/decisions/YYYY-MM-DD-slug.md` (frozen once accepted; corrections only
-  via `## Errata`). Backlog items `docs/backlog/<slug>.md` with exactly one
-  `Priority:` line.
+  via `## Errata`). Backlog items live at `docs/backlog/<slug>.md`.
 - Never hard-wrap prose in markdown or commit bodies; let the renderer wrap it.
 
 ### Formatting Policy
@@ -273,10 +272,8 @@ This repo follows [Conventional Docs](https://github.com/phatblat/conventional-d
   branch, committed for handoff, and deleted before merge.
 - Queued work that is real but not being done now is filed as
   `docs/backlog/<slug>.md`, one file per item, and deleted by the change
-  that implements it. Each item carries exactly one
-  `Priority: Urgent|High|Medium|Low|Unprioritized` line under its H1;
-  `just backlog new "<title>" [priority]` creates one, and `just backlog`
-  (alias `just bl`) lists them grouped by priority.
+  that implements it. `just backlog new "<title>"` creates one, and
+  `just backlog` (alias `just bl`) lists open item slugs alphabetically.
 - The repo keeps no `CHANGELOG.md` — it has no releases.
 
 See `docs/decisions/2026-09-07-adopt-conventional-docs.md` for the adoption

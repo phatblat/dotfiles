@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""List and file open backlog items; list groups them by their ``Priority:`` line.
+"""List and file open backlog items.
 
-``just backlog`` (alias ``just bl``; recipes in .config/just/backlog.just) runs
-this from the repo root, which ``Path.cwd()`` is assumed to be.
+``just backlog`` (alias ``just bl``; recipes in .config/just/backlog.just) passes
+the repository root explicitly with ``--root``.
 """
 
 from __future__ import annotations
@@ -11,95 +11,54 @@ import argparse
 import re
 import sys
 import unicodedata
-from dataclasses import dataclass
 from pathlib import Path
 
-PRIORITIES = ("Urgent", "High", "Medium", "Low", "Unprioritized")
-INVALID_PRIORITY = "Invalid priority"
-# An item carries one ``Priority: High`` line under its H1, before the first
-# ``## `` section; later text (e.g. a quoted example) is never scanned.
-PRIORITY_RE = re.compile(r"^Priority: (" + "|".join(PRIORITIES) + r")$", re.MULTILINE)
-SECTION_RE = re.compile(r"^## ", re.MULTILINE)
+
+def list_items(root: Path) -> list[str]:
+    """Slugs of every ``docs/backlog/*.md`` item under ``root``, alphabetically.
+
+    Order is the Roadmap's; this listing deliberately carries none.
+    """
+    return sorted(path.stem for path in (root / "docs" / "backlog").glob("*.md"))
 
 
-@dataclass(frozen=True)
-class BacklogItem:
-    slug: str
-    priority_lines: tuple[str, ...]
-
-    @property
-    def priority(self) -> str:
-        """The item's priority, or ``INVALID_PRIORITY`` unless exactly one line is valid."""
-        if len(self.priority_lines) == 1:
-            return self.priority_lines[0]
-        return INVALID_PRIORITY
-
-
-def _rank(priority: str) -> int:
-    return PRIORITIES.index(priority) if priority in PRIORITIES else len(PRIORITIES)
-
-
-def read_backlog(root: Path) -> list[BacklogItem]:
-    """Every ``docs/backlog/*.md`` item under ``root``, by priority, then slug."""
-    items = []
-    for path in (root / "docs" / "backlog").glob("*.md"):
-        header = SECTION_RE.split(path.read_text(), maxsplit=1)[0]
-        items.append(BacklogItem(path.stem, tuple(PRIORITY_RE.findall(header))))
-    return sorted(items, key=lambda item: (_rank(item.priority), item.slug))
-
-
-def format_groups(items: list[BacklogItem]) -> str:
-    """One block per non-empty priority group, invalid items last."""
-    blocks = []
-    for priority in (*PRIORITIES, INVALID_PRIORITY):
-        slugs = [item.slug for item in items if item.priority == priority]
-        if slugs:
-            blocks.append(
-                "\n".join([f"{priority} ({len(slugs)})", *(f"  {s}" for s in slugs)])
-            )
-    return "\n\n".join(blocks)
-
-
-def parse_priority(text: str) -> str:
-    """The ``PRIORITIES`` spelling of ``text``, matched case-insensitively."""
-    for priority in PRIORITIES:
-        if priority.lower() == text.lower():
-            return priority
-    raise ValueError(
-        f"unknown priority {text!r}; expected one of: {', '.join(PRIORITIES)}"
-    )
-
-
-def render_list(items: list[BacklogItem], priority: str | None = None) -> str:
-    """``format_groups`` of every item, or of only ``priority``'s group (``"<Priority> (0)"`` when empty)."""
-    if priority is None:
-        return format_groups(items)
-    return (
-        format_groups([item for item in items if item.priority == priority])
-        or f"{priority} (0)"
-    )
-
-
-def new_item(root: Path, title: str, priority: str) -> Path:
-    """Create ``docs/backlog/<kebab-slug>.md`` with a title, ``Priority:`` line, and empty Problem and Outcome sections; never overwrite."""
-    title = title.strip()
+def slugify(title: str) -> str:
+    """Kebab-case ASCII slug of ``title``; raises ``ValueError`` when none can be built."""
     if "\n" in title or "\r" in title:
         raise ValueError(f"title {title!r} must be a single line")
-    ascii_title = (
-        unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode()
+    folded = "".join(
+        char
+        for char in unicodedata.normalize("NFKD", title)
+        if not unicodedata.combining(char)
     )
+    dropped = sorted({c for c in folded if not c.isascii() and not c.isspace()})
+    if dropped:
+        raise ValueError(
+            f"title {title!r} has characters that cannot be slugged: {''.join(dropped)}"
+        )
+    ascii_title = folded
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_title.lower()).strip("-")
     if not slug:
         raise ValueError(
             f"title {title!r} has no ASCII letters or digits to build a slug from"
         )
-    path = root / "docs" / "backlog" / f"{slug}.md"
-    path.parent.mkdir(parents=True, exist_ok=True)
+    return slug
+
+
+def new_item(root: Path, title: str) -> Path:
+    """Create ``docs/backlog/<kebab-slug>.md`` with a title and empty Problem and Outcome sections; never overwrite or create the directory.
+
+    The optional trailing ``## Notes`` section of SKILL.md's skeleton is deliberately omitted; add it by hand when needed.
+    """
+    title = title.strip()
+    path = root / "docs" / "backlog" / f"{slugify(title)}.md"
+    if not path.parent.is_dir():
+        raise FileNotFoundError(
+            f"{path.parent.relative_to(root)}/ does not exist; create it to adopt a Backlog"
+        )
     try:
         with path.open("x") as handle:
-            handle.write(
-                f"# {title}\n\nPriority: {priority}\n\n## Problem\n\n## Outcome\n"
-            )
+            handle.write(f"# {title}\n\n## Problem\n\n## Outcome\n")
     except FileExistsError:
         raise FileExistsError(f"{path.relative_to(root)} already exists") from None
     return path
@@ -107,31 +66,22 @@ def new_item(root: Path, title: str, priority: str) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="List and file open backlog items.")
+    parser.add_argument(
+        "--root", type=Path, required=True, help="repository root holding docs/backlog/"
+    )
     commands = parser.add_subparsers(dest="command", required=True)
-    list_parser = commands.add_parser(
-        "list", help="print open items grouped by priority"
-    )
-    list_parser.add_argument(
-        "priority",
-        nargs="?",
-        help=f"print only this priority's group: one of {', '.join(PRIORITIES)}"
-        f" (case-insensitive). Items under {INVALID_PRIORITY!r} appear only in the"
-        " unfiltered list.",
-    )
+    commands.add_parser("list", help="print the slug of every open item")
     new_parser = commands.add_parser(
         "new", help="create docs/backlog/<slug>.md from a title"
     )
     new_parser.add_argument("title")
-    new_parser.add_argument("priority", nargs="?", default="Unprioritized")
     args = parser.parse_args(argv)
-    root = Path.cwd()
     try:
         if args.command == "list":
-            priority = parse_priority(args.priority) if args.priority else None
-            print(render_list(read_backlog(root), priority))
+            for slug in list_items(args.root):
+                print(slug)
         else:
-            priority = parse_priority(args.priority or "Unprioritized")
-            print(new_item(root, args.title, priority).relative_to(root))
+            print(new_item(args.root, args.title).relative_to(args.root))
     except (ValueError, OSError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
