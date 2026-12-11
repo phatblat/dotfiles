@@ -107,6 +107,7 @@
 "core:dotnet" = "11.0.101"
 "core:go" = "1.27.5"
 "core:java" = "27.0.1.1+4"
+"core:python" = "3.15.3"
 "core:ruby" = "4.0.10"
 "github:can1357/oh-my-pi" = { version = "19.4.10", rename_exe = "omp" }
 "github:cirruslabs/softnet" = "0.26.0"
@@ -166,7 +167,6 @@
 "vfox:mise-plugins/vfox-gcloud" = "595.0.0"
 dart = "3.14.3"
 node = "26.15.0"
-python = "3.15.3"
 rust = "1.100.1"
 
 [env]
