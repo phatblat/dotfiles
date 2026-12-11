@@ -6,6 +6,7 @@ Use this table when porting shared skills, commands, agents, and safety rules be
 
 | Capability | Portable guidance | Claude | Codex | OpenCode | Pi | OMP | Antigravity | Crush | Notes |
 |---|---|---|---|---|---|---|---|---|---|
+| `instructions.global` | - | - | - | - | - | - | rules/AGENTS.md | - | - |
 | `skills.identity` | Keep `SKILL.md` to standard `name` and `description` first. | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | Local `skills` path adapter | Shared skills path | `name`, `description` in `SKILL.md` | `name`, `description` in `SKILL.md` | Most portable part of a skill. |
 | `skills.manual_only` | Represent intent per harness; do not copy one vendor key everywhere. | `disable-model-invocation: true` | `agents/openai.yaml` `policy.allow_implicit_invocation: false` | No per-skill invocation-policy field | Local adapter or command wrapper | Local adapter or command wrapper | No per-skill invocation policy field | `disable-model-invocation: true` | Codex 0.162.1: `allow_implicit_invocation: false` removes the skill from the model-visible skill list; the user can still run it as `$<name>`. |
 | `skills.path_scope` | Use only where the target harness documents path scoping. | `paths` frontmatter | Prefer nested repo skills or concise descriptions | Directory discovery plus permissions | Local adapter only | Local adapter only | Local adapter only | No documented equivalent; scope through the description | Not part of the shared Agent Skills core. |
@@ -18,7 +19,7 @@ Use this table when porting shared skills, commands, agents, and safety rules be
 | `permissions.approval_modes` | - | `permissions.defaultMode` | `sandbox_mode` | `permission.edit` | `defaultProjectTrust` | `tools.approvalMode` | `toolPermission` | CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode` | - |
 | `mcp.dependencies` | Declare dependencies near the harness that can enforce or install them. | `.mcp.json`, settings, or agent `mcpServers` | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | `mcp` config | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | ~/.omp/agent/mcp.json | Generated `mcp_config.json` | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | Dependency metadata is advisory unless the harness enforces it. |
 | `models.effort` | Map separately for skills, agents, and global config. | Skill/agent `model`, `effort` | Agent TOML `model`, `model_reasoning_effort` | Global or agent `model`; `small_model` | `defaultModel`, `defaultThinkingLevel` | modelRoles, defaultThinkingLevel | Not verified in adapter | `model large`/`model small` with `--reasoning-effort` | Never assume model aliases mean the same provider/model. |
-| `sessions.compaction` | - | - | - | - | - | - | No generated compaction guidance | - | - |
+| `sessions.compaction` | - | - | - | - | - | - | rules/AGENTS.md | - | - |
 | `ui.notifications` | - | - | - | - | - | completion.notify / error.notify / ask.notify settings; terminal.programStatus (OSC 7501) | - | - | - |
 | `maintenance.config_validation` | - | - | - | opencode debug config | pi list --no-approve | - | - | - | - |
 

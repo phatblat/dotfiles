@@ -2,7 +2,7 @@
 
 ## Issue
 
-This decision is extended by [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md).
+This decision is extended by [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md). Antigravity remains active in the user-tier generator per [2026-12-10-load-shared-instructions-in-antigravity](./2026-12-10-load-shared-instructions-in-antigravity.md).
 
 This repository keeps nine agent harnesses in parity: a 405-cell capability
 registry (`scripts/harness_capabilities.py`), 458 generated files
