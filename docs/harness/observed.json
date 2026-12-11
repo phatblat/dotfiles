@@ -3,10 +3,10 @@
     "agents.specialists": {
       "date": "2026-12-10",
       "detail": ".agents/harness/adapters/antigravity/agents/cli-expert.md",
-      "mode": "emulated",
-      "parity": "partial",
+      "mode": "adapter",
+      "parity": "aligned",
       "result": "pass",
-      "surface": ""
+      "surface": "~/.agents/harness/adapters/antigravity/agents/*.md"
     },
     "agents.tool_restrictions": {
       "mode": "none",
@@ -22,17 +22,17 @@
       "date": "2026-12-10",
       "detail": ".agents/harness/adapters/antigravity/hooks.json matches harness-guard\\.sh",
       "mode": "adapter",
-      "parity": "partial",
+      "parity": "aligned",
       "result": "pass",
-      "surface": ""
+      "surface": "hooks.json PreToolUse -> harness-guard.sh -> ness"
     },
     "instructions.global": {
       "date": "2026-12-10",
-      "detail": ".agents/harness/adapters/antigravity/plugin.json",
+      "detail": ".agents/harness/adapters/antigravity/rules/AGENTS.md",
       "mode": "adapter",
-      "parity": "partial",
+      "parity": "aligned",
       "result": "pass",
-      "surface": ""
+      "surface": "rules/AGENTS.md"
     },
     "maintenance.audit": {
       "date": "2026-12-10",
@@ -63,9 +63,12 @@
       "surface": ""
     },
     "sessions.compaction": {
-      "mode": "none",
-      "parity": "absent",
-      "surface": "No generated compaction guidance"
+      "date": "2026-12-10",
+      "detail": ".agents/harness/adapters/antigravity/rules/AGENTS.md matches # Context Compaction Preservation",
+      "mode": "adapter",
+      "parity": "aligned",
+      "result": "pass",
+      "surface": "rules/AGENTS.md"
     },
     "skills.identity": {
       "mode": "none",
@@ -224,12 +227,9 @@
       "surface": "Agent TOML permissions/sandbox and inherited MCP config"
     },
     "commands.active": {
-      "date": "2026-12-10",
-      "detail": ".agents/harness/commands/2ndbrain.md",
-      "mode": "adapter",
-      "parity": "blocked",
-      "result": "pass",
-      "surface": ""
+      "mode": "shared",
+      "parity": "divergent",
+      "surface": "`$skill` via `~/.agents/skills` (custom prompts removed in 0.117.0)"
     },
     "hooks.safety": {
       "date": "2026-12-10",
@@ -256,8 +256,8 @@
       "surface": ""
     },
     "mcp.dependencies": {
-      "mode": "none",
-      "parity": "partial",
+      "mode": "native",
+      "parity": "aligned",
       "surface": "`agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP"
     },
     "models.effort": {
@@ -271,8 +271,8 @@
       "surface": "`sandbox_mode`"
     },
     "permissions.rules": {
-      "mode": "none",
-      "parity": "absent",
+      "mode": "native",
+      "parity": "partial",
       "surface": "`prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum"
     },
     "sessions.compaction": {
@@ -318,12 +318,17 @@
     }
   },
   "crush": {
-    "agents.specialists": {
+    "agents.delegation_isolation": {
       "date": "2026-12-10",
-      "detail": ".agents/harness/agents/cli-expert.toml",
+      "detail": ".config/crush/crushrc matches option subagents false",
       "mode": "native",
-      "parity": "blocked",
+      "parity": "absent",
       "result": "pass",
+      "surface": "crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename`"
+    },
+    "agents.specialists": {
+      "mode": "native",
+      "parity": "divergent",
       "surface": ""
     },
     "agents.tool_restrictions": {
@@ -332,18 +337,15 @@
       "surface": "`permissions deny` hides tools; PreToolUse hook for the rest"
     },
     "commands.active": {
-      "date": "2026-12-10",
-      "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "native",
-      "parity": "partial",
-      "result": "pass",
+      "parity": "divergent",
       "surface": ""
     },
     "hooks.safety": {
       "date": "2026-12-10",
       "detail": ".config/crush/crushrc matches harness-guard\\.sh",
       "mode": "adapter",
-      "parity": "partial",
+      "parity": "divergent",
       "result": "pass",
       "surface": ""
     },
@@ -364,19 +366,24 @@
       "surface": ""
     },
     "mcp.dependencies": {
-      "mode": "none",
-      "parity": "absent",
-      "surface": "~/.config/crush/crush.json is a protected credential path; no CLI mcp subcommand"
+      "mode": "native",
+      "parity": "aligned",
+      "surface": "crushrc `mcp add <name> --type stdio|sse|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected)"
     },
     "models.effort": {
       "mode": "none",
       "parity": "unknown",
       "surface": "`model large`/`model small` with `--reasoning-effort`"
     },
+    "permissions.approval_modes": {
+      "mode": "native",
+      "parity": "aligned",
+      "surface": "CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode`"
+    },
     "permissions.rules": {
-      "mode": "none",
-      "parity": "absent",
-      "surface": "`permissions allow`/`deny` in crushrc, none configured; the shared guard runs via ~/.config/crush/hooks/harness-guard.sh"
+      "mode": "native",
+      "parity": "divergent",
+      "surface": "crushrc `permissions allow|deny|safe|block|unblock`, none configured; shared guard runs via ~/.config/crush/hooks/harness-guard.sh"
     },
     "sessions.compaction": {
       "date": "2026-12-10",
@@ -562,7 +569,7 @@
       "date": "2026-12-10",
       "detail": "opencode plugin list output lacks \\bshared-harness-guard\\b",
       "mode": "adapter",
-      "parity": "aligned",
+      "parity": "partial",
       "result": "fail",
       "surface": ""
     },
@@ -704,9 +711,9 @@
       "surface": "pi list --no-approve"
     },
     "mcp.dependencies": {
-      "mode": "adapter",
+      "mode": "native",
       "parity": "aligned",
-      "surface": "Built-in MCP (`~/.pi/agent/mcp.json`), none configured"
+      "surface": "Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add|remove|list`), none configured"
     },
     "models.effort": {
       "mode": "none",

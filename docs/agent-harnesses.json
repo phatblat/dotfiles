@@ -4119,7 +4119,7 @@
             "date": "2026-12-10",
             "kind": "probe",
             "ref": "file_contains",
-            "version": ""
+            "version": "1.5.26"
           },
           "mode": "adapter",
           "next_action": "",

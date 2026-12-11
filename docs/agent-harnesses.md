@@ -48,16 +48,16 @@ Coverage: 76/315 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
-| 2026-12-09 | opencode | - | version | opencode v2.4.5 | opencode v2.4.6 |
-| 2026-12-09 | omp | - | version | omp/19.4.8 | omp/19.4.9 |
-| 2026-12-09 | antigravity | - | version | 1.5.25 | 1.5.26 |
-| 2026-12-09 | opencode | sessions.compaction | parity | partial | aligned |
-| 2026-12-09 | opencode | hooks.safety | parity | partial | aligned |
-| 2026-12-09 | opencode | hooks.safety | probe | pass | fail |
-| 2026-12-08 | omp | - | version | omp/19.4.6 | omp/19.4.8 |
-| 2026-12-08 | antigravity | skills.shared | mode | adapter | native |
-| 2026-12-08 | antigravity | skills.shared | parity | partial | aligned |
-| 2026-12-08 | antigravity | skills.manual_only | surface | Excluded from adapter skill emission by source openai.yaml policy | No per-skill invocation policy field |
+| 2026-12-10 | pi | mcp.dependencies | surface | Built-in MCP (`~/.pi/agent/mcp.json`), none configured | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured |
+| 2026-12-10 | pi | mcp.dependencies | mode | adapter | native |
+| 2026-12-10 | opencode | hooks.safety | parity | aligned | partial |
+| 2026-12-10 | crush | permissions.rules | surface | `permissions allow`/`deny` in crushrc, none configured; the shared guard runs via ~/.config/crush/hooks/harness-guard.sh | crushrc `permissions allow\|deny\|safe\|block\|unblock`, none configured; shared guard runs via ~/.config/crush/hooks/harness-guard.sh |
+| 2026-12-10 | crush | permissions.rules | mode | none | native |
+| 2026-12-10 | crush | permissions.rules | parity | absent | divergent |
+| 2026-12-10 | crush | mcp.dependencies | surface | ~/.config/crush/crush.json is a protected credential path; no CLI mcp subcommand | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) |
+| 2026-12-10 | crush | mcp.dependencies | mode | none | native |
+| 2026-12-10 | crush | mcp.dependencies | parity | absent | aligned |
+| 2026-12-10 | crush | hooks.safety | parity | partial | divergent |
 
 ## Permanent divergences
 
