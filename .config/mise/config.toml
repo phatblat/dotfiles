@@ -19,7 +19,7 @@
 "aqua:aws/aws-cli" = { version = "2.43.6", symlink_bins = "true" }
 "aqua:bats-core/bats-core" = "1.14.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
-"aqua:bazelbuild/buildtools/buildifier" = "10.2.0"
+"aqua:bazelbuild/buildtools/buildifier" = "10.3.0"
 "aqua:bootandy/dust" = "1.2.8"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:caddyserver/caddy" = "2.11.9"
