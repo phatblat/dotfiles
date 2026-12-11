@@ -1,6 +1,6 @@
 ---
 name: backlog-batch-delivery
-description: "Use when asked to work through the backlog or implement all items of a priority in a Conventional Docs repo: one branch, worktree, draft PR, review and merge per item."
+description: "Use when asked to work through the backlog or implement all items in a Conventional Docs repo: one branch, worktree, draft PR, review and merge per item."
 disable-model-invocation: true
 ---
 
