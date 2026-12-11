@@ -17,7 +17,7 @@ Findings L1, L17, and L29 of the [2026-11-26 flywheel findings](../flywheel/find
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 

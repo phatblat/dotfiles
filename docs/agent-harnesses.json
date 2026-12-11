@@ -500,7 +500,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "Crush v0.105.0 (internal/config/load.go) already includes ~/.agents/skills and ~/.claude/skills in its default global skill roots alongside ~/.config/crush/skills and ~/.config/agents/skills; generated crushrc retains option skill-path so discovery stays explicit",
+          "note": "Crush v0.105.0 (internal/config/load.go) already includes ~/.agents/skills and ~/.claude/skills in its default global skill roots alongside ~/.config/crush/skills and ~/.config/agents/skills; generated crushrc sets option global-skill-path to ~/.agents/skills, replacing those default roots so discovery stays explicit and single-rooted",
           "parity": "aligned",
           "probe": {
             "kind": "file_exists",
@@ -2203,20 +2203,26 @@
           "surface": ""
         },
         "crush": {
-          "artifacts": [],
+          "artifacts": [
+            "~/.config/crush/crushrc"
+          ],
           "divergence": "",
           "evidence": {
-            "date": "",
-            "kind": "none",
-            "ref": "",
-            "version": ""
+            "date": "2026-12-10",
+            "kind": "probe",
+            "ref": "file_contains",
+            "version": "crush version v0.105.0"
           },
-          "mode": "none",
-          "next_action": "",
-          "note": "",
-          "parity": "unknown",
-          "probe": null,
-          "surface": ""
+          "mode": "native",
+          "next_action": "Re-enable once Crush intercepts subagent and multi-file LSP edits",
+          "note": "subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs",
+          "parity": "absent",
+          "probe": {
+            "kind": "file_contains",
+            "path": ".config/crush/crushrc",
+            "pattern": "option subagents false"
+          },
+          "surface": "crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename`"
         },
         "omp": {
           "artifacts": [],
@@ -2406,9 +2412,9 @@
             "version": "opencode v2.4.5"
           },
           "mode": "adapter",
-          "next_action": "",
-          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list",
-          "parity": "aligned",
+          "next_action": "Runtime-verify that the V2 execute.before hook fires and blocks in opencode",
+          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block",
+          "parity": "partial",
           "probe": {
             "args": "plugin list",
             "cmd": "opencode",
@@ -3154,7 +3160,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "Resolved default: normal (interactive prompts; option default-mode unset in crushrc)",
+          "note": "Resolved default: normal (interactive prompts; crushrc sets option default-mode normal explicitly)",
           "parity": "aligned",
           "probe": null,
           "surface": "CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode`"
@@ -5951,7 +5957,7 @@
   ],
   "coverage": {
     "total": 315,
-    "verified": 75
+    "verified": 76
   },
   "divergences": [],
   "domains": {

@@ -1586,7 +1586,12 @@ export default {
           if (result.decision === "deny") {
             throw new Error(result.reason || "Blocked by shared harness guard");
           }
-          if (result.decision !== "allow" && result.decision !== "warn" && result.decision !== "prompt") {
+          if (result.decision === "prompt") {
+            // opencode V2 hooks cannot ask interactively, and its glob allows are
+            // prefix-based, so a guard "prompt" verdict must block rather than pass.
+            throw new Error(result.reason || "Blocked by shared harness guard: command needs approval, which opencode cannot prompt for. Run it outside opencode or adjust ~/.config/ness/policy.toml");
+          }
+          if (result.decision !== "allow" && result.decision !== "warn") {
             throw new Error(result.reason || "Shared guard returned unknown decision");
           }
         }

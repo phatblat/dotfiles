@@ -21,8 +21,21 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 | antigravity | partial | emulated | - | probe · 1.5.25 · 2026-12-08 | generated Antigravity agent wrappers point to shared specialists, but isolated delegation has not been verified |
 | crush | blocked | native | - | probe · crush version v0.105.0 · 2026-12-08 | crush ships exactly two built-in agents (coder, task) and has no user-defined agent surface; upstream tracks this as charmbracelet/crush#3269 |
 
+### agents.delegation_isolation · p1
+
+A delegated subagent runs in its own context window and returns a summary rather than inlining into the parent transcript.
+
+| Harness | Parity | Mode | Native surface | Evidence | Note |
+|---|---|---|---|---|---|
+| claude | unknown | none | - | - | - |
+| codex | unknown | none | - | - | - |
+| opencode | unknown | none | - | - | - |
+| pi | unknown | none | - | - | - |
+| omp | unknown | none | - | - | - |
+| antigravity | unknown | none | - | - | - |
+| crush | absent | native | crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename` | probe · crush version v0.105.0 · 2026-12-10 | subagents are disabled on purpose: Crush PreToolUse runs on top-level tool calls only, so subagent tool calls would bypass the shared guard; option/permission syntax is as generated, not verified against Crush docs |
+
 ### Not yet researched
 
 - `agents.tool_restrictions` · p1 — A delegated specialist runs with the tool set its definition allows, enforced by the harness or by the shared guard.
 - `agents.user_defined` · p1 — The shared specialist agents are registerable as named agents the harness can select.
-- `agents.delegation_isolation` · p1 — A delegated subagent runs in its own context window and returns a summary rather than inlining into the parent transcript.
