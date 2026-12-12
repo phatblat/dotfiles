@@ -1,8 +1,8 @@
 {
   "antigravity": {
     "first_seen": "2026-08-29",
-    "previous": "1.5.26",
-    "version": "1.5.27"
+    "previous": "1.5.27",
+    "version": "1.5.28"
   },
   "claude": {
     "first_seen": "2026-08-29",
@@ -16,13 +16,13 @@
   },
   "crush": {
     "first_seen": "2026-08-29",
-    "previous": "crush version v0.104.0",
-    "version": "crush version v0.105.0"
+    "previous": "crush version v0.105.0",
+    "version": "crush version v1.0.0"
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.4.9",
-    "version": "omp/19.4.10"
+    "previous": "omp/19.4.10",
+    "version": "omp/19.4.11"
   },
   "opencode": {
     "first_seen": "2026-08-29",

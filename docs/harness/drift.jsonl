@@ -515,3 +515,6 @@
 {"capability":"-","date":"2026-12-11","detail":"","field":"version","from":"omp/19.4.9","harness":"omp","to":"omp/19.4.10","version_from":"omp/19.4.9","version_to":"omp/19.4.10"}
 {"capability":"-","date":"2026-12-11","detail":"","field":"version","from":"opencode v2.4.6","harness":"opencode","to":"opencode v2.5.1","version_from":"opencode v2.4.6","version_to":"opencode v2.5.1"}
 {"capability":"-","date":"2026-12-11","detail":"","field":"version","from":"1.8.0","harness":"pi","to":"1.9.0","version_from":"1.8.0","version_to":"1.9.0"}
+{"capability":"-","date":"2026-12-12","detail":"","field":"version","from":"1.5.27","harness":"antigravity","to":"1.5.28","version_from":"1.5.27","version_to":"1.5.28"}
+{"capability":"-","date":"2026-12-12","detail":"","field":"version","from":"crush version v0.105.0","harness":"crush","to":"crush version v1.0.0","version_from":"crush version v0.105.0","version_to":"crush version v1.0.0"}
+{"capability":"-","date":"2026-12-12","detail":"","field":"version","from":"omp/19.4.10","harness":"omp","to":"omp/19.4.11","version_from":"omp/19.4.10","version_to":"omp/19.4.11"}
