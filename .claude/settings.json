@@ -332,7 +332,6 @@
       "Bash(npm info:*)",
       "Bash(npm view:*)",
       "Bash(ruby --version)",
-      "Bash(shasum:*)",
       "Skill(brainstorm)",
       "Skill(git:commit)"
     ],
