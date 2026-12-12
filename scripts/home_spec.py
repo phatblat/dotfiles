@@ -253,12 +253,14 @@ def unclassified_symlinks(repo: Path) -> dict[str, str]:
     return stray
 
 
-def _contains_only_symlinks(directory: Path) -> bool:
-    """True when every non-directory entry beneath `directory` is a symlink."""
+def _contains_only_repo_symlinks(directory: Path, repo: Path) -> bool:
+    """True when every non-directory entry beneath `directory` is a symlink into `repo`."""
+    root = repo.resolve()
     for dirpath, dirnames, filenames in os.walk(directory):
         base = Path(dirpath)
         for name in filenames:
-            if not (base / name).is_symlink():
+            link = base / name
+            if not link.is_symlink() or not link.resolve().is_relative_to(root):
                 return False
         # Do not descend into symlinked subdirectories; they are already links.
         dirnames[:] = [d for d in dirnames if not (base / d).is_symlink()]
@@ -272,12 +274,12 @@ def ensure_links(repo: Path) -> int:
         target = home / path
         if target.is_symlink() or not target.is_dir():
             continue
-        if _contains_only_symlinks(target):
+        if _contains_only_repo_symlinks(target, repo):
             shutil.rmtree(target)
             print(f"migrated ~/{path} (removed pre-migration symlink directory)")
         else:
             print(
-                f"home_spec: {target} contains non-symlink files; left alone (cannot replace with directory link)",
+                f"home_spec: {target} contains files that are not links into the repo; left alone (cannot replace with directory link)",
                 file=sys.stderr,
             )
     for path in DANGLING:
