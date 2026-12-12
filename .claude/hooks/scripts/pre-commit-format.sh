@@ -33,7 +33,10 @@ target="$(python3 "$script_dir/commit_target.py" "$cmd" "$payload_cwd")" || targ
 repo_root="$(git -C "$target" rev-parse --show-toplevel 2>/dev/null || printf '')"
 [ -n "$repo_root" ] || exit 0
 [ -f "$repo_root/justfile" ] || exit 0
-recipes="$(just --justfile "$repo_root/justfile" --summary 2>/dev/null)" || exit 0
+if ! recipes="$(just --justfile "$repo_root/justfile" --summary 2>/dev/null)"; then
+  echo "pre-commit-format: skipping format; 'just --summary' failed in $repo_root" >&2
+  exit 0
+fi
 printf '%s\n' "$recipes" | tr ' ' '\n' | grep -qx format || exit 0
 
 snapshot() {
