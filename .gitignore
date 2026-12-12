@@ -219,6 +219,7 @@
 !.config/opencode/.gitignore
 !.config/opencode/agents/**
 !.config/opencode/agents/
+!.config/opencode/cli.json
 !.config/opencode/commands/**
 !.config/opencode/commands/
 !.config/opencode/opencode.jsonc
@@ -439,7 +440,6 @@
 !.omp/agent/APPEND_SYSTEM.md
 !.omp/agent/RULES.md
 !.omp/agent/SYSTEM.md
-!.omp/agent/SYSTEM_TEMPLATE.md
 !.omp/agent/TITLE_SYSTEM.md
 !.omp/agent/WATCHDOG.md
 !.omp/agent/agents/
@@ -498,7 +498,6 @@
 !.omp/profiles/*/agent/APPEND_SYSTEM.md
 !.omp/profiles/*/agent/RULES.md
 !.omp/profiles/*/agent/SYSTEM.md
-!.omp/profiles/*/agent/SYSTEM_TEMPLATE.md
 !.omp/profiles/*/agent/TITLE_SYSTEM.md
 !.omp/profiles/*/agent/WATCHDOG.md
 !.omp/profiles/*/agent/agents
@@ -553,7 +552,6 @@
 .pi/agent/extensions/cmux-session.ts
 !.pi/agent/extensions/
 !.pi/agent/mcp.json
-!.pi/agent/models-store.json
 !.pi/agent/models.json
 !.pi/agent/prompts/
 !.pi/agent/ramp-router-config.json

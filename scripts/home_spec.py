@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -81,6 +82,14 @@ OUT_OF_REPO: dict[str, str] = {}
 DANGLING = (
     ".config/iterm2/AppSupport",
 )
+# Parent directories whose immediate tracked subdirectories are deployed as a
+# single directory symlink (~/<parent>/<child> -> ~/dev/dotfiles/<parent>/<child>)
+# instead of one symlink per file. Codex skips file-level SKILL.md symlinks
+# outside the dotfiles checkout, whereas directory-level symlinks (matching
+# OUT_OF_REPO skills) are discovered everywhere.
+DIR_LINK_PARENTS = (
+    ".agents/skills",
+)
 
 _ANCHORED = REPO_ONLY + LAUNCHD + COPY_CLASS + DANGLING + tuple(OUT_OF_REPO)
 
@@ -101,8 +110,70 @@ def excluded(path: str) -> bool:
     return any(path == x or path.startswith(x + "/") for x in _ANCHORED)
 
 
+def _dir_link_target(path: str) -> str | None:
+    """Return `<parent>/<child>` when `path` is a file inside a DIR_LINK_PARENTS subdir."""
+    for parent in DIR_LINK_PARENTS:
+        prefix = parent + "/"
+        if path.startswith(prefix):
+            rest = path[len(prefix) :]
+            if "/" in rest:
+                child = rest.split("/", 1)[0]
+                return f"{parent}/{child}"
+    return None
+
+
+def dir_link_paths(repo: Path) -> list[str]:
+    dirs: set[str] = set()
+    for p in tracked(repo):
+        if excluded(p):
+            continue
+        collapsed = _dir_link_target(p)
+        if collapsed is not None:
+            dirs.add(collapsed)
+    return sorted(dirs)
+
+
+def _home_link_source(path: str) -> str | None:
+    """Return a $HOME-local symlink target when a tracked relative link should
+    resolve inside $HOME rather than inside the dotfiles checkout.
+
+    OMP named profiles link `extensions -> ../../../agent/extensions`. Linking
+    through the checkout omits untracked $HOME extensions such as
+    `~/.omp/agent/extensions/cmux-omp-session.ts`; pointing directly at
+    `~/.omp/agent/extensions` (relative = true) lets profiles see both tracked
+    and machine-installed extensions.
+    """
+    parts = path.split("/")
+    if (
+        len(parts) == 5
+        and parts[0] == ".omp"
+        and parts[1] == "profiles"
+        and parts[3] == "agent"
+        and parts[4] == "extensions"
+    ):
+        return "~/.omp/agent/extensions"
+    return None
+
+
+def home_link_map(repo: Path) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for p in tracked(repo):
+        if excluded(p):
+            continue
+        target = _home_link_source(p)
+        if target is not None:
+            mapping[p] = target
+    return dict(sorted(mapping.items()))
+
+
 def link_paths(repo: Path) -> list[str]:
-    return sorted(p for p in tracked(repo) if not excluded(p))
+    paths: set[str] = set()
+    for p in tracked(repo):
+        if excluded(p) or _home_link_source(p) is not None:
+            continue
+        collapsed = _dir_link_target(p)
+        paths.add(collapsed if collapsed is not None else p)
+    return sorted(paths)
 
 
 def _q(text: str) -> str:
@@ -141,7 +212,7 @@ def render(repo: Path, source_root: str = REPO_HOME) -> str:
             'permissions = "0600"',
             "",
         ]
-    for path, source in OUT_OF_REPO.items():
+    for path, source in {**OUT_OF_REPO, **home_link_map(repo)}.items():
         lines += [
             f"[dotfiles.{_q('~/' + path)}]",
             f"source = {_q(source)}",
@@ -167,7 +238,7 @@ def unclassified_symlinks(repo: Path) -> dict[str, str]:
     """
     root = repo.resolve()
     stray: dict[str, str] = {}
-    for path in link_paths(repo):
+    for path in sorted(p for p in tracked(repo) if not excluded(p)):
         full = repo / path
         if not full.is_symlink():
             continue
@@ -182,11 +253,38 @@ def unclassified_symlinks(repo: Path) -> dict[str, str]:
     return stray
 
 
+def _contains_only_symlinks(directory: Path) -> bool:
+    """True when every non-directory entry beneath `directory` is a symlink."""
+    for dirpath, dirnames, filenames in os.walk(directory):
+        base = Path(dirpath)
+        for name in filenames:
+            if not (base / name).is_symlink():
+                return False
+        # Do not descend into symlinked subdirectories; they are already links.
+        dirnames[:] = [d for d in dirnames if not (base / d).is_symlink()]
+    return True
+
+
 def ensure_links(repo: Path) -> int:
-    """Recreate the dangling-class links in $HOME with the repo's own link text."""
+    """Recreate dangling links and migrate pre-migration symlink-only skill dirs."""
     home = Path(os.environ["HOME"])
+    for path in dir_link_paths(repo):
+        target = home / path
+        if target.is_symlink() or not target.is_dir():
+            continue
+        if _contains_only_symlinks(target):
+            shutil.rmtree(target)
+            print(f"migrated ~/{path} (removed pre-migration symlink directory)")
+        else:
+            print(
+                f"home_spec: {target} contains non-symlink files; left alone (cannot replace with directory link)",
+                file=sys.stderr,
+            )
     for path in DANGLING:
-        text = os.readlink(repo / path)
+        src = repo / path
+        if not src.is_symlink():
+            continue
+        text = os.readlink(src)
         target = home / path
         if target.is_symlink() and os.readlink(target) == text:
             continue

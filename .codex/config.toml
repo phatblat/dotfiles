@@ -46,7 +46,6 @@ global = "zed"
 [features]
 apps = false
 hooks = true
-multi_agent = true
 runtime_metrics = true
 shell_tool = true
 unified_exec = true

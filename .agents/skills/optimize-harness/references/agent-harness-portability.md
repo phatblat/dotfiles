@@ -32,4 +32,4 @@ The full porting grid (all 9 harnesses) is generated from `CAPABILITIES` in `scr
 
 ## Known Gaps
 
-- **Antigravity has no per-skill implicit-invocation policy**, so `render_all()` does not emit adapter wrappers for skills whose `agents/openai.yaml` sets `allow_implicit_invocation: false`; `~/.gemini/antigravity-cli/settings.json` allows 8 `command(...)` patterns outside the sandbox, including `git commit`.
+- **Antigravity has no per-skill implicit-invocation policy**; Antigravity discovers `~/.agents/skills` and workspace `.agents/skills` natively (redundant adapter skill wrappers were removed in `4f95ee9`), and `~/.gemini/antigravity-cli/settings.json` allows 6 read-only `command(...)` patterns outside the sandbox (`toolPermission: "always-proceed"` by user choice).

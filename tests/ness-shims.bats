@@ -10,3 +10,9 @@ load helpers/setup
     skip "ness binary not installed (run: just ness-install)"
   fi
 }
+
+@test "pi TypeScript guard extension passes behavioral fail-closed tests" {
+  command -v bun >/dev/null || skip "bun is not installed"
+  run bun test "${BATS_TEST_DIRNAME}/pi-harness-extension.test.ts"
+  [ "$status" -eq 0 ]
+}

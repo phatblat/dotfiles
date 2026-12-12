@@ -12,24 +12,11 @@
   "permissions": {
     "allow": [
       "Bash(/bin/ls:*)",
-      "Bash(brew --prefix:*)",
-      "Bash(claude --version:*)",
-      "Bash(npm view:*)",
-      "Bash(tar:*)",
-      "Bash(shasum:*)",
-      "Bash(npm info:*)",
-      "Bash(bats:*)",
-      "Bash(gh --version)",
-      "Bash(gh auth status)",
-      "Bash(ruby --version)",
       "Bash(br --version)",
-      "Bash(npm --version)",
       "Bash(systemextensionsctl list *)",
-      "Skill(git:commit)",
       "Bash(GIT_EDITOR=true git rebase --continue)",
       "Bash(npm -g config get prefix)",
-      "WebFetch(domain:downloads.claude.ai)",
-      "Skill(brainstorm)"
+      "WebFetch(domain:downloads.claude.ai)"
     ],
     "deny": []
   },
