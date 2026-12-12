@@ -98,9 +98,8 @@ setup() {
     ln -s "$REPO/.agents/skills/with-user-file/SKILL.md" "$fake_home/.agents/skills/with-user-file/SKILL.md"
     echo "local" > "$fake_home/.agents/skills/with-user-file/local.txt"
 
-    # Skip dangling link creation by removing repo's DANGLING target absence concern
     run env HOME="$fake_home" python3 "$SCRIPT" links --repo "$REPO"
-    # Note: DANGLING entry .config/iterm2/AppSupport doesn't exist in tmp repo, so check dir handling
+    [ "$status" -eq 0 ]
     [ ! -e "$fake_home/.agents/skills/migrated" ]
     [ -f "$fake_home/.agents/skills/with-user-file/local.txt" ]
 }
