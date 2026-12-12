@@ -23,7 +23,8 @@ Classes of tracked path:
 Usage:
   home_spec.py generate [--repo DIR] [--source DIR]   rewrite the spec
   home_spec.py check [--repo DIR] [--source DIR]      exit 1 when the spec is stale
-  home_spec.py links [--repo DIR]      recreate the dangling-class links in $HOME
+  home_spec.py links [--repo DIR]      recreate the dangling-class links in $HOME and
+                                       migrate pre-migration symlink-only skill directories
 
 Copyright: Ben Chatelain. MIT.
 """
