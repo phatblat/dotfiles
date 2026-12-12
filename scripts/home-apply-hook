@@ -36,6 +36,14 @@ if [ ! -e "$spec" ]; then
     exit 0
 fi
 
+# mise cannot replace a real directory with a link, and one bad entry aborts the
+# whole apply, so migrate pre-migration skill directories first (what `just
+# home-apply` does).
+primary="$(dirname "$common_dir")"
+if ! python3 "$primary/scripts/home_spec.py" links --repo "$primary"; then
+    echo "dotfiles: WARNING: home_spec.py links failed; mise dot apply may hit conflicts" >&2
+fi
+
 cd "$HOME"
 if ! "$mise_bin" dot apply --yes --quiet; then
     echo "dotfiles: WARNING: mise dot apply failed, so \$HOME links may have drifted; run 'just home-status' in $(dirname "$common_dir")" >&2
