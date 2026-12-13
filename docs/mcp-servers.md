@@ -8,7 +8,7 @@ from installed plugins, so "configured in `~/.omp/agent/mcp.json`" and
 "connects for omp" are different questions. Keep both columns below in sync
 by hand when a server is added/removed; there is no automated check yet.
 
-## Current state (updated 2026-12-08)
+## Current state (updated 2026-12-13)
 
 | Harness | Explicitly configured (own files) | Discovered/inherited | Notes |
 |---|---|---|---|
@@ -18,7 +18,6 @@ by hand when a server is added/removed; there is no automated check yet.
 | pi | none (`~/.pi/agent/mcp.json` not configured; Pi `1.8.0` ships built-in MCP) | — | `pi mcp list --json` returns `{"servers":[],"errors":[]}` |
 | antigravity | `~/.gemini/config/mcp_config.json` is empty (`{"mcpServers": {}}`, managed by Data Agent Kit) | unknown — no documented compat-scan mechanism found for antigravity-cli | `agy mcp list` returns 0 servers; separate from standalone Gemini CLI (`~/.gemini/settings.json`) |
 | opencode | none (`~/.config/opencode/opencode.jsonc` has no `mcp` key) | — | `opencode mcp list` returns `No MCP servers configured` |
-| crush | none (`~/.config/crush/crushrc` has no `mcp add` directives; `crush v0.105.0` supports `mcp add <name> --type stdio\|sse\|http` without touching protected `crush.json`) | — | No external MCP servers configured |
 
 Also cleared: the shared cross-tool registry `~/.config/mcp/mcp.json` (only ever held `tolaria`) and the top-level Gemini CLI's `~/.gemini/settings.json` (also only `tolaria`) — neither is harness-specific, both feed the compat-scan/import mechanisms above.
 

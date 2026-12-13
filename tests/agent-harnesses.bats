@@ -623,7 +623,7 @@ if missing:
 @test "agent-harnesses: harness slug list has a single definition" {
   run python3 -c "
 import pathlib
-pattern = ['\"claude\"', '\"codex\"', '\"opencode\"', '\"pi\"', '\"omp\"', '\"antigravity\"', '\"crush\"']
+pattern = ['\"claude\"', '\"codex\"', '\"opencode\"', '\"pi\"', '\"omp\"', '\"antigravity\"']
 hits = []
 for root in (pathlib.Path.home() / 'scripts', pathlib.Path.home() / '.agents'):
     for path in root.rglob('*.py'):
@@ -631,8 +631,8 @@ for root in (pathlib.Path.home() / 'scripts', pathlib.Path.home() / '.agents'):
         for ch in ',[](){}':
             text = text.replace(ch, ' ')
         tokens = text.split()
-        for i in range(len(tokens) - 6):
-            if tokens[i:i+7] == pattern:
+        for i in range(len(tokens) - 5):
+            if tokens[i:i+6] == pattern:
                 hits.append(str(path))
                 break
 print('\n'.join(sorted(set(hits))))

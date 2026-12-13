@@ -118,7 +118,6 @@ HARNESS_ROLES: dict[str, dict[str, str]] = {
     "pi": {"role": "new port", "maintenance": "generated"},
     "omp": {"role": "tracked port", "maintenance": "generated"},
     "antigravity": {"role": "tracked port", "maintenance": "generated"},
-    "crush": {"role": "new port", "maintenance": "generated"},
 }
 
 # The 7 migrated features were state-verified against local generated artifacts
@@ -226,20 +225,6 @@ CAPABILITIES: list[Capability] = [
                 ),
                 probe=_exists(".agents/harness/adapters/antigravity/rules/AGENTS.md"),
             ),
-            "crush": Cell(
-                parity="aligned",
-                mode="native",
-                artifacts=("~/.config/crush/shared-harness.md",),
-                evidence=Evidence(
-                    kind="probe", ref="file_exists", date=_PROBED_2026_08_29
-                ),
-                note=(
-                    "inlined shared harness instructions + compaction contract; "
-                    "loaded through option global-context-path in the generated "
-                    "crushrc"
-                ),
-                probe=_exists(".config/crush/shared-harness.md"),
-            ),
         },
     ),
     Capability(
@@ -336,26 +321,6 @@ CAPABILITIES: list[Capability] = [
                     "Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills)"
                 ),
             ),
-            "crush": Cell(
-                parity="aligned",
-                mode="native",
-                artifacts=("~/.agents/skills",),
-                evidence=Evidence(
-                    kind="probe",
-                    ref="file_exists",
-                    version="crush version v0.105.0",
-                    date="2026-12-08",
-                ),
-                probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
-                note=(
-                    "Crush v0.105.0 and later (verified through v1.0.0; internal/config/load.go) already include "
-                    "~/.agents/skills and ~/.claude/skills in its default global "
-                    "skill roots alongside ~/.config/crush/skills and "
-                    "~/.config/agents/skills; generated crushrc sets option "
-                    "global-skill-path to ~/.agents/skills, replacing those "
-                    "default roots so discovery stays explicit and single-rooted"
-                ),
-            ),
         },
     ),
     Capability(
@@ -393,9 +358,6 @@ CAPABILITIES: list[Capability] = [
             "pi": Cell(parity="unknown", surface="Local `skills` path adapter"),
             "omp": Cell(parity="unknown", surface="Shared skills path"),
             "antigravity": Cell(
-                parity="unknown", surface="`name`, `description` in `SKILL.md`"
-            ),
-            "crush": Cell(
                 parity="unknown", surface="`name`, `description` in `SKILL.md`"
             ),
         },
@@ -461,7 +423,6 @@ CAPABILITIES: list[Capability] = [
                 ),
                 note="Native .agents/skills discovery loads all skills; no per-skill allow_implicit_invocation equivalent.",
             ),
-            "crush": Cell(parity="unknown", surface="`disable-model-invocation: true`"),
         },
     ),
     Capability(
@@ -487,10 +448,6 @@ CAPABILITIES: list[Capability] = [
             "pi": Cell(parity="unknown", surface="Local adapter only"),
             "omp": Cell(parity="unknown", surface="Local adapter only"),
             "antigravity": Cell(parity="unknown", surface="Local adapter only"),
-            "crush": Cell(
-                parity="unknown",
-                surface="No documented equivalent; scope through the description",
-            ),
         },
     ),
     Capability(
@@ -524,12 +481,6 @@ CAPABILITIES: list[Capability] = [
             "pi": Cell(parity="unknown", surface="Extension or settings adapter"),
             "omp": Cell(parity="unknown", surface="config.yml tools.approval"),
             "antigravity": Cell(parity="unknown", surface="Hook/adapter guard"),
-            "crush": Cell(
-                parity="unknown",
-                surface=(
-                    "`permissions allow`/`deny` in crushrc; no skill-level allowlist"
-                ),
-            ),
         },
     ),
     Capability(
@@ -558,9 +509,6 @@ CAPABILITIES: list[Capability] = [
             "omp": Cell(parity="unknown", surface="Local config only"),
             "antigravity": Cell(
                 parity="unknown", surface="Plugin manifest or adapter metadata"
-            ),
-            "crush": Cell(
-                parity="unknown", surface="`metadata` map plus `user-invocable`"
             ),
         },
     ),
@@ -643,23 +591,6 @@ CAPABILITIES: list[Capability] = [
                     "generated because flattening them into skills would make "
                     "user-run workflows implicitly invocable"
                 ),
-            ),
-            "crush": Cell(
-                parity="divergent",
-                mode="native",
-                artifacts=("~/.agents/skills",),
-                evidence=Evidence(
-                    kind="local",
-                    ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-                    version="crush version v0.105.0",
-                    date="2026-12-10",
-                ),
-                note=(
-                    "crush has no user-defined slash-command surface; Crush "
-                    "harness support is queued for removal rather than forking "
-                    "shared SKILL.md frontmatter"
-                ),
-                divergence="crush-no-custom-commands",
             ),
         },
     ),
@@ -764,23 +695,6 @@ CAPABILITIES: list[Capability] = [
                     "isolated subagent contexts (verified live via `cli-expert`)"
                 ),
             ),
-            "crush": Cell(
-                parity="divergent",
-                mode="native",
-                artifacts=("~/.agents/harness/agents",),
-                evidence=Evidence(
-                    kind="local",
-                    ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-                    version="crush version v0.105.0",
-                    date="2026-12-10",
-                ),
-                note=(
-                    "crush ships only built-in agents (coder, task) with no "
-                    "user-defined agent surface (charmbracelet/crush#3269); "
-                    "Crush harness support is queued for removal"
-                ),
-                divergence="crush-no-custom-agents",
-            ),
         },
     ),
     Capability(
@@ -817,12 +731,6 @@ CAPABILITIES: list[Capability] = [
             "antigravity": Cell(
                 parity="unknown", surface="Generated hook/guard adapter"
             ),
-            "crush": Cell(
-                parity="unknown",
-                surface=(
-                    "`permissions deny` hides tools; PreToolUse hook for the rest"
-                ),
-            ),
         },
     ),
     Capability(
@@ -845,30 +753,6 @@ CAPABILITIES: list[Capability] = [
             "A delegated subagent runs in its own context window and returns a "
             "summary rather than inlining into the parent transcript."
         ),
-        cells={
-            "crush": Cell(
-                parity="absent",
-                mode="native",
-                surface="crushrc `option subagents false`; `permissions deny agent agent_dispatch lsp_rename`",
-                artifacts=("~/.config/crush/crushrc",),
-                evidence=Evidence(
-                    kind="probe",
-                    ref="file_contains",
-                    version="crush version v0.105.0",
-                    date="2026-12-10",
-                ),
-                note=(
-                    "subagents are disabled on purpose: Crush PreToolUse runs on "
-                    "top-level tool calls only, so subagent tool calls would "
-                    "bypass the shared guard; option/permission syntax is as "
-                    "generated, not verified against Crush docs"
-                ),
-                next_action=(
-                    "Re-enable once Crush intercepts subagent and multi-file LSP edits"
-                ),
-                probe=_contains(".config/crush/crushrc", r"option subagents false"),
-            ),
-        },
     ),
     Capability(
         id="hooks.safety",
@@ -989,23 +873,6 @@ CAPABILITIES: list[Capability] = [
                     r"harness-guard\.sh",
                 ),
             ),
-            "crush": Cell(
-                parity="divergent",
-                mode="adapter",
-                artifacts=(
-                    "~/.config/crush/crushrc",
-                    "~/.config/crush/hooks/harness-guard.sh",
-                ),
-                evidence=Evidence(kind="probe", ref="file_contains", date="2026-12-10"),
-                note=(
-                    "generated crush PreToolUse shim execs `ness` and passes "
-                    "`tests/ness-shims.bats`, but no crush provider is "
-                    "configured because Crush harness support is queued for "
-                    "removal"
-                ),
-                probe=_contains(".config/crush/crushrc", r"harness-guard\.sh"),
-                divergence="crush-guard-unconfigured-retiring",
-            ),
         },
     ),
     Capability(
@@ -1106,26 +973,6 @@ CAPABILITIES: list[Capability] = [
                 ),
                 evidence=Evidence(kind="docs", ref="pi CLI config reference"),
             ),
-            "crush": Cell(
-                parity="divergent",
-                mode="native",
-                surface=(
-                    "crushrc `permissions allow|deny|safe|block|unblock`, none "
-                    "configured; shared guard runs via "
-                    "~/.config/crush/hooks/harness-guard.sh"
-                ),
-                evidence=Evidence(
-                    kind="docs",
-                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/configuration/03-permissions.md",
-                    version="crush version v0.105.0",
-                    date="2026-12-10",
-                ),
-                note=(
-                    "hook-only enforcement via `harness-guard.sh` is retained "
-                    "until Crush harness support is removed"
-                ),
-                divergence="crush-permissions-retiring",
-            ),
         },
     ),
     Capability(
@@ -1196,24 +1043,6 @@ CAPABILITIES: list[Capability] = [
                 artifacts=("~/.pi/agent/settings.json",),
                 evidence=Evidence(kind="local", ref="just harness-check"),
                 note="Resolved default: ask",
-            ),
-            "crush": Cell(
-                parity="aligned",
-                mode="native",
-                surface=(
-                    "CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; "
-                    "crushrc `option default-mode`"
-                ),
-                evidence=Evidence(
-                    kind="docs",
-                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/configuration/03-permissions.md",
-                    version="crush version v0.105.0",
-                    date="2026-12-08",
-                ),
-                note=(
-                    "Resolved default: normal (interactive prompts; crushrc "
-                    "sets option default-mode normal explicitly)"
-                ),
             ),
         },
     ),
@@ -1302,27 +1131,6 @@ CAPABILITIES: list[Capability] = [
                 artifacts=("~/.agents/harness/adapters/antigravity/mcp_config.json",),
                 evidence=Evidence(kind="local", ref="just harness-check"),
             ),
-            "crush": Cell(
-                parity="aligned",
-                mode="native",
-                surface=(
-                    "crushrc `mcp add <name> --type stdio|sse|http` and "
-                    "`mcp remove <name>` (no CLI `crush mcp` subcommand; "
-                    "~/.config/crush/crush.json remains protected)"
-                ),
-                evidence=Evidence(
-                    kind="docs",
-                    ref="https://github.com/charmbracelet/crush/blob/v0.105.0/docs/integrations/01-mcps.md",
-                    version="crush version v0.105.0",
-                    date="2026-12-10",
-                ),
-                note=(
-                    "no generated harness MCP config deploys `filesystem` after "
-                    'commit 5574124 (the stale `MCP_SERVERS["filesystem"]` '
-                    "entry in `harness_policy.py` awaits human control-plane "
-                    "cleanup), and Crush harness support is queued for removal"
-                ),
-            ),
         },
     ),
     Capability(
@@ -1370,10 +1178,6 @@ CAPABILITIES: list[Capability] = [
             ),
             "omp": Cell(parity="unknown", surface="modelRoles, defaultThinkingLevel"),
             "antigravity": Cell(parity="unknown", surface="Not verified in adapter"),
-            "crush": Cell(
-                parity="unknown",
-                surface="`model large`/`model small` with `--reasoning-effort`",
-            ),
         },
     ),
     Capability(
@@ -1495,19 +1299,6 @@ CAPABILITIES: list[Capability] = [
                 note=(
                     "compaction preservation contract inlined in generated "
                     "Antigravity plugin rules/AGENTS.md"
-                ),
-            ),
-            "crush": Cell(
-                parity="aligned",
-                mode="native",
-                artifacts=("~/.config/crush/shared-harness.md",),
-                evidence=Evidence(
-                    kind="probe", ref="file_exists", date=_PROBED_2026_08_29
-                ),
-                probe=_exists(".config/crush/shared-harness.md"),
-                note=(
-                    "compaction preservation contract inlined in the generated "
-                    "crush context file"
                 ),
             ),
         },
@@ -1718,83 +1509,6 @@ DIVERGENCES: list[Divergence] = [
             date="2026-12-10",
         ),
     ),
-    Divergence(
-        id="crush-no-custom-commands",
-        title="Crush lacks user-defined slash commands and is queued for removal",
-        capability="commands.active",
-        reason=(
-            "Crush exposes no user-defined slash-command surface without "
-            "forking shared SKILL.md frontmatter, and Crush harness support "
-            "is unused and queued for removal."
-        ),
-        coping=(
-            "Do not fork shared skills for Crush; retire Crush in a dedicated "
-            "control-plane removal change modeled after "
-            "`2026-11-08-remove-cursor-and-grok-harness-support`."
-        ),
-        evidence=Evidence(
-            kind="local",
-            ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-            date="2026-12-10",
-        ),
-    ),
-    Divergence(
-        id="crush-no-custom-agents",
-        title="Crush lacks user-defined agents and is queued for removal",
-        capability="agents.specialists",
-        reason=(
-            "Crush ships only built-in coder and task agents "
-            "(charmbracelet/crush#3269), and Crush harness support is unused "
-            "and queued for removal."
-        ),
-        coping=(
-            "Do not track Crush agent parity further; retire Crush in a "
-            "dedicated control-plane removal change."
-        ),
-        evidence=Evidence(
-            kind="local",
-            ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-            date="2026-12-10",
-        ),
-    ),
-    Divergence(
-        id="crush-guard-unconfigured-retiring",
-        title="Crush live guard verification deferred to Crush removal",
-        capability="hooks.safety",
-        reason=(
-            "No Crush provider is configured because Crush is unused, and the "
-            "owner decided to remove Crush harness support rather than "
-            "provision and maintain it."
-        ),
-        coping=(
-            "Keep the generated Crush PreToolUse shim covered by "
-            "`tests/ness-shims.bats` until Crush is removed in its own "
-            "control-plane change."
-        ),
-        evidence=Evidence(
-            kind="local",
-            ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-            date="2026-12-10",
-        ),
-    ),
-    Divergence(
-        id="crush-permissions-retiring",
-        title="Crush native permission blocklists omitted while retiring Crush",
-        capability="permissions.rules",
-        reason=(
-            "Adding crushrc `permissions block` generation is unnecessary work "
-            "for an unused harness queued for removal."
-        ),
-        coping=(
-            "Rely on the existing `harness-guard.sh` hook until Crush is "
-            "removed from the generator and registry."
-        ),
-        evidence=Evidence(
-            kind="local",
-            ref="docs/decisions/2026-12-10-clear-harness-parity-audit-open-items.md",
-            date="2026-12-10",
-        ),
-    ),
 ]
 
 
@@ -1802,7 +1516,7 @@ def cell_for(capability: Capability, slug: str) -> Cell:
     """Return the declared cell, or an all-unknown cell when none is declared.
 
     This is what lets an unresearched capability render as unknown for every
-    harness without writing seven stub cells per capability.
+    harness without writing six stub cells per capability.
     """
     declared = capability.cells.get(slug)
     if declared is not None:

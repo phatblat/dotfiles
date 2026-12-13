@@ -4,7 +4,7 @@ transcripts.
 
 Reports two things, never raw transcript bytes: measured **feature usage**
 (which skills/tools/MCP servers actually ran) and **friction** (tool errors,
-hook cost, aborted turns, cache misses) across the seven
+hook cost, aborted turns, cache misses) across the six
 supported harnesses in `harness_paths.HARNESSES`.
 
 Record schemas and the research behind them live in

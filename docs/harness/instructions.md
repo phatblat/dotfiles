@@ -19,7 +19,6 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 | pi | aligned | shared | - | probe · 1.9.0 · 2026-12-12 | - |
 | omp | aligned | native | - | probe · omp/19.4.11 · 2026-12-12 | inlined shared harness instructions + compaction contract |
 | antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.28 · 2026-12-12 | generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>` |
-| crush | aligned | native | - | probe · crush version v1.0.0 · 2026-12-12 | inlined shared harness instructions + compaction contract; loaded through option global-context-path in the generated crushrc |
 
 ### Not yet researched
 

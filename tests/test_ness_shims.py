@@ -34,7 +34,6 @@ SHIMS: dict[str, str] = {
     "claude-write": ".claude/hooks/scripts/write-guard.sh",
     "codex-bash": ".codex/hooks/scripts/bash-guard.sh",
     "codex-write": ".codex/hooks/scripts/write-guard.sh",
-    "crush": ".config/crush/hooks/harness-guard.sh",
     "antigravity": ".agents/harness/adapters/antigravity/scripts/harness-guard.sh",
 }
 
@@ -217,10 +216,6 @@ class TestNessShimsFailClosed(unittest.TestCase):
                         f"{shim}: exit {code} stdout {out} stderr {stderr!r}"
                     )
 
-            code, out, stderr = run_shim("crush", bash_payload, home)
-            if code != 2 or out is not None or "not installed" not in stderr:
-                mismatches.append(f"crush: exit {code} stdout {out} stderr {stderr!r}")
-
             agy_payload: dict[str, Any] = {
                 "toolCall": {
                     "name": "run_command",
@@ -377,15 +372,6 @@ class TestNessPolicyAndShims(unittest.TestCase):
                 mismatches.append(
                     f"antigravity: exit {code} stdout {out} stderr {stderr!r}"
                 )
-
-            crush_payload: dict[str, Any] = {
-                "tool_name": "run_terminal_command",
-                "tool_input": {"command": "git commit -m test"},
-                "cwd": repo_str,
-            }
-            code, out, stderr = run_shim("crush", crush_payload, home)
-            if code != 0 or out is not None or "protected 'main' branch" not in stderr:
-                mismatches.append(f"crush: exit {code} stdout {out} stderr {stderr!r}")
 
             self.assertEqual(mismatches, [], "\n".join(mismatches))
 

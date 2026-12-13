@@ -7,7 +7,7 @@ description: "Save the current agent session to the 2ndBrain vault with frontmat
 
 Use this skill when the user asks to save the session to 2ndBrain, or invokes `$session-save` or `/skill:session-save`.
 
-Saves the current agent session as a note in `~/2ndBrain/agent-sessions/<year>/`. Supported harnesses: claude, omp, pi, codex. opencode, crush, and antigravity keep no JSONL transcript, so Step 2 errors out for them. Notes already in `~/2ndBrain/Codex-sessions/` stay where they are.
+Saves the current agent session as a note in `~/2ndBrain/agent-sessions/<year>/`. Supported harnesses: claude, omp, pi, codex. opencode and antigravity keep no JSONL transcript, so Step 2 errors out for them. Notes already in `~/2ndBrain/Codex-sessions/` stay where they are.
 
 The note structure:
 1. YAML frontmatter — date, hostname, harness, agent version, session name, cwd, git branch, token counts

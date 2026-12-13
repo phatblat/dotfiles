@@ -10,7 +10,6 @@ Native allow/deny rules are expressed only where they add to, never weaken, the 
 
 Canonical: `~/.config/ness/policy.toml`, `~/scripts/harness_policy.py`
 Verify: `just harness-check`
-Divergence: [`crush-permissions-retiring`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
@@ -20,7 +19,6 @@ Divergence: [`crush-permissions-retiring`](divergence.md)
 | pi | absent | none | No native permission-rule surface; the shared guard runs via ~/.pi/agent/extensions/harness.ts | docs · - · - | - |
 | omp | aligned | adapter | tools.approvalMode + bash.patterns via just harness-perms-apply | local · - · - | - |
 | antigravity | aligned | adapter | - | local · - · - | - |
-| crush | divergent | native | crushrc `permissions allow\|deny\|safe\|block\|unblock`, none configured; shared guard runs via ~/.config/crush/hooks/harness-guard.sh | docs · crush version v0.105.0 · 2026-12-10 | hook-only enforcement via `harness-guard.sh` is retained until Crush harness support is removed |
 
 ### permissions.approval_modes · p1
 
@@ -37,7 +35,6 @@ Verify: `just harness-check`
 | pi | aligned | native | `defaultProjectTrust` | local · - · - | Resolved default: ask |
 | omp | aligned | adapter | `tools.approvalMode` | local · - · - | Resolved default: yolo |
 | antigravity | aligned | native | `toolPermission` | local · - · - | Resolved default: always-proceed (TURBO / sandbox off by user choice) |
-| crush | aligned | native | CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode` | docs · crush version v0.105.0 · 2026-12-08 | Resolved default: normal (interactive prompts; crushrc sets option default-mode normal explicitly) |
 
 ### Not yet researched
 

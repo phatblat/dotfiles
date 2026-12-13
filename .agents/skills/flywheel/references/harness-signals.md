@@ -16,7 +16,6 @@ with every release. Re-verify a row against the harness's primary docs (the
 | `opencode.json`, `.opencode/` | OpenCode | `opencode` |
 | `.pi/` | Pi | `pi` |
 | `.omp/` | Oh My Pi | `omp` |
-| `crush.json`, `.crush.json` | Crush (unverified) | `crush` |
 | `.github/copilot-instructions.md` | GitHub Copilot | `-` |
 | `AGENTS.md`, `.agents/` | Shared instructions and skills, read by several harnesses; not a harness on its own | `-` |
 
@@ -36,7 +35,6 @@ From phatblat dotfiles `scripts/harness_paths.py` `SESSION_STORES` and
 | Pi | `pi` | `~/.pi/agent/sessions/**/*.jsonl` | jsonl | `PI_CODING_AGENT_SESSION_DIR`, `PI_CODING_AGENT_DIR` | yes |
 | Oh My Pi | `omp` | `~/.omp/agent/sessions/**/*.jsonl`; named profile: `~/.omp/profiles/<profile>/agent/sessions` | jsonl | `OMP_PROFILE` | yes |
 | Antigravity | `antigravity` | `~/.gemini/antigravity-cli/history.jsonl`; conversation bodies are protobuf, outside coverage | jsonl | none known | no |
-| Crush | `crush` | `~/.local/share/crush/crush.db`; schema is not a public API, so it is not scanned | sqlite | `CRUSH_GLOBAL_DATA`, `XDG_DATA_HOME` | no |
 
 Never read these, even when they sit inside a session store:
 
@@ -54,7 +52,6 @@ Never read these, even when they sit inside a session store:
 | Codex | `.codex/hooks.json` | `Stop`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PermissionRequest` |
 | Oh My Pi | `<cwd>/.omp/extensions/`, `~/.omp/agent/extensions/`, `~/.omp/agent/hooks/` (auto-discovered TS/JS extensions and hooks) | see the `omp-hooks` skill |
 | Pi / OpenCode | `~/.pi/agent/extensions/`, `~/.config/opencode/plugins/` (auto-discovered TS/JS extensions and plugins) | see primary docs |
-| Crush | `~/.config/crush/crushrc` (`hook add` lines) | see primary docs |
 | Others | check primary docs | unknown |
 
 On phatblat dotfiles, `.agents/harness/hooks/contract.json` normalizes

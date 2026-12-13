@@ -21,7 +21,6 @@ Note: Dependency metadata is advisory unless the harness enforces it.
 | pi | aligned | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.8.0 · 2026-12-10 | no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124 (the stale `MCP_SERVERS["filesystem"]` entry in `harness_policy.py` awaits human control-plane cleanup); `~/.pi/agent/mcp.json` is omitted until a server is needed |
 | omp | aligned | adapter | ~/.omp/agent/mcp.json | local · - · - | - |
 | antigravity | aligned | adapter | Generated `mcp_config.json` | local · - · - | - |
-| crush | aligned | native | crushrc `mcp add <name> --type stdio\|sse\|http` and `mcp remove <name>` (no CLI `crush mcp` subcommand; ~/.config/crush/crush.json remains protected) | docs · crush version v0.105.0 · 2026-12-10 | no generated harness MCP config deploys `filesystem` after commit 5574124 (the stale `MCP_SERVERS["filesystem"]` entry in `harness_policy.py` awaits human control-plane cleanup), and Crush harness support is queued for removal |
 
 ### Not yet researched
 

@@ -11,7 +11,7 @@ the details.
 |---|---|---|---|
 | Package managers | mise, Homebrew, Nix/home-manager | mise primary, Homebrew fallback, Nix is an untracked experiment | `just package-audit` (basic, name-based, mise vs. installed brew) |
 | Shells | Zsh, Nushell, Bash | Mirror functions across shells, using each shell's native idioms | `docs/functions.md` (manual coverage table) + hk's `shellcheck-zsh`/`shellcheck-github`/`shellcheck-bin`/`nushell-config`/`nushell-autoload` steps, run via `just lint` (parse-only, not coverage) |
-| Agent harnesses | Claude Code, Codex, OpenCode, Pi, OMP, Antigravity, Crush | Shared source of truth under `.agents/harness/`, generated/adapted per harness | `just harness-check` (validates generated parity artifacts) + `just harness-audit` (installed versions, parity gaps) + `just harness-probe` (re-verifies capability probes, records CLI versions, appends drift) |
+| Agent harnesses | Claude Code, Codex, OpenCode, Pi, OMP, Antigravity | Shared source of truth under `.agents/harness/`, generated/adapted per harness | `just harness-check` (validates generated parity artifacts) + `just harness-audit` (installed versions, parity gaps) + `just harness-probe` (re-verifies capability probes, records CLI versions, appends drift) |
 
 Harness parity is the deepest of the three. A capability registry
 (`scripts/harness_capabilities.py`) holds one cell per (harness, capability) with
@@ -45,10 +45,10 @@ most of its verdicts are `native` (nothing written at all) and the rest are syml
 
 Because the workspace root here is `$HOME`, agentlink's project scope and this repo are
 the same directory. Its links therefore serve agents working *in the dotfiles repo*,
-while `scripts/agent-harnesses.py` keeps serving the user tier for all seven harnesses.
+while `scripts/agent-harnesses.py` keeps serving the user tier for all six harnesses.
 `~/.agents/skills` is canonical for both, and no file is written by both.
 
-Config lives in `.agentlink/config.toml` plus `.agentlink/providers/` (three manifests
+Config lives in `.agentlink/config.toml` plus `.agentlink/providers/` (two manifests
 agentlink does not ship), both tracked. `.agentlink/lock.toml` and `.github/skills`
 are committed too, so a fresh clone has working links without running
 `agentlink apply` first. `just agentlink-check` is part of `just check`; CI does not
@@ -65,7 +65,6 @@ run it.
 | omp | instructions | native | `AGENTS.md` | `.agentlink/providers/omp.toml` |
 | omp | skills | native | `.agents/skills` | `.agentlink/providers/omp.toml` |
 | pi | skills | native | `.agents/skills` | `.agentlink/providers/pi.toml` |
-| crush | skills | native | `.agents/skills` | `.agentlink/providers/crush.toml` |
 
 `claude-code` is the one embedded provider this repo does not serve. agentlink wants
 `CLAUDE.md` → `AGENTS.md` and `.claude/skills` → `.agents/skills`, but `~/CLAUDE.md` is
