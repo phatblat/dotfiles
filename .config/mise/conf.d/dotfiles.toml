@@ -24,11 +24,6 @@ source = "~/dev/dotfiles/.agentlink/lock.toml"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agentlink/providers/crush.toml"]
-source = "~/dev/dotfiles/.agentlink/providers/crush.toml"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agentlink/providers/omp.toml"]
 source = "~/dev/dotfiles/.agentlink/providers/omp.toml"
 mode = "symlink"
@@ -2584,21 +2579,6 @@ source = "~/dev/dotfiles/.config/crossnote/style.less"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/crush/crushrc"]
-source = "~/dev/dotfiles/.config/crush/crushrc"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/crush/hooks/harness-guard.sh"]
-source = "~/dev/dotfiles/.config/crush/hooks/harness-guard.sh"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/crush/shared-harness.md"]
-source = "~/dev/dotfiles/.config/crush/shared-harness.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/direnv/lib/use_flake.sh"]
 source = "~/dev/dotfiles/.config/direnv/lib/use_flake.sh"
 mode = "symlink"
@@ -3329,11 +3309,6 @@ source = "~/dev/dotfiles/.config/ness/cases/140-allow-harness-codex-safe-bash.js
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/ness/cases/140-allow-harness-crush-safe-bash.json"]
-source = "~/dev/dotfiles/.config/ness/cases/140-allow-harness-crush-safe-bash.json"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/ness/cases/140-allow-harness-omp-safe-bash.json"]
 source = "~/dev/dotfiles/.config/ness/cases/140-allow-harness-omp-safe-bash.json"
 mode = "symlink"
@@ -3361,11 +3336,6 @@ relative = false
 
 [dotfiles."~/.config/ness/cases/141-deny-harness-codex-dangerous-bash.json"]
 source = "~/dev/dotfiles/.config/ness/cases/141-deny-harness-codex-dangerous-bash.json"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/ness/cases/141-deny-harness-crush-dangerous-bash.json"]
-source = "~/dev/dotfiles/.config/ness/cases/141-deny-harness-crush-dangerous-bash.json"
 mode = "symlink"
 relative = false
 
@@ -10546,6 +10516,11 @@ relative = false
 
 [dotfiles."~/Pictures/Icons/rustacean-flat-happy.webp"]
 source = "~/dev/dotfiles/Pictures/Icons/rustacean-flat-happy.webp"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/TODO.md"]
+source = "~/dev/dotfiles/TODO.md"
 mode = "symlink"
 relative = false
 

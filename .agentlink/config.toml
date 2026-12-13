@@ -12,7 +12,7 @@
 # ~/.agents/skills. Excluding it keeps
 # `agentlink status --check` a usable signal instead of a permanent exit 2.
 #
-# crush, omp and pi are not shipped by agentlink; their manifests live in
+# omp and pi are not shipped by agentlink; their manifests live in
 # .agentlink/providers/ and load on top of the embedded set.
 #
 # opencode is deliberately absent: it reads ~/.agents/skills natively, so a
@@ -22,7 +22,6 @@ version = 1
 providers = [
   "antigravity",
   "codex",
-  "crush",
   "github-copilot",
   "omp",
   "pi",
