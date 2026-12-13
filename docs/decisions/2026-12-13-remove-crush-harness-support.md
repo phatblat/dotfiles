@@ -55,3 +55,7 @@ Keep Crush as a fallback-tier harness or configure a provider. **Rejected** in [
 - **Drop `"crush"` from `[shell]` `guarded` with the harness.** Rejected: turns `crush` into `unrecognized = "allow"`, weakening the shell guard.
 - **Ship `dotfiles` on `ness 0.5.1` and defer `phatblat/ness` adapter removal.** Rejected: leaves dead `run_crush` code in `phatblat/ness` and splits one retirement across two batches.
 - **Uninstall `mise` Crush builds and delete `~/.local/share/crush/` on this machine.** Rejected by the owner: repository retirement does not require deleting local tool installs or runtime data.
+
+## Errata
+
+- `agents.delegation_isolation` held Crush's only explicit cell, so removing the Crush column leaves it with no `cells`: all six remaining harnesses fall back to implicit `unknown`. The capability is intentionally kept as an unresearched placeholder rather than deleted. It passes `validate` and `audit`, drops out of the table in `docs/harness/agents.md` (now a one-line bullet), and has no row in `docs/harness/porting.md` until a harness gains an explicit cell.
