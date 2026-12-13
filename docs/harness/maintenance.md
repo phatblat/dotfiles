@@ -13,12 +13,12 @@ Verify: `just harness-check`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | shared | - | probe · 2.1.341 (Claude Code) · 2026-12-12 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.175.0 · 2026-12-12 | - |
+| claude | aligned | shared | - | probe · 2.1.346 (Claude Code) · 2026-12-12 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.177.3 · 2026-12-12 | - |
 | opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-12 | - |
-| pi | aligned | shared | - | probe · 1.9.0 · 2026-12-12 | - |
-| omp | aligned | shared | - | probe · omp/19.4.11 · 2026-12-12 | - |
-| antigravity | aligned | shared | - | probe · 1.5.28 · 2026-12-12 | - |
+| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-12 | - |
+| omp | aligned | shared | - | probe · omp/19.5.1 · 2026-12-12 | - |
+| antigravity | aligned | shared | - | probe · 1.5.30 · 2026-12-12 | - |
 
 ### maintenance.config_validation · p1
 
@@ -31,6 +31,6 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 | claude | unknown | none | - | - | - |
 | codex | unknown | none | - | - | - |
 | opencode | aligned | native | opencode debug config | probe · opencode v2.5.1 · 2026-12-12 | - |
-| pi | aligned | native | pi list --no-approve | probe · 1.9.0 · 2026-12-12 | - |
+| pi | aligned | native | pi list --no-approve | probe · 1.10.0 · 2026-12-12 | - |
 | omp | unknown | none | - | - | - |
 | antigravity | unknown | none | - | - | - |

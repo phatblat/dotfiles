@@ -15,7 +15,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "adapter",
           "next_action": "",
@@ -37,7 +37,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -60,7 +60,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "shared",
           "next_action": "",
@@ -82,7 +82,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "native",
           "next_action": "",
@@ -125,7 +125,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -379,7 +379,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "native",
           "next_action": "",
@@ -401,7 +401,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation",
@@ -422,7 +422,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "shared",
           "next_action": "",
@@ -443,7 +443,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "native",
           "next_action": "",
@@ -485,7 +485,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -1193,7 +1193,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1232,7 +1232,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "native",
           "next_action": "",
@@ -1274,7 +1274,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1530,7 +1530,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1551,7 +1551,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1572,7 +1572,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "native",
           "next_action": "",
@@ -1593,7 +1593,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "native",
           "next_action": "",
@@ -1996,7 +1996,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2018,7 +2018,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2040,7 +2040,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2063,7 +2063,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "adapter",
           "next_action": "Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present",
@@ -2108,7 +2108,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "adapter",
           "next_action": "",
@@ -3596,7 +3596,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "adapter",
           "next_action": "",
@@ -3618,7 +3618,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -3639,7 +3639,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "native",
           "next_action": "",
@@ -3660,7 +3660,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "native",
           "next_action": "",
@@ -3703,7 +3703,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "native",
           "next_action": "",
@@ -4878,7 +4878,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "adapter",
           "next_action": "",
@@ -4948,7 +4948,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.28"
+            "version": "1.5.30"
           },
           "mode": "shared",
           "next_action": "",
@@ -4969,7 +4969,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.341 (Claude Code)"
+            "version": "2.1.346 (Claude Code)"
           },
           "mode": "shared",
           "next_action": "",
@@ -4990,7 +4990,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "codex-cli 0.175.0"
+            "version": "codex-cli 0.177.3"
           },
           "mode": "shared",
           "next_action": "",
@@ -5011,7 +5011,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.4.11"
+            "version": "omp/19.5.1"
           },
           "mode": "shared",
           "next_action": "",
@@ -5053,7 +5053,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "shared",
           "next_action": "",
@@ -5168,7 +5168,7 @@
             "date": "2026-12-12",
             "kind": "probe",
             "ref": "cli_exit_zero",
-            "version": "1.9.0"
+            "version": "1.10.0"
           },
           "mode": "native",
           "next_action": "",
@@ -5580,23 +5580,23 @@
   "versions": {
     "antigravity": {
       "first_seen": "2026-08-29",
-      "previous": "1.5.27",
-      "version": "1.5.28"
+      "previous": "1.5.28",
+      "version": "1.5.30"
     },
     "claude": {
       "first_seen": "2026-08-29",
-      "previous": "2.1.337 (Claude Code)",
-      "version": "2.1.341 (Claude Code)"
+      "previous": "2.1.341 (Claude Code)",
+      "version": "2.1.346 (Claude Code)"
     },
     "codex": {
       "first_seen": "2026-08-29",
-      "previous": "codex-cli 0.174.0",
-      "version": "codex-cli 0.175.0"
+      "previous": "codex-cli 0.175.0",
+      "version": "codex-cli 0.177.3"
     },
     "omp": {
       "first_seen": "2026-08-29",
-      "previous": "omp/19.4.10",
-      "version": "omp/19.4.11"
+      "previous": "omp/19.4.11",
+      "version": "omp/19.5.1"
     },
     "opencode": {
       "first_seen": "2026-08-29",
@@ -5605,8 +5605,8 @@
     },
     "pi": {
       "first_seen": "2026-08-29",
-      "previous": "1.8.0",
-      "version": "1.9.0"
+      "previous": "1.9.0",
+      "version": "1.10.0"
     }
   }
 }
