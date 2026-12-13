@@ -637,7 +637,6 @@ read_only = [
   "comm",
   "command -v",
   "continue",
-  "crush --version",
   "ctx7",
   "curl",
   "cut",
