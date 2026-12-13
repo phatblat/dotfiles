@@ -14,7 +14,6 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | pi | 1.9.0 | 2026-08-29 | 1.8.0 |
 | omp | omp/19.4.11 | 2026-08-29 | omp/19.4.10 |
 | antigravity | 1.5.28 | 2026-08-29 | 1.5.27 |
-| crush | crush version v1.0.0 | 2026-08-29 | crush version v0.105.0 |
 
 ## Records
 

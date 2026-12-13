@@ -455,15 +455,6 @@
   "~/.claude/skills/wt-move/SKILL.md": {
     "source": "~/.agents/skills/wt-move/SKILL.md"
   },
-  "~/.config/crush/crushrc": {
-    "source": ""
-  },
-  "~/.config/crush/hooks/harness-guard.sh": {
-    "source": ""
-  },
-  "~/.config/crush/shared-harness.md": {
-    "source": ""
-  },
   "~/.config/opencode/agents/ai-sdk-expert.md": {
     "source": "~/.codex/agents/ai-sdk-expert.toml"
   },

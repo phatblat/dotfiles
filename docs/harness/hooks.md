@@ -10,7 +10,6 @@ Dangerous commands, protected writes, and secret-like content are blocked consis
 
 Canonical: `~/.config/ness/policy.toml`
 Verify: `bats tests/ness-shims.bats`
-Divergence: [`crush-guard-unconfigured-retiring`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
@@ -20,7 +19,6 @@ Divergence: [`crush-guard-unconfigured-retiring`](divergence.md)
 | pi | aligned | adapter | - | probe · 1.9.0 · 2026-12-12 | - |
 | omp | partial | adapter | - | probe · omp/19.4.11 · 2026-12-12 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
 | antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.28 · 2026-12-12 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
-| crush | divergent | adapter | - | probe · crush version v1.0.0 · 2026-12-12 | generated crush PreToolUse shim execs `ness` and passes `tests/ness-shims.bats`, but no crush provider is configured because Crush harness support is queued for removal |
 
 ### Not yet researched
 

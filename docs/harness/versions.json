@@ -14,11 +14,6 @@
     "previous": "codex-cli 0.174.0",
     "version": "codex-cli 0.175.0"
   },
-  "crush": {
-    "first_seen": "2026-08-29",
-    "previous": "crush version v0.105.0",
-    "version": "crush version v1.0.0"
-  },
   "omp": {
     "first_seen": "2026-08-29",
     "previous": "omp/19.4.10",

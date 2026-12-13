@@ -19,7 +19,6 @@ Verify: `just harness-check`
 | pi | aligned | shared | - | probe · 1.9.0 · 2026-12-12 | - |
 | omp | aligned | shared | - | probe · omp/19.4.11 · 2026-12-12 | - |
 | antigravity | aligned | shared | - | probe · 1.5.28 · 2026-12-12 | - |
-| crush | aligned | shared | - | probe · crush version v1.0.0 · 2026-12-12 | - |
 
 ### maintenance.config_validation · p1
 
@@ -35,4 +34,3 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 | pi | aligned | native | pi list --no-approve | probe · 1.9.0 · 2026-12-12 | - |
 | omp | unknown | none | - | - | - |
 | antigravity | unknown | none | - | - | - |
-| crush | unknown | none | - | - | - |

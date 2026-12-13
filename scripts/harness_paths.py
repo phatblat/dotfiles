@@ -21,7 +21,6 @@ HARNESSES: list[str] = [
     "pi",
     "omp",
     "antigravity",
-    "crush",
 ]
 
 # Column headings for the parity matrix. Every HARNESSES entry needs one; the
@@ -33,7 +32,6 @@ HARNESS_LABELS: dict[str, str] = {
     "pi": "Pi",
     "omp": "OMP",
     "antigravity": "Antigravity",
-    "crush": "Crush",
 }
 
 # CLI binary invoked for `<binary> --version` in `command_audit`.
@@ -44,7 +42,6 @@ CLI_BINARIES: dict[str, str] = {
     "pi": "pi",
     "omp": "omp",
     "antigravity": "agy",
-    "crush": "crush",
 }
 
 
@@ -91,7 +88,6 @@ CONFIG_ROOTS: dict[str, tuple[str, ...]] = {
     "pi": (".pi",),
     "omp": (".omp",),
     "antigravity": (".gemini",),
-    "crush": (".config/crush",),
 }
 
 
@@ -186,19 +182,6 @@ SESSION_STORES: dict[str, SessionStore] = {
         note=(
             "conversations/*.pb is protobuf with no published schema and is on the "
             "guard's protected-path list; transcript bodies are out of coverage"
-        ),
-    ),
-    "crush": SessionStore(
-        kind="none",
-        default=".local/share/crush",
-        pattern="",
-        env=("CRUSH_GLOBAL_DATA", "XDG_DATA_HOME"),
-        verified=False,
-        note=(
-            "transcripts live in crush.db, whose schema upstream documents as "
-            "not a public API and reshapes through sqlc migrations; parsing it "
-            "would break on any crush release, so no scanner reads it and "
-            "session coverage is reported as none"
         ),
     ),
 }

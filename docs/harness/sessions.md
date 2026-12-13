@@ -19,7 +19,6 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 | pi | aligned | native | - | probe · 1.9.0 · 2026-12-12 | native compaction settings plus extension status |
 | omp | aligned | native | - | probe · omp/19.4.11 · 2026-12-12 | compaction preservation contract inlined with shared harness instructions |
 | antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.28 · 2026-12-12 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
-| crush | aligned | native | - | probe · crush version v1.0.0 · 2026-12-12 | compaction preservation contract inlined in the generated crush context file |
 
 ### Not yet researched
 

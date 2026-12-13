@@ -56,7 +56,6 @@ local generate = new Mapping<String, Step | Group> {
       List(
         ".agents/harness/**",
         ".claude/skills/**",
-        ".config/crush/**",
         ".config/mise/conf.d/dotfiles.toml",
         ".config/opencode/**",
         ".omp/agent/**",
