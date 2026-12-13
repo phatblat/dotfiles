@@ -20,7 +20,7 @@ enter the harness.
   servers, and hooks agents load in this repo, and every listed path
   exists.
 - **Evidence check:** every Implementation path exists, every hook or
-  MCP config file parses (JSON, TOML, YAML, or `crushrc` `hook add`), and
+  MCP config file parses (JSON, TOML, or YAML), and
   every hook script is either referenced by a config file or located in an
   auto-discovered extension/hook directory.
 - **Search hints:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,

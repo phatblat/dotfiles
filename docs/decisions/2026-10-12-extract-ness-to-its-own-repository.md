@@ -88,3 +88,7 @@ Have the shims call `mise x -- ness` or a mise shim so no installed copy needs m
 - [2026-10-12-extract-wt-to-its-own-repository](./2026-10-12-extract-wt-to-its-own-repository.md) — proved the 3-target release workflow reused here
 - [2026-10-17-ness-policy-as-data](./2026-10-17-ness-policy-as-data.md) — moved policy tables and guard cases to `.config/ness/`
 - [2026-11-08-remove-cursor-and-grok-harness-support](./2026-11-08-remove-cursor-and-grok-harness-support.md) — finalized the active shim set with Antigravity retained
+
+## Errata
+
+- 2026-12-13: Extended by [2026-12-13-remove-crush-harness-support](./2026-12-13-remove-crush-harness-support.md), which retires the crush hook adapter and shim.

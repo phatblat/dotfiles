@@ -15,7 +15,7 @@ report that rots outside the registry.
 
 Whitespace-split `$ARGUMENTS`, order-independent:
 
-- A token in `{claude, codex, opencode, pi, omp, antigravity, crush}`
+- A token in `{claude, codex, opencode, pi, omp, antigravity}`
   selects the harness. Required; if absent, read
   `docs/harness/versions.json` and pick the harness whose `version` differs
   from its `previous`, then say which one you chose.

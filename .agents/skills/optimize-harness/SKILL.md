@@ -14,8 +14,8 @@ session friction. Produce a prioritized, multi-harness report.
 
 Whitespace-split `$ARGUMENTS`. Order-independent, no positional meaning:
 
-- A token in `{claude, codex, opencode, pi, omp, antigravity, crush}` adds
-  that harness to the target set. None given means all seven.
+- A token in `{claude, codex, opencode, pi, omp, antigravity}` adds
+  that harness to the target set. None given means all six.
 - A token in `{config, hooks, permissions, plugins, mcp, context, sessions,
   friction, all}` sets the focus. None given means `all`.
 - `since:N` sets the session window in days for the friction scan, default
@@ -139,7 +139,7 @@ descriptions for verbosity or stale references, per harness.
 ### Harness portability
 
 When optimizing shared skills or porting harness features between the
-seven supported harnesses, read `references/agent-harness-portability.md`
+six supported harnesses, read `references/agent-harness-portability.md`
 for the current attribute mapping and source notes:
 
 1. Classify each skill as **procedural** or **ability** before mapping

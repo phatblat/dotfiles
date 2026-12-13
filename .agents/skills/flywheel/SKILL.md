@@ -106,7 +106,7 @@ setup.
    - every path in Implementation exists (repo-relative or `~`-expanded);
    - every command in Implementation resolves, under the rules above;
    - every hook script it names is either referenced by that harness's hook
-     config (JSON, TOML, YAML, or `crushrc` `hook add`) or lives in that
+     config (JSON, TOML, or YAML) or lives in that
      harness's auto-discovered extension/hook directory
      (`references/harness-signals.md`);
    - for stages 2-6, Evidence satisfies that stage's recency check within
