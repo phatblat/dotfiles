@@ -62,7 +62,7 @@
 "aqua:kubernetes/kubernetes/kubectl" = "1.37.4"
 "aqua:lsd-rs/lsd" = "1.2.0"
 "aqua:LuaLS/lua-language-server" = "3.19.2"
-"aqua:luau-lang/luau" = "0.749"
+"aqua:luau-lang/luau" = "0.750"
 "aqua:metalbear-co/mirrord" = "3.296.0"
 "aqua:mikefarah/yq" = "4.54.3"
 "aqua:mozilla/sccache" = "0.21.0"
