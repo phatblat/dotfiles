@@ -2664,11 +2664,6 @@ source = "~/dev/dotfiles/.config/gtk-3.0/bookmarks"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/home-manager/OPCODE-INTEGRATION.md"]
-source = "~/dev/dotfiles/.config/home-manager/OPCODE-INTEGRATION.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/home-manager/flake.lock"]
 source = "~/dev/dotfiles/.config/home-manager/flake.lock"
 mode = "symlink"
@@ -2681,11 +2676,6 @@ relative = false
 
 [dotfiles."~/.config/home-manager/home.nix"]
 source = "~/dev/dotfiles/.config/home-manager/home.nix"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.config/home-manager/packages/opcode.nix"]
-source = "~/dev/dotfiles/.config/home-manager/packages/opcode.nix"
 mode = "symlink"
 relative = false
 

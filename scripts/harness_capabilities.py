@@ -348,7 +348,7 @@ CAPABILITIES: list[Capability] = [
                 ),
                 probe=_exists(".agents/skills/test-driven-development/SKILL.md"),
                 note=(
-                    "Crush v0.105.0 (internal/config/load.go) already includes "
+                    "Crush v0.105.0 and later (verified through v1.0.0; internal/config/load.go) already include "
                     "~/.agents/skills and ~/.claude/skills in its default global "
                     "skill roots alongside ~/.config/crush/skills and "
                     "~/.config/agents/skills; generated crushrc sets option "

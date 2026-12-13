@@ -18,9 +18,6 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
-    # Custom packages
-    (pkgs.callPackage ./packages/opcode.nix { })
-
     # CLI Tools (migrated from Homebrew)
     # Note: act, awscli2, bat, bazelisk, caddy, delta, fzf, gh, git-lfs, jujutsu,
     #       mas, neovim, pnpm, starship, xcodes, zoxide → managed by mise
