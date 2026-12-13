@@ -114,6 +114,7 @@ STATE_DIRS = frozenset(
         "agent-transcripts",
         "ai-tracking",
         "ambient-suggestions",
+        "app-server-daemon",
         "artifacts",
         "attachments",
         "blobs",

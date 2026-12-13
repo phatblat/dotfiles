@@ -178,6 +178,13 @@ class NewStateCategoryTests(unittest.TestCase):
             self.write_home(rel)
         self.assertEqual(self.scan(), [])
 
+    def test_codex_app_server_daemon_state_is_skipped(self) -> None:
+        self.write_home(".codex/app-server-daemon/loaded-threads.json", "[]")
+        self.assertEqual(
+            audit.scan_home(self.repo, self.home, (".codex",), set()),
+            [],
+        )
+
     def test_state_names_scan_to_state_when_reachable(self) -> None:
         # Named state files under an otherwise config-shaped tree ARE returned
         # by scan_home, and classify() marks them state.

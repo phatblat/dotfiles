@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 paths: **/*.rs, Cargo.toml, Cargo.lock
 ---
 

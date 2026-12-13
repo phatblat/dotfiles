@@ -403,8 +403,6 @@ cask "cleanmymac"
 cask "cleanmymac-cli"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask "cmux"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 # Menu bar usage monitor for Codex and Claude
 cask "codexbar"
 # Claude code parallelisation

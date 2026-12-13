@@ -36,7 +36,7 @@ Verify: `just harness-check`
 | opencode | aligned | adapter | `permission.edit` | local · - · - | Resolved default: ask |
 | pi | aligned | native | `defaultProjectTrust` | local · - · - | Resolved default: ask |
 | omp | aligned | adapter | `tools.approvalMode` | local · - · - | Resolved default: yolo |
-| antigravity | aligned | native | `toolPermission` | local · - · - | Resolved default: proceed-in-sandbox |
+| antigravity | aligned | native | `toolPermission` | local · - · - | Resolved default: always-proceed (TURBO / sandbox off by user choice) |
 | crush | aligned | native | CLI `-y`/`--yolo`, `-yy` (`sysadmin`), `--normal`; crushrc `option default-mode` | docs · crush version v0.105.0 · 2026-12-08 | Resolved default: normal (interactive prompts; crushrc sets option default-mode normal explicitly) |
 
 ### Not yet researched

@@ -67,6 +67,7 @@ export default function (pi: ExtensionAPI) {
       if (!ctx.hasUI) return { block: true, reason: result.reason || "Blocked by shared harness guard: no UI to confirm" };
       const ok = await ctx.ui.confirm("Shared harness guard", result.reason || "Allow this command?");
       if (!ok) return { block: true, reason: result.reason || "Not approved" };
+      return undefined;
     }
     if (result.decision === "warn") {
       if (ctx.hasUI) ctx.ui.notify(result.reason || "Shared harness guard warning", "warning");

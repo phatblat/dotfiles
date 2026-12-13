@@ -1,6 +1,5 @@
 ---
 description: Conventions for GitHub Actions workflows and action definitions
-alwaysApply: false
 paths: .github/workflows/*.yml, .github/workflows/*.yaml, .github/actions/**/action.yml, .github/actions/**/action.yaml
 ---
 

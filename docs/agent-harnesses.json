@@ -3101,7 +3101,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "Resolved default: proceed-in-sandbox",
+          "note": "Resolved default: always-proceed (TURBO / sandbox off by user choice)",
           "parity": "aligned",
           "probe": null,
           "surface": "`toolPermission`"

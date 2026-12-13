@@ -100,7 +100,7 @@ fix: generate agentlink-apply format
 
 # Runs lint, type checks, harness parity checks, and bats tests (including ness shim conformance)
 [group('checks')]
-check: lint typecheck-python check-spelling harness-check agentlink-check home-spec-check test
+check: lint typecheck-python check-spelling harness-check agy-plugins-check agentlink-check home-spec-check test
 
 # CI: check.yml (lint job)
 # Runs every hk check step over all tracked files (steps live in hk.pkl)

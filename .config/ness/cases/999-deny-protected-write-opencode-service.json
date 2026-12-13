@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": "{}",
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.config/opencode/service.json"
+  },
+  "harness": "opencode",
+  "path": "/Users/phatblat/.config/opencode/service.json",
+  "tool": "write"
+}

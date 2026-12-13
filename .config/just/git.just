@@ -68,9 +68,6 @@ git-filters:
     git config --local filter.oc-config.clean {{ justfile_directory() }}/scripts/mask-oc-config.sh
     git config --local filter.oc-config.smudge cat
     git config --local filter.oc-config.required true
-    git config --local filter.pi-models-store.clean {{ justfile_directory() }}/scripts/mask-pi-models-store.sh
-    git config --local filter.pi-models-store.smudge cat
-    git config --local filter.pi-models-store.required true
     git config --local filter.yaml-normalize.clean {{ justfile_directory() }}/scripts/normalize-yaml-ws.sh
     git config --local filter.yaml-normalize.smudge cat
     git config --local filter.yaml-normalize.required true
@@ -88,7 +85,6 @@ git-filters:
     git config --local filter.gemini-config.required true
     @echo "Git filter 'codex-config' installed (masks ~/.codex/config.toml churn, restores real hook trust hashes on checkout)"
     @echo "Git filter 'oc-config' installed (strips ~/.oc/config.json api_key)"
-    @echo "Git filter 'pi-models-store' installed (masks ~/.pi/agent/models-store.json churn)"
     @echo "Git filter 'yaml-normalize' installed (strips trailing whitespace from ~/.omp/agent/config.yml)"
     @echo "Git filter 'antigravity-settings' installed (strips trustedWorkspaces from ~/.gemini/antigravity-cli/settings.json)"
     @echo "Git filter 'claude-json' installed (allowlists MCP fields from ~/.claude.json)"

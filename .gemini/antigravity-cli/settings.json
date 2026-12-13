@@ -14,20 +14,13 @@
       "command(git diff)",
       "command(git check-ignore)",
       "command(git show)",
-      "command(~/scripts/sort-gitignore)",
-      "command(git commit)"
+      "command(~/scripts/sort-gitignore)"
     ]
   },
   "pickerGrouping": "grouped",
   "runningLightSpeed": "fast",
-  "seasonalThemesOptIn": "halloween-2026",
   "showFeedbackSurvey": false,
   "showTips": false,
-  "statusLine": {
-    "type": "",
-    "command": "",
-    "enabled": true
-  },
   "toolPermission": "always-proceed",
   "voice": {
     "voice": "Tari"

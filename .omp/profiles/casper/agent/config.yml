@@ -115,8 +115,10 @@ plan:
 commands:
   enableClaudeProject: true
   enableOpencodeProject: true
-  enableClaudeUser: false
-  enableOpencodeUser: false
+edit:
+  modelVariants:
+    claude-haiku: replace
+    claude-sonnet: replace
 input:
   bareExitOnEmptySession: false
 bashInterceptor:

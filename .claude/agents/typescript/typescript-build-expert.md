@@ -1,7 +1,7 @@
 ---
 name: typescript-build-expert
 description: TypeScript Build Expert - Compiler configuration, build optimization, module resolution, and build tool integration specialist
-tools: Read, Bash, Glob, Grep, Edit, MultiEdit, Write
+tools: Read, Bash, Glob, Grep, Edit, Write
 category: framework
 color: blue
 displayName: TypeScript Build Expert

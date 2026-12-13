@@ -1,5 +1,4 @@
 ---
-alwaysApply: false
 paths: .config/zsh/**, .config/nushell/**, .zshenv, .bashrc, docs/functions.md
 ---
 

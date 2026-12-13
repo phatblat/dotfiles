@@ -1180,7 +1180,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="local", ref="~/.gemini/antigravity-cli/settings.json"
                 ),
-                note="Resolved default: proceed-in-sandbox",
+                note="Resolved default: always-proceed (TURBO / sandbox off by user choice)",
             ),
             "codex": Cell(
                 parity="aligned",
