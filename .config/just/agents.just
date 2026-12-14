@@ -137,16 +137,13 @@ graphify-refresh: && _graphify-pin
 graphify-semantic:
     mise exec -- graphify extract {{ justfile_directory() }} --backend claude-cli --out {{ justfile_directory() }}
 
-# Reconciles the graphify-authored $HOME skill with the repo. check-update
-# refreshes the skill IN PLACE at $HOME: when a packaged skill differs from
-# the deployed one it unlinks the deployed file (silently discarding the
-# symlink into this repo) and writes loose files. Loose files then block every
-# `mise dot apply` ("refusing to overwrite existing files"), which failed all
-# of git's dotfiles-apply hooks (checkout/merge/commit/post-rewrite) and
-# wedged an interactive rebase on 2026-11-06. Syncing only when the live copy
-# diverges from the repo makes the bump flow: check-update writes loose files
-# -> this recipe copies the new bytes into the repo and re-deploys the
-# symlinks, leaving a commit-sized diff to review instead of a broken $HOME.
+# Reconciles the graphify-authored $HOME skill with the repo. When $live is a
+# directory symlink to $repo (the current mise dot layout), check-update writes
+# directly into the repo; we still strip the "Graphify Cloud" upsell in place
+# via a temp file (never redirecting onto the same file being read, which
+# truncates SKILL.md to 0 bytes). When check-update replaces the symlink with
+# loose files, we copy them into the repo and re-deploy the symlink so
+# `mise dot apply` is not blocked by loose files.
 [script]
 _graphify-sync-skill:
     #!/usr/bin/env bash
@@ -154,23 +151,43 @@ _graphify-sync-skill:
     live="$HOME/.agents/skills/graphify"
     repo="{{ justfile_directory() }}/.agents/skills/graphify"
     [ -e "$live/.graphify_version" ] || { echo "warning: graphify skill missing at $live; skipping skill sync" >&2; exit 0; }
+
+    strip_skill() {
+        local src="$1" dst="$2" tmp
+        tmp="$(mktemp "$(dirname "$dst")/.SKILL.md.XXXXXX")"
+        # Strip the tool-authored "Graphify Cloud" upsell section: edits
+        # only in the repo would stick until the next graphifyy bump
+        # re-vendors it here byte-for-byte.
+        awk 'BEGIN{cut=0} /^## Graphify Cloud \(hosted\)$/ {cut=1; next} cut==1 && /^---$/ {cut=0; next} cut==0' "$src" \
+            | awk '{if($0=="" && prev=="") next; print} {prev=$0}' > "$tmp"
+        if ! cmp -s "$tmp" "$dst" 2>/dev/null; then
+            chmod 0644 "$tmp"
+            mv "$tmp" "$dst"
+        else
+            rm -f "$tmp"
+        fi
+    }
+
+    if [ "$live" -ef "$repo" ]; then
+        [ -f "$repo/SKILL.md" ] && strip_skill "$repo/SKILL.md" "$repo/SKILL.md"
+        rm -f "$live/SKILL.md.bak"
+        exit 0
+    fi
+
     targets=()
     for f in "$live/SKILL.md" "$live/.graphify_version" "$live"/references/*.md; do
         [ -e "$f" ] && ! [ -L "$f" ] || continue
         rel="${f#"$live"/}"
         mkdir -p "$repo/$(dirname "$rel")"
         if [ "$rel" = "SKILL.md" ]; then
-            # Strip the tool-authored "Graphify Cloud" upsell section: edits
-            # only in the repo would stick until the next graphifyy bump
-            # re-vendors it here byte-for-byte.
-            awk 'BEGIN{cut=0} /^## Graphify Cloud \(hosted\)$/ {cut=1; next} cut==1 && /^---$/ {cut=0; next} cut==0' "$f" | awk '{if($0=="" && prev=="") next; print} {prev=$0}' > "$repo/$rel"
-        else
+            strip_skill "$f" "$repo/$rel"
+        elif ! [ "$f" -ef "$repo/$rel" ]; then
             cp "$f" "$repo/$rel"
         fi
         targets+=("$f")
     done
     if [ "${#targets[@]}" -gt 0 ]; then
-        mise dot apply --force --yes --quiet "${targets[@]}"
+        mise dot apply --force --yes --quiet "$live"
         rm -f "$live/SKILL.md.bak"
         echo "graphify skill: captured ${#targets[@]} loose file(s) into the repo; review and commit .agents/skills/graphify/"
     fi
