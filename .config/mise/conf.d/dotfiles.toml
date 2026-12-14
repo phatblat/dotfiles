@@ -284,6 +284,11 @@ source = "~/dev/dotfiles/.agents/harness/commands/git/worktree.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/harness/commands/handoff.md"]
+source = "~/dev/dotfiles/.agents/harness/commands/handoff.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/harness/commands/linear/plan.md"]
 source = "~/dev/dotfiles/.agents/harness/commands/linear/plan.md"
 mode = "symlink"
@@ -1471,6 +1476,11 @@ relative = false
 
 [dotfiles."~/.claude/commands/git/worktree.md"]
 source = "~/dev/dotfiles/.claude/commands/git/worktree.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/commands/handoff.md"]
+source = "~/dev/dotfiles/.claude/commands/handoff.md"
 mode = "symlink"
 relative = false
 
@@ -6629,6 +6639,11 @@ source = "~/dev/dotfiles/.config/opencode/commands/git-worktree.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/opencode/commands/handoff.md"]
+source = "~/dev/dotfiles/.config/opencode/commands/handoff.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/opencode/commands/linear-plan.md"]
 source = "~/dev/dotfiles/.config/opencode/commands/linear-plan.md"
 mode = "symlink"
@@ -9429,6 +9444,11 @@ source = "~/dev/dotfiles/.omp/agent/commands/git-worktree.md"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.omp/agent/commands/handoff.md"]
+source = "~/dev/dotfiles/.omp/agent/commands/handoff.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.omp/agent/commands/linear-plan.md"]
 source = "~/dev/dotfiles/.omp/agent/commands/linear-plan.md"
 mode = "symlink"
@@ -9961,6 +9981,11 @@ relative = false
 
 [dotfiles."~/.pi/agent/prompts/git-worktree.md"]
 source = "~/dev/dotfiles/.pi/agent/prompts/git-worktree.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.pi/agent/prompts/handoff.md"]
+source = "~/dev/dotfiles/.pi/agent/prompts/handoff.md"
 mode = "symlink"
 relative = false
 

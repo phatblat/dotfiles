@@ -11,7 +11,7 @@ generated adapters or tool-specific configuration only.
 
 ## Inventory
 
-- Commands: 29
+- Commands: 30
 - Specialist agents: 15
 - Shared skills source: `~/.agents/skills`
 - Safety policy: `~/.config/ness/policy.toml` (`[control_plane]` and friends), enforced by the compiled guard `ness` from `~/.local/bin/ness`

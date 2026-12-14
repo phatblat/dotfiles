@@ -149,6 +149,9 @@
   "~/.claude/commands/git/worktree.md": {
     "source": "~/.agents/harness/commands/git/worktree.md"
   },
+  "~/.claude/commands/handoff.md": {
+    "source": "~/.agents/harness/commands/handoff.md"
+  },
   "~/.claude/commands/linear/plan.md": {
     "source": "~/.agents/harness/commands/linear/plan.md"
   },
@@ -533,6 +536,9 @@
   "~/.config/opencode/commands/git-worktree.md": {
     "source": "~/.agents/harness/commands/git/worktree.md"
   },
+  "~/.config/opencode/commands/handoff.md": {
+    "source": "~/.agents/harness/commands/handoff.md"
+  },
   "~/.config/opencode/commands/linear-plan.md": {
     "source": "~/.agents/harness/commands/linear/plan.md"
   },
@@ -674,6 +680,9 @@
   "~/.omp/agent/commands/git-worktree.md": {
     "source": "~/.agents/harness/commands/git/worktree.md"
   },
+  "~/.omp/agent/commands/handoff.md": {
+    "source": "~/.agents/harness/commands/handoff.md"
+  },
   "~/.omp/agent/commands/linear-plan.md": {
     "source": "~/.agents/harness/commands/linear/plan.md"
   },
@@ -763,6 +772,9 @@
   },
   "~/.pi/agent/prompts/git-worktree.md": {
     "source": "~/.agents/harness/commands/git/worktree.md"
+  },
+  "~/.pi/agent/prompts/handoff.md": {
+    "source": "~/.agents/harness/commands/handoff.md"
   },
   "~/.pi/agent/prompts/linear-plan.md": {
     "source": "~/.agents/harness/commands/linear/plan.md"

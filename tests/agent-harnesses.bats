@@ -54,7 +54,7 @@ skip_unless_home_is_this_checkout() {
   claude_plugins=$(printf '%s' "$output" | jq '.plugins.claude | type')
   codex_plugins=$(printf '%s' "$output" | jq '.plugins.codex | type')
 
-  [ "$command_count" -eq 29 ]
+  [ "$command_count" -eq 30 ]
   [ "$agent_count" -eq 15 ]
   [ "$skill_count" -gt 0 ]
   [ "$has_graph" = "false" ]
@@ -400,6 +400,15 @@ skip_unless_home_is_this_checkout() {
   grep -Fx 'disable-model-invocation: true' "$skill"
   grep -Fx '  allow_implicit_invocation: false' \
     "$HOME/.agents/skills/handoff/agents/openai.yaml"
+
+  for cmd in \
+    "$HOME/.claude/commands/handoff.md" \
+    "$HOME/.config/opencode/commands/handoff.md" \
+    "$HOME/.omp/agent/commands/handoff.md" \
+    "$HOME/.pi/agent/prompts/handoff.md"; do
+    [ -f "$cmd" ]
+    grep -Fq '`~/.agents/harness/commands/handoff.md`' "$cmd"
+  done
 }
 
 @test "aven skill has generated ability adapters" {
