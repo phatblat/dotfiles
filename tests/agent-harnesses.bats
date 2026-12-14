@@ -400,6 +400,17 @@ skip_unless_home_is_this_checkout() {
   grep -Fx 'disable-model-invocation: true' "$skill"
   grep -Fx '  allow_implicit_invocation: false' \
     "$HOME/.agents/skills/handoff/agents/openai.yaml"
+}
+
+@test "handoff command has generated native adapters" {
+  skip_unless_home_is_this_checkout
+
+  run python3 "$SCRIPT" generate --check
+  [ "$status" -eq 0 ]
+
+  source_cmd="$BATS_TEST_DIRNAME/../.agents/harness/commands/handoff.md"
+  grep -Fx 'name: handoff' "$source_cmd"
+  grep -Fq 'argument_hint:' "$source_cmd"
 
   for cmd in \
     "$HOME/.claude/commands/handoff.md" \
