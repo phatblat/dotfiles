@@ -293,9 +293,9 @@ def find_obsolete_skill_wrappers(expected: dict[Path, str]) -> list[Path]:
 def command_validate() -> int:
     errors: list[str] = []
     inventory = build_inventory()
-    if len(inventory["commands"]) != 29:
+    if len(inventory["commands"]) != 30:
         errors.append(
-            f"expected 29 active commands, found {len(inventory['commands'])}"
+            f"expected 30 active commands, found {len(inventory['commands'])}"
         )
     if len(inventory["agents"]) != 15:
         errors.append(

@@ -40,8 +40,10 @@ chat.
    committed.
 
 2. Derive a concise lowercase-kebab-case topic from the work being handed off.
-   Create `docs/handoffs/YYYY-MM-DD-<topic>.md`. If the topic is unclear, use
-   `docs/handoffs/YYYY-MM-DD-session-handoff.md`; do not ask.
+   Create `docs/handoffs/YYYY-MM-DD-<topic>.md`. If arguments were given, use
+   them as the topic (converted to kebab-case) and as focus guidance for
+   **Open Questions** and **Recommended Next Steps**. If the topic is unclear,
+   use `docs/handoffs/YYYY-MM-DD-session-handoff.md`; do not ask.
 
 3. Write the document using the template below. Be specific: cite repository
    paths, branch names, commit SHAs, commands, and observed outcomes. Include
