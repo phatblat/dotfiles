@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.346 (Claude Code) · 2026-12-12 | native PreCompact hook |
-| codex | aligned | native | - | probe · codex-cli 0.177.3 · 2026-12-12 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
-| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-12 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
-| pi | aligned | native | - | probe · 1.10.0 · 2026-12-12 | native compaction settings plus extension status |
-| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-12 | compaction preservation contract inlined with shared harness instructions |
-| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.30 · 2026-12-12 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
+| claude | aligned | native | - | probe · 2.1.346 (Claude Code) · 2026-12-13 | native PreCompact hook |
+| codex | aligned | native | - | probe · codex-cli 0.177.4 · 2026-12-13 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
+| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-13 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
+| pi | aligned | native | - | probe · 1.10.0 · 2026-12-13 | native compaction settings plus extension status |
+| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-13 | compaction preservation contract inlined with shared harness instructions |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.30 · 2026-12-13 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
 
 ### Not yet researched
 
