@@ -411,3 +411,87 @@ EOF
     grep -Fq -e "import '.config/just/$name'" -e "mod ${name%.just} '.config/just/$name'" "$BATS_TEST_DIRNAME/../justfile"
   done
 }
+
+@test "_graphify-sync-skill preserves SKILL.md and strips Cloud upsell when live is a dir symlink" {
+  local repo="$BATS_TEST_TMPDIR/repo"
+  local home="$BATS_TEST_TMPDIR/home"
+
+  mkdir -p "$repo/.agents/skills/graphify/references" "$home/.agents/skills"
+  printf '0.9.129\n' >"$repo/.agents/skills/graphify/.graphify_version"
+  cat >"$repo/.agents/skills/graphify/SKILL.md" <<'EOF'
+---
+name: graphify
+description: "Graphify test skill."
+---
+
+# /graphify
+
+## Graphify Cloud (hosted)
+Sign up for hosted graphify.
+---
+
+## Usage
+EOF
+  touch "$repo/.agents/skills/graphify/SKILL.md.bak"
+  ln -s "$repo/.agents/skills/graphify" "$home/.agents/skills/graphify"
+  install_justfile "$repo"
+
+  run env HOME="$home" just --justfile "$repo/justfile" _graphify-sync-skill
+
+  [ "$status" -eq 0 ]
+  [ -s "$repo/.agents/skills/graphify/SKILL.md" ]
+  grep -Fq "name: graphify" "$repo/.agents/skills/graphify/SKILL.md"
+  grep -Fq "## Usage" "$repo/.agents/skills/graphify/SKILL.md"
+  ! grep -Fq "Graphify Cloud" "$repo/.agents/skills/graphify/SKILL.md"
+  [ ! -e "$repo/.agents/skills/graphify/SKILL.md.bak" ]
+
+  # A second run is a no-op: byte-identical SKILL.md and no stray temp files.
+  cp "$repo/.agents/skills/graphify/SKILL.md" "$BATS_TEST_TMPDIR/first.md"
+  run env HOME="$home" just --justfile "$repo/justfile" _graphify-sync-skill
+  [ "$status" -eq 0 ]
+  cmp -s "$BATS_TEST_TMPDIR/first.md" "$repo/.agents/skills/graphify/SKILL.md"
+  [ -z "$(find "$repo/.agents/skills/graphify" -name '.SKILL.md.*')" ]
+}
+
+@test "_graphify-sync-skill captures loose files when live is not symlinked" {
+  local bindir="$BATS_TEST_TMPDIR/bin"
+  local repo="$BATS_TEST_TMPDIR/repo"
+  local home="$BATS_TEST_TMPDIR/home"
+  local log="$BATS_TEST_TMPDIR/commands.log"
+
+  mkdir -p "$bindir" "$repo/.agents/skills/graphify" "$home/.agents/skills/graphify/references"
+  printf '0.9.130\n' >"$home/.agents/skills/graphify/.graphify_version"
+  cat >"$home/.agents/skills/graphify/SKILL.md" <<'EOF'
+---
+name: graphify
+description: "Graphify test skill."
+---
+
+# /graphify
+
+## Graphify Cloud (hosted)
+Sign up for hosted graphify.
+---
+
+## Usage
+EOF
+  printf 'ref body\n' >"$home/.agents/skills/graphify/references/query.md"
+
+  cat >"$bindir/mise" <<'EOF'
+#!/usr/bin/env bash
+printf 'mise %s\n' "$*" >>"$COMMAND_LOG"
+EOF
+  chmod +x "$bindir/mise"
+  install_justfile "$repo"
+
+  run env HOME="$home" PATH="$bindir:$PATH" COMMAND_LOG="$log" \
+    just --justfile "$repo/justfile" _graphify-sync-skill
+
+  [ "$status" -eq 0 ]
+  grep -Fq "name: graphify" "$repo/.agents/skills/graphify/SKILL.md"
+  grep -Fq "## Usage" "$repo/.agents/skills/graphify/SKILL.md"
+  ! grep -Fq "Graphify Cloud" "$repo/.agents/skills/graphify/SKILL.md"
+  [ "$(cat "$repo/.agents/skills/graphify/.graphify_version")" = "0.9.130" ]
+  [ "$(cat "$repo/.agents/skills/graphify/references/query.md")" = "ref body" ]
+  grep -Fq "mise dot apply --force --yes --quiet $home/.agents/skills/graphify" "$log"
+}
