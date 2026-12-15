@@ -182,7 +182,7 @@ _graphify-sync-skill:
         mkdir -p "$repo/$(dirname "$rel")"
         if [ "$rel" = "SKILL.md" ]; then
             strip_skill "$f" "$repo/$rel"
-        elif ! [ "$f" -ef "$repo/$rel" ]; then
+        elif ! [ "$f" -ef "$repo/$rel" ]; then # purely defensive: only true for hardlinks, where cp would fail
             cp "$f" "$repo/$rel"
         fi
         targets+=("$f")
