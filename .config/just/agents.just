@@ -159,7 +159,8 @@ _graphify-sync-skill:
         # only in the repo would stick until the next graphifyy bump
         # re-vendors it here byte-for-byte.
         awk 'BEGIN{cut=0} /^## Graphify Cloud \(hosted\)$/ {cut=1; next} cut==1 && /^---$/ {cut=0; next} cut==0' "$src" \
-            | awk '{if($0=="" && prev=="") next; print} {prev=$0}' > "$tmp"
+            | awk '{if($0=="" && prev=="") next; print} {prev=$0}' > "$tmp" \
+            || { rm -f "$tmp"; return 1; }
         if ! cmp -s "$tmp" "$dst" 2>/dev/null; then
             chmod 0644 "$tmp"
             mv "$tmp" "$dst"
