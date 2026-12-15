@@ -461,6 +461,12 @@ description: "Graphify test skill."
 ---
 
 # /graphify
+
+## Graphify Cloud (hosted)
+Sign up for hosted graphify.
+---
+
+## Usage
 EOF
   printf 'ref body\n' >"$home/.agents/skills/graphify/references/query.md"
 
@@ -476,6 +482,8 @@ EOF
 
   [ "$status" -eq 0 ]
   grep -Fq "name: graphify" "$repo/.agents/skills/graphify/SKILL.md"
+  grep -Fq "## Usage" "$repo/.agents/skills/graphify/SKILL.md"
+  ! grep -Fq "Graphify Cloud" "$repo/.agents/skills/graphify/SKILL.md"
   [ "$(cat "$repo/.agents/skills/graphify/.graphify_version")" = "0.9.130" ]
   [ "$(cat "$repo/.agents/skills/graphify/references/query.md")" = "ref body" ]
   grep -Fq "mise dot apply --force --yes --quiet $home/.agents/skills/graphify" "$log"
