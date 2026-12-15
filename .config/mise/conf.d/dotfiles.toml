@@ -5664,6 +5664,11 @@ source = "~/dev/dotfiles/.config/nushell/autoload/prettyjson.nu"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/nushell/autoload/prmux.nu"]
+source = "~/dev/dotfiles/.config/nushell/autoload/prmux.nu"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/nushell/autoload/profile_id.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/profile_id.nu"
 mode = "symlink"
