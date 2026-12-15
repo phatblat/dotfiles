@@ -444,6 +444,13 @@ EOF
   grep -Fq "## Usage" "$repo/.agents/skills/graphify/SKILL.md"
   ! grep -Fq "Graphify Cloud" "$repo/.agents/skills/graphify/SKILL.md"
   [ ! -e "$repo/.agents/skills/graphify/SKILL.md.bak" ]
+
+  # A second run is a no-op: byte-identical SKILL.md and no stray temp files.
+  cp "$repo/.agents/skills/graphify/SKILL.md" "$BATS_TEST_TMPDIR/first.md"
+  run env HOME="$home" just --justfile "$repo/justfile" _graphify-sync-skill
+  [ "$status" -eq 0 ]
+  cmp -s "$BATS_TEST_TMPDIR/first.md" "$repo/.agents/skills/graphify/SKILL.md"
+  [ -z "$(find "$repo/.agents/skills/graphify" -name '.SKILL.md.*')" ]
 }
 
 @test "_graphify-sync-skill captures loose files when live is not symlinked" {
