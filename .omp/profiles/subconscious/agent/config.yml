@@ -48,7 +48,7 @@ features:
 branchSummary:
   enabled: true
 secrets:
-  enabled: true
+  enabled: on
 personality: pragmatic
 cycleOrder:
   - default
@@ -143,11 +143,12 @@ goal:
   statusInFooter: false
 update:
   auto: false
-includeWorkspaceTree: false
 tui:
+  textSizing: true
   imeSafeCursor: true
   tight: true
   resizeScrollback: preserve
+includeWorkspaceTree: false
 terminal:
   showProgress: true
 ask:

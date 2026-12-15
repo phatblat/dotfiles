@@ -8,12 +8,12 @@ Coverage: 65/270 cells verified (24%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.341 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.175.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.346 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
+| codex | supported peer | codex-cli 0.177.4 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
 | opencode | new port | opencode v2.5.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
-| pi | new port | 1.9.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.4.11 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.28 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| pi | new port | 1.10.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| omp | tracked port | omp/19.5.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.5.30 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 
 ## Domains
 
@@ -46,16 +46,16 @@ Coverage: 65/270 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
-| 2026-12-12 | omp | - | version | omp/19.4.10 | omp/19.4.11 |
-| 2026-12-12 | crush | - | version | crush version v0.105.0 | crush version v1.0.0 |
-| 2026-12-12 | antigravity | - | version | 1.5.27 | 1.5.28 |
-| 2026-12-11 | pi | - | version | 1.8.0 | 1.9.0 |
-| 2026-12-11 | opencode | - | version | opencode v2.4.6 | opencode v2.5.1 |
-| 2026-12-11 | omp | - | version | omp/19.4.9 | omp/19.4.10 |
-| 2026-12-11 | codex | - | version | codex-cli 0.174.0 | codex-cli 0.175.0 |
-| 2026-12-11 | claude | - | version | 2.1.337 (Claude Code) | 2.1.341 (Claude Code) |
-| 2026-12-11 | antigravity | - | version | 1.5.26 | 1.5.27 |
-| 2026-12-10 | pi | mcp.dependencies | surface | Built-in MCP (`~/.pi/agent/mcp.json`), none configured | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured |
+| 2026-12-14 | opencode | maintenance.config_validation | probe | unavailable | pass |
+| 2026-12-14 | opencode | hooks.safety | probe | unavailable | fail |
+| 2026-12-13 | codex | - | version | codex-cli 0.177.3 | codex-cli 0.177.4 |
+| 2026-12-13 | opencode | maintenance.config_validation | probe | pass | unavailable |
+| 2026-12-13 | opencode | hooks.safety | probe | fail | unavailable |
+| 2026-12-13 | pi | - | version | 1.9.0 | 1.10.0 |
+| 2026-12-13 | omp | - | version | omp/19.4.11 | omp/19.5.1 |
+| 2026-12-13 | codex | - | version | codex-cli 0.175.0 | codex-cli 0.177.3 |
+| 2026-12-13 | claude | - | version | 2.1.341 (Claude Code) | 2.1.346 (Claude Code) |
+| 2026-12-13 | antigravity | - | version | 1.5.28 | 1.5.30 |
 
 ## Permanent divergences
 

@@ -13,12 +13,12 @@ Verify: `bats tests/ness-shims.bats`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.341 (Claude Code) · 2026-12-12 | - |
-| codex | aligned | adapter | - | probe · codex-cli 0.175.0 · 2026-12-12 | - |
-| opencode | partial | adapter | - | probe · opencode v2.5.1 · 2026-12-12 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \bshared-harness-guard\b |
-| pi | aligned | adapter | - | probe · 1.9.0 · 2026-12-12 | - |
-| omp | partial | adapter | - | probe · omp/19.4.11 · 2026-12-12 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
-| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.28 · 2026-12-12 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
+| claude | aligned | adapter | - | probe · 2.1.346 (Claude Code) · 2026-12-14 | - |
+| codex | aligned | adapter | - | probe · codex-cli 0.177.4 · 2026-12-14 | - |
+| opencode | partial | adapter | - | probe · opencode v2.5.1 · 2026-12-14 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \bshared-harness-guard\b |
+| pi | aligned | adapter | - | probe · 1.10.0 · 2026-12-14 | - |
+| omp | partial | adapter | - | probe · omp/19.5.1 · 2026-12-14 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
+| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.5.30 · 2026-12-14 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
 
 ### Not yet researched
 

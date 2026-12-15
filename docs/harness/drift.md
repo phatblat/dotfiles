@@ -8,17 +8,27 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.341 (Claude Code) | 2026-08-29 | 2.1.337 (Claude Code) |
-| codex | codex-cli 0.175.0 | 2026-08-29 | codex-cli 0.174.0 |
+| claude | 2.1.346 (Claude Code) | 2026-08-29 | 2.1.341 (Claude Code) |
+| codex | codex-cli 0.177.4 | 2026-08-29 | codex-cli 0.177.3 |
 | opencode | opencode v2.5.1 | 2026-08-29 | opencode v2.4.6 |
-| pi | 1.9.0 | 2026-08-29 | 1.8.0 |
-| omp | omp/19.4.11 | 2026-08-29 | omp/19.4.10 |
-| antigravity | 1.5.28 | 2026-08-29 | 1.5.27 |
+| pi | 1.10.0 | 2026-08-29 | 1.9.0 |
+| omp | omp/19.5.1 | 2026-08-29 | omp/19.4.11 |
+| antigravity | 1.5.30 | 2026-08-29 | 1.5.28 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-14 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.5.1 |
+| 2026-12-14 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.5.1 |
+| 2026-12-13 | codex | - | version | codex-cli 0.177.3 | codex-cli 0.177.4 | codex-cli 0.177.4 |
+| 2026-12-13 | opencode | maintenance.config_validation | probe | pass | unavailable | opencode v2.5.1 |
+| 2026-12-13 | opencode | hooks.safety | probe | fail | unavailable | opencode v2.5.1 |
+| 2026-12-13 | pi | - | version | 1.9.0 | 1.10.0 | 1.10.0 |
+| 2026-12-13 | omp | - | version | omp/19.4.11 | omp/19.5.1 | omp/19.5.1 |
+| 2026-12-13 | codex | - | version | codex-cli 0.175.0 | codex-cli 0.177.3 | codex-cli 0.177.3 |
+| 2026-12-13 | claude | - | version | 2.1.341 (Claude Code) | 2.1.346 (Claude Code) | 2.1.346 (Claude Code) |
+| 2026-12-13 | antigravity | - | version | 1.5.28 | 1.5.30 | 1.5.30 |
 | 2026-12-12 | omp | - | version | omp/19.4.10 | omp/19.4.11 | omp/19.4.11 |
 | 2026-12-12 | crush | - | version | crush version v0.105.0 | crush version v1.0.0 | crush version v1.0.0 |
 | 2026-12-12 | antigravity | - | version | 1.5.27 | 1.5.28 | 1.5.28 |
@@ -209,13 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-01 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.2.5 |
 | 2026-10-31 | opencode | - | version | opencode v2.2.0 | opencode v2.2.2 | opencode v2.2.2 |
 | 2026-10-31 | omp | - | version | omp/18.13.3 | omp/18.14.1 | omp/18.14.1 |
-| 2026-10-31 | grok | - | version | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) [alpha] |
-| 2026-10-31 | cursor | - | version | - | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
-| 2026-10-31 | crush | - | version | crush version v0.98.2 | crush version v0.99.0 | crush version v0.99.0 |
-| 2026-10-31 | codex | - | version | codex-cli 0.165.0 | codex-cli 0.166.0 | codex-cli 0.166.0 |
-| 2026-10-31 | claude | - | version | 2.1.251 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
-| 2026-10-31 | antigravity | - | version | 1.2.3 | 1.4.6 | 1.4.6 |
-| 2026-10-31 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.2.2 |
-| 2026-10-30 | opencode | - | version | - | opencode v2.2.0 | opencode v2.2.0 |
-| 2026-10-30 | omp | - | version | omp/18.14.0 | omp/18.13.3 | omp/18.13.3 |
-| 2026-10-30 | grok | - | version | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) |

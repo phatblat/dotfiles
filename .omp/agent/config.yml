@@ -48,7 +48,7 @@ features:
 branchSummary:
   enabled: true
 secrets:
-  enabled: true
+  enabled: on
 personality: pragmatic
 cycleOrder:
   - default
@@ -144,3 +144,5 @@ goal:
   statusInFooter: false
 update:
   auto: false
+tui:
+  textSizing: true
