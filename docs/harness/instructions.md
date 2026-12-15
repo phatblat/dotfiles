@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.346 (Claude Code) · 2026-12-13 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-13 | - |
-| opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-13 | - |
-| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-13 | - |
-| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-13 | inlined shared harness instructions + compaction contract |
-| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.30 · 2026-12-13 | generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>` |
+| claude | aligned | adapter | - | probe · 2.1.346 (Claude Code) · 2026-12-14 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-14 | - |
+| opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-14 | - |
+| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-14 | - |
+| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-14 | inlined shared harness instructions + compaction contract |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.30 · 2026-12-14 | generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>` |
 
 ### Not yet researched
 

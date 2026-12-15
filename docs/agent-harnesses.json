@@ -12,7 +12,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.5.30"
@@ -34,7 +34,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "2.1.346 (Claude Code)"
@@ -57,7 +57,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "codex-cli 0.177.4"
@@ -79,7 +79,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -100,7 +100,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.5.1"
@@ -122,7 +122,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.10.0"
@@ -376,7 +376,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.5.30"
@@ -398,7 +398,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "2.1.346 (Claude Code)"
@@ -419,7 +419,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.177.4"
@@ -440,7 +440,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -461,7 +461,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.5.1"
@@ -482,7 +482,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.10.0"
@@ -1190,7 +1190,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "2.1.346 (Claude Code)"
@@ -1229,7 +1229,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -1250,7 +1250,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.5.1"
@@ -1271,7 +1271,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.10.0"
@@ -1527,7 +1527,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.5.30"
@@ -1548,7 +1548,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "2.1.346 (Claude Code)"
@@ -1569,7 +1569,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.177.4"
@@ -1590,7 +1590,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -1611,7 +1611,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.5.1"
@@ -1993,7 +1993,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "1.5.30"
@@ -2015,7 +2015,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "2.1.346 (Claude Code)"
@@ -2037,7 +2037,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "codex-cli 0.177.4"
@@ -2060,7 +2060,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "omp/19.5.1"
@@ -2082,14 +2082,14 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-08",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "cli_output_contains",
-            "version": ""
+            "version": "opencode v2.5.1"
           },
           "mode": "adapter",
           "next_action": "Runtime-verify that the V2 execute.before hook fires and blocks in opencode",
-          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe unavailable: opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.5.1/bin/opencode', 'plugin', 'list']' timed out after 5 seconds",
+          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \\bshared-harness-guard\\b",
           "parity": "partial",
           "probe": {
             "args": "plugin list",
@@ -2105,7 +2105,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "1.10.0"
@@ -3593,7 +3593,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "1.5.30"
@@ -3615,7 +3615,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "2.1.346 (Claude Code)"
@@ -3636,7 +3636,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.177.4"
@@ -3657,7 +3657,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -3678,7 +3678,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "opencode v2.5.1"
@@ -3700,7 +3700,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.10.0"
@@ -4875,7 +4875,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_contains",
             "version": "omp/19.5.1"
@@ -4945,7 +4945,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.5.30"
@@ -4966,7 +4966,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "2.1.346 (Claude Code)"
@@ -4987,7 +4987,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.177.4"
@@ -5008,7 +5008,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "omp/19.5.1"
@@ -5029,7 +5029,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.5.1"
@@ -5050,7 +5050,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.10.0"
@@ -5146,14 +5146,14 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-08-29",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "cli_exit_zero",
-            "version": ""
+            "version": "opencode v2.5.1"
           },
           "mode": "native",
           "next_action": "",
-          "note": "probe unavailable: opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.5.1/bin/opencode', 'debug', 'config']' timed out after 5 seconds",
+          "note": "",
           "parity": "aligned",
           "probe": {
             "args": "debug config",
@@ -5165,7 +5165,7 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-13",
+            "date": "2026-12-14",
             "kind": "probe",
             "ref": "cli_exit_zero",
             "version": "1.10.0"

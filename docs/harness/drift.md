@@ -19,6 +19,8 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-14 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.5.1 |
+| 2026-12-14 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.5.1 |
 | 2026-12-13 | codex | - | version | codex-cli 0.177.3 | codex-cli 0.177.4 | codex-cli 0.177.4 |
 | 2026-12-13 | opencode | maintenance.config_validation | probe | pass | unavailable | opencode v2.5.1 |
 | 2026-12-13 | opencode | hooks.safety | probe | fail | unavailable | opencode v2.5.1 |
@@ -217,5 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-01 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.2.5 |
 | 2026-10-31 | opencode | - | version | opencode v2.2.0 | opencode v2.2.2 | opencode v2.2.2 |
 | 2026-10-31 | omp | - | version | omp/18.13.3 | omp/18.14.1 | omp/18.14.1 |
-| 2026-10-31 | grok | - | version | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) [alpha] |
-| 2026-10-31 | cursor | - | version | - | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
