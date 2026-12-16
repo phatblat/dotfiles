@@ -127,7 +127,7 @@
 "github:raine/aven" = "0.1.56"
 "github:schpet/linear-cli" = "4.2.2"
 "go:golang.org/x/tools/gopls" = "0.25.0"
-"npm:@anthropic-ai/claude-code" = { version = "2.1.346", allow_builds = [
+"npm:@anthropic-ai/claude-code" = { version = "2.1.347", allow_builds = [
   "@anthropic-ai/claude-code",
 ] }
 "npm:@babel/cli" = "8.1.7"
