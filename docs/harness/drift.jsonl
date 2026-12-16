@@ -528,3 +528,6 @@
 {"capability":"-","date":"2026-12-13","detail":"","field":"version","from":"codex-cli 0.177.3","harness":"codex","to":"codex-cli 0.177.4","version_from":"codex-cli 0.177.3","version_to":"codex-cli 0.177.4"}
 {"capability":"hooks.safety","date":"2026-12-14","detail":"opencode plugin list output lacks \\bshared-harness-guard\\b","field":"probe","from":"unavailable","harness":"opencode","to":"fail","version_from":"opencode v2.5.1","version_to":"opencode v2.5.1"}
 {"capability":"maintenance.config_validation","date":"2026-12-14","detail":"opencode debug config","field":"probe","from":"unavailable","harness":"opencode","to":"pass","version_from":"opencode v2.5.1","version_to":"opencode v2.5.1"}
+{"capability":"hooks.safety","date":"2026-12-15","detail":"opencode plugin list output lacks \\bshared-harness-guard\\b","field":"probe","from":"unavailable","harness":"opencode","to":"fail","version_from":"opencode v2.5.1","version_to":"opencode v2.5.1"}
+{"capability":"maintenance.config_validation","date":"2026-12-15","detail":"opencode debug config","field":"probe","from":"unavailable","harness":"opencode","to":"pass","version_from":"opencode v2.5.1","version_to":"opencode v2.5.1"}
+{"capability":"-","date":"2026-12-15","detail":"","field":"version","from":"omp/19.5.1","harness":"omp","to":"omp/19.6.0","version_from":"omp/19.5.1","version_to":"omp/19.6.0"}
