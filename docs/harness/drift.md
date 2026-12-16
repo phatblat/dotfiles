@@ -12,13 +12,17 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | codex | codex-cli 0.177.4 | 2026-08-29 | codex-cli 0.177.3 |
 | opencode | opencode v2.5.1 | 2026-08-29 | opencode v2.4.6 |
 | pi | 1.10.0 | 2026-08-29 | 1.9.0 |
-| omp | omp/19.5.1 | 2026-08-29 | omp/19.4.11 |
+| omp | omp/19.6.1 | 2026-08-29 | omp/19.6.0 |
 | antigravity | 1.5.30 | 2026-08-29 | 1.5.28 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | omp | - | version | omp/19.6.0 | omp/19.6.1 | omp/19.6.1 |
+| 2026-12-15 | omp | - | version | omp/19.5.1 | omp/19.6.0 | omp/19.6.0 |
+| 2026-12-15 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.5.1 |
+| 2026-12-15 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.5.1 |
 | 2026-12-14 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.5.1 |
 | 2026-12-14 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.5.1 |
 | 2026-12-13 | codex | - | version | codex-cli 0.177.3 | codex-cli 0.177.4 | codex-cli 0.177.4 |
@@ -215,7 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-04 | grok | - | version | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) |
 | 2026-11-04 | cursor | - | version | 2026.10.16-e3cb207 | - | - |
 | 2026-11-04 | claude | - | version | 2.1.314 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |
-| 2026-11-04 | antigravity | - | version | 1.4.6 | 1.2.3 | 1.2.3 |
-| 2026-11-01 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.2.5 |
-| 2026-10-31 | opencode | - | version | opencode v2.2.0 | opencode v2.2.2 | opencode v2.2.2 |
-| 2026-10-31 | omp | - | version | omp/18.13.3 | omp/18.14.1 | omp/18.14.1 |

@@ -17,7 +17,7 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 | codex | aligned | native | - | probe · codex-cli 0.177.4 · 2026-12-14 | native Codex TOML agents |
 | opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-14 | generated agent config |
 | pi | absent | none | No agent registry or subagent support in Pi 1.2.0 | docs · 1.2.0 · 2026-10-16 | Pi 1.2.0 has no agent registry or subagent support; no adapter is generated |
-| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-14 | generated from shared specialist definitions |
+| omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-14 | generated from shared specialist definitions |
 | antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.5.30 · 2026-12-14 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
 
 ### Not yet researched

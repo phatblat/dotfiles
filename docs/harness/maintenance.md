@@ -17,7 +17,7 @@ Verify: `just harness-check`
 | codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-14 | - |
 | opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-14 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-14 | - |
-| omp | aligned | shared | - | probe · omp/19.5.1 · 2026-12-14 | - |
+| omp | aligned | shared | - | probe · omp/19.6.1 · 2026-12-14 | - |
 | antigravity | aligned | shared | - | probe · 1.5.30 · 2026-12-14 | - |
 
 ### maintenance.config_validation · p1
