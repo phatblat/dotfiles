@@ -19,14 +19,18 @@ window-padding-x = 4
 window-padding-y = 2
 
 cursor-click-to-move = true
-cursor-color = 5CB1B3
+# Turned off by cmux so themes can set this color:
+# cursor-color = 5CB1B3
 cursor-style = block
 cursor-style-blink =
-cursor-text =
+# Turned off by cmux so themes can set this color:
+# cursor-text =
 adjust-cursor-thickness = 1
 selection-invert-fg-bg = true
-selection-foreground =
-selection-background =
+# Turned off by cmux so themes can set this color:
+# selection-foreground =
+# Turned off by cmux so themes can set this color:
+# selection-background =
 
 # Behavior
 confirm-close-surface = false

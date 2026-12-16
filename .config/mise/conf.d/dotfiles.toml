@@ -2559,6 +2559,11 @@ source = "~/dev/dotfiles/.config/claude-powerline/config.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/cmux-next/cmux-next.json"]
+source = "~/dev/dotfiles/.config/cmux-next/cmux-next.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/cmux/cmux.json"]
 source = "~/dev/dotfiles/.config/cmux/cmux.json"
 mode = "symlink"

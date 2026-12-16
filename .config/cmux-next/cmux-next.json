@@ -1,0 +1,62 @@
+{
+  "agentPane": {
+    "sessionWorktrees": "shared"
+  },
+  "agents": {
+    "commitAttribution": "strip",
+    "trust": {
+      "autoTrust": true
+    }
+  },
+  "app": {
+    "startAgentGlobalHotKey": true
+  },
+  "appearance": {
+    "accent": "yellow",
+    "backgroundBlur": "glass-clear",
+    "backgroundOpacity": 1,
+    "backgroundRecents": [
+      "van-gogh-starry-night",
+      "desktop"
+    ],
+    "borders": "none",
+    "chromeStyle": "connected-tab-sheet",
+    "liveWallpaperFrameRate": "60",
+    "metrics": {
+      "chromeFontSize": 16
+    },
+    "theme": "light:Apple System Colors Light,dark:Banana Blueberry",
+    "wallpaperLighting": true
+  },
+  "browser": {
+    "enabled": false,
+    "openLinksInCmuxBrowser": false
+  },
+  "focusRing": {
+    "enabled": true,
+    "showWhenSinglePane": true
+  },
+  "layout": {
+    "centerFocusedColumn": "always",
+    "linkPlacement": "same-pane"
+  },
+  "sessions": {
+    "keepAwakeWhenLocked": true
+  },
+  "sidebar": {
+    "showSpaces": true,
+    "textSize": "large",
+    "workspaceRow": {
+      "directory": true
+    }
+  },
+  "tabs": {
+    "barPosition": "bottom",
+    "hideLoneChatTab": true,
+    "overflow": "scroll",
+    "verticalTabs": true
+  },
+  "workspaces": {
+    "newPlacement": "afterCurrent"
+  }
+}
