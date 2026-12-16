@@ -1,5 +1,11 @@
 {
   "agentPane": {
+    "display": {
+      "finishSound": true
+    },
+    "needsYou": {
+      "enabled": true
+    },
     "sessionWorktrees": "shared"
   },
   "agents": {
@@ -9,7 +15,9 @@
     }
   },
   "app": {
-    "startAgentGlobalHotKey": true
+    "sendAnonymousTelemetry": true,
+    "startAgentGlobalHotKey": true,
+    "warnBeforeClosingTab": false
   },
   "appearance": {
     "accent": "yellow",
@@ -20,7 +28,7 @@
       "desktop"
     ],
     "borders": "none",
-    "chromeStyle": "connected-tab-sheet",
+    "chromeStyle": "shell",
     "liveWallpaperFrameRate": "60",
     "metrics": {
       "chromeFontSize": 16
@@ -32,9 +40,23 @@
     "enabled": false,
     "openLinksInCmuxBrowser": false
   },
+  "diagnostics": {
+    "hangReports": true
+  },
+  "editor": {
+    "fontFamily": "JetBrains Mono",
+    "fontLigatures": true
+  },
   "focusRing": {
     "enabled": true,
     "showWhenSinglePane": true
+  },
+  "history": {
+    "terminalCommands": true
+  },
+  "home": {
+    "chiefBubbleStyle": "theme",
+    "clipboardHistory": false
   },
   "layout": {
     "centerFocusedColumn": "always",
@@ -43,6 +65,11 @@
   "sessions": {
     "keepAwakeWhenLocked": true
   },
+  "shortcuts": {
+    "bindings": {
+      "newSurface": null
+    }
+  },
   "sidebar": {
     "showSpaces": true,
     "textSize": "large",
@@ -50,11 +77,16 @@
       "directory": true
     }
   },
+  "status": {
+    "inferCommandBusy": true
+  },
   "tabs": {
     "barPosition": "bottom",
     "hideLoneChatTab": true,
-    "overflow": "scroll",
-    "verticalTabs": true
+    "overflow": "scroll"
+  },
+  "terminal": {
+    "term": "xterm-ghostty"
   },
   "workspaces": {
     "newPlacement": "afterCurrent"
