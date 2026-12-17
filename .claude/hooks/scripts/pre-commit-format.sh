@@ -34,18 +34,39 @@ repo_root="$(git -C "$target" rev-parse --show-toplevel 2>/dev/null || printf ''
 [ -n "$repo_root" ] || exit 0
 [ -f "$repo_root/justfile" ] || exit 0
 
-has_hk_pre_commit_hook() {
+# True when git's pre-commit hook invokes hk for this commit: a config hook bound
+# to the pre-commit event (and not disabled) or an executable hooks/pre-commit
+# naming hk. Anything unverifiable returns false so the caller formats itself.
+hk_hook_is_installed() {
   local root="$1"
   local hook_cmd hook_path
   hook_cmd="$(git -C "$root" config --get hook.hk-pre-commit.command 2>/dev/null || printf '')"
   if [[ -n $hook_cmd ]] && grep -qw hk <<<"$hook_cmd"; then
-    return 0
+    grep -qx pre-commit <<<"$(git -C "$root" config --get-all hook.hk-pre-commit.event 2>/dev/null || printf '')" || return 1
+    [[ "$(git -C "$root" config --get hook.hk-pre-commit.enabled 2>/dev/null || printf true)" != false ]]
+    return
   fi
   hook_path="$(git -C "$root" rev-parse --git-path hooks/pre-commit 2>/dev/null || printf '')"
   if [[ -n $hook_path && $hook_path != /* ]]; then
     hook_path="$root/$hook_path"
   fi
   [[ -x $hook_path ]] && grep -qw hk "$hook_path" 2>/dev/null
+}
+
+# hk resolves hk.pkl, git config, env, and profiles; only `fix` runs rewrite
+# staged files, so a `check` plan must not stand in for `just format`.
+hk_pre_commit_fixes() {
+  local root="$1"
+  command -v hk >/dev/null 2>&1 || return 1
+  (cd "$root" && hk run pre-commit --plan --json 2>/dev/null) | jq -e '.runType == "fix"' >/dev/null 2>&1
+}
+
+has_hk_pre_commit_hook() {
+  local root="$1"
+  [ "${HK:-1}" != "0" ] || return 1
+  ! python3 "$script_dir/commit_target.py" --skips-hooks "$cmd" || return 1
+  hk_hook_is_installed "$root" || return 1
+  hk_pre_commit_fixes "$root"
 }
 
 # When there are no unstaged tracked edits needing partial-stage protection and

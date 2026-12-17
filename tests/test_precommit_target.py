@@ -19,6 +19,7 @@ _SPEC = importlib.util.spec_from_file_location(
 _module = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_module)
 commit_target = _module.commit_target
+commit_skips_hooks = _module.commit_skips_hooks
 
 
 class CommitTargetTests(unittest.TestCase):
@@ -90,6 +91,35 @@ class CommitTargetTests(unittest.TestCase):
 
     def test_malformed_quote_rejected(self):
         self.assertIsNone(commit_target('git -C "unclosed commit', "/base"))
+
+class CommitSkipsHooksTests(unittest.TestCase):
+    def test_plain_commit_runs_hooks(self):
+        self.assertFalse(commit_skips_hooks("git commit"))
+        self.assertFalse(commit_skips_hooks("git commit -am msg"))
+
+    def test_no_verify_and_short_n_skip_hooks(self):
+        self.assertTrue(commit_skips_hooks("git commit --no-verify"))
+        self.assertTrue(commit_skips_hooks("git commit -n"))
+        self.assertTrue(commit_skips_hooks("git commit -nm msg"))
+        self.assertTrue(commit_skips_hooks("git -C /repo commit -m a -n"))
+
+    def test_hk_zero_assignment_skips_hooks(self):
+        self.assertTrue(commit_skips_hooks("HK=0 git commit"))
+        self.assertFalse(commit_skips_hooks("HK=1 git commit"))
+
+    def test_option_values_are_not_flags(self):
+        self.assertFalse(commit_skips_hooks('git commit -m "-n"'))
+        self.assertFalse(commit_skips_hooks("git commit -F -n"))
+        self.assertFalse(commit_skips_hooks("git commit --message --no-verify"))
+        self.assertFalse(commit_skips_hooks("git commit -- -n"))
+
+    def test_any_commit_in_a_chain_counts(self):
+        self.assertTrue(commit_skips_hooks("git commit -m a && git commit -n"))
+        self.assertFalse(commit_skips_hooks("git status && git commit -m a"))
+
+    def test_non_commit_and_malformed_commands_do_not_skip(self):
+        self.assertFalse(commit_skips_hooks("git push -n"))
+        self.assertFalse(commit_skips_hooks('git commit -m "unclosed'))
 
 
 if __name__ == "__main__":

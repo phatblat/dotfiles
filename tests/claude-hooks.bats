@@ -69,6 +69,15 @@ make_repo() {
     git -C "$repo" commit -qm "init"
 }
 
+# A stub `hk` whose `run pre-commit --plan --json` reports $1 (fix|check).
+stub_hk_plan() {
+    local run_type="$1" bindir="$BATS_TEST_TMPDIR/hkbin"
+    mkdir -p "$bindir"
+    printf '#!/usr/bin/env bash\nprintf "%%s" '"'"'{"runType":"%s"}'"'"'\n' "$run_type" > "$bindir/hk"
+    chmod +x "$bindir/hk"
+    printf '%s' "$bindir"
+}
+
 stub_formatters() {
     local repo="$1"
     cat > "$repo/justfile" << EOF
@@ -281,7 +290,7 @@ EOF
     git -C "$repo" add justfile
     : > "$BATS_TEST_TMPDIR/format.log"
     payload="$(jq -nc --arg cmd "git -C \"$repo\" commit" --arg cwd "$BATS_TEST_TMPDIR" '{tool_input:{command:$cmd},cwd:$cwd}')"
-    run env HOME="$ROOT" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
+    run env HOME="$ROOT" PATH="$(stub_hk_plan fix):$PATH" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
     [ "$status" -eq 0 ]
     [ -z "$output" ]
     [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
@@ -299,7 +308,7 @@ format:
 EOF
     git -C "$repo" add justfile
     : > "$BATS_TEST_TMPDIR/format.log"
-    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env HOME="$3" XDG_STATE_HOME="$2" bash "$3/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$BATS_TEST_TMPDIR/state" "$ROOT"
+    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env HOME="$3" PATH="$4:$PATH" XDG_STATE_HOME="$2" bash "$3/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$BATS_TEST_TMPDIR/state" "$ROOT" "$(stub_hk_plan fix)"
     [ "$status" -eq 0 ]
     [ -z "$output" ]
     [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
@@ -325,6 +334,62 @@ EOF
     grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
     git -C "$repo" diff --cached --name-only | grep -qxF "idx"
     grep -q '"claude-pre-commit-format"' "$BATS_TEST_TMPDIR/state/flywheel/dotfiles/scaffolds.jsonl"
+}
+
+# Sets up a repo whose config hook runs hk on pre-commit, with a justfile whose
+# `format` appends to format.log, then runs the hook for command $1.
+run_config_hook_case() {
+    local command="$1" run_type="$2" event="${3:-pre-commit}" enabled="${4:-}"
+    repo="$BATS_TEST_TMPDIR/hk-case"
+    rm -rf "$repo"; mkdir -p "$repo"; make_repo "$repo"
+    git -C "$repo" config --local hook.hk-pre-commit.command "mise x -- hk run pre-commit --from-hook"
+    git -C "$repo" config --local hook.hk-pre-commit.event "$event"
+    [ -z "$enabled" ] || git -C "$repo" config --local hook.hk-pre-commit.enabled "$enabled"
+    cat > "$repo/justfile" << EOF
+format:
+    @printf 'ran\n' >> "$BATS_TEST_TMPDIR/format.log"
+EOF
+    git -C "$repo" add justfile
+    : > "$BATS_TEST_TMPDIR/format.log"
+    payload="$(jq -nc --arg cmd "$command" --arg cwd "$repo" '{tool_input:{command:$cmd},cwd:$cwd}')"
+    run env HOME="$ROOT" PATH="$(stub_hk_plan "$run_type"):$PATH" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
+    [ "$status" -eq 0 ]
+}
+
+@test "commit format: still formats when the hk hook is not bound to pre-commit" {
+    run_config_hook_case "git commit" fix pre-push
+    grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
+}
+
+@test "commit format: still formats when the hk hook is disabled" {
+    run_config_hook_case "git commit" fix pre-commit false
+    grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
+}
+
+@test "commit format: still formats when hk would only check" {
+    run_config_hook_case "git commit" check
+    grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
+}
+
+@test "commit format: still formats when the commit bypasses hooks" {
+    for command in "git commit --no-verify" "git commit -nm msg" "HK=0 git commit"; do
+        run_config_hook_case "$command" fix
+        grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
+    done
+}
+
+@test "commit format: a -n inside a commit message is not a bypass" {
+    run_config_hook_case 'git commit -m "-n"' fix
+    [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
+}
+
+@test "commit format: formats when HK=0 is set in the hook environment" {
+    run_config_hook_case "git commit" fix
+    [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
+    payload="$(jq -nc --arg cwd "$repo" '{tool_input:{command:"git commit"},cwd:$cwd}')"
+    run env HK=0 HOME="$ROOT" PATH="$(stub_hk_plan fix):$PATH" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
+    [ "$status" -eq 0 ]
+    grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
 }
 
 @test "permission denied: logs tool and first command word only" {
