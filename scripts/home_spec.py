@@ -304,6 +304,11 @@ def _contains_only_repo_symlinks(directory: Path, repo: Path) -> bool:
 def ensure_links(repo: Path) -> int:
     """Recreate dangling links and migrate pre-migration skill dirs/symlinks."""
     home = Path(os.environ["HOME"])
+    for parent in FILE_LINK_PARENTS:
+        parent_path = home / parent
+        if parent_path.is_symlink():
+            parent_path.unlink()
+            print(f"migrated ~/{parent} (unlinked parent directory symlink before file-level apply)")
     for path in file_link_dirs(repo):
         target = home / path
         if target.is_symlink():
