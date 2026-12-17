@@ -4,6 +4,8 @@ paths: **/*.py, pyproject.toml, uv.lock
 
 # Python Conventions
 
+Repository-level `AGENTS.md` instructions take precedence over these defaults whenever a repository defines its own Python test, lint, or type-checking stack (for example, `dotfiles` uses stdlib `unittest` invoked from Bats plus `hk` and `basedpyright`, not `uv run pytest`).
+
 ## Tooling
 - Package manager: `uv` (never pip/poetry)
 - Formatter + linter: `ruff` (never black/isort/flake8)
