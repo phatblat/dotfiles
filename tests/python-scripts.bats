@@ -56,3 +56,9 @@ load helpers/setup
 
   [ "$status" -eq 0 ]
 }
+
+@test "home-spec: file-linked skill directory-symlink guard unit tests pass" {
+  run python3 "${BATS_TEST_DIRNAME}/test_home_spec.py"
+
+  [ "$status" -eq 0 ]
+}
