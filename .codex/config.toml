@@ -4,13 +4,13 @@
 
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
+default_permissions = "workspace-hardened"
 disable_paste_burst = true
 model = "gpt-6-astra"
 model_reasoning_effort = "ultra"
 notify = ["/Users/phatblat/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 personality = "pragmatic"
 plan_mode_reasoning_effort = "xhigh"
-sandbox_mode = "workspace-write"
 service_tier = "default"
 suppress_unstable_features_warning = true
 tool_output_token_limit = 12000
@@ -52,6 +52,56 @@ unified_exec = true
 
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
+
+[permissions.workspace-hardened]
+extends = ":workspace"
+
+[permissions.workspace-hardened.filesystem]
+"~/.aws/credentials" = "deny"
+"~/.claude/.credentials.json" = "deny"
+"~/.codex/auth.json" = "deny"
+"~/.config/crush/crush.json" = "deny"
+"~/.config/opencode/service.json" = "deny"
+"~/.cursor/ai-tracking" = "deny"
+"~/.docker/config.json" = "deny"
+"~/.env" = "deny"
+"~/.env.*" = "deny"
+"~/.gemini/antigravity-cli/conversations" = "deny"
+"~/.gemini/antigravity-cli/installation_id" = "deny"
+"~/.gemini/google_accounts.json" = "deny"
+"~/.gemini/oauth_creds.json" = "deny"
+"~/.git-credentials" = "deny"
+"~/.grok/auth.json" = "deny"
+"~/.grok/mcp_credentials.json" = "deny"
+"~/.kube/config" = "deny"
+"~/.local/share/crush/crush.db" = "deny"
+"~/.local/share/crush/crush.json" = "deny"
+"~/.local/share/opencode/account.json" = "deny"
+"~/.local/share/opencode/auth.json" = "deny"
+"~/.local/state/opencode/service*.json" = "deny"
+"~/.netrc" = "deny"
+"~/.npmrc" = "deny"
+"~/.omp/agent/agent.db" = "deny"
+"~/.omp/agent/secrets.yml" = "deny"
+"~/.pgpass" = "deny"
+"~/.pi/agent/auth.json" = "deny"
+"~/.pi/agent/mcp-auth.json" = "deny"
+"~/.pypirc" = "deny"
+"~/.ssh" = "deny"
+
+[permissions.workspace-hardened.filesystem.":workspace_roots"]
+"**/*.jks" = "deny"
+"**/*.key" = "deny"
+"**/*.p12" = "deny"
+"**/*.pem" = "deny"
+"**/*.pfx" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+"**/.htpasswd" = "deny"
+"**/.npmrc" = "deny"
+"**/id_ecdsa" = "deny"
+"**/id_ed25519" = "deny"
+"**/id_rsa" = "deny"
 
 [shell_environment_policy]
 inherit = "core"
