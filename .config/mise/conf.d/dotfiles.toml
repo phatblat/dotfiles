@@ -3859,8 +3859,18 @@ source = "~/dev/dotfiles/.config/ness/cases/995-allow-ness-repo-target.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/ness/cases/995-opencode-state-service-read.json"]
+source = "~/dev/dotfiles/.config/ness/cases/995-opencode-state-service-read.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/ness/cases/996-deny-controlplane-rust-just.json"]
 source = "~/dev/dotfiles/.config/ness/cases/996-deny-controlplane-rust-just.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/996-opencode-state-service-write.json"]
+source = "~/dev/dotfiles/.config/ness/cases/996-opencode-state-service-write.json"
 mode = "symlink"
 relative = false
 
@@ -10831,6 +10841,11 @@ relative = false
 
 [dotfiles."~/scripts/mask-oc-config.sh"]
 source = "~/dev/dotfiles/scripts/mask-oc-config.sh"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/scripts/mask-pi-settings.sh"]
+source = "~/dev/dotfiles/scripts/mask-pi-settings.sh"
 mode = "symlink"
 relative = false
 

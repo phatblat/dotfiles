@@ -1,6 +1,6 @@
 ---
 name: adversarial-review
-description: "Get a one-round, fresh-context critique of a design decision from an assigned opposing position before presenting it. Use before recommending an architecture, design, or technology change (replace X with Y, adopt, migrate, restructure, rewrite), or when asked for an adversarial review, red team, or devil's advocate pass. Not for code diffs (requesting-code-review) or interviewing the user (grilling)."
+description: "Run a one-round, fresh-context subagent critique of a design or architecture proposal before presenting it, or when asked for an adversarial review or red-team pass. Not for code diffs or grilling."
 ---
 
 # Adversarial Review

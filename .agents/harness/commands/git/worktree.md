@@ -8,15 +8,19 @@ argument-hint: "[create|switch|remove|list|verify] [branch] [--allow-home]"
 
 # Git Worktree: Create, Switch, Or Delete A Worktree
 
+Before any other action, read `~/.agents/skills/git-worktree/SKILL.md` in full with your file-read tool and follow it exactly — its Actions table, Session Rebase Protocol, and Deleting guards are the single source of truth for this command. Do not restate that procedure here; the two must not drift.
+
 Create, switch to, or delete a git worktree under the `~/.worktrees/<path-key>/<branch>` convention, then rebase the agent session onto it.
 
 ## Context Gathering
 
-Collect all needed state in one pass:
+Collect all needed state in one shell call:
 
-!`git branch --show-current 2>/dev/null`
-!`git worktree list --porcelain`
-!`wt list 2>/dev/null`
+```bash
+git branch --show-current 2>/dev/null
+git worktree list --porcelain
+wt list 2>/dev/null
+```
 
 ## Parse Arguments
 
@@ -29,10 +33,6 @@ Tokens come from `$ARGUMENTS`, with `--allow-home` extracted wherever it appears
 | 1, and token is not a known verb | `action` = `switch`; `branch` = token |
 | 2 | `action` = token 1; `branch` = token 2 |
 | 3+ | Stop; print `usage: /git:worktree [create|switch|remove|list|verify] [branch] [--allow-home]` |
-
-## Instructions
-
-Invoke the `git-worktree` skill and follow it exactly — its Actions table, Session Rebase Protocol, and Deleting guards are the single source of truth for this command. Do not restate that procedure here; the two must not drift.
 
 ## Report
 

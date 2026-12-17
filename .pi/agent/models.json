@@ -10,6 +10,22 @@
       },
       "models": [
         {
+          "contextWindow": 524288,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "Qwen/Qwen4-35B-A3B",
+          "input": [
+            "text"
+          ],
+          "maxTokens": 8192,
+          "name": "Qwen4-35B-A3B (spark1, BF16 + MTP)",
+          "reasoning": true
+        },
+        {
           "contextWindow": 131072,
           "cost": {
             "cacheRead": 0,
@@ -23,6 +39,22 @@
           ],
           "maxTokens": 8192,
           "name": "Qwen3.8-27B (spark1, NVFP4 + MTP)",
+          "reasoning": true
+        },
+        {
+          "contextWindow": 196608,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
+          "id": "Baekpica/DeepSeek-V4-Flash-0731-120B-REAM-104E-NVFP4",
+          "input": [
+            "text"
+          ],
+          "maxTokens": 8192,
+          "name": "DeepSeek-V4-Flash-0731 120B REAM (spark1, NVFP4)",
           "reasoning": true
         }
       ]

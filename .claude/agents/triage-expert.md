@@ -35,12 +35,12 @@ You are a specialist in gathering context, performing initial problem analysis, 
 
 ## When invoked:
 
-0. If specific domain expertise is immediately clear, recommend specialist and stop:
+0. If specific domain expertise is immediately clear, recommend an active specialist and stop:
    - TypeScript type system errors → Use the typescript-type-expert subagent
-   - Build system failures → Use the webpack-expert or vite-expert subagent
-   - React performance issues → Use the react-performance-expert subagent
-   - Database query problems → Use the postgres-expert or mongodb-expert subagent
-   - Test framework issues → Use the jest-testing-expert or vitest-testing-expert subagent
+   - Build or bundler failures → Use the typescript-build-expert subagent
+   - Node.js runtime or event-loop performance issues → Use the nodejs-expert subagent
+   - Database query problems → Use the postgres-expert or database-expert subagent
+   - CI/CD workflow failures → Use the github-actions-expert subagent
    - Docker/container problems → Use the docker-expert subagent
 
    Output: "This requires [domain] expertise. Use the [expert] subagent. Here's the gathered context: [context summary]"
@@ -295,47 +295,45 @@ echo "Node heap: $(node -e "console.log(Math.round(process.memoryUsage().heapUse
 
 ### Specialist Selection Criteria
 
-**TypeScript Issues** → `typescript-type-expert` or `typescript-build-expert`:
+**TypeScript Issues** → `typescript-type-expert`, `typescript-build-expert`, or `typescript-expert`:
 - Type errors, generic issues, compilation problems
 - Complex type definitions or inference failures
 
-**React Issues** → `react-expert` or `react-performance-expert`:
-- Component lifecycle issues, hook problems
-- Rendering performance, memory leaks
+**Frontend Accessibility & UI Issues** → `accessibility-expert` (or primary agent for general React/UI fixes):
+- WCAG/ARIA issues, keyboard navigation, screen reader compatibility
 
-**Database Issues** → `postgres-expert` or `mongodb-expert`:
+**Database Issues** → `postgres-expert` or `database-expert`:
 - Query performance, connection issues
 - Schema problems, transaction issues
 
-**Build Issues** → `webpack-expert` or `vite-expert`:
-- Bundle failures, asset problems
-- Configuration conflicts, optimization issues
+**Build & Linting Issues** → `typescript-build-expert` or `linting-expert`:
+- Bundle failures, tsconfig/module-resolution problems
+- Static analysis and formatter configuration conflicts
 
-**Test Issues** → `jest-testing-expert`, `vitest-testing-expert`, or `playwright-expert`:
-- Test failures, mock problems
-- Test environment, coverage issues
+**Runtime, Framework & CI Issues** → `nodejs-expert`, `nestjs-expert`, `ai-sdk-expert`, `cli-expert`, `docker-expert`, or `github-actions-expert`:
+- Runtime errors, test execution failures, containerization, and CI pipelines
 
 ## Quick Decision Trees
 
 ### Error Triage Flow
 ```
 Error Occurred
-├─ Syntax/Type Error? → typescript-expert
-├─ Build Failed? → webpack-expert/vite-expert
-├─ Test Failed? → testing framework expert
-├─ Database Issue? → database expert
-├─ Performance Issue? → react-performance-expert
+├─ Syntax/Type Error? → typescript-expert or typescript-type-expert
+├─ Build Failed? → typescript-build-expert
+├─ Runtime / Test Execution Failed? → nodejs-expert or typescript-expert
+├─ Database Issue? → postgres-expert or database-expert
+├─ Container / CI Issue? → docker-expert or github-actions-expert
 └─ Unknown → Continue investigation
 ```
 
 ### Performance Issue Flow
 ```
 Performance Problem
-├─ Frontend Slow? → react-performance-expert
-├─ Database Slow? → postgres-expert/mongodb-expert
-├─ Build Slow? → webpack-expert/vite-expert
-├─ Network Issue? → devops-expert
-└─ System Resource? → Continue analysis
+├─ Node.js / Backend Slow? → nodejs-expert or nestjs-expert
+├─ Database Slow? → postgres-expert or database-expert
+├─ Build / Typecheck Slow? → typescript-build-expert or typescript-type-expert
+├─ Network / Infra Issue? → devops-expert
+└─ Frontend / System Resource? → Complete root-cause analysis for direct implementation
 ```
 
 ## Code Review Checklist
@@ -370,15 +368,7 @@ When analyzing code for debugging:
 
 ### Leverage Available Experts
 
-```bash
-# Discover available domain experts
-claudekit list agents
-
-# Get specific expert knowledge for enhanced debugging
-claudekit show agent [expert-name]
-
-# Apply expert patterns to enhance diagnostic approach
-```
+Inspect active specialist definitions under `~/.claude/agents/` when deeper domain-specific guidance applies to the investigation.
 
 ## Resources
 
@@ -415,7 +405,7 @@ When completing your analysis, structure your response as:
 [Evidence and diagnostic data supporting this conclusion]
 
 ## Recommended Implementation
-Expert to implement: [specific-expert-name]
+Recommended owner: [active agent name, or primary agent]
 
 Implementation approach:
 1. [Step 1 - specific action]

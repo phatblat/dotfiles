@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": {
+      "decision": "ask",
+      "reason": "run_workflow executes Python outside PreToolUse; confirm workflow script"
+    }
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "Script": "phase('Review')\nlog('ok')"
+      },
+      "name": "run_workflow"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}

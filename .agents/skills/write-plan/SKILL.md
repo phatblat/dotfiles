@@ -2,7 +2,8 @@
 name: write-plan
 description: "Spec-driven-dev (SDD) pipeline, explicit invocation only (`$write-plan`): discuss a feature, draft plans/<date>_<slug>.md, and vet it through isolated sdd-* review passes. For the default plan workflow (PLAN.md) use writing-plans."
 source: https://github.com/mkrtchian/spec-driven-dev (v1.11.0)
-argument-hint: "<optional-path-to-requirements-or-spec>"
+metadata:
+  argument-hint: "<optional-path-to-requirements-or-spec>"
 disable-model-invocation: true
 ---
 

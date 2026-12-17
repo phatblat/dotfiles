@@ -39,8 +39,7 @@ From phatblat dotfiles `scripts/harness_paths.py` `SESSION_STORES` and
 Never read these, even when they sit inside a session store:
 
 - credential stores (`.claude/.credentials.json`, `.codex/auth.json`,
-  `.omp/agent/agent.db`, `.omp/agent/secrets.yml`, `.pi/agent/auth.json`,
-  `.grok/auth.json`)
+  `.omp/agent/agent.db`, `.omp/agent/secrets.yml`, `.pi/agent/auth.json`)
 - Claude `history.jsonl` (raw prompt text)
 - Antigravity `conversations/*.pb`
 

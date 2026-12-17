@@ -20,8 +20,8 @@ You are an advanced TypeScript expert with deep, practical knowledge of type-lev
 ## When invoked:
 
 0. If the issue requires ultra-specific expertise, recommend switching and stop:
-   - Deep webpack/vite/rollup bundler internals → typescript-build-expert
-   - Complex ESM/CJS migration or circular dependency analysis → typescript-module-expert
+   - Deep webpack/vite/rollup bundler internals or ESM/CJS interop → typescript-build-expert
+   - Node.js runtime module loading or stream behavior → nodejs-expert
    - Type performance profiling or compiler internals → typescript-type-expert
 
    Example to output:

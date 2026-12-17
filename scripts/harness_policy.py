@@ -27,15 +27,37 @@ from pathlib import Path
 from typing import Any
 
 # Shared MCP servers, rendered into every harness that has a verified consumer.
-# stdio entries use `npx -y` so no global install is assumed. `filesystem`'s
-# root is the home directory.
-MCP_SERVERS: dict[str, dict[str, Any]] = {
-    "filesystem": {
-        "type": "stdio",
-        "command": "npx",
-        "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/phatblat"],
-    },
-}
+# stdio entries use `npx -y` so no global install is assumed.
+MCP_SERVERS: dict[str, dict[str, Any]] = {}
+
+# Arbitrary shell file-readers excluded from OpenCode auto-allow so shell
+# commands cannot bypass `OPENCODE_READ_DENY_PATTERNS` without a prompt
+# (`ness` `evaluate_command` inspects shell writes, not shell reads).
+OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
+    {
+        "awk",
+        "cat",
+        "cmp",
+        "cut",
+        "diff",
+        "grep",
+        "head",
+        "jq",
+        "nl",
+        "prettier",
+        "python3",
+        "rg",
+        "sed",
+        "sg",
+        "shfmt",
+        "sort",
+        "tail",
+        "tee",
+        "tr",
+        "uniq",
+        "yq",
+    }
+)
 
 # The approval baseline lives with the rest of the safety policy
 # (decision 2026-10-17-ness-policy-as-data). Read from the repo checkout so a
@@ -129,6 +151,8 @@ def bash_rules(style: str) -> Any:
     if style == "opencode":
         opencode_rules: dict[str, str] = {}
         for cmd in allow_prefix:
+            if cmd in OPENCODE_EXCLUDED_ALLOW_PREFIXES:
+                continue
             opencode_rules[f"{cmd}*"] = "allow"
         for cmd in allow_exact:
             opencode_rules[cmd] = "allow"

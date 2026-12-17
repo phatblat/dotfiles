@@ -152,9 +152,10 @@ def build_tester_prompt(
         f"Base commit: {base_sha}",
         f"Plan path: {plan_path}",
         (
-            "Rules: read-only check run only. Do not create, edit, or delete files, "
-            "and never commit, push, stash, switch branches, or otherwise write git "
-            "refs or the index."
+            "Rules: read-only check run only. Pass the repository root as bash's "
+            "cwd parameter on every call; never cd. Do not create, edit, or delete "
+            "files, and never commit, push, stash, switch branches, or otherwise "
+            "write git refs or the index."
         ),
         (
             "Task: discover and run the repository's check-only tests and linters "
@@ -185,8 +186,9 @@ def build_reviewer_prompt(
         f"Base commit: {base_sha}",
         f"Plan path: {plan_path} (read for requirements only; never raise findings about it)",
         (
-            "Rules: read-only review. Do not create, edit, or delete files, and "
-            "never write git refs or the index."
+            "Rules: read-only review. Pass the repository root as bash's cwd "
+            "parameter on every call; never cd. Do not create, edit, or delete "
+            "files, and never write git refs or the index."
         ),
         (
             f"Task: review `git diff {base_sha} -- ':!{plan_path}'` plus untracked "
@@ -220,8 +222,9 @@ def build_security_prompt(
         f"Repository root: {repo_root}",
         f"Base commit: {base_sha}",
         (
-            "Rules: read-only security review. Read the changed files directly; "
-            "do not edit files or modify git state."
+            "Rules: read-only security review. Read the changed files directly "
+            "(pass the repository root as bash's cwd parameter if running shell "
+            "commands; never cd); do not edit files or modify git state."
         ),
         f"Changed files to audit: {changed_text}",
         f"Deleted files (cannot be read): {deleted_text}",

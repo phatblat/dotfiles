@@ -1,0 +1,18 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": null
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "Path": "/tmp/notes.txt"
+      },
+      "name": "read_file"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}

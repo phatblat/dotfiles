@@ -4,9 +4,6 @@
   "diffs": {
     "wrap": "word"
   },
-  "plugins": [
-    "oh-my-openagent@4.19.4"
-  ],
   "session": {
     "scrollbar": false,
     "sidebar": "auto",

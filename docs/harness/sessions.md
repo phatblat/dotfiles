@@ -18,7 +18,7 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 | opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-16 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
 | pi | aligned | native | - | probe · 1.10.0 · 2026-12-16 | native compaction settings plus extension status |
 | omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-16 | compaction preservation contract inlined with shared harness instructions |
-| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.31 · 2026-12-16 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.32 · 2026-12-16 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
 
 ### Not yet researched
 

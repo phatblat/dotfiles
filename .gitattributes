@@ -70,3 +70,11 @@
 # the app reads is never touched. Install the filter with `just git-filters`.
 # Filter script: ~/scripts/mask-claude-desktop.sh
 "Library/Application Support/Claude/claude_desktop_config.json" filter=claude-desktop-config
+
+# Pi rewrites `lastChangelogVersion` into ~/.pi/agent/settings.json (without a
+# trailing newline) whenever the CLI upgrades. The `pi-settings` clean filter
+# strips `lastChangelogVersion` and preserves a trailing newline in the
+# committed blob so version bumps do not dirty git history; the on-disk file
+# Pi reads is never touched. Install the filter with `just git-filters`.
+# Filter script: ~/scripts/mask-pi-settings.sh
+.pi/agent/settings.json filter=pi-settings

@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | partial | adapter | - | probe · 2.1.347 (Claude Code) · 2026-12-16 | - |
+| claude | aligned | adapter | - | probe · 2.1.347 (Claude Code) · 2026-12-16 | generated SKILL.md pointers verified in live sessions via 8 confirmed Claude skill_invoke observations (2026-12-08..2026-12-11) |
 | codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-16 | - |
 | opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-16 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-16 | - |
 | omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-16 | - |
-| antigravity | aligned | native | - | probe · 1.5.31 · 2026-12-16 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
+| antigravity | aligned | native | - | probe · 1.5.32 · 2026-12-16 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
 
 ### skills.manual_only · p1
 
@@ -31,7 +31,7 @@ Note: Codex 0.162.1: `allow_implicit_invocation: false` removes the skill from t
 |---|---|---|---|---|---|
 | claude | unknown | none | `disable-model-invocation: true` | - | - |
 | codex | unknown | none | `agents/openai.yaml` `policy.allow_implicit_invocation: false` | - | - |
-| opencode | absent | none | No per-skill invocation-policy field | docs · 1.18.25 · 2026-09-02 | Permissions are keyed by tool (bash/edit/skill/...) and match input patterns, not an invocation-policy flag; `skill` permission can only allow/ask/deny loading a named skill outright, it cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or gate it behind `[[skills.config]] enabled = false`-style per-project config; there is no Codex-equivalent policy toggle to port. |
+| opencode | absent | none | No per-skill invocation-policy field | docs · v2.5.1 · 2026-12-16 | OpenCode V2 `permissions` rules match `{ action, resource, effect }` rather than a per-skill invocation-policy flag; `action: "skill"` can only allow/ask/deny loading a named skill resource outright, and cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or deny its skill ID in project permissions; there is no Codex-equivalent policy toggle to port. |
 | pi | unknown | none | Local adapter or command wrapper | - | - |
 | omp | unknown | none | Local adapter or command wrapper | - | - |
 | antigravity | absent | none | No per-skill invocation policy field | docs · - · 2026-12-07 | Native .agents/skills discovery loads all skills; no per-skill allow_implicit_invocation equivalent. |

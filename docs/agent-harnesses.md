@@ -8,19 +8,19 @@ Coverage: 65/270 cells verified (24%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.347 (Claude Code) | 2026-08-29 | 9 | 1 | 0 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.347 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.177.4 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
 | opencode | new port | opencode v2.5.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.10.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.6.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.5.31 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
+| antigravity | tracked port | 1.5.32 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 
 ## Domains
 
 | Domain | Page | Capabilities | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|
 | Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 6 | 0 | 0 | 0 | 0 | 12 |
-| Skills | [harness/skills.md](harness/skills.md) | 7 | 5 | 1 | 0 | 0 | 2 | 34 |
+| Skills | [harness/skills.md](harness/skills.md) | 7 | 6 | 0 | 0 | 0 | 2 | 34 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 0 | 1 | 0 | 1 | 12 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 5 | 0 | 0 | 0 | 1 | 18 |
 | Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 2 | 0 | 0 | 0 | 18 |
@@ -37,7 +37,6 @@ Coverage: 65/270 cells verified (24%)
 
 | Harness | Capability | Next action |
 |---|---|---|
-| claude | skills.shared | Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation |
 | codex | permissions.rules | Decide whether to render ~/.codex/rules/*.rules from harness_policy.py or record native hand-maintenance as aligned |
 | opencode | hooks.safety | Runtime-verify that the V2 execute.before hook fires and blocks in opencode |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
@@ -46,16 +45,16 @@ Coverage: 65/270 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-16 | antigravity | - | version | 1.5.31 | 1.5.32 |
+| 2026-12-16 | pi | agents.specialists | surface | No agent registry or subagent support in Pi 1.2.0 | No agent registry or subagent support in Pi 1.10.0 |
+| 2026-12-16 | opencode | hooks.safety | probe | fail | pass |
+| 2026-12-16 | omp | commands.active | mode | native | adapter |
+| 2026-12-16 | claude | skills.shared | parity | partial | aligned |
 | 2026-12-16 | omp | - | version | omp/19.6.0 | omp/19.6.1 |
 | 2026-12-16 | claude | - | version | 2.1.346 (Claude Code) | 2.1.347 (Claude Code) |
 | 2026-12-16 | antigravity | - | version | 1.5.30 | 1.5.31 |
 | 2026-12-15 | omp | - | version | omp/19.5.1 | omp/19.6.0 |
 | 2026-12-15 | opencode | maintenance.config_validation | probe | unavailable | pass |
-| 2026-12-15 | opencode | hooks.safety | probe | unavailable | fail |
-| 2026-12-14 | opencode | maintenance.config_validation | probe | unavailable | pass |
-| 2026-12-14 | opencode | hooks.safety | probe | unavailable | fail |
-| 2026-12-13 | codex | - | version | codex-cli 0.177.3 | codex-cli 0.177.4 |
-| 2026-12-13 | opencode | maintenance.config_validation | probe | pass | unavailable |
 
 ## Permanent divergences
 

@@ -33,6 +33,12 @@ load helpers/setup
   [ "$status" -eq 0 ]
 }
 
+@test "agent-harnesses: Pi settings render and tolerate lastChangelogVersion drift" {
+  run python3 "${BATS_TEST_DIRNAME}/test_agent_harnesses_pi_settings.py"
+
+  [ "$status" -eq 0 ]
+}
+
 @test "agent-harnesses: verify checks OMP agent frontmatter and zero-prompt RPC readiness" {
   run python3 "${BATS_TEST_DIRNAME}/test_agent_harnesses_verify.py"
 
@@ -53,6 +59,12 @@ load helpers/setup
 
 @test "omp review-wave: prompt contracts, severity normalization and failure isolation" {
   run python3 "${BATS_TEST_DIRNAME}/test_omp_review_wave.py"
+
+  [ "$status" -eq 0 ]
+}
+
+@test "home-spec: file-linked skill directory-symlink guard unit tests pass" {
+  run python3 "${BATS_TEST_DIRNAME}/test_home_spec.py"
 
   [ "$status" -eq 0 ]
 }

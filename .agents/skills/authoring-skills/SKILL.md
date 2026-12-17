@@ -1,6 +1,6 @@
 ---
 name: authoring-skills
-description: "Author or audit an agent skill (a SKILL.md package) so it works across every harness this project targets: Claude Code, Claude.ai, Codex, Cursor, OpenCode, Antigravity, Grok, Pi, and Oh My Pi. Use when creating a new skill, when adding a user-invoked setup skill to a skill collection, when converting a harness-specific skill (Claude-only frontmatter, Cursor .mdc rules) into a portable one, or when validating a SKILL.md against the agentskills.io specification before publishing it."
+description: "Author, port, or audit portable SKILL.md packages across Claude, Codex, OpenCode, Antigravity, Pi, and Oh My Pi. Use when creating skills, setup skills, or validating agentskills.io compliance."
 license: MIT
 metadata:
   author: phatblat
@@ -26,7 +26,7 @@ is that checklist.
 ### 1. Know the target set
 
 Every skill published here must work unchanged on Claude Code and
-Claude.ai, Codex, Cursor, OpenCode, Antigravity, Grok, Pi, and Oh My Pi.
+Claude.ai, Codex, OpenCode, Antigravity, Pi, and Oh My Pi.
 All of them read `SKILL.md` directly, so the portable form is the only
 form and there is no per-harness variant to plan. That fixes the
 frontmatter budget to the fields in `references/spec-fields.md`. A skill
@@ -82,9 +82,9 @@ constraint, hyphen rules): `references/spec-fields.md`.
 
 ### 4. Add adjacent instruction formats only for different behavior
 
-Every client in this repository's target set reads `SKILL.md`, including
-Cursor. Do not mirror a portable skill merely because a target also supports a
-different instruction format:
+Every client in this repository's target set reads `SKILL.md`. Do not mirror a
+portable skill merely because a client also supports a different instruction
+format:
 
 - **`AGENTS.md`** is plain prose, always loaded rather than triggered. Put
   repository-wide facts there when they must be present for every task; do not

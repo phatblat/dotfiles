@@ -1,7 +1,7 @@
 # Cross-Harness Compatibility Matrix
 
 The target client set for a portable skill is Claude Code, Claude.ai, Codex and
-ChatGPT, Cursor, OpenCode, Antigravity, Grok, Pi and Oh My Pi. All of them read
+ChatGPT, OpenCode, Antigravity, Pi, and Oh My Pi. All of them read
 `SKILL.md`, so one spec-compliant skill covers the whole set, and so do the
 other `SKILL.md` clients at <https://agentskills.io/clients> (Gemini CLI,
 Windsurf, Cline, Roo Code, and more). The columns below matter only when a
@@ -53,7 +53,7 @@ specification:
 
 | Clients                                                                    | Metadata                                                          | Fallback needed? |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------------- |
-| Claude Code, Cursor, Grok, Pi, Oh My Pi                                    | `disable-model-invocation: true`                                  | No               |
+| Claude Code, Pi, Oh My Pi                                                  | `disable-model-invocation: true`                                  | No               |
 | Codex and ChatGPT                                                          | `policy.allow_implicit_invocation: false` in `agents/openai.yaml` | No               |
 | Every other client, including Claude.ai, OpenCode, Antigravity, Gemini CLI | No equivalent control                                             | Yes              |
 

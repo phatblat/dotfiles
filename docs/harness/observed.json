@@ -197,7 +197,7 @@
       "date": "2026-12-16",
       "detail": ".claude/skills/test-driven-development/SKILL.md",
       "mode": "adapter",
-      "parity": "partial",
+      "parity": "aligned",
       "result": "pass",
       "surface": ""
     },
@@ -333,8 +333,8 @@
     },
     "commands.active": {
       "date": "2026-12-16",
-      "detail": ".claude/commands/2ndbrain.md",
-      "mode": "native",
+      "detail": ".omp/agent/commands/2ndbrain.md",
+      "mode": "adapter",
       "parity": "aligned",
       "result": "pass",
       "surface": ""
@@ -457,10 +457,10 @@
     },
     "hooks.safety": {
       "date": "2026-12-16",
-      "detail": "opencode plugin list output lacks \\bshared-harness-guard\\b",
+      "detail": "opencode plugin list output matches \\bshared-harness-guard\\b",
       "mode": "adapter",
       "parity": "partial",
-      "result": "fail",
+      "result": "pass",
       "surface": ""
     },
     "instructions.global": {
@@ -553,7 +553,7 @@
     "agents.specialists": {
       "mode": "none",
       "parity": "absent",
-      "surface": "No agent registry or subagent support in Pi 1.2.0"
+      "surface": "No agent registry or subagent support in Pi 1.10.0"
     },
     "agents.tool_restrictions": {
       "mode": "none",

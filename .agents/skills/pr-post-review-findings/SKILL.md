@@ -68,7 +68,7 @@ Post findings from the most recent review or code-review output in the conversat
 
 6. Record in today's daily note.
 
-   Append this review to the `# Reviews` section of today's daily note (seeded by `$work-start`) so the worklog captures which PRs you reviewed and every comment you left.
+   Append this review to the `# Reviews` section of today's daily note (seeded by `$work-start-day`) so the worklog captures which PRs you reviewed and every comment you left.
 
    Resolve the note path:
 

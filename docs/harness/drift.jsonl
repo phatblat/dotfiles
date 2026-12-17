@@ -534,3 +534,8 @@
 {"capability":"-","date":"2026-12-16","detail":"","field":"version","from":"1.5.30","harness":"antigravity","to":"1.5.31","version_from":"1.5.30","version_to":"1.5.31"}
 {"capability":"-","date":"2026-12-16","detail":"","field":"version","from":"2.1.346 (Claude Code)","harness":"claude","to":"2.1.347 (Claude Code)","version_from":"2.1.346 (Claude Code)","version_to":"2.1.347 (Claude Code)"}
 {"capability":"-","date":"2026-12-16","detail":"","field":"version","from":"omp/19.6.0","harness":"omp","to":"omp/19.6.1","version_from":"omp/19.6.0","version_to":"omp/19.6.1"}
+{"capability":"skills.shared","date":"2026-12-16","detail":".claude/skills/test-driven-development/SKILL.md","field":"parity","from":"partial","harness":"claude","to":"aligned","version_from":"2.1.347 (Claude Code)","version_to":"2.1.347 (Claude Code)"}
+{"capability":"commands.active","date":"2026-12-16","detail":".omp/agent/commands/2ndbrain.md","field":"mode","from":"native","harness":"omp","to":"adapter","version_from":"omp/19.6.1","version_to":"omp/19.6.1"}
+{"capability":"hooks.safety","date":"2026-12-16","detail":"opencode plugin list output matches \\bshared-harness-guard\\b","field":"probe","from":"fail","harness":"opencode","to":"pass","version_from":"opencode v2.5.1","version_to":"opencode v2.5.1"}
+{"capability":"agents.specialists","date":"2026-12-16","detail":"","field":"surface","from":"No agent registry or subagent support in Pi 1.2.0","harness":"pi","to":"No agent registry or subagent support in Pi 1.10.0","version_from":"1.10.0","version_to":"1.10.0"}
+{"capability":"-","date":"2026-12-16","detail":"","field":"version","from":"1.5.31","harness":"antigravity","to":"1.5.32","version_from":"1.5.31","version_to":"1.5.32"}

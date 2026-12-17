@@ -18,9 +18,11 @@
 }
 
 @test "retro command stops treating TaskOutput as the standard wait API" {
-  retro_body="$(cat "$BATS_TEST_DIRNAME/../.agents/harness/commands/retro.md")"
-  [[ "$retro_body" == *"TaskStop"* ]]
-  [[ "$retro_body" != *"TaskOutput"* ]]
+  retro_cmd="$(cat "$BATS_TEST_DIRNAME/../.agents/harness/commands/retro.md")"
+  retro_skill="$(cat "$BATS_TEST_DIRNAME/../.agents/skills/retro/SKILL.md")"
+  [[ "$retro_cmd" == *"~/.agents/skills/retro/SKILL.md"* ]]
+  [[ "$retro_cmd" != *"TaskOutput"* ]]
+  [[ "$retro_skill" != *"TaskOutput"* ]]
 }
 
 @test "plan-driven skills prefer native task tools with TodoWrite fallback" {

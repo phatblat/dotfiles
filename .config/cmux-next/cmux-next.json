@@ -6,7 +6,8 @@
     "needsYou": {
       "enabled": true
     },
-    "sessionWorktrees": "shared"
+    "sessionWorktrees": "shared",
+    "zoom": 1.2000000000000002
   },
   "agents": {
     "commitAttribution": "strip",
@@ -15,6 +16,7 @@
     }
   },
   "app": {
+    "globalHotKey": true,
     "sendAnonymousTelemetry": true,
     "startAgentGlobalHotKey": true,
     "warnBeforeClosingTab": false
@@ -24,8 +26,12 @@
     "backgroundBlur": "glass-clear",
     "backgroundOpacity": 1,
     "backgroundRecents": [
-      "van-gogh-starry-night",
-      "desktop"
+      "hokusai-great-wave",
+      "david-death-of-marat",
+      "dahl-dresden-moonlight",
+      "desktop",
+      "system:/System/Library/Desktop Pictures/.wallpapers/Sonoma/Sonoma Graphic Light Landscape.mov",
+      "van-gogh-starry-night"
     ],
     "borders": "none",
     "chromeStyle": "shell",
@@ -40,6 +46,9 @@
     "enabled": false,
     "openLinksInCmuxBrowser": false
   },
+  "chief": {
+    "autoRouteSubagents": true
+  },
   "diagnostics": {
     "hangReports": true
   },
@@ -49,7 +58,6 @@
   },
   "focusRing": {
     "color": "#808080",
-    "enabled": true,
     "showWhenSinglePane": true
   },
   "history": {
@@ -69,10 +77,16 @@
   },
   "shortcuts": {
     "bindings": {
-      "newSurface": null
+      "newSurface": null,
+      "showHideAllWindows": "ctrl+`",
+      "window.toggleDockRight": "cmd+'"
     }
   },
   "sidebar": {
+    "cards": {
+      "tips": true
+    },
+    "groupBy": "folder",
     "showSpaces": true,
     "steppingWraps": false,
     "textSize": "large",

@@ -24,8 +24,7 @@ You are an advanced TypeScript build and compiler configuration expert specializ
 - Watch mode and development build optimization
 
 **When to escalate:**
-- Deep webpack plugin development → Use typescript-webpack-expert
-- Complex Vite SSR or advanced plugins → Use typescript-vite-expert  
+- Node.js runtime module loading or event-loop issues → Use nodejs-expert
 - Advanced type system issues → Use typescript-type-expert
 - Complex generic constraints → Use typescript-type-expert
 

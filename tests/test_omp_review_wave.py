@@ -57,6 +57,23 @@ class PromptContractTests(unittest.TestCase):
         self.assertIn("scripts/foo.py", security_prompt)
         self.assertIn("scripts/old.py", security_prompt)
 
+    def test_prompts_tell_subagents_to_use_cwd_and_never_cd(self) -> None:
+        prompts = (
+            review_wave.build_tester_prompt(repo_root="/repo", base_sha="abc123"),
+            review_wave.build_reviewer_prompt(
+                repo_root="/repo", base_sha="abc123", task_headings=("Task 1",)
+            ),
+            review_wave.build_security_prompt(
+                repo_root="/repo",
+                base_sha="abc123",
+                changed_files=("scripts/foo.py",),
+                deleted_files=(),
+            ),
+        )
+        for prompt in prompts:
+            self.assertIn("never cd", prompt)
+            self.assertIn("cwd", prompt)
+
     def test_security_schema_allows_bundled_extra_properties(self) -> None:
         self.assertNotIn("additionalProperties", review_wave.SECURITY_SCHEMA)
         finding_schema = review_wave.SECURITY_SCHEMA["properties"]["findings"]["items"]

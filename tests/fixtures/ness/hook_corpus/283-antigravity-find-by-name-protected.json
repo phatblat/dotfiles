@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": {
+      "decision": "deny",
+      "reason": "protected file blocked: /Users/phatblat/.ssh"
+    }
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "Pattern": "*",
+        "SearchDirectory": "/Users/phatblat/.ssh"
+      },
+      "name": "find_by_name"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}

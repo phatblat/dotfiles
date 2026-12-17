@@ -72,11 +72,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "awk*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "basename*"
     },
     {
@@ -117,17 +112,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "cat*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "claude mcp list"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "cmp*"
     },
     {
       "action": "shell",
@@ -142,17 +127,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "cut*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "date*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "diff*"
     },
     {
       "action": "shell",
@@ -367,21 +342,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "grep*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "head*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "jq*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "just*"
     },
     {
@@ -467,11 +427,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "prettier*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "printenv*"
     },
     {
@@ -492,11 +447,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "python3*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "readlink*"
     },
     {
@@ -507,17 +457,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "rg*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "ruff*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "sed*"
     },
     {
       "action": "shell",
@@ -527,17 +467,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "sg*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "shellcheck*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "shfmt*"
     },
     {
       "action": "shell",
@@ -547,22 +477,7 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "sort*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "stat*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "tail*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "tee*"
     },
     {
       "action": "shell",
@@ -573,11 +488,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "timeout*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "tr*"
     },
     {
       "action": "shell",
@@ -593,11 +503,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "typos*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "uniq*"
     },
     {
       "action": "shell",
@@ -628,11 +533,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "yarn*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "yq*"
     },
     {
       "action": "shell",
@@ -673,6 +573,11 @@
       "action": "shell",
       "effect": "ask",
       "resource": "git diff* --output*"
+    },
+    {
+      "action": "shell",
+      "effect": "ask",
+      "resource": "git diff* --no-index*"
     },
     {
       "action": "shell",
@@ -792,6 +697,11 @@
     {
       "action": "read",
       "effect": "deny",
+      "resource": "~/.local/state/opencode/service*.json"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
       "resource": "~/.local/share/opencode/auth.json"
     },
     {
@@ -818,6 +728,86 @@
       "action": "read",
       "effect": "deny",
       "resource": "~/.gemini/antigravity-cli/conversations/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.cursor/ai-tracking/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.grok/auth.json"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.grok/mcp_credentials.json"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.jks"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.key"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.p12"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.pem"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.pfx"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env.*"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env.local"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.htpasswd"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.npmrc"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_ecdsa"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_ed25519"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_rsa"
     },
     {
       "action": "read",

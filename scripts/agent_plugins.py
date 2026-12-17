@@ -212,9 +212,10 @@ def _load_live_plugins(harness: str) -> dict[str, Any]:
         result = subprocess.run(
             [harness, "plugin", "list", "--json"],
             check=False,
+            timeout=15,
             **run_kwargs,
         )
-    except OSError as exc:
+    except (OSError, subprocess.TimeoutExpired) as exc:
         return {
             "available": False,
             "plugins": [],

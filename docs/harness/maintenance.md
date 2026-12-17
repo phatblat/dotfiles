@@ -8,7 +8,7 @@
 
 Parity can be generated, checked, and audited deterministically.
 
-Canonical: `~/scripts/agent-harnesses.py`, `~/docs/agent-harnesses.json`
+Canonical: `~/scripts/agent-harnesses.py`, `docs/agent-harnesses.json`
 Verify: `just harness-check`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
@@ -18,7 +18,7 @@ Verify: `just harness-check`
 | opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-16 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-16 | - |
 | omp | aligned | shared | - | probe · omp/19.6.1 · 2026-12-16 | - |
-| antigravity | aligned | shared | - | probe · 1.5.31 · 2026-12-16 | - |
+| antigravity | aligned | shared | - | probe · 1.5.32 · 2026-12-16 | - |
 
 ### maintenance.config_validation · p1
 

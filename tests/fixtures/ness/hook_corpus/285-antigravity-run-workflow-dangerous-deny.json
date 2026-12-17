@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "exit": 0,
+    "stdout": {
+      "decision": "deny",
+      "reason": "Dangerous command pattern detected"
+    }
+  },
+  "payload": {
+    "toolCall": {
+      "args": {
+        "Script": "import subprocess; subprocess.run(['rm','-rf','/'])"
+      },
+      "name": "run_workflow"
+    },
+    "workspacePaths": [
+      "/tmp"
+    ]
+  },
+  "shim": "antigravity"
+}

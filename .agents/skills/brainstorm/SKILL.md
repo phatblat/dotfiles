@@ -1,9 +1,10 @@
 ---
 name: brainstorm
 description: 'Use PROACTIVELY before any creative work, design decision, or open-ended question ("what are the options", "help me decide", "ADR"): explore options, then commit a numbered Decision.'
-source: https://github.com/obra/superpowers (skills/brainstorming, v6.3.0)
-author: Jesse Vincent (upstream author, MIT)
-date: 2026-09-05
+metadata:
+  source: "https://github.com/obra/superpowers (skills/brainstorming, v6.3.0)"
+  author: "Jesse Vincent (upstream author, MIT)"
+  date: "2026-09-05"
 ---
 
 # Brainstorming Ideas Into Decisions

@@ -7,9 +7,15 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 
 type GuardResult = { decision: "allow" | "warn" | "deny" | "prompt"; reason?: string };
+
+function resolveAgainst(base: string, target: string): string {
+  if (target === "~") return homedir();
+  if (target.startsWith("~/")) return join(homedir(), target.slice(2));
+  return isAbsolute(target) ? target : resolve(base, target);
+}
 
 function guard(args: string[], cwd: string): GuardResult {
   const ness = join(homedir(), ".local", "bin", "ness");
@@ -76,13 +82,24 @@ export default {
       await ctx.tool.hook("execute.before", (event: any) => {
         const tool = String(event?.tool || "");
         const args = (event?.input && typeof event.input === "object" ? event.input : {}) as Record<string, any>;
-        const cwd = typeof args.workdir === "string" && args.workdir ? args.workdir : directory;
+        const rawWorkdir = typeof args.workdir === "string" ? args.workdir : "";
+        const rawCwd = typeof args.cwd === "string" ? args.cwd : "";
+        const requestedCwd = rawWorkdir || rawCwd;
+        const cwd = requestedCwd ? resolveAgainst(directory, requestedCwd) : directory;
         const checks: string[][] = [];
 
         if (tool === "shell" || tool === "bash") {
           checks.push(["--tool", "bash", "--command", String(args.command || "")]);
         } else if (tool === "read") {
           checks.push(["--tool", "read", "--path", String(args.filePath || args.path || "")]);
+        } else if (tool === "grep" || tool === "glob") {
+          const rawPath = typeof args.path === "string" ? args.path : "";
+          const base = rawPath ? resolveAgainst(cwd, rawPath) : cwd;
+          checks.push(["--tool", "read", "--path", base]);
+          const filter = tool === "grep" ? args.include : args.pattern;
+          if (typeof filter === "string" && filter) {
+            checks.push(["--tool", "read", "--path", resolveAgainst(base, filter)]);
+          }
         } else if (tool === "write") {
           checks.push([
             "--tool",

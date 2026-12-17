@@ -23,8 +23,10 @@ Classes of tracked path:
 Usage:
   home_spec.py generate [--repo DIR] [--source DIR]   rewrite the spec
   home_spec.py check [--repo DIR] [--source DIR]      exit 1 when the spec is stale
-  home_spec.py links [--repo DIR]      recreate the dangling-class links in $HOME and
-                                       migrate pre-migration symlink-only skill directories
+  home_spec.py links [--repo DIR]      recreate the dangling-class links in $HOME,
+                                       migrate pre-migration symlink-only skill directories,
+                                       and unlink legacy directory symlinks under file-linked
+                                       skill roots before `mise dot apply`
 
 Copyright: Ben Chatelain. MIT.
 """
@@ -91,6 +93,14 @@ DANGLING = (
 DIR_LINK_PARENTS = (
     ".agents/skills",
 )
+# Parent directories whose immediate tracked subdirectories hold file-level
+# symlinks (~/<parent>/<child>/SKILL.md -> ~/dev/dotfiles/<parent>/<child>/SKILL.md).
+# If ~/<parent>/<child> is itself a legacy directory symlink (e.g. pointing into
+# an external skill repo), `mise dot apply` traverses through it and overwrites
+# upstream files, so `links` unlinks the directory symlink first.
+FILE_LINK_PARENTS = (
+    ".claude/skills",
+)
 
 _ANCHORED = REPO_ONLY + LAUNCHD + COPY_CLASS + DANGLING + tuple(OUT_OF_REPO)
 
@@ -131,6 +141,29 @@ def dir_link_paths(repo: Path) -> list[str]:
         collapsed = _dir_link_target(p)
         if collapsed is not None:
             dirs.add(collapsed)
+    return sorted(dirs)
+
+
+def _file_link_dir(path: str) -> str | None:
+    """Return `<parent>/<child>` when `path` is a file inside a FILE_LINK_PARENTS subdir."""
+    for parent in FILE_LINK_PARENTS:
+        prefix = parent + "/"
+        if path.startswith(prefix):
+            rest = path[len(prefix) :]
+            if "/" in rest:
+                child = rest.split("/", 1)[0]
+                return f"{parent}/{child}"
+    return None
+
+
+def file_link_dirs(repo: Path) -> list[str]:
+    dirs: set[str] = set()
+    for p in tracked(repo):
+        if excluded(p):
+            continue
+        parent_dir = _file_link_dir(p)
+        if parent_dir is not None:
+            dirs.add(parent_dir)
     return sorted(dirs)
 
 
@@ -269,8 +302,18 @@ def _contains_only_repo_symlinks(directory: Path, repo: Path) -> bool:
 
 
 def ensure_links(repo: Path) -> int:
-    """Recreate dangling links and migrate pre-migration symlink-only skill dirs."""
+    """Recreate dangling links and migrate pre-migration skill dirs/symlinks."""
     home = Path(os.environ["HOME"])
+    for parent in FILE_LINK_PARENTS:
+        parent_path = home / parent
+        if parent_path.is_symlink():
+            parent_path.unlink()
+            print(f"migrated ~/{parent} (unlinked parent directory symlink before file-level apply)")
+    for path in file_link_dirs(repo):
+        target = home / path
+        if target.is_symlink():
+            target.unlink()
+            print(f"migrated ~/{path} (unlinked directory symlink before file-level apply)")
     for path in dir_link_paths(repo):
         target = home / path
         if target.is_symlink() or not target.is_dir():

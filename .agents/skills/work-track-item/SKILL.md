@@ -36,7 +36,7 @@ If the user provides only a number, assume `DXO-<number>`.
    note_path="$HOME/2ndBrain/daily-notes/${today_year}/${today_date} ${today_day}.md"
    ```
 
-   If missing, tell the user to run `$work-start` first.
+   If missing, tell the user to run `$work-start-day` first.
 
 2. Fetch item details:
 
@@ -44,20 +44,28 @@ If the user provides only a number, assume `DXO-<number>`.
    - For GitHub PRs, run `gh pr view <target> --json number,title,state,url,repository,headRefName`.
    - Detect linked Linear tickets or PRs from descriptions/comments where possible.
 
-3. Search for an existing section:
+3. Advance the ticket state (Linear tickets only). If the fetched state is `Todo` or `Backlog`, move it to `In Progress` before writing the note section:
+
+   ```bash
+   linear issue start <TICKET-ID>
+   ```
+
+   After the change, use `in-progress` for the `status::` field and note the transition in the log entry ("Started ticket (was todo)" or "Started ticket (was backlog)"). Skip this step for any other state and for PR inputs.
+
+4. Search for an existing section:
 
    ```bash
    grep -nE "^## .*${TICKET_ID}( |$)" "${note_path}"
    grep -nE "^## .*#${PR_NUMBER}( |$)" "${note_path}"
    ```
 
-4. If a section exists:
+5. If a section exists:
 
    - Update `status::` if changed.
    - Append `- \`HH:MM\` <note>` before the next H2 or section boundary.
    - Include a PR link when tracking a PR.
 
-5. If no section exists, insert a block:
+6. If no section exists, insert a block:
 
    ```markdown
    ## <TICKET-ID> <title-slug>
@@ -72,11 +80,11 @@ If the user provides only a number, assume `DXO-<number>`.
 
    Omit fields that do not apply, except `commented:: false` should be present for Linear-tracked work.
 
-6. Formatting rules:
+7. Formatting rules:
 
    - Keep each `key:: value` on its own line.
    - Do not add trailing backslashes.
    - Do not insert blank lines between inline fields.
    - Insert after `<!-- track-work:items -->` when present, otherwise before the `---` preceding `# Meetings`.
 
-7. Report item, status, PR/branch if known, and the note that was appended.
+8. Report item, status, PR/branch if known, and the note that was appended.

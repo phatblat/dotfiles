@@ -14,7 +14,8 @@ Load skills by reading `skill://<name>`; never work from memory of them.
 Wherever this command says "ask", use the `ask` tool with exactly the
 options given.
 
-Every `task` call passes `context` with: the repository root, the base
+Every `task` call passes `context` with: the repository root (and the rule
+to pass it as `bash`'s `cwd` parameter on every call; never `cd`), the base
 commit `BASE`, that `PLAN.md` is at the repository root, and the rule that
 no member may commit, push, stash, switch branches, or otherwise write refs
 or the index.

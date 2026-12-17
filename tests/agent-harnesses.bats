@@ -75,11 +75,7 @@ skip_unless_home_is_this_checkout() {
     "$HOME/.agents/skills/work-end-day/SKILL.md"
     "$HOME/.agents/skills/work-start-day/SKILL.md"
     "$HOME/.agents/skills/work-track-item/SKILL.md"
-    "$HOME/.agents/harness/commands/linear/plan.md"
     "$HOME/.agents/harness/commands/linear/progress.md"
-    "$HOME/.agents/harness/commands/work/end-day.md"
-    "$HOME/.agents/harness/commands/work/start-day.md"
-    "$HOME/.agents/harness/commands/work/track-item.md"
   )
 
   for workflow in "${linear_workflows[@]}"; do
@@ -90,6 +86,11 @@ skip_unless_home_is_this_checkout() {
     grep -Fq 'before asking the user to authenticate' "$workflow"
     grep -Fq 'Never print, log, or expose' "$workflow"
   done
+
+  grep -Fq '~/.agents/skills/linear-plan/SKILL.md' "$HOME/.agents/harness/commands/linear/plan.md"
+  grep -Fq '~/.agents/skills/work-end-day/SKILL.md' "$HOME/.agents/harness/commands/work/end-day.md"
+  grep -Fq '~/.agents/skills/work-start-day/SKILL.md' "$HOME/.agents/harness/commands/work/start-day.md"
+  grep -Fq '~/.agents/skills/work-track-item/SKILL.md' "$HOME/.agents/harness/commands/work/track-item.md"
 }
 
 @test "agent-harnesses: generated artifacts are current" {
@@ -101,7 +102,6 @@ skip_unless_home_is_this_checkout() {
 
 @test "agent-harnesses: commit guidance favors targeted checks" {
   commit_workflows=(
-    "$HOME/.agents/harness/commands/git/commit.md"
     "$HOME/.agents/skills/git-commit/SKILL.md"
   )
 
@@ -110,6 +110,8 @@ skip_unless_home_is_this_checkout() {
     grep -Fq "Run a repository-wide test suite only when the user explicitly requests it" "$workflow"
     ! grep -Fq "Run tests and lint commands to ensure code quality" "$workflow"
   done
+
+  grep -Fq '~/.agents/skills/git-commit/SKILL.md' "$HOME/.agents/harness/commands/git/commit.md"
 
   grep -Fq 'Run `just lint` and only the Bats files relevant to the changed behavior' "$HOME/AGENTS.md"
   ! grep -Fq 'Run locally with `just test`' "$HOME/AGENTS.md"
@@ -300,6 +302,9 @@ skip_unless_home_is_this_checkout() {
     gha-log-reader
     linear-plan
     optimize-harness
+    paseo-advisor
+    paseo-committee
+    paseo-handoff
     new-project
     pr-create
     pr-daily
@@ -330,6 +335,35 @@ skip_unless_home_is_this_checkout() {
   done
 }
 
+@test "agent-harnesses: commands open by reading their skill" {
+  root="$(cd "${BATS_TEST_DIRNAME}/.." && pwd -P)"
+  count=0
+  while IFS= read -r command; do
+    [ "$command" = "$root/.agents/harness/commands/linear/progress.md" ] && continue
+    skill=$(grep -Eo 'Before any other action, read `~/\.agents/skills/[a-z0-9-]+/SKILL\.md` in full' "$command" | sed -E 's|.*skills/([a-z0-9-]+)/SKILL\.md.*|\1|' | head -n 1)
+    if [ -z "$skill" ]; then echo "no read-first line: $command"; return 1; fi
+    if [ ! -f "$root/.agents/skills/$skill/SKILL.md" ]; then echo "missing skill $skill: $command"; return 1; fi
+    if grep -Fq 'Invoke the `' "$command"; then echo "pathless invoke: $command"; return 1; fi
+
+    id="${command#"$root"/.agents/harness/commands/}"
+    id="${id%.md}"
+    native="${id//\//-}"
+    for adapter in \
+      "$root/.claude/commands/$id.md" \
+      "$root/.omp/agent/commands/$native.md" \
+      "$root/.config/opencode/commands/$native.md" \
+      "$root/.pi/agent/prompts/$native.md"; do
+      if ! grep -Fq "read \`~/.agents/skills/$skill/SKILL.md\` in full" "$adapter"; then echo "adapter lacks read-first line: $adapter"; return 1; fi
+      if ! grep -Fq '$ARGUMENTS' "$adapter"; then echo "adapter lost \$ARGUMENTS: $adapter"; return 1; fi
+      if grep -Fq 'Execute the shared' "$adapter"; then echo "pointer stub: $adapter"; return 1; fi
+    done
+    count=$((count + 1))
+  done < <(find "$root/.agents/harness/commands" -name '*.md' | sort)
+  [ "$count" -gt 0 ]
+
+  grep -Fq 'isResolved: true' "$root/.omp/agent/commands/pr-resolve-review-feedback.md"
+}
+
 @test "git-worktree pins the session-rebase protocol across all three surfaces" {
   surfaces=(
     "$HOME/.agents/skills/git-worktree/SKILL.md"
@@ -348,8 +382,9 @@ skip_unless_home_is_this_checkout() {
 @test "git-stack drives gh stack non-interactively and restacks in a worktree" {
   workflows=(
     "$HOME/.agents/skills/git-stack/SKILL.md"
-    "$HOME/.agents/harness/commands/git/stack.md"
   )
+
+  grep -Fq '~/.agents/skills/git-stack/SKILL.md' "$HOME/.agents/harness/commands/git/stack.md"
 
   for workflow in "${workflows[@]}"; do
     grep -Fq 'gh stack link --remote' "$workflow"
@@ -417,7 +452,8 @@ skip_unless_home_is_this_checkout() {
     "$HOME/.omp/agent/commands/handoff.md" \
     "$HOME/.pi/agent/prompts/handoff.md"; do
     [ -f "$cmd" ]
-    grep -Fq '`~/.agents/harness/commands/handoff.md`' "$cmd"
+    grep -Fq 'Before any other action, read `~/.agents/skills/handoff/SKILL.md` in full' "$cmd"
+    ! grep -Fq 'Execute the shared' "$cmd"
   done
 }
 
@@ -498,11 +534,11 @@ skip_unless_home_is_this_checkout() {
 }
 
 @test "agent-harnesses: pr-post-review-findings preserves the Obsidian worklog contract" {
-  claude_workflow="$HOME/.agents/harness/commands/pr/post-review-findings.md"
-  omp_workflow="$HOME/.agents/harness/commands/pr/post-review-findings.md"
   codex_workflow="$HOME/.agents/skills/pr-post-review-findings/SKILL.md"
+  grep -Fq '~/.agents/skills/pr-post-review-findings/SKILL.md' \
+    "$HOME/.agents/harness/commands/pr/post-review-findings.md"
 
-  for workflow in "$claude_workflow" "$omp_workflow" "$codex_workflow"; do
+  for workflow in "$codex_workflow"; do
     grep -Fq 'so the worklog captures which PRs you reviewed and every comment you left' "$workflow"
     grep -Fq 'note_path="$HOME/2ndBrain/daily-notes/${today_year}/${today_date} ${today_day}.md"' "$workflow"
     grep -Fq '<!-- pr:post-review-findings appends reviewed PRs here -->' "$workflow"
@@ -527,14 +563,18 @@ skip_unless_home_is_this_checkout() {
 }
 
 @test "agent-harnesses: work:start-day seeds the same Reviews anchor pr-post-review-findings expects" {
-  start_day="$HOME/.agents/harness/commands/work/start-day.md"
-  post_review="$HOME/.agents/harness/commands/pr/post-review-findings.md"
+  start_day="$HOME/.agents/skills/work-start-day/SKILL.md"
+  post_review="$HOME/.agents/skills/pr-post-review-findings/SKILL.md"
+
+  grep -Fq '~/.agents/skills/work-start-day/SKILL.md' "$HOME/.agents/harness/commands/work/start-day.md"
+  grep -Fq '~/.agents/skills/pr-post-review-findings/SKILL.md' \
+    "$HOME/.agents/harness/commands/pr/post-review-findings.md"
 
   anchor='<!-- pr:post-review-findings appends reviewed PRs here -->'
   grep -Fq "$anchor" "$start_day"
   grep -Fq "$anchor" "$post_review"
 
-  # Guard against stale pre-rename anchor/command-name text lingering in start-day.md.
+  # Guard against stale pre-rename anchor/command-name text lingering in work-start-day.
   ! grep -F 'pr:post-findings' "$start_day"
 }
 

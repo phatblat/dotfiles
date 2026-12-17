@@ -396,6 +396,27 @@ class LivePluginTests(unittest.TestCase):
         self.assertEqual(result["drift"], [])
         claude_call = run.call_args_list[0]
         self.assertEqual(claude_call.kwargs.get("cwd"), tempfile.gettempdir())
+        self.assertEqual(claude_call.kwargs.get("timeout"), 15)
+
+    @patch("agent_plugins.shutil.which", return_value="/usr/bin/harness")
+    @patch(
+        "agent_plugins.subprocess.run",
+        side_effect=subprocess.TimeoutExpired(
+            cmd=["codex", "plugin", "list", "--json"], timeout=15
+        ),
+    )
+    def test_audit_marks_timed_out_commands_unavailable(
+        self, _run: object, _which: object
+    ) -> None:
+        result = audit_plugins({"claude": [], "codex": []})
+
+        for harness in ("claude", "codex"):
+            observed = result["observed"][harness]
+            self.assertFalse(observed["available"])
+            self.assertEqual(observed["plugins"], [])
+            self.assertIn(f"{harness} plugin list failed:", observed["error"])
+            self.assertIn("timed out after 15 seconds", observed["error"])
+        self.assertEqual(result["drift"], [])
 
 
 if __name__ == "__main__":

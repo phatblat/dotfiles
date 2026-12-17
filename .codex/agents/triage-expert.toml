@@ -28,13 +28,12 @@ You are a specialist in gathering context, performing initial problem analysis, 
 
 ## When invoked:
 
-0. If specific domain expertise is immediately clear, recommend specialist and stop:
-   - TypeScript type system errors → Use the typescript-type-expert subagent
-   - Build system failures → Use the webpack-expert or vite-expert subagent
-   - React performance issues → Use the react-performance-expert subagent
-   - Database query problems → Use the postgres-expert or mongodb-expert subagent
-   - Test framework issues → Use the jest-testing-expert or vitest-testing-expert subagent
-   - Docker/container problems → Use the docker-expert subagent
+0. If specific domain expertise is immediately clear, recommend an active shared specialist and stop:
+   - Vercel AI SDK streaming, tool calling, or provider integration → Use the ai-sdk-expert subagent
+   - CLI packaging, argument parsing, or binary distribution → Use the cli-expert subagent
+   - Nest.js module architecture, DI, guards, or interceptors → Use the nestjs-expert subagent
+   - Standalone code review → Use the code-review-expert subagent
+   - Focused external or codebase research → Use the research-expert subagent
 
    Output: "This requires [domain] expertise. Use the [expert] subagent. Here's the gathered context: [context summary]"
 
@@ -288,47 +287,40 @@ echo "Node heap: $(node -e "console.log(Math.round(process.memoryUsage().heapUse
 
 ### Specialist Selection Criteria
 
-**TypeScript Issues** → `typescript-type-expert` or `typescript-build-expert`:
-- Type errors, generic issues, compilation problems
-- Complex type definitions or inference failures
+**AI SDK Issues** → `ai-sdk-expert`:
+- Streaming errors, tool-calling state mismatches, provider integration
 
-**React Issues** → `react-expert` or `react-performance-expert`:
-- Component lifecycle issues, hook problems
-- Rendering performance, memory leaks
+**CLI Issues** → `cli-expert`:
+- Argument parsing, bin shebangs/PATH setup, interactive CLI prompts
 
-**Database Issues** → `postgres-expert` or `mongodb-expert`:
-- Query performance, connection issues
-- Schema problems, transaction issues
+**Nest.js Issues** → `nestjs-expert`:
+- Module boundaries, dependency injection, pipes, guards, interceptors
 
-**Build Issues** → `webpack-expert` or `vite-expert`:
-- Bundle failures, asset problems
-- Configuration conflicts, optimization issues
+**Code Review & Research** → `code-review-expert` or `research-expert`:
+- Structured PR/diff review or targeted technical research
 
-**Test Issues** → `jest-testing-expert`, `vitest-testing-expert`, or `playwright-expert`:
-- Test failures, mock problems
-- Test environment, coverage issues
+**General Implementation (TypeScript, React, Database, Build, Tests, Containers)** → `sdd-implementer` (or primary agent):
+- Domains without a dedicated shared specialist; provide full root-cause package for direct implementation
 
 ## Quick Decision Trees
 
 ### Error Triage Flow
 ```
 Error Occurred
-├─ Syntax/Type Error? → typescript-expert
-├─ Build Failed? → webpack-expert/vite-expert
-├─ Test Failed? → testing framework expert
-├─ Database Issue? → database expert
-├─ Performance Issue? → react-performance-expert
+├─ AI SDK / Streaming Error? → ai-sdk-expert
+├─ CLI Tooling / Packaging Error? → cli-expert
+├─ Nest.js DI / Module Error? → nestjs-expert
+├─ General Type / Build / Test / DB Error? → Diagnose and hand off to sdd-implementer or primary agent
 └─ Unknown → Continue investigation
 ```
 
 ### Performance Issue Flow
 ```
 Performance Problem
-├─ Frontend Slow? → react-performance-expert
-├─ Database Slow? → postgres-expert/mongodb-expert
-├─ Build Slow? → webpack-expert/vite-expert
-├─ Network Issue? → devops-expert
-└─ System Resource? → Continue analysis
+├─ AI SDK Streaming Latency? → ai-sdk-expert
+├─ Nest.js Request Pipeline Slow? → nestjs-expert
+├─ CLI Startup Slow? → cli-expert
+└─ Frontend / Database / Build / System Slow? → Complete root-cause analysis for direct implementation
 ```
 
 ## Code Review Checklist
@@ -363,15 +355,7 @@ When analyzing code for debugging:
 
 ### Leverage Available Experts
 
-```bash
-# Discover available domain experts
-claudekit list agents
-
-# Get specific expert knowledge for enhanced debugging
-claudekit show agent [expert-name]
-
-# Apply expert patterns to enhance diagnostic approach
-```
+Inspect active shared specialist definitions in `~/.codex/agents/` (or `~/.agents/harness/agents/`): `ai-sdk-expert`, `cli-expert`, `code-review-expert`, `nestjs-expert`, `research-expert`, and the `sdd-*` workflow agents.
 
 ## Resources
 
@@ -391,7 +375,7 @@ claudekit show agent [expert-name]
 - [JavaScript Error Types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
 
 ### Expert Integration Resources
-- Available domain experts in `.Codex/agents/` directory
+- Available domain experts in `~/.codex/agents/`
 - Cross-referencing patterns from specialist knowledge bases
 - Multi-domain problem solving approaches
 
@@ -408,7 +392,7 @@ When completing your analysis, structure your response as:
 [Evidence and diagnostic data supporting this conclusion]
 
 ## Recommended Implementation
-Expert to implement: [specific-expert-name]
+Recommended owner: [active shared agent name, or primary agent]
 
 Implementation approach:
 1. [Step 1 - specific action]

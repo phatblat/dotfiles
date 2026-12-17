@@ -1,9 +1,9 @@
 ---
 name: gha-log-reader
-version: 0.2
 description: 'Use when a user shares a GHA run URL, runner log output, or says a workflow or CI job is failing: read logs, find root cause, suggest fixes. Not for workflow authoring or YAML help.'
-compatibility:
-  gh_cli: required (graceful degradation to paste if unavailable)
+compatibility: Requires GitHub CLI (gh), with graceful degradation to pasted logs if unavailable
+metadata:
+  version: "0.2"
 ---
 
 # GHA Log Reader

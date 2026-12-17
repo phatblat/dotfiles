@@ -257,17 +257,26 @@ CAPABILITIES: list[Capability] = [
         verify="python3 scripts/agent-harnesses.py inventory --json",
         cells={
             "claude": Cell(
-                parity="partial",
+                parity="aligned",
                 mode="adapter",
                 artifacts=(
                     "~/.claude/skills/test-driven-development/SKILL.md",
                     _SHARED,
                 ),
-                evidence=Evidence(kind="local", ref="static adapter coverage only"),
-                next_action=(
-                    "Run the real Claude session and confirm /skills lists the "
-                    "generated pointers, then return the cell to aligned with "
-                    "that observation"
+                evidence=Evidence(
+                    kind="runtime",
+                    ref=(
+                        "8 confirmed Claude skill_invoke uses "
+                        "(brainstorm 3, writing-plans 2, "
+                        "subagent-driven-development 2, adversarial-review 1)"
+                    ),
+                    version="2.1.347",
+                    date="2026-12-16",
+                ),
+                note=(
+                    "generated SKILL.md pointers verified in live sessions via "
+                    "8 confirmed Claude skill_invoke observations "
+                    "(2026-12-08..2026-12-11)"
                 ),
                 probe=_exists(".claude/skills/test-driven-development/SKILL.md"),
             ),
@@ -395,19 +404,19 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="docs",
                     ref="https://opencode.ai/docs/permissions/",
-                    version="1.18.25",
-                    date="2026-09-02",
+                    version="v2.5.1",
+                    date="2026-12-16",
                 ),
                 note=(
-                    "Permissions are keyed by tool (bash/edit/skill/...) and match "
-                    "input patterns, not an invocation-policy flag; `skill` "
-                    "permission can only allow/ask/deny loading a named skill "
-                    "outright, it cannot distinguish implicit model-triggered "
-                    "invocation from explicit user invocation. To keep a rarely "
-                    "used procedural skill out of context entirely, move it out "
-                    "of scanned skill paths or gate it behind `[[skills.config]] "
-                    "enabled = false`-style per-project config; there is no "
-                    "Codex-equivalent policy toggle to port."
+                    "OpenCode V2 `permissions` rules match `{ action, resource, "
+                    "effect }` rather than a per-skill invocation-policy flag; "
+                    '`action: "skill"` can only allow/ask/deny loading a named '
+                    "skill resource outright, and cannot distinguish implicit "
+                    "model-triggered invocation from explicit user invocation. To "
+                    "keep a rarely used procedural skill out of context entirely, "
+                    "move it out of scanned skill paths or deny its skill ID in "
+                    "project permissions; there is no Codex-equivalent policy "
+                    "toggle to port."
                 ),
             ),
             "pi": Cell(parity="unknown", surface="Local adapter or command wrapper"),
@@ -571,24 +580,25 @@ CAPABILITIES: list[Capability] = [
             ),
             "omp": Cell(
                 parity="aligned",
-                mode="native",
-                artifacts=("~/.claude/commands",),
-                evidence=_LOCAL_2026_06_27,
-                probe=_exists(".claude/commands/2ndbrain.md"),
+                mode="adapter",
+                artifacts=("~/.omp/agent/commands",),
+                evidence=Evidence(kind="probe", ref="file_exists", date="2026-12-16"),
+                probe=_exists(".omp/agent/commands/2ndbrain.md"),
+                note="generated command templates",
             ),
             "antigravity": Cell(
                 parity="absent",
                 surface="Plugins load skills, agents, rules, hooks, mcpServers",
                 evidence=Evidence(
                     kind="docs",
-                    ref="agy plugin hooks/spec (embedded docs)",
-                    version="1.3.3",
-                    date=_PROBED_2026_10_16,
+                    ref="agy plugin validate --strict --json (components schema)",
+                    version="1.5.32",
+                    date="2026-12-16",
                 ),
                 note=(
-                    "agy 1.3.3 plugins load skills, agents, rules, hooks, "
-                    "mcpServers and sidecars only; command wrappers are not "
-                    "generated because flattening them into skills would make "
+                    "agy 1.5.32 plugins load skills, agents, rules, hooks, "
+                    "mcpServers, sidecars, and themes only; command wrappers are "
+                    "not generated because flattening them into skills would make "
                     "user-run workflows implicitly invocable"
                 ),
             ),
@@ -654,15 +664,15 @@ CAPABILITIES: list[Capability] = [
             ),
             "pi": Cell(
                 parity="absent",
-                surface="No agent registry or subagent support in Pi 1.2.0",
+                surface="No agent registry or subagent support in Pi 1.10.0",
                 evidence=Evidence(
                     kind="docs",
-                    ref="pi CLI config reference",
-                    version="1.2.0",
-                    date=_PROBED_2026_10_16,
+                    ref="pi --help + bundled docs/configuration.md",
+                    version="1.10.0",
+                    date="2026-12-16",
                 ),
                 note=(
-                    "Pi 1.2.0 has no agent registry or subagent support; no "
+                    "Pi 1.10.0 has no agent registry or subagent support; no "
                     "adapter is generated"
                 ),
             ),
@@ -1111,9 +1121,7 @@ CAPABILITIES: list[Capability] = [
                 ),
                 note=(
                     "no generated harness MCP config deploys the `$HOME`-wide "
-                    "`filesystem` server after commit 5574124 (the stale "
-                    '`MCP_SERVERS["filesystem"]` entry in `harness_policy.py` '
-                    "awaits human control-plane cleanup); `~/.pi/agent/mcp.json` "
+                    "`filesystem` server after commit 5574124; `~/.pi/agent/mcp.json` "
                     "is omitted until a server is needed"
                 ),
             ),
@@ -1440,7 +1448,7 @@ CAPABILITIES: list[Capability] = [
         title="Deterministic parity audit",
         priority="p1",
         contract="Parity can be generated, checked, and audited deterministically.",
-        canonical=("~/scripts/agent-harnesses.py", "~/docs/agent-harnesses.json"),
+        canonical=("~/scripts/agent-harnesses.py", "docs/agent-harnesses.json"),
         verify="just harness-check",
         cells={
             slug: Cell(
