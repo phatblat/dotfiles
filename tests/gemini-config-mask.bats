@@ -2,8 +2,9 @@
 # gemini-config-mask.bats - mask-gemini-config.sh (git clean filter for .gemini/config/config.json)
 #
 # The filter is `required = true`, so a non-zero exit breaks `git add`/`git status`.
-# It blanks plugins.<name>.installedFrom.version and deletes top-level `sidecars`
-# and `userSettings.remoteControlHostname`.
+# It blanks plugins.<name>.installedFrom.version and deletes top-level `sidecars`,
+# per-plugin `installProvenance`/`disabledForReview`, and
+# `userSettings.remoteControlHostname`/`userSettings.globalPermissionGrants`.
 # MASK_GEMINI_SCRIPT lets a mutation check point the suite at a modified copy.
 
 MASK="${MASK_GEMINI_SCRIPT:-${BATS_TEST_DIRNAME}/../scripts/mask-gemini-config.sh}"
@@ -112,4 +113,15 @@ EOF
   echo "$output" | jq -e '.plugins.firebase.installedFrom.version == ""'
   echo "$output" | jq -e '.userSettings | has("globalPermissionGrants") | not'
   echo "$output" | jq -e '.userSettings.gcpRegion == "us"'
+}
+
+@test "mask-gemini-config: deletes plugin disabledForReview and keeps enabled state" {
+  run "$MASK" <<'EOF'
+{"plugins":{"data-agent-kit-plugin":{"enabled":false,"disabledForReview":true,"installedFrom":{"id":"m/plugin/dak","version":"1.4.0"}}}}
+EOF
+
+  [ "$status" -eq 0 ]
+  echo "$output" | jq -e '.plugins["data-agent-kit-plugin"] | has("disabledForReview") | not'
+  echo "$output" | jq -e '.plugins["data-agent-kit-plugin"].enabled == false'
+  echo "$output" | jq -e '.plugins["data-agent-kit-plugin"].installedFrom.version == ""'
 }

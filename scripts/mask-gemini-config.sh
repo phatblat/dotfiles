@@ -8,6 +8,9 @@
 #     is installed, and moves between machines (even backwards, e.g. 1.0.0 ->
 #     0.21.0), so the committed value never settles.
 #   - plugins.<name>.installProvenance holds per-machine install timestamps.
+#   - plugins.<name>.disabledForReview is volatile marketplace-injected state
+#     written when an updated disabled plugin introduces new hooks or MCP
+#     servers.
 #   - sidecars is per-project runtime state (project IDs, resolved permission
 #     grants) that appears after a sidecar first runs.
 #   - userSettings.remoteControlHostname names the machine (the tracked value
@@ -41,7 +44,7 @@ jq '
       .plugins |= with_entries(
         if (.value | type) == "object" then
           .value |= (
-            del(.installProvenance)
+            del(.installProvenance, .disabledForReview)
             | if ((.installedFrom? | type) == "object")
                  and (.installedFrom | has("version"))
               then .installedFrom.version = ""
