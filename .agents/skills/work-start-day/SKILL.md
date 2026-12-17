@@ -28,7 +28,7 @@ sandbox before asking the user to authenticate. Never print, log, or expose
    notes_dir="${vault}/daily-notes/${today_year}"
    ```
 
-2. Create today's note if missing from `${vault}/templates/daily-note.md`. Replace Obsidian date placeholders and fix the yesterday link to the most recent earlier daily note.
+2. Create today's note if missing from `${vault}/templates/daily-note.md`. Replace Obsidian date placeholders and fix the yesterday link to the most recent earlier daily note. The template includes a `# Reviews` section seeded with `<!-- pr:post-review-findings appends reviewed PRs here -->` — leave it empty at startup, and if an existing note predates `# Reviews`, insert that section and placeholder comment after `# Work Items` before continuing.
 
 3. Update startup checks:
 
