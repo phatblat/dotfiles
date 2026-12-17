@@ -76,13 +76,18 @@ export default {
       await ctx.tool.hook("execute.before", (event: any) => {
         const tool = String(event?.tool || "");
         const args = (event?.input && typeof event.input === "object" ? event.input : {}) as Record<string, any>;
-        const cwd = typeof args.workdir === "string" && args.workdir ? args.workdir : directory;
+        const rawWorkdir = typeof args.workdir === "string" ? args.workdir : "";
+        const rawCwd = typeof args.cwd === "string" ? args.cwd : "";
+        const cwd = rawWorkdir || rawCwd || directory;
         const checks: string[][] = [];
 
         if (tool === "shell" || tool === "bash") {
           checks.push(["--tool", "bash", "--command", String(args.command || "")]);
         } else if (tool === "read") {
           checks.push(["--tool", "read", "--path", String(args.filePath || args.path || "")]);
+        } else if (tool === "grep" || tool === "glob") {
+          const rawPath = typeof args.path === "string" ? args.path : "";
+          checks.push(["--tool", "read", "--path", String(rawPath || cwd || "")]);
         } else if (tool === "write") {
           checks.push([
             "--tool",

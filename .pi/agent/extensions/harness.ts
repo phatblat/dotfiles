@@ -47,19 +47,27 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("tool_call", async (event, ctx) => {
+    const input = (event.input && typeof event.input === "object" ? event.input : {}) as Record<string, any>;
     let result: GuardResult = { decision: "allow" };
-    if (event.toolName === "bash") {
-      result = guard(ctx.cwd, ["--tool", "bash", "--command", String(event.input.command || "")]);
+    if (event.toolName === "bash" || event.toolName === "powershell") {
+      result = guard(ctx.cwd, ["--tool", "bash", "--command", String(input.command || "")]);
     } else if (event.toolName === "read") {
-      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
+      const target = normalizePiPath(String(input.path || ""), ctx.cwd);
+      result = guard(ctx.cwd, ["--tool", "read", "--path", target]);
+    } else if (event.toolName === "grep" || event.toolName === "find" || event.toolName === "ls") {
+      const target = normalizePiPath(String(input.path || "."), ctx.cwd);
       result = guard(ctx.cwd, ["--tool", "read", "--path", target]);
     } else if (event.toolName === "write") {
-      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
-      result = guard(ctx.cwd, ["--tool", "write", "--path", target, "--content", String(event.input.content || "")]);
+      const target = normalizePiPath(String(input.path || ""), ctx.cwd);
+      result = guard(ctx.cwd, ["--tool", "write", "--path", target, "--content", String(input.content || "")]);
     } else if (event.toolName === "edit") {
-      const target = normalizePiPath(String(event.input.path || ""), ctx.cwd);
-      const edits = Array.isArray(event.input.edits) ? event.input.edits : [];
-      const content = edits.map((e: any) => String(e?.newText ?? "")).join("\n");
+      const target = normalizePiPath(String(input.path || ""), ctx.cwd);
+      const edits = Array.isArray(input.edits) ? input.edits : [];
+      const parts = edits.map((e: any) => String(e?.newText ?? ""));
+      if (typeof input.newText === "string" && input.newText) {
+        parts.push(input.newText);
+      }
+      const content = parts.join("\n");
       result = guard(ctx.cwd, ["--tool", "edit", "--path", target, "--content", content]);
     }
     if (result.decision === "deny") return { block: true, reason: result.reason || "Blocked by shared harness guard" };

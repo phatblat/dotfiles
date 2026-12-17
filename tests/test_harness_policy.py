@@ -28,6 +28,29 @@ class BashRulesTests(unittest.TestCase):
         self.assertEqual(harness_policy.bash_rules("claude"), before["claude"]["rules"])
         self.assertEqual(harness_policy.OMP_APPROVAL_MODE, before["modes"]["omp_approval_mode"])
 
+    def test_opencode_excludes_arbitrary_file_readers_and_empty_mcp_servers(self) -> None:
+        opencode_rules = harness_policy.bash_rules("opencode")
+        for reader in (
+            "cat",
+            "head",
+            "tail",
+            "nl",
+            "jq",
+            "yq",
+            "sed",
+            "awk",
+            "cut",
+            "diff",
+            "sort",
+            "uniq",
+            "grep",
+            "rg",
+            "sg",
+        ):
+            self.assertNotIn(f"{reader}*", opencode_rules)
+            self.assertNotIn(reader, opencode_rules)
+        self.assertEqual(harness_policy.MCP_SERVERS, {})
+
 
 if __name__ == "__main__":
     unittest.main()
