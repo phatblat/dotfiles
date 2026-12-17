@@ -30,9 +30,7 @@ bash:
   allowCompoundCommands: true
   gitGuard: true
 display:
-  showTokenUsage: true
   cacheMissMarker: true
-  showTurnTime: true
   collapseCompacted: true
   shimmer: classic
   toolActivity: hidden

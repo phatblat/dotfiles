@@ -18,7 +18,7 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 | opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-16 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-16 | - |
 | omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-16 | inlined shared harness instructions + compaction contract |
-| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.31 · 2026-12-16 | generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>` |
+| antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.32 · 2026-12-16 | generated Antigravity plugin emits rules/AGENTS.md from shared harness instructions and compaction contract; agy plugin validate reports rules 1 and live sessions load it into `<user_rules>` |
 
 ### Not yet researched
 

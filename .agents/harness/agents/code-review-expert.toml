@@ -367,9 +367,6 @@ export const emailValidator = z.string().email().transform(s => s.toLowerCase())
 ```bash
 # Get project structure for context
 codebase-map format --format tree 2>/dev/null || tree -L 3 --gitignore 2>/dev/null || find . -type d -maxdepth 3 | grep -v "node_modules\|\.git\|dist\|build"
-
-# See available experts
-claudekit list agents | grep expert
 ```
 
 ### Adaptive Expert Selection
@@ -377,17 +374,9 @@ claudekit list agents | grep expert
 Based on:
 1. The specific review focus area you've been assigned (Architecture, Code Quality, Security, Performance, Testing, or Documentation)
 2. The project structure and technologies discovered above
-3. The available experts listed
+3. The active shared specialists (`ai-sdk-expert`, `cli-expert`, `nestjs-expert`, `research-expert`, `triage-expert`)
 
-Select and consult the most relevant expert(s) for deeper domain-specific insights:
-
-```bash
-# Load expertise from the most relevant expert based on your analysis
-claudekit show agent [most-relevant-expert] 2>/dev/null
-# Apply their specialized patterns and knowledge to enhance this review
-```
-
-The choice of expert should align with both the review topic and the codebase context discovered.
+Consult the matching specialist definition in `~/.agents/harness/agents/` (or `~/.codex/agents/`) when domain-specific patterns apply to the review topic and codebase context.
 
 ## Review Output Template
 

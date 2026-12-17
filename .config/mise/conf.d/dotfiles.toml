@@ -10834,6 +10834,11 @@ source = "~/dev/dotfiles/scripts/mask-oc-config.sh"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/scripts/mask-pi-settings.sh"]
+source = "~/dev/dotfiles/scripts/mask-pi-settings.sh"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/scripts/netdiag.sh"]
 source = "~/dev/dotfiles/scripts/netdiag.sh"
 mode = "symlink"

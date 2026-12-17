@@ -15,7 +15,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "adapter",
           "next_action": "",
@@ -379,7 +379,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "native",
           "next_action": "",
@@ -404,9 +404,9 @@
             "version": "2.1.347 (Claude Code)"
           },
           "mode": "adapter",
-          "next_action": "Run the real Claude session and confirm /skills lists the generated pointers, then return the cell to aligned with that observation",
-          "note": "",
-          "parity": "partial",
+          "next_action": "",
+          "note": "generated SKILL.md pointers verified in live sessions via 8 confirmed Claude skill_invoke observations (2026-12-08..2026-12-11)",
+          "parity": "aligned",
           "probe": {
             "kind": "file_exists",
             "path": ".claude/skills/test-driven-development/SKILL.md"
@@ -798,14 +798,14 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-09-02",
+            "date": "2026-12-16",
             "kind": "docs",
             "ref": "https://opencode.ai/docs/permissions/",
-            "version": "1.18.25"
+            "version": "v2.5.1"
           },
           "mode": "none",
           "next_action": "",
-          "note": "Permissions are keyed by tool (bash/edit/skill/...) and match input patterns, not an invocation-policy flag; `skill` permission can only allow/ask/deny loading a named skill outright, it cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or gate it behind `[[skills.config]] enabled = false`-style per-project config; there is no Codex-equivalent policy toggle to port.",
+          "note": "OpenCode V2 `permissions` rules match `{ action, resource, effect }` rather than a per-skill invocation-policy flag; `action: \"skill\"` can only allow/ask/deny loading a named skill resource outright, and cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or deny its skill ID in project permissions; there is no Codex-equivalent policy toggle to port.",
           "parity": "absent",
           "probe": null,
           "surface": "No per-skill invocation-policy field"
@@ -1172,14 +1172,14 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-10-16",
+            "date": "2026-12-16",
             "kind": "docs",
-            "ref": "agy plugin hooks/spec (embedded docs)",
-            "version": "1.3.3"
+            "ref": "agy plugin validate --strict --json (components schema)",
+            "version": "1.5.32"
           },
           "mode": "none",
           "next_action": "",
-          "note": "agy 1.3.3 plugins load skills, agents, rules, hooks, mcpServers and sidecars only; command wrappers are not generated because flattening them into skills would make user-run workflows implicitly invocable",
+          "note": "agy 1.5.32 plugins load skills, agents, rules, hooks, mcpServers, sidecars, and themes only; command wrappers are not generated because flattening them into skills would make user-run workflows implicitly invocable",
           "parity": "absent",
           "probe": null,
           "surface": "Plugins load skills, agents, rules, hooks, mcpServers"
@@ -1225,7 +1225,7 @@
         },
         "omp": {
           "artifacts": [
-            "~/.claude/commands"
+            "~/.omp/agent/commands"
           ],
           "divergence": "",
           "evidence": {
@@ -1234,13 +1234,13 @@
             "ref": "file_exists",
             "version": "omp/19.6.1"
           },
-          "mode": "native",
+          "mode": "adapter",
           "next_action": "",
-          "note": "",
+          "note": "generated command templates",
           "parity": "aligned",
           "probe": {
             "kind": "file_exists",
-            "path": ".claude/commands/2ndbrain.md"
+            "path": ".omp/agent/commands/2ndbrain.md"
           },
           "surface": ""
         },
@@ -1530,7 +1530,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1630,17 +1630,17 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-10-16",
+            "date": "2026-12-16",
             "kind": "docs",
-            "ref": "pi CLI config reference",
-            "version": "1.2.0"
+            "ref": "pi --help + bundled docs/configuration.md",
+            "version": "1.10.0"
           },
           "mode": "none",
           "next_action": "",
-          "note": "Pi 1.2.0 has no agent registry or subagent support; no adapter is generated",
+          "note": "Pi 1.10.0 has no agent registry or subagent support; no adapter is generated",
           "parity": "absent",
           "probe": null,
-          "surface": "No agent registry or subagent support in Pi 1.2.0"
+          "surface": "No agent registry or subagent support in Pi 1.10.0"
         }
       },
       "contract": "Specialist agents are represented for delegation.",
@@ -1996,7 +1996,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2089,7 +2089,7 @@
           },
           "mode": "adapter",
           "next_action": "Runtime-verify that the V2 execute.before hook fires and blocks in opencode",
-          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block; probe failed: opencode plugin list output lacks \\bshared-harness-guard\\b",
+          "note": "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list; the V2 hook names (ctx.tool.hook execute.before, ctx.session.hook compaction) and config keys were seen only as strings in the opencode 2.4.1 binary and are not runtime-verified, so a wrong hook name would load but never fire; guard `prompt` verdicts block",
           "parity": "partial",
           "probe": {
             "args": "plugin list",
@@ -2913,7 +2913,7 @@
           },
           "mode": "native",
           "next_action": "",
-          "note": "no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124 (the stale `MCP_SERVERS[\"filesystem\"]` entry in `harness_policy.py` awaits human control-plane cleanup); `~/.pi/agent/mcp.json` is omitted until a server is needed",
+          "note": "no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124; `~/.pi/agent/mcp.json` is omitted until a server is needed",
           "parity": "aligned",
           "probe": null,
           "surface": "Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add|remove|list`), none configured"
@@ -3596,7 +3596,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "adapter",
           "next_action": "",
@@ -4936,7 +4936,7 @@
     {
       "canonical": [
         "~/scripts/agent-harnesses.py",
-        "~/docs/agent-harnesses.json"
+        "docs/agent-harnesses.json"
       ],
       "cells": {
         "antigravity": {
@@ -4948,7 +4948,7 @@
             "date": "2026-12-16",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.5.31"
+            "version": "1.5.32"
           },
           "mode": "shared",
           "next_action": "",
@@ -5580,8 +5580,8 @@
   "versions": {
     "antigravity": {
       "first_seen": "2026-08-29",
-      "previous": "1.5.30",
-      "version": "1.5.31"
+      "previous": "1.5.31",
+      "version": "1.5.32"
     },
     "claude": {
       "first_seen": "2026-08-29",
