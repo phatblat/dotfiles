@@ -78,7 +78,7 @@
 "aqua:rancher/cli" = "2.16.0"
 "aqua:realm/SwiftLint" = "0.65.1"
 "aqua:rhysd/actionlint" = "1.7.12"
-"aqua:rust-lang/rustup" = "1.29.3"
+"aqua:rust-lang/rustup" = "1.29.4"
 "aqua:sachaos/todoist" = "0.25.0"
 "aqua:sharkdp/bat" = "0.27.0"
 "aqua:sharkdp/fd" = "10.5.2"
