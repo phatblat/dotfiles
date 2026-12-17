@@ -132,7 +132,7 @@ Run from the repo root; `just --list` shows the flat grouped index.
 - `just lint` -- full lint/format check (`hk check --all`).
 - `just typecheck-python` -- basedpyright over `scripts/`.
 - `just generate` -- regenerate harness artifacts, OMP profiles, and the home spec.
-- `just harness-generate` / `just harness-validate` / `just harness-audit` -- generator parity.
+- `just harness-generate` / `just harness-check` / `just harness-audit` -- generator parity.
 - `just home-apply` / `just home-status` / `just home-capture` / `just home-deploy <ref>` -- deploy to `$HOME`.
 - `just test` -- full Bats suite in parallel (needs `rush`); `just test abort` -- parallel, fail fast (via `scripts/bats-rush-parallel`).
 - `bats tests/<name>.bats` -- run only the Bats file relevant to the change (e.g. `bats tests/ness-shims.bats` for policy and shim conformance).

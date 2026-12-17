@@ -1,9 +1,9 @@
 ---
 name: ci-fix
-version: 0.1
 description: 'Use when the user says "fix CI", "CI is red", or pastes a failing run URL: find root causes, fix, push, watch until green. Not for authoring workflows or read-only diagnosis.'
-compatibility:
-  gh_cli: required
+compatibility: Requires GitHub CLI (gh)
+metadata:
+  version: "0.1"
 disable-model-invocation: true
 ---
 

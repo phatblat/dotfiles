@@ -20,7 +20,7 @@ Use this reference when optimizing or porting shared skills, commands, agents, h
 
 ## Metadata Portability
 
-The full porting grid (all 9 harnesses) is generated from `CAPABILITIES` in `scripts/harness_capabilities.py` — see `docs/harness/porting.md` for the current table, and the per-domain pages under `docs/harness/` for one capability's parity across harnesses. Do not hand-maintain a second copy here; it drifts.
+The full porting grid (all 6 harnesses) is generated from `CAPABILITIES` in `scripts/harness_capabilities.py` — see `docs/harness/porting.md` for the current table, and the per-domain pages under `docs/harness/` for one capability's parity across harnesses. Do not hand-maintain a second copy here; it drifts.
 
 ## Source Notes
 

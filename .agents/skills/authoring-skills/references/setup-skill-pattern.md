@@ -25,7 +25,7 @@ clients that do not:
 
 | Clients                                                                    | Control                                                                                     | Guarantee                                          |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Claude Code, Cursor, Grok, Pi, Oh My Pi                                    | `disable-model-invocation: true` in `SKILL.md`                                              | The model cannot select the skill implicitly.      |
+| Claude Code, Pi, Oh My Pi                                                  | `disable-model-invocation: true` in `SKILL.md`                                              | The model cannot select the skill implicitly.      |
 | Codex and ChatGPT                                                          | `policy.allow_implicit_invocation: false` in `agents/openai.yaml`                           | The model cannot select the skill implicitly.      |
 | Every other client, including Claude.ai, OpenCode, Antigravity, Gemini CLI | No equivalent invocation control; use a non-triggering description plus the first body step | Best effort: an already-loaded skill stops safely. |
 

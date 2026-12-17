@@ -302,6 +302,9 @@ skip_unless_home_is_this_checkout() {
     gha-log-reader
     linear-plan
     optimize-harness
+    paseo-advisor
+    paseo-committee
+    paseo-handoff
     new-project
     pr-create
     pr-daily
