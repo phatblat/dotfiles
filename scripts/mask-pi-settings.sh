@@ -26,4 +26,4 @@
 #
 set -euo pipefail
 
-jq 'del(.lastChangelogVersion)'
+jq -S 'del(.lastChangelogVersion)'

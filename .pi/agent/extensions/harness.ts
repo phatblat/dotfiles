@@ -57,6 +57,10 @@ export default function (pi: ExtensionAPI) {
     } else if (event.toolName === "grep" || event.toolName === "find" || event.toolName === "ls") {
       const target = normalizePiPath(String(input.path || "."), ctx.cwd);
       result = guard(ctx.cwd, ["--tool", "read", "--path", target]);
+      const filter = event.toolName === "grep" ? input.glob : event.toolName === "find" ? input.pattern : undefined;
+      if (result.decision === "allow" && typeof filter === "string" && filter) {
+        result = guard(ctx.cwd, ["--tool", "read", "--path", normalizePiPath(filter, target)]);
+      }
     } else if (event.toolName === "write") {
       const target = normalizePiPath(String(input.path || ""), ctx.cwd);
       result = guard(ctx.cwd, ["--tool", "write", "--path", target, "--content", String(input.content || "")]);

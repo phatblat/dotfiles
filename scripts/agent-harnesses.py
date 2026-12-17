@@ -236,8 +236,7 @@ def command_generate(*, check: bool) -> int:
         if path.exists():
             current = path.read_text()
             if current == content or (
-                check
-                and path == PI_AGENT / "settings.json"
+                path == PI_AGENT / "settings.json"
                 and _pi_settings_matches_ignoring_changelog(current, content)
             ):
                 continue
@@ -1271,6 +1270,22 @@ OPENCODE_READ_DENY_PATTERNS = (
     "~/.gemini/oauth_creds.json",
     "~/.gemini/antigravity-cli/installation_id",
     "~/.gemini/antigravity-cli/conversations/**",
+    "~/.cursor/ai-tracking/**",
+    "~/.grok/auth.json",
+    "~/.grok/mcp_credentials.json",
+    "**/*.jks",
+    "**/*.key",
+    "**/*.p12",
+    "**/*.pem",
+    "**/*.pfx",
+    "**/.env",
+    "**/.env.*",
+    "**/.env.local",
+    "**/.htpasswd",
+    "**/.npmrc",
+    "**/id_ecdsa",
+    "**/id_ed25519",
+    "**/id_rsa",
     "~/.config/crush/crush.json",
     "~/.local/share/crush/crush.json",
     "~/.local/share/crush/crush.db",
@@ -1295,6 +1310,7 @@ def render_opencode_config() -> str:
         "find * -ok*",
         "rg * --pre*",
         "git diff* --output*",
+        "git diff* --no-index*",
     ):
         shell_rules.append({"action": "shell", "resource": carve, "effect": "ask"})
     for pat, eff in sorted(raw_bash.items()):
@@ -1374,9 +1390,15 @@ def render_opencode_plugin() -> str:
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
 
 type GuardResult = { decision: "allow" | "warn" | "deny" | "prompt"; reason?: string };
+
+function resolveAgainst(base: string, target: string): string {
+  if (target === "~") return homedir();
+  if (target.startsWith("~/")) return join(homedir(), target.slice(2));
+  return isAbsolute(target) ? target : resolve(base, target);
+}
 
 function guard(args: string[], cwd: string): GuardResult {
   const ness = join(homedir(), ".local", "bin", "ness");
@@ -1445,7 +1467,8 @@ export default {
         const args = (event?.input && typeof event.input === "object" ? event.input : {}) as Record<string, any>;
         const rawWorkdir = typeof args.workdir === "string" ? args.workdir : "";
         const rawCwd = typeof args.cwd === "string" ? args.cwd : "";
-        const cwd = rawWorkdir || rawCwd || directory;
+        const requestedCwd = rawWorkdir || rawCwd;
+        const cwd = requestedCwd ? resolveAgainst(directory, requestedCwd) : directory;
         const checks: string[][] = [];
 
         if (tool === "shell" || tool === "bash") {
@@ -1454,7 +1477,12 @@ export default {
           checks.push(["--tool", "read", "--path", String(args.filePath || args.path || "")]);
         } else if (tool === "grep" || tool === "glob") {
           const rawPath = typeof args.path === "string" ? args.path : "";
-          checks.push(["--tool", "read", "--path", String(rawPath || cwd || "")]);
+          const base = rawPath ? resolveAgainst(cwd, rawPath) : cwd;
+          checks.push(["--tool", "read", "--path", base]);
+          const filter = tool === "grep" ? args.include : args.pattern;
+          if (typeof filter === "string" && filter) {
+            checks.push(["--tool", "read", "--path", resolveAgainst(base, filter)]);
+          }
         } else if (tool === "write") {
           checks.push([
             "--tool",
@@ -1614,6 +1642,10 @@ export default function (pi: ExtensionAPI) {
     } else if (event.toolName === "grep" || event.toolName === "find" || event.toolName === "ls") {
       const target = normalizePiPath(String(input.path || "."), ctx.cwd);
       result = guard(ctx.cwd, ["--tool", "read", "--path", target]);
+      const filter = event.toolName === "grep" ? input.glob : event.toolName === "find" ? input.pattern : undefined;
+      if (result.decision === "allow" && typeof filter === "string" && filter) {
+        result = guard(ctx.cwd, ["--tool", "read", "--path", normalizePiPath(filter, target)]);
+      }
     } else if (event.toolName === "write") {
       const target = normalizePiPath(String(input.path || ""), ctx.cwd);
       result = guard(ctx.cwd, ["--tool", "write", "--path", target, "--content", String(input.content || "")]);

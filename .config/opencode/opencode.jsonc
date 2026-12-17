@@ -577,6 +577,11 @@
     {
       "action": "shell",
       "effect": "ask",
+      "resource": "git diff* --no-index*"
+    },
+    {
+      "action": "shell",
+      "effect": "ask",
       "resource": "rm *"
     },
     {
@@ -723,6 +728,86 @@
       "action": "read",
       "effect": "deny",
       "resource": "~/.gemini/antigravity-cli/conversations/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.cursor/ai-tracking/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.grok/auth.json"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.grok/mcp_credentials.json"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.jks"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.key"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.p12"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.pem"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*.pfx"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env.*"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.env.local"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.htpasswd"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/.npmrc"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_ecdsa"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_ed25519"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/id_rsa"
     },
     {
       "action": "read",

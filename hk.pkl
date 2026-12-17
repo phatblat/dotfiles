@@ -106,6 +106,9 @@ local linters = new Mapping<String, Step | Group> {
         // Tern rewrites this in its own key order, without a final newline,
         // on every preference change
         "Library/Application Support/Tern/settings.json",
+        // Pi rewrites this in its own key order, without a final newline,
+        // whenever it records lastChangelogVersion; the clean filter masks it
+        ".pi/agent/settings.json",
         // JSONC despite the .json extension
         ".claude.json",
         ".claude/policy-limits.json",
