@@ -8,7 +8,7 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.347 (Claude Code) | 2026-08-29 | 2.1.346 (Claude Code) |
+| claude | 2.1.351 (Claude Code) | 2026-08-29 | 2.1.347 (Claude Code) |
 | codex | codex-cli 0.177.4 | 2026-08-29 | codex-cli 0.177.3 |
 | opencode | opencode v2.5.1 | 2026-08-29 | opencode v2.4.6 |
 | pi | 1.10.0 | 2026-08-29 | 1.9.0 |
@@ -19,6 +19,9 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | claude | - | version | 2.1.347 (Claude Code) | 2.1.351 (Claude Code) | 2.1.351 (Claude Code) |
+| 2026-12-17 | opencode | maintenance.config_validation | probe | pass | unavailable | opencode v2.5.1 |
+| 2026-12-17 | opencode | hooks.safety | probe | pass | unavailable | opencode v2.5.1 |
 | 2026-12-16 | antigravity | - | version | 1.5.31 | 1.5.32 | 1.5.32 |
 | 2026-12-16 | pi | agents.specialists | surface | No agent registry or subagent support in Pi 1.2.0 | No agent registry or subagent support in Pi 1.10.0 | 1.10.0 |
 | 2026-12-16 | opencode | hooks.safety | probe | fail | pass | opencode v2.5.1 |
@@ -216,6 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-06 | claude | - | version | 2.1.314 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |
 | 2026-11-06 | antigravity | - | version | 1.4.6 | 1.2.3 | 1.2.3 |
 | 2026-11-06 | grok | - | version | grok 1.0.70 (f50904eaee6c) | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.70 (f50904eaee6c) [alpha] |
-| 2026-11-06 | cursor | - | version | - | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
-| 2026-11-06 | claude | - | version | 2.1.251 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
-| 2026-11-06 | antigravity | - | version | 1.2.3 | 1.4.6 | 1.4.6 |
