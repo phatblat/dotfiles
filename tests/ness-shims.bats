@@ -16,3 +16,9 @@ load helpers/setup
   run bun test "${BATS_TEST_DIRNAME}/pi-harness-extension.test.ts"
   [ "$status" -eq 0 ]
 }
+
+@test "opencode TypeScript guard plugin passes behavioral fail-closed tests" {
+  command -v bun >/dev/null || skip "bun is not installed"
+  run bun test "${BATS_TEST_DIRNAME}/opencode-harness-plugin.test.ts"
+  [ "$status" -eq 0 ]
+}
