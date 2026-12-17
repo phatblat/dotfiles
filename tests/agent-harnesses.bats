@@ -452,7 +452,8 @@ skip_unless_home_is_this_checkout() {
     "$HOME/.omp/agent/commands/handoff.md" \
     "$HOME/.pi/agent/prompts/handoff.md"; do
     [ -f "$cmd" ]
-    grep -Fq '`~/.agents/harness/commands/handoff.md`' "$cmd"
+    grep -Fq 'Before any other action, read `~/.agents/skills/handoff/SKILL.md` in full' "$cmd"
+    ! grep -Fq 'Execute the shared' "$cmd"
   done
 }
 
