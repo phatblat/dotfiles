@@ -33,6 +33,28 @@ target="$(python3 "$script_dir/commit_target.py" "$cmd" "$payload_cwd")" || targ
 repo_root="$(git -C "$target" rev-parse --show-toplevel 2>/dev/null || printf '')"
 [ -n "$repo_root" ] || exit 0
 [ -f "$repo_root/justfile" ] || exit 0
+
+has_hk_pre_commit_hook() {
+  local root="$1"
+  local hook_cmd hook_path
+  hook_cmd="$(git -C "$root" config --get hook.hk-pre-commit.command 2>/dev/null || printf '')"
+  if [[ -n $hook_cmd ]] && grep -qw hk <<<"$hook_cmd"; then
+    return 0
+  fi
+  hook_path="$(git -C "$root" rev-parse --git-path hooks/pre-commit 2>/dev/null || printf '')"
+  if [[ -n $hook_path && $hook_path != /* ]]; then
+    hook_path="$root/$hook_path"
+  fi
+  [[ -x $hook_path ]] && grep -qw hk "$hook_path" 2>/dev/null
+}
+
+# When there are no unstaged tracked edits needing partial-stage protection and
+# git's own pre-commit hook already invokes hk, let git commit format staged
+# files once rather than running repo-wide `just format` twice.
+if [[ -z "$(git -C "$repo_root" diff --name-only 2>/dev/null)" ]] && has_hk_pre_commit_hook "$repo_root"; then
+  exit 0
+fi
+
 if ! recipes="$(just --justfile "$repo_root/justfile" --summary 2>/dev/null)"; then
   echo "pre-commit-format: skipping format; 'just --summary' failed in $repo_root" >&2
   exit 0

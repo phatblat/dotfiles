@@ -266,6 +266,67 @@ EOF
     [ "$out" = '{"systemMessage":"Auto-formatted and staged changed files before commit."}' ]
 }
 
+@test "commit format: short-circuits when unstaged diff is empty and hooks/pre-commit runs hk" {
+    repo="$BATS_TEST_TMPDIR/hk-file-hook"
+    mkdir -p "$repo"; make_repo "$repo"
+    hook_path="$(git -C "$repo" rev-parse --git-path hooks/pre-commit)"
+    [[ "$hook_path" = /* ]] || hook_path="$repo/$hook_path"
+    mkdir -p "$(dirname "$hook_path")"
+    printf '#!/usr/bin/env bash\nhk run pre-commit --from-hook\n' > "$hook_path"
+    chmod +x "$hook_path"
+    cat > "$repo/justfile" << EOF
+format:
+    @printf 'ran\n' >> "$BATS_TEST_TMPDIR/format.log"
+EOF
+    git -C "$repo" add justfile
+    : > "$BATS_TEST_TMPDIR/format.log"
+    payload="$(jq -nc --arg cmd "git -C \"$repo\" commit" --arg cwd "$BATS_TEST_TMPDIR" '{tool_input:{command:$cmd},cwd:$cwd}')"
+    run env XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ]
+    [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
+    [ ! -e "$BATS_TEST_TMPDIR/state/flywheel/dotfiles/scaffolds.jsonl" ]
+}
+
+@test "commit format: short-circuits when unstaged diff is empty and config hook runs hk" {
+    repo="$BATS_TEST_TMPDIR/hk-cfg-hook"
+    mkdir -p "$repo"; make_repo "$repo"
+    git -C "$repo" config --local hook.hk-pre-commit.command "mise x -- hk run pre-commit --from-hook"
+    git -C "$repo" config --local hook.hk-pre-commit.event pre-commit
+    cat > "$repo/justfile" << EOF
+format:
+    @printf 'ran\n' >> "$BATS_TEST_TMPDIR/format.log"
+EOF
+    git -C "$repo" add justfile
+    : > "$BATS_TEST_TMPDIR/format.log"
+    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env XDG_STATE_HOME="$2" bash "$3/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$BATS_TEST_TMPDIR/state" "$ROOT"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ]
+    [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
+}
+
+@test "commit format: runs full just format when unstaged tracked edits exist despite hk pre-commit hook" {
+    repo="$BATS_TEST_TMPDIR/hk-partial"
+    mkdir -p "$repo"; make_repo "$repo"
+    hook_path="$(git -C "$repo" rev-parse --git-path hooks/pre-commit)"
+    [[ "$hook_path" = /* ]] || hook_path="$repo/$hook_path"
+    mkdir -p "$(dirname "$hook_path")"
+    printf '#!/usr/bin/env bash\nhk run pre-commit --from-hook\n' > "$hook_path"
+    chmod +x "$hook_path"
+    printf 'unstaged\n' >> "$repo/idx"
+    cat > "$repo/justfile" << EOF
+format:
+    @printf 'ran\n' >> "$BATS_TEST_TMPDIR/format.log"
+    @printf 'formatted\n' >> idx
+EOF
+    : > "$BATS_TEST_TMPDIR/format.log"
+    out="$(printf '{"tool_input":{"command":"git commit"},"cwd":"%s"}\n' "$repo" | env HOME="$ROOT" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" 2>/dev/null)"
+    [ "$out" = '{"systemMessage":"Auto-formatted and staged changed files before commit."}' ]
+    grep -qxF "ran" "$BATS_TEST_TMPDIR/format.log"
+    git -C "$repo" diff --cached --name-only | grep -qxF "idx"
+    grep -q '"claude-pre-commit-format"' "$BATS_TEST_TMPDIR/state/flywheel/dotfiles/scaffolds.jsonl"
+}
+
 @test "permission denied: logs tool and first command word only" {
     home="$BATS_TEST_TMPDIR/home"
     mkdir -p "$home"
