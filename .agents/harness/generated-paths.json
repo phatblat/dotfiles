@@ -302,9 +302,6 @@
   "~/.claude/skills/graphify/SKILL.md": {
     "source": "~/.agents/skills/graphify/SKILL.md"
   },
-  "~/.claude/skills/grill-me/SKILL.md": {
-    "source": "~/.agents/skills/grill-me/SKILL.md"
-  },
   "~/.claude/skills/grilling/SKILL.md": {
     "source": "~/.agents/skills/grilling/SKILL.md"
   },
@@ -379,9 +376,6 @@
   },
   "~/.claude/skills/pr-post-review-findings/SKILL.md": {
     "source": "~/.agents/skills/pr-post-review-findings/SKILL.md"
-  },
-  "~/.claude/skills/pr-resolve-review-feedback/SKILL.md": {
-    "source": "~/.agents/skills/pr-resolve-review-feedback/SKILL.md"
   },
   "~/.claude/skills/pr-style/SKILL.md": {
     "source": "~/.agents/skills/pr-style/SKILL.md"

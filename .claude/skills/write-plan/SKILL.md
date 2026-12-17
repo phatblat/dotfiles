@@ -1,6 +1,6 @@
 ---
 name: write-plan
-description: "Discuss a feature, draft an implementation plan, and review it through isolated passes"
+description: "Spec-driven-dev (SDD) pipeline, explicit invocation only (`$write-plan`): discuss a feature, draft plans/<date>_<slug>.md, and vet it through isolated sdd-* review passes. For the default plan workflow (PLAN.md) use writing-plans."
 disable-model-invocation: true
 ---
 

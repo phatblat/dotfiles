@@ -609,11 +609,6 @@ source = "~/dev/dotfiles/.agents/skills/graphify"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/grill-me"]
-source = "~/dev/dotfiles/.agents/skills/grill-me"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/skills/grilling"]
 source = "~/dev/dotfiles/.agents/skills/grilling"
 mode = "symlink"
@@ -741,11 +736,6 @@ relative = false
 
 [dotfiles."~/.agents/skills/pr-post-review-findings"]
 source = "~/dev/dotfiles/.agents/skills/pr-post-review-findings"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.agents/skills/pr-resolve-review-feedback"]
-source = "~/dev/dotfiles/.agents/skills/pr-resolve-review-feedback"
 mode = "symlink"
 relative = false
 
@@ -2014,11 +2004,6 @@ source = "~/dev/dotfiles/.claude/skills/graphify/SKILL.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.claude/skills/grill-me/SKILL.md"]
-source = "~/dev/dotfiles/.claude/skills/grill-me/SKILL.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.claude/skills/grilling/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/grilling/SKILL.md"
 mode = "symlink"
@@ -2141,11 +2126,6 @@ relative = false
 
 [dotfiles."~/.claude/skills/pr-post-review-findings/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/pr-post-review-findings/SKILL.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/skills/pr-resolve-review-feedback/SKILL.md"]
-source = "~/dev/dotfiles/.claude/skills/pr-resolve-review-feedback/SKILL.md"
 mode = "symlink"
 relative = false
 
