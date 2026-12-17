@@ -59,7 +59,11 @@ make_repo() {
     [ "$status" -eq 1 ]
 
     # `just test` remaps HOME onto this checkout, so $HOME is accepted.
-    # A sibling directory is not.
-    run "$HELPER" "$HOME/.."
-    [ "$status" -eq 1 ]
+    # A sibling directory is not, unless the checkout is a nested worktree
+    # (e.g. .claude/worktrees/<name>), where $HOME/.. is inside the primary
+    # checkout and is legitimately accepted.
+    if [[ -z "$(git -C "$HOME/.." rev-parse --git-common-dir 2>/dev/null)" ]]; then
+        run "$HELPER" "$HOME/.."
+        [ "$status" -eq 1 ]
+    fi
 }
