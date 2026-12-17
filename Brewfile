@@ -20,19 +20,12 @@ tap "yoanwai/tap", trusted: { casks: ["agent-manager"] }
 brew "fmt"
 # Artificial Intelligence Infrastructure-as-Code Generator
 brew "aiac"
-# Mozilla CA bundle for Python
 brew "certifi"
-# C parser in Python
 brew "pycparser"
-# Cryptography and SSL/TLS Toolkit
 brew "openssl@4"
-# C library SSHv1/SSHv2 client and server protocols
 brew "libssh"
-# General-purpose data compression with high compression ratio
 brew "xz"
-# Zstandard is a real-time compression algorithm
 brew "zstd"
-# Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Automate deployment, configuration, and upgrading
 brew "ansible"
@@ -52,9 +45,7 @@ brew "autoconf"
 brew "automake"
 # Automatically restart SSH sessions and tunnels
 brew "autossh"
-# GNU internationalization (i18n) and localization (l10n) library
 brew "gettext"
-# Text-based UI library
 brew "ncurses"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
@@ -78,20 +69,20 @@ brew "broot"
 brew "buildozer"
 # Asynchronous DNS library
 brew "c-ares"
-# Software library to render fonts
 brew "freetype"
-# XML-based font configuration API for X Windows
 brew "fontconfig"
-# Core application library for C
 brew "glib"
-# X.Org: Core X11 protocol client library
 brew "libx11"
-# X.Org: Library for common extensions to the X11 protocol
 brew "libxext"
 # Vector graphics library with cross-device output support
 brew "cairo"
 # Object-file caching compiler wrapper
 brew "ccache"
+# Mozilla CA bundle for Python
+brew 'certifi'
+brew 'cirruslabs/cli/cirrus', trusted: true
+# Non-interactive ssh password auth Files
+brew 'cirruslabs/cli/sshpass', trusted: true
 # Ultralightweight JSON parser in ANSI C
 brew "cjson"
 # Statistics utility to count lines of code
@@ -108,7 +99,6 @@ brew "cowsay"
 brew "cppcheck"
 # Reimplementation of ctags(1)
 brew "ctags"
-# HTTP/2 C Library
 brew "libnghttp2"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
@@ -122,15 +112,10 @@ brew "diff-so-fancy"
 brew "duktape"
 # Select default apps for documents and URL schemes on macOS
 brew "duti"
-# Collection of reusable C++ library artifacts developed at Facebook
 brew "folly"
-# C++14 implementation of the TLS-1.3 standard
 brew "fizz"
-# Modular, composable client/server abstractions framework
 brew "wangle"
-# Facebook's branch of Apache Thrift, including a new C++ server
 brew "fbthrift"
-# Thrift functions for querying information from a service
 brew "fb303"
 # Shared library for Watchman and Eden projects
 brew "edencommon"
@@ -154,15 +139,24 @@ brew "ffmpeg"
 brew "fileicon"
 # Collection of GNU find, xargs, and locate
 brew "findutils"
+# C++14 implementation of the TLS-1.3 standard
+brew 'fizz'
 # Lock file during command
 brew "flock"
+# Open-source formatting library for C++
+brew 'fmt'
+# Collection of reusable C++ library artifacts developed at Facebook
+brew 'folly'
+# XML-based font configuration API for X Windows
+brew 'fontconfig'
 # Infamous electronic fortune-cookie generator
 brew "fortune"
+# Software library to render fonts
+brew 'freetype'
 # Implementation of the Unicode BiDi algorithm
 brew "fribidi"
 # Manage your GitHub Actions from Terminal with great UI
 brew "gama"
-# Integer Set Library for the polyhedral model
 brew "isl"
 # GNU compiler collection
 brew "gcc"
@@ -170,11 +164,8 @@ brew "gcc"
 brew "gcovr"
 # Library of 2D and 3D vector, matrix, and math operations
 brew "imath"
-# JPEG image codec that aids compression and decompression
 brew "jpeg-turbo"
-# TIFF library and utilities
 brew "libtiff"
-# Image format providing lossless and lossy compression for web images
 brew "webp"
 # High dynamic-range image file format
 brew "openexr"
@@ -194,6 +185,8 @@ brew "pango"
 brew "tesseract"
 # Distributed revision control system
 brew "git"
+# Enable transparent encryption/decryption of files in a git repo
+brew 'git-crypt'
 # Quickly rewrite git repository history
 brew "git-filter-repo"
 # Git repository organizer & rebase workflow automation tool
@@ -204,21 +197,17 @@ brew "git-subrepo"
 brew "gh"
 # Alternative to top/htop
 brew "glances"
+# Core application library for C
+brew 'glib'
 # GNU implementation of the famous stream editor
 brew "gnu-sed"
 # GNU version of the tar archiving utility
 brew "gnu-tar"
-# International domain name library (IDNA2008, Punycode and TR46)
 brew "libidn2"
-# Library to load and enumerate PKCS#11 modules
 brew "p11-kit"
-# GNU Transport Layer Security (TLS) Library
 brew "gnutls"
-# Common error values for all GnuPG components
 brew "libgpg-error"
-# X.509 and CMS library
 brew "libksba"
-# Passphrase entry dialog utilizing the Assuan protocol
 brew "pinentry"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
@@ -228,15 +217,11 @@ brew "gnupg"
 brew "libmaxminddb"
 # Log analyzer and interactive viewer for the Apache Webserver
 brew "goaccess"
-# Library for manipulating JPEG-2000 images
 brew "jasper"
-# Library to render SVG files using Cairo
 brew "librsvg"
-# Generic library support script
 brew "libtool"
 # GNU troff text-formatting system
 brew "groff"
-# Development kit for the Java programming language
 brew "openjdk"
 # Java-based scripting language
 brew "groovy"
@@ -258,28 +243,54 @@ brew "jsonpp"
 brew "kdoctor"
 # Save disk space by cleaning non-essential files from software projects
 brew "kondo"
+# Image processing and image analysis library
+brew 'leptonica'
 # Pager program similar to more
 brew "less"
-# Implementation of the Unicode line- and word-breaking algorithms
 brew "libunibreak"
 # Subtitle renderer for the ASS/SSA subtitle format
 brew "libass"
 # Portable Foreign Function Interface library
 brew "libffi"
+# Common error values for all GnuPG components
+brew 'libgpg-error'
+# International domain name library (IDNA2008, Punycode and TR46)
+brew 'libidn2'
+# X.509 and CMS library
+brew 'libksba'
+# C library for the MaxMind DB file format
+brew 'libmaxminddb'
 # Light HTTP/1.1 server library
 brew "libmicrohttpd"
+# HTTP/2 C Library
+brew 'libnghttp2'
 # Reliable Internet Stream Transport (RIST)
 brew "librist"
+# Library to render SVG files using Cairo
+brew 'librsvg'
+# C library SSHv1/SSHv2 client and server protocols
+brew 'libssh'
+# TIFF library and utilities
+brew 'libtiff'
+# Generic library support script
+brew 'libtool'
+# Implementation of the Unicode line- and word-breaking algorithms
+brew 'libunibreak'
 # Library for USB device access
 brew "libusb-compat"
 # Multi-platform support library with a focus on asynchronous I/O
 brew "libuv"
+# X.Org: Core X11 protocol client library
+brew 'libx11'
+# X.Org: Library for common extensions to the X11 protocol
+brew 'libxext'
 # C library for reading, creating, and modifying zip archives
 brew "libzip"
-# Next-gen compiler infrastructure
 brew "llvm"
 # LLVM Project Linker
 brew "lld"
+# Next-gen compiler infrastructure
+brew 'llvm'
 # Count lines of code quickly
 brew "loc"
 # Rainbows and unicorns in your console!
@@ -300,6 +311,10 @@ brew "mas"
 brew "mbedtls"
 # C Markdown parser. Fast. SAX-like interface
 brew "md4c"
+# aarch64-unknown-linux-gnu Toolchain
+brew 'messense/macos-cross-toolchains/aarch64-unknown-linux-gnu'
+# x86_64-unknown-linux-gnu Toolchain
+brew 'messense/macos-cross-toolchains/x86_64-unknown-linux-gnu'
 # Minimalist GNU for Windows and GCC cross-compilers
 brew "mingw-w64"
 # Dependency manager that installs and runs Swift command-line tool packages
@@ -308,6 +323,8 @@ brew "mint"
 brew "mole"
 # Collection of tools (including sponge) that nobody wrote when UNIX was young
 brew "moreutils"
+# MP3 player for Linux and UNIX
+brew 'mpg123'
 # Library for a binary-based efficient data interchange format
 brew "msgpack"
 # 'traceroute' and 'ping' in a single tool
@@ -318,14 +335,30 @@ brew "mvfst"
 brew "nasm"
 # NCurses Disk Usage
 brew "ncdu"
+# Text-based UI library
+brew 'ncurses'
 # CLI for NextDNS's DNS-over-HTTPS (DoH)
 brew "nextdns"
 # Port scanning utility for large networks
 brew "nmap"
 # Modern shell for the GitHub era
 brew "nushell"
+# High dynamic-range image file format
+brew 'openexr'
+# Development kit for the Java programming language
+brew 'openjdk'
+# Library for JPEG-2000 image manipulation
+brew 'openjpeg'
+# Cryptography and SSL/TLS Toolkit
+brew 'openssl@4'
+# Audio codec
+brew 'opus'
+# Library to load and enumerate PKCS#11 modules
+brew 'p11-kit'
 # Learn vim commands via a game
 brew "pacvim"
+# Framework for layout and rendering of i18n text
+brew 'pango'
 # Apache Parquet command-line tools and utilities
 brew "parquet-cli"
 # Easily download, build, install, upgrade, and uninstall Python packages
@@ -334,8 +367,12 @@ brew "python-setuptools"
 brew "rlwrap"
 # Utility that provides fast incremental file transfer
 brew "rsync"
+# Work with Linear issues, projects and teams from the command line
+brew 'schpet/tap/linear', trusted: true
 # Display and control your Android device
 brew "scrcpy"
+# SDL2 compatibility layer that uses SDL3 behind the scenes
+brew 'sdl2-compat'
 # Semantic version control CLI with entity-level diffs and blame
 brew "sem-cli"
 # Bash syntax highlighter that encourages/fixes variables quoting
@@ -348,30 +385,46 @@ brew "socat"
 brew "sourcekitten"
 # Non-interactive SSH password auth
 brew "sshpass"
+# AV1 encoder
+brew 'svt-av1'
 # Formatting technology for Swift source code
 brew "swift-format"
+# Ookla Speedtest
+brew 'teamookla/speedtest/speedtest', trusted: true
 # Modern SSH server for teams managing distributed infrastructure
 brew "teleport"
 # Send macOS User Notifications from the command-line
 brew "terminal-notifier"
+# OCR (Optical Character Recognition) engine
+brew 'tesseract'
 # Text interface for Git repositories
 brew "tig"
 # Program that allows you to count code, quickly
 brew "tokei"
 # CLI tool that moves files or folder to the trash
 brew "trash", link: true
+# Display directories as trees (with optional color/HTML output)
+brew 'tree'
+# Steampipe exposes APIs and services as a high-performance relational database, giving you the ability to write SQL-based queries to explore, assess and report on dynamic data.
+brew 'turbot/tap/steampipe'
 # Validating, recursive, caching DNS resolver
 brew "unbound"
 # Multifunction timer tool
 brew "utimer"
 # Tool for creating isolated virtual python environments
 brew "virtualenv"
+# Modular, composable client/server abstractions framework
+brew 'wangle'
 # Watch files and take action when they change
 brew "watchman"
+# Image format providing lossless and lossy compression for web images
+brew 'webp'
 # Internet file retriever
 brew "wget"
 # Successor of GNU Wget, a file and recursive website downloader
 brew "wget2"
+# General-purpose data compression with high compression ratio
+brew 'xz'
 # General-purpose lossless data-compression library
 brew "zlib"
 # UNIX shell (command interpreter)
