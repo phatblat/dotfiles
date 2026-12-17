@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # work-start-day
 
-Create or refresh today's daily note, populate yesterday summary and agenda, post daily status comments when appropriate, create meeting sections, and run `$pr-daily`.
+Create or refresh today's daily note, populate yesterday summary and agenda, post daily status comments when appropriate, create meeting sections, and follow `~/.agents/skills/pr-daily/SKILL.md`.
 
 On macOS, run every `linear ...` command outside the sandbox on the first
 attempt so the CLI can access credentials stored in the system keychain. Use
@@ -39,7 +39,7 @@ sandbox before asking the user to authenticate. Never print, log, or expose
 4. Build the `## Yesterday` section from:
 
    - Previous daily note.
-   - Active Linear tickets from DEVX and DXO.
+   - Active Linear tickets from DEVX, DXO, and FORGE.
    - GitHub PRs authored or updated by the user since the previous work day.
    - GitHub PRs reviewed by the user since the previous work day.
 
@@ -47,19 +47,19 @@ sandbox before asking the user to authenticate. Never print, log, or expose
 
 5. Build today's agenda:
 
-   - Calendar events from available work calendar MCP tools, if configured.
-   - DEVX/DXO tickets in `triage`, `backlog`, or `unstarted` state for the active cycle.
+   - Calendar events from available work calendar MCP tools, if configured. Query `ben@ditto.com` and the Engineering Shared calendar (`c_99c6308de217f9bcae7bb2e6e838fa5b4f5eb376b88225af367b8ece07687c7f@group.calendar.google.com`) with `timeZone: "America/New_York"`, merged by start time. Do NOT query `benchatelain@gmail.com`: it only returns free/busy data with no event titles.
+   - DEVX/DXO/FORGE tickets in `triage`, `backlog`, or `unstarted` state for the active cycle.
    - In-progress tickets that need daily comments.
 
    If calendar tools are unavailable, report that and continue with Linear/GitHub sections.
 
 6. Post daily Linear status comments for in-progress tickets that do not already have today's comment by the user. Use `linear-cli:linear-cli` before Linear CLI commands.
 
-7. Add or update Work Items sections in today's note using the same format as `$work-track`; set `commented:: true` for tickets that received comments.
+7. Add or update Work Items sections in today's note using the same format as `$work-track-item`; set `commented:: true` for tickets that received comments.
 
 8. Populate empty meeting sections under `# Meetings` with one H2 per meeting.
 
-9. Run `$pr-daily` to set up the daily branch and draft PR.
+9. Read `~/.agents/skills/pr-daily/SKILL.md` in full and follow it to set up the daily branch and draft PR.
 
 10. Report daily note path, previous note, meetings, tickets needing comment, tickets to pick up, branch, and PR.
 

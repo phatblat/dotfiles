@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # pr-create
 
-Create a GitHub PR for the current branch. If a PR already exists, use `$pr-update-desc` to refresh its description instead.
+Create a GitHub PR for the current branch. If a PR already exists, read `~/.agents/skills/pr-update-desc/SKILL.md` in full and follow it to refresh its description instead.
 
 ## Workflow
 
@@ -39,7 +39,7 @@ Run:
 gh pr list --head "${branch}" --state open --json number,url,title --jq '.[0] | "\(.number)|\(.title)|\(.url)"'
 ```
 
-- If a PR exists, report `PR #<number> already exists`, use `$pr-update-desc` to update the description, then stop.
+- If a PR exists, report `PR #<number> already exists`, read `~/.agents/skills/pr-update-desc/SKILL.md` in full and follow it to update the description, then stop.
 - If no PR exists, continue.
 
 ### 3. Ensure the branch is pushed
