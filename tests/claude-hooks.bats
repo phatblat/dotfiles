@@ -281,7 +281,7 @@ EOF
     git -C "$repo" add justfile
     : > "$BATS_TEST_TMPDIR/format.log"
     payload="$(jq -nc --arg cmd "git -C \"$repo\" commit" --arg cwd "$BATS_TEST_TMPDIR" '{tool_input:{command:$cmd},cwd:$cwd}')"
-    run env XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
+    run env HOME="$ROOT" XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" bash "$ROOT/.claude/hooks/scripts/pre-commit-format.sh" <<<"$payload"
     [ "$status" -eq 0 ]
     [ -z "$output" ]
     [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
@@ -299,7 +299,7 @@ format:
 EOF
     git -C "$repo" add justfile
     : > "$BATS_TEST_TMPDIR/format.log"
-    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env XDG_STATE_HOME="$2" bash "$3/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$BATS_TEST_TMPDIR/state" "$ROOT"
+    run bash -c 'printf '\''{"tool_input":{"command":"git commit"},"cwd":"%s"}\n'\'' "$1" | env HOME="$3" XDG_STATE_HOME="$2" bash "$3/.claude/hooks/scripts/pre-commit-format.sh"' _ "$repo" "$BATS_TEST_TMPDIR/state" "$ROOT"
     [ "$status" -eq 0 ]
     [ -z "$output" ]
     [ ! -s "$BATS_TEST_TMPDIR/format.log" ]
