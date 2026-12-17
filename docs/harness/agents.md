@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.346 (Claude Code) · 2026-12-14 | native Claude agents include these plus additional specialists |
-| codex | aligned | native | - | probe · codex-cli 0.177.4 · 2026-12-14 | native Codex TOML agents |
-| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-14 | generated agent config |
+| claude | aligned | native | - | probe · 2.1.347 (Claude Code) · 2026-12-16 | native Claude agents include these plus additional specialists |
+| codex | aligned | native | - | probe · codex-cli 0.177.4 · 2026-12-16 | native Codex TOML agents |
+| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-16 | generated agent config |
 | pi | absent | none | No agent registry or subagent support in Pi 1.2.0 | docs · 1.2.0 · 2026-10-16 | Pi 1.2.0 has no agent registry or subagent support; no adapter is generated |
-| omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-14 | generated from shared specialist definitions |
-| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.5.30 · 2026-12-14 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
+| omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-16 | generated from shared specialist definitions |
+| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.5.31 · 2026-12-16 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
 
 ### Not yet researched
 
