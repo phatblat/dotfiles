@@ -117,11 +117,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "cmp*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "command -v*"
     },
     {
@@ -432,11 +427,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "prettier*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "printenv*"
     },
     {
@@ -453,11 +443,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "pwd"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "python3*"
     },
     {
       "action": "shell",
@@ -487,11 +472,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "shfmt*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "sleep*"
     },
     {
@@ -502,22 +482,12 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "tee*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "test*"
     },
     {
       "action": "shell",
       "effect": "allow",
       "resource": "timeout*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "tr*"
     },
     {
       "action": "shell",
