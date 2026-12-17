@@ -46,6 +46,12 @@ class BashRulesTests(unittest.TestCase):
             "grep",
             "rg",
             "sg",
+            "python3",
+            "tr",
+            "tee",
+            "cmp",
+            "prettier",
+            "shfmt",
         ):
             self.assertNotIn(f"{reader}*", opencode_rules)
             self.assertNotIn(reader, opencode_rules)
