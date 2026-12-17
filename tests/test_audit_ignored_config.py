@@ -187,13 +187,22 @@ class NewStateCategoryTests(unittest.TestCase):
 
     def test_state_names_scan_to_state_when_reachable(self) -> None:
         # Named state files under an otherwise config-shaped tree ARE returned
-        # by scan_home, and classify() marks them state.
-        self.write_home(".omp/agent/models-store.json")
+        # by scan_home, and classify() marks them state across default and named profiles.
+        for rel in (
+            ".omp/agent/models-store.json",
+            ".omp/agent/codex-client-version.json",
+            ".omp/profiles/casper/agent/codex-client-version.json",
+        ):
+            self.write_home(rel, '{"version": "0.177.4"}\n')
         records = self.scan()
-        self.assertEqual([record["kind"] for record in records], ["state"])
+        self.assertEqual([record["kind"] for record in records], ["state", "state", "state"])
         self.assertEqual(
             [record["path"] for record in records],
-            [".omp/agent/models-store.json"],
+            [
+                ".omp/agent/codex-client-version.json",
+                ".omp/agent/models-store.json",
+                ".omp/profiles/casper/agent/codex-client-version.json",
+            ],
         )
 
     def test_installed_claude_files_are_state(self) -> None:

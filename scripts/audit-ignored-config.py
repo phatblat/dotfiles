@@ -201,6 +201,7 @@ STATE_NAMES = frozenset(
         "active_sessions.json",
         "argv.json",
         "chrome-native-hosts-v2.json",
+        "codex-client-version.json",
         "external_agent_session_imports.json",
         "gpu_cache.json",
         "import_manifest.json",
@@ -317,8 +318,8 @@ BUNDLED_DOC_NAMES = frozenset(
 # Single files an installer writes into a harness root. Each reinstalls on
 # any machine, so it is state, never a candidate. Data Agent Kit writes
 # .gemini/config/mcp_config.json (harness-map closed item, 2026-10-25). OMP
-# writes .omp/agent/codex-client-version.json and
-# .omp/antigravity-cli/bin/install.json as version-check caches.
+# writes .omp/antigravity-cli/bin/install.json as a version-check cache
+# (codex-client-version.json lives in STATE_NAMES so named OMP profiles match).
 INSTALLED_PATHS = frozenset(
     {
         ".gemini/bin/agy.version.json",
@@ -329,7 +330,6 @@ INSTALLED_PATHS = frozenset(
         ".claude/plugins/installed_plugins.json",
         ".claude/policy-limits.json",
         ".claude/remote-settings.json",
-        ".omp/agent/codex-client-version.json",
         ".omp/antigravity-cli/bin/install.json",
     }
 )
