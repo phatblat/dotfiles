@@ -49,6 +49,9 @@
   "chief": {
     "autoRouteSubagents": true
   },
+  "computerUse": {
+    "whileLocked": true
+  },
   "diagnostics": {
     "hangReports": true
   },
@@ -64,8 +67,7 @@
     "terminalCommands": true
   },
   "home": {
-    "chiefBubbleStyle": "theme",
-    "clipboardHistory": false
+    "chiefBubbleStyle": "theme"
   },
   "layout": {
     "centerFocusedColumn": "always",
