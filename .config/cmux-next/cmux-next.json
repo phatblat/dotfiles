@@ -22,7 +22,7 @@
     "warnBeforeClosingTab": false
   },
   "appearance": {
-    "accent": "blue",
+    "accent": "red",
     "backgroundBlur": "glass-clear",
     "backgroundOpacity": 1,
     "backgroundRecents": [
