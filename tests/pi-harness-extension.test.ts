@@ -423,6 +423,63 @@ describe("Pi harness guard extension", () => {
     ]);
   });
 
+  test("tolerates null and undefined tool input without throwing", async () => {
+    makeFakeNess(tmpHome, argvLog);
+    process.env.FAKE_NESS_OUT = JSON.stringify({ decision: "allow" });
+    const handlers = registerExtension();
+    const onTool = handlers.get("tool_call")!;
+    for (const input of [undefined, null]) {
+      expect(
+        await onTool({ toolName: "bash", input }, { cwd: tmpHome, hasUI: false, ui: {} }),
+      ).toBeUndefined();
+      // argv ends with an empty --command value, which trim() drops from the log.
+      expect(readFileSync(argvLog, "utf8").trim().split("\n").slice(-2)).toEqual(["bash", "--command"]);
+    }
+  });
+
+  test("checks grep glob and find pattern filters as read targets", async () => {
+    makeFakeNess(tmpHome, argvLog);
+    process.env.FAKE_NESS_OUT = JSON.stringify({ decision: "allow" });
+    const handlers = registerExtension();
+    const onTool = handlers.get("tool_call")!;
+    const ctx = { cwd: tmpHome, hasUI: false, ui: {} };
+
+    await onTool({ toolName: "grep", input: { glob: "*.pem" } }, ctx);
+    expect(readFileSync(argvLog, "utf8").trim().split("\n").slice(-3)).toEqual([
+      "read",
+      "--path",
+      join(tmpHome, "*.pem"),
+    ]);
+
+    await onTool({ toolName: "find", input: { path: "keys", pattern: "id_rsa" } }, ctx);
+    expect(readFileSync(argvLog, "utf8").trim().split("\n").slice(-1)).toEqual([
+      join(tmpHome, "keys", "id_rsa"),
+    ]);
+  });
+
+  test("blocks a protected file reached only through the grep glob filter", async () => {
+    makeFakeNess(tmpHome, argvLog);
+    // Fake ness denies every call whose path ends with .pem, allows the rest.
+    writeFileSync(
+      join(tmpHome, ".local", "bin", "ness"),
+      `#!/usr/bin/env bash
+printf '%s\\n' "$@" > "${argvLog}"
+case "$*" in
+  *.pem) printf '{"decision":"deny","reason":"protected"}'; exit 2;;
+  *) printf '{"decision":"allow"}';;
+esac
+`,
+      "utf8",
+    );
+    const handlers = registerExtension();
+    const onTool = handlers.get("tool_call")!;
+    const res = await onTool(
+      { toolName: "grep", input: { glob: "*.pem" } },
+      { cwd: tmpHome, hasUI: false, ui: {} },
+    );
+    expect(res).toEqual({ block: true, reason: "protected" });
+  });
+
   test("ignores unrelated tools without invoking ness", async () => {
     const handlers = registerExtension();
     const onTool = handlers.get("tool_call")!;
