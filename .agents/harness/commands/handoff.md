@@ -4,6 +4,6 @@ description: Generate and commit a durable handoff document giving a fresh agent
 argument_hint: "[topic or focus notes]"
 ---
 
-Load and follow the shared skill at `~/.agents/skills/handoff/SKILL.md`.
+Before any other action, read `~/.agents/skills/handoff/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS

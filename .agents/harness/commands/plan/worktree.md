@@ -12,8 +12,12 @@ Update a WIP implementation plan (default `PLAN.md` at the repo root) by inserti
 
 ## Context Gathering
 
-!`git status --porcelain=v1 2>/dev/null`
-!`git branch --show-current 2>/dev/null`
+Collect all needed state in one shell call:
+
+```bash
+git status --porcelain=v1 2>/dev/null
+git branch --show-current 2>/dev/null
+```
 
 ## Parse Arguments
 
@@ -29,7 +33,7 @@ Tokens come from `$ARGUMENTS`:
 
 ## Instructions
 
-Invoke the `plan-worktree` skill and follow it exactly — its Workflow (read plan, assess WIP state, insert Phase 0) is the single source of truth. Do not restate that procedure here; the two must not drift.
+Before any other action, read `~/.agents/skills/plan-worktree/SKILL.md` in full with your file-read tool and follow it exactly — its Workflow (read plan, assess WIP state, insert Phase 0) is the single source of truth. Do not restate that procedure here; the two must not drift.
 
 ## Report
 

@@ -3,6 +3,6 @@ name: dupe
 description: Ignore this command. I duplicated the chat into a new tab.
 ---
 
-Load and follow the shared skill at `~/.agents/skills/dupe/SKILL.md`.
+Before any other action, read `~/.agents/skills/dupe/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS

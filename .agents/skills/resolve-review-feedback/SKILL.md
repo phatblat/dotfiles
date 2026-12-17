@@ -9,6 +9,10 @@ Address GitHub PR review comments: fetch the comment, evaluate the fix, apply it
 
 ## Input Modes
 
+### Mode 0: No target
+
+No URL given — resolve the current branch's PR with `gh pr view --json url --jq '.url'` and continue in Mode 2. If there is no PR, stop and report `No open PR for branch <branch>.`
+
 ### Mode 1: Single Comment URL
 
 URL contains `#discussion_r<id>` — address one specific comment.

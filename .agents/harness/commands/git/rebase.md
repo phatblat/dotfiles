@@ -4,6 +4,6 @@ description: Rebase current branch onto a target branch using the optimal strate
 argument_hint: "[target-branch]"
 ---
 
-Load and follow the shared skill at `~/.agents/skills/git-rebase/SKILL.md`.
+Before any other action, read `~/.agents/skills/git-rebase/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS

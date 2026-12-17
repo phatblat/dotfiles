@@ -3,6 +3,6 @@ name: git-cleanup
 description: Delete local branches that have been merged or whose PRs are closed/stale
 ---
 
-Load and follow the shared skill at `~/.agents/skills/git-cleanup/SKILL.md`.
+Before any other action, read `~/.agents/skills/git-cleanup/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS

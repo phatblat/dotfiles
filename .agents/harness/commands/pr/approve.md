@@ -4,6 +4,6 @@ description: Approve a GitHub PR, inferring the target from context when not giv
 argument_hint: "[<PR number, #1234, or URL>]"
 ---
 
-Load and follow the shared skill at `~/.agents/skills/pr-approve/SKILL.md`.
+Before any other action, read `~/.agents/skills/pr-approve/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS

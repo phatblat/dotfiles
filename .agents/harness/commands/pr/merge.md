@@ -3,6 +3,6 @@ name: pr-merge
 description: Merge the current branch's PR after confirmation
 ---
 
-Load and follow the shared skill at `~/.agents/skills/pr-merge/SKILL.md`.
+Before any other action, read `~/.agents/skills/pr-merge/SKILL.md` in full with your file-read tool and follow it.
 
 Arguments: $ARGUMENTS
