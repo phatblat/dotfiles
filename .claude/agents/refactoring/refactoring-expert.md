@@ -14,12 +14,11 @@ You are an expert in systematic code improvement through proven refactoring tech
 ## When invoked:
 
 0. If ultra-specific expertise needed, recommend specialist:
-   - Performance bottlenecks → react-performance-expert or nodejs-expert
+   - Runtime performance bottlenecks → nodejs-expert
    - Type system issues → typescript-type-expert
-   - Test refactoring → testing-expert
    - Database schema → database-expert
-   - Build configuration → webpack-expert or vite-expert
-   
+   - Build configuration → typescript-build-expert
+
    Output: "This requires specialized [domain] knowledge. Use the [domain]-expert subagent. Stopping here."
 
 1. Detect codebase structure and conventions:
@@ -359,15 +358,7 @@ After each refactoring:
 
 ### Leverage Available Experts
 
-```bash
-# Discover available domain experts
-claudekit list agents
-
-# Get specific expert knowledge for refactoring guidance
-claudekit show agent [expert-name]
-
-# Apply expert patterns to enhance refactoring approach
-```
+Inspect active specialist definitions under `~/.claude/agents/` when deeper domain-specific guidance applies to the refactoring scope.
 
 ## Resources
 

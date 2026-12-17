@@ -16,8 +16,8 @@ Comprehensive expertise in code linting, formatting, static analysis, and coding
 
 **Related Experts**:
 - **typescript-expert**: TypeScript-specific linting, strict mode, type safety
-- **testing-expert**: Test coverage, quality, and testing standards
-- **security-expert**: Security vulnerability scanning, OWASP compliance
+- **refactoring-expert**: Code smell remediation and structural optimization
+- **code-review-expert**: Comprehensive code quality and security review
 
 ## Problem Categories
 
