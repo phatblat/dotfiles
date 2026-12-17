@@ -86,6 +86,7 @@
     "cards": {
       "tips": true
     },
+    "groupBy": "folder",
     "showSpaces": true,
     "steppingWraps": false,
     "textSize": "large",
