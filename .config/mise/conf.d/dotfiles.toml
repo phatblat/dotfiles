@@ -2559,6 +2559,11 @@ source = "~/dev/dotfiles/.config/claude-powerline/config.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/cmux-next/cmux-next.json"]
+source = "~/dev/dotfiles/.config/cmux-next/cmux-next.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/cmux/cmux.json"]
 source = "~/dev/dotfiles/.config/cmux/cmux.json"
 mode = "symlink"
@@ -4614,6 +4619,11 @@ source = "~/dev/dotfiles/.config/nushell/autoload/dra.nu"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/nushell/autoload/drift.nu"]
+source = "~/dev/dotfiles/.config/nushell/autoload/drift.nu"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/nushell/autoload/dsa.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/dsa.nu"
 mode = "symlink"
@@ -5661,6 +5671,11 @@ relative = false
 
 [dotfiles."~/.config/nushell/autoload/prettyjson.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/prettyjson.nu"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/nushell/autoload/prmux.nu"]
+source = "~/dev/dotfiles/.config/nushell/autoload/prmux.nu"
 mode = "symlink"
 relative = false
 

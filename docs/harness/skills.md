@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | partial | adapter | - | probe · 2.1.346 (Claude Code) · 2026-12-14 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-14 | - |
-| opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-14 | - |
-| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-14 | - |
-| omp | aligned | native | - | probe · omp/19.5.1 · 2026-12-14 | - |
-| antigravity | aligned | native | - | probe · 1.5.30 · 2026-12-14 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
+| claude | partial | adapter | - | probe · 2.1.347 (Claude Code) · 2026-12-16 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-16 | - |
+| opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-16 | - |
+| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-16 | - |
+| omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-16 | - |
+| antigravity | aligned | native | - | probe · 1.5.31 · 2026-12-16 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
 
 ### skills.manual_only · p1
 

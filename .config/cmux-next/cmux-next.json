@@ -1,0 +1,98 @@
+{
+  "agentPane": {
+    "display": {
+      "finishSound": true
+    },
+    "needsYou": {
+      "enabled": true
+    },
+    "sessionWorktrees": "shared"
+  },
+  "agents": {
+    "commitAttribution": "strip",
+    "trust": {
+      "autoTrust": true
+    }
+  },
+  "app": {
+    "sendAnonymousTelemetry": true,
+    "startAgentGlobalHotKey": true,
+    "warnBeforeClosingTab": false
+  },
+  "appearance": {
+    "accent": "blue",
+    "backgroundBlur": "glass-clear",
+    "backgroundOpacity": 1,
+    "backgroundRecents": [
+      "van-gogh-starry-night",
+      "desktop"
+    ],
+    "borders": "none",
+    "chromeStyle": "shell",
+    "liveWallpaperFrameRate": "60",
+    "metrics": {
+      "chromeFontSize": 16
+    },
+    "theme": "light:Apple System Colors Light,dark:Banana Blueberry",
+    "wallpaperLighting": true
+  },
+  "browser": {
+    "enabled": false,
+    "openLinksInCmuxBrowser": false
+  },
+  "diagnostics": {
+    "hangReports": true
+  },
+  "editor": {
+    "fontFamily": "JetBrains Mono",
+    "fontLigatures": true
+  },
+  "focusRing": {
+    "color": "#808080",
+    "enabled": true,
+    "showWhenSinglePane": true
+  },
+  "history": {
+    "terminalCommands": true
+  },
+  "home": {
+    "chiefBubbleStyle": "theme",
+    "clipboardHistory": false
+  },
+  "layout": {
+    "centerFocusedColumn": "always",
+    "linkPlacement": "same-pane",
+    "splitSizing": "halve"
+  },
+  "sessions": {
+    "keepAwakeWhenLocked": true
+  },
+  "shortcuts": {
+    "bindings": {
+      "newSurface": null
+    }
+  },
+  "sidebar": {
+    "showSpaces": true,
+    "steppingWraps": false,
+    "textSize": "large",
+    "workspaceRow": {
+      "directory": true
+    }
+  },
+  "status": {
+    "inferCommandBusy": true
+  },
+  "tabs": {
+    "barPosition": "bottom",
+    "hideLoneChatTab": true,
+    "overflow": "scroll",
+    "verticalTabs": true
+  },
+  "terminal": {
+    "term": "xterm-ghostty"
+  },
+  "workspaces": {
+    "newPlacement": "afterCurrent"
+  }
+}

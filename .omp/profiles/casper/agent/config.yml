@@ -36,6 +36,21 @@ display:
   collapseCompacted: true
   shimmer: classic
   toolActivity: hidden
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
+      - request.duration
+      - request.cost
+    enabled: true
   subagentLivePreview: true
 advisor:
   enabled: false
