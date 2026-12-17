@@ -1,6 +1,7 @@
 ---
 name: paseo-handoff
 description: Dispatch the current task to a fresh Paseo agent via the paseo MCP tools, with a self-contained briefing and optional worktree workspace. Use when the user asks to hand work to another Paseo agent; not for writing a handoff document (`$handoff`).
+user-invocable: true
 ---
 
 # Paseo Handoff
