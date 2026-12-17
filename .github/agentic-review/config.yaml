@@ -13,18 +13,18 @@ version: 1
 models:
   triage:
     endpoint: ""
-    model: Inferact/Qwen3.8-27B-NVFP4
-    context_window: 131072
+    model: Qwen/Qwen4-35B-A3B
+    context_window: 524288
     reasoning_effort: none
   review:
     endpoint: ""
-    model: Inferact/Qwen3.8-27B-NVFP4
-    context_window: 131072
+    model: Qwen/Qwen4-35B-A3B
+    context_window: 524288
     reasoning_effort: none
   verify:
     endpoint: ""
-    model: Inferact/Qwen3.8-27B-NVFP4
-    context_window: 131072
+    model: Qwen/Qwen4-35B-A3B
+    context_window: 524288
     reasoning_effort: none
 
 review:
