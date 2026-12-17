@@ -336,24 +336,32 @@ skip_unless_home_is_this_checkout() {
 }
 
 @test "agent-harnesses: commands open by reading their skill" {
-  skip_unless_home_is_this_checkout
+  root="$(cd "${BATS_TEST_DIRNAME}/.." && pwd -P)"
+  count=0
   while IFS= read -r command; do
-    [ "$command" = "$HOME/.agents/harness/commands/linear/progress.md" ] && continue
+    [ "$command" = "$root/.agents/harness/commands/linear/progress.md" ] && continue
     skill=$(grep -Eo 'Before any other action, read `~/\.agents/skills/[a-z0-9-]+/SKILL\.md` in full' "$command" | sed -E 's|.*skills/([a-z0-9-]+)/SKILL\.md.*|\1|' | head -n 1)
     if [ -z "$skill" ]; then echo "no read-first line: $command"; return 1; fi
-    if [ ! -f "$HOME/.agents/skills/$skill/SKILL.md" ]; then echo "missing skill $skill: $command"; return 1; fi
+    if [ ! -f "$root/.agents/skills/$skill/SKILL.md" ]; then echo "missing skill $skill: $command"; return 1; fi
     if grep -Fq 'Invoke the `' "$command"; then echo "pathless invoke: $command"; return 1; fi
-  done < <(find "$HOME/.agents/harness/commands" -name '*.md' | sort)
 
-  for adapter in \
-    "$HOME/.claude/commands/pr/resolve-review-feedback.md" \
-    "$HOME/.omp/agent/commands/pr-resolve-review-feedback.md" \
-    "$HOME/.config/opencode/commands/pr-resolve-review-feedback.md" \
-    "$HOME/.pi/agent/prompts/pr-resolve-review-feedback.md"; do
-    grep -Fq 'Before any other action, read `~/.agents/skills/resolve-review-feedback/SKILL.md` in full' "$adapter"
-    grep -Fq 'isResolved: true' "$adapter"
-    if grep -Fq 'Execute the shared' "$adapter"; then echo "pointer stub: $adapter"; return 1; fi
-  done
+    id="${command#"$root"/.agents/harness/commands/}"
+    id="${id%.md}"
+    native="${id//\//-}"
+    for adapter in \
+      "$root/.claude/commands/$id.md" \
+      "$root/.omp/agent/commands/$native.md" \
+      "$root/.config/opencode/commands/$native.md" \
+      "$root/.pi/agent/prompts/$native.md"; do
+      if ! grep -Fq "read \`~/.agents/skills/$skill/SKILL.md\` in full" "$adapter"; then echo "adapter lacks read-first line: $adapter"; return 1; fi
+      if ! grep -Fq '$ARGUMENTS' "$adapter"; then echo "adapter lost \$ARGUMENTS: $adapter"; return 1; fi
+      if grep -Fq 'Execute the shared' "$adapter"; then echo "pointer stub: $adapter"; return 1; fi
+    done
+    count=$((count + 1))
+  done < <(find "$root/.agents/harness/commands" -name '*.md' | sort)
+  [ "$count" -gt 0 ]
+
+  grep -Fq 'isResolved: true' "$root/.omp/agent/commands/pr-resolve-review-feedback.md"
 }
 
 @test "git-worktree pins the session-rebase protocol across all three surfaces" {
