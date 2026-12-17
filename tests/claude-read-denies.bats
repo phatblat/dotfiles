@@ -75,7 +75,11 @@ module = importlib.util.module_from_spec(spec)
 assert spec is not None and spec.loader is not None
 spec.loader.exec_module(module)
 
-required_home = set(module.OPENCODE_READ_DENY_PATTERNS) | {
+# Workspace-relative globs (`**/...`) are enforced through ":workspace_roots"
+# and checked against required_workspace below, not against the home paths.
+required_home = {
+    p for p in module.OPENCODE_READ_DENY_PATTERNS if not p.startswith("**/")
+} | {
     "~/.local/state/opencode/service*.json",
     "~/.grok/auth.json",
     "~/.grok/mcp_credentials.json",
