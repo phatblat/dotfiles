@@ -86,7 +86,8 @@
   "tabs": {
     "barPosition": "bottom",
     "hideLoneChatTab": true,
-    "overflow": "scroll"
+    "overflow": "scroll",
+    "verticalTabs": true
   },
   "terminal": {
     "term": "xterm-ghostty"
