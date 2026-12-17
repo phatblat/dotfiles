@@ -65,7 +65,7 @@ else
   path_key=$(echo "${repo_root#$HOME/}" | tr '/' '-')
 fi
 worktree_path="${HOME}/.worktrees/${path_key}/<branch-name>"
-git worktree add "${worktree_path}" -b <branch-name> origin/<base-branch>
+git worktree add "${worktree_path}" -b <branch-name> --no-track origin/<base-branch>
 ```
 
 Run subsequent implementation commands from that worktree.
@@ -89,10 +89,10 @@ Implement the approved plan. Commit in logical groups with conventional commit m
 Push:
 
 ```bash
-git push -u origin <branch-name>
+git push -u origin <branch-name>:<branch-name>
 ```
 
-Create a draft PR. Use `$pr-create` when the repo's standard PR style is sufficient; otherwise create with ticket-specific labels such as `D-skip-changelog`, `K-*`, `A-*`, `S-*`, and `P-*` as appropriate.
+Create a draft PR. Read `~/.agents/skills/pr-create/SKILL.md` in full and follow it when the repo's standard PR style is sufficient; otherwise create with ticket-specific labels such as `D-skip-changelog`, `K-*`, `A-*`, `S-*`, and `P-*` as appropriate.
 
 ## Phase 7: Test
 
