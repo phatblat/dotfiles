@@ -457,10 +457,10 @@
     },
     "hooks.safety": {
       "date": "2026-12-17",
-      "detail": "opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.5.1/bin/opencode', 'plugin', 'list']' timed out after 5 seconds",
+      "detail": "opencode plugin list output lacks \\bshared-harness-guard\\b",
       "mode": "adapter",
       "parity": "partial",
-      "result": "unavailable",
+      "result": "fail",
       "surface": ""
     },
     "instructions.global": {
@@ -481,10 +481,10 @@
     },
     "maintenance.config_validation": {
       "date": "2026-12-17",
-      "detail": "opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.5.1/bin/opencode', 'debug', 'config']' timed out after 5 seconds",
+      "detail": "opencode debug config",
       "mode": "native",
       "parity": "aligned",
-      "result": "unavailable",
+      "result": "pass",
       "surface": "opencode debug config"
     },
     "mcp.dependencies": {

@@ -15,7 +15,7 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 |---|---|---|---|---|---|
 | claude | aligned | adapter | - | probe · 2.1.351 (Claude Code) · 2026-12-17 | generated SKILL.md pointers verified in live sessions via 8 confirmed Claude skill_invoke observations (2026-12-08..2026-12-11) |
 | codex | aligned | shared | - | probe · codex-cli 0.177.4 · 2026-12-17 | - |
-| opencode | aligned | shared | - | probe · opencode v2.5.1 · 2026-12-17 | - |
+| opencode | aligned | shared | - | probe · opencode v2.6.1 · 2026-12-17 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-17 | - |
 | omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-17 | - |
 | antigravity | aligned | native | - | probe · 1.5.32 · 2026-12-17 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |

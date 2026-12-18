@@ -15,7 +15,7 @@ Verify: `python3 scripts/agent-harnesses.py verify`
 |---|---|---|---|---|---|
 | claude | aligned | native | - | probe · 2.1.351 (Claude Code) · 2026-12-17 | native PreCompact hook |
 | codex | aligned | native | - | probe · codex-cli 0.177.4 · 2026-12-17 | Compact Preservation section in ~/.codex/AGENTS.md; the PreCompact hook was removed |
-| opencode | aligned | adapter | - | probe · opencode v2.5.1 · 2026-12-17 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
+| opencode | aligned | adapter | - | probe · opencode v2.6.1 · 2026-12-17 | V2 session compaction hook in ~/.config/opencode/plugins/harness.ts |
 | pi | aligned | native | - | probe · 1.10.0 · 2026-12-17 | native compaction settings plus extension status |
 | omp | aligned | native | - | probe · omp/19.6.1 · 2026-12-17 | compaction preservation contract inlined with shared harness instructions |
 | antigravity | aligned | adapter | rules/AGENTS.md | probe · 1.5.32 · 2026-12-17 | compaction preservation contract inlined in generated Antigravity plugin rules/AGENTS.md |
