@@ -162,6 +162,7 @@ tui:
   imeSafeCursor: true
   tight: true
   resizeScrollback: preserve
+extendedContext: true
 includeWorkspaceTree: false
 terminal:
   showProgress: true

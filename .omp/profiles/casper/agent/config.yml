@@ -167,6 +167,7 @@ tui:
   codexResetFireworks: true
   titleSpinner: braille
   hyperlinks: always
+extendedContext: true
 includeWorkspaceTree: false
 terminal:
   showProgress: true

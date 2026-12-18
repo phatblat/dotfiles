@@ -160,3 +160,4 @@ update:
   auto: false
 tui:
   textSizing: true
+extendedContext: true
