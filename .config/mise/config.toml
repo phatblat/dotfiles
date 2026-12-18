@@ -75,7 +75,7 @@
 "aqua:PowerShell/PowerShell" = "7.7.1"
 "aqua:protocolbuffers/protobuf/protoc" = "37.0"
 "aqua:pypa/pipx" = "1.21.5"
-"aqua:rancher/cli" = "2.16.0"
+"aqua:rancher/cli" = "2.16.1"
 "aqua:realm/SwiftLint" = "0.65.1"
 "aqua:rhysd/actionlint" = "1.7.12"
 "aqua:rust-lang/rustup" = "1.29.4"
