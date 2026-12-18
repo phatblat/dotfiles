@@ -85,6 +85,7 @@ task:
     commits: ai
     enabled: true
     apply: true
+  maxRuntimeMs: 3600000
 worktree:
   base: ~/.worktrees
   cleanSource: true
