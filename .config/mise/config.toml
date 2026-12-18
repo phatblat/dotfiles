@@ -63,7 +63,7 @@
 "aqua:lsd-rs/lsd" = "1.2.0"
 "aqua:LuaLS/lua-language-server" = "3.19.4"
 "aqua:luau-lang/luau" = "0.750"
-"aqua:metalbear-co/mirrord" = "3.298.0"
+"aqua:metalbear-co/mirrord" = "3.299.0"
 "aqua:mikefarah/yq" = "4.55.1"
 "aqua:mozilla/sccache" = "0.21.0"
 "aqua:muesli/duf" = "0.9.1"
