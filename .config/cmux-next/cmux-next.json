@@ -19,7 +19,8 @@
     "globalHotKey": true,
     "sendAnonymousTelemetry": true,
     "startAgentGlobalHotKey": true,
-    "warnBeforeClosingTab": false
+    "warnBeforeClosingTab": false,
+    "warnBeforeQuitShortcut": false
   },
   "appearance": {
     "accent": "red",
