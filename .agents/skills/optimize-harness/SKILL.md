@@ -47,9 +47,10 @@ empty finding.
    low-use, rarely used, stale, or safe to disable — it defines the
    confidence labels and evidence rules this skill must follow.
 2. Audit static config per harness (see Audit dimensions below). Fan out
-   config audits to subagents in batches of at most 3 concurrent (the shared
-   harness instructions cap parallel subagents at 3), each subagent
-   returning one harness's findings; merge into a single report.
+   config audits to subagents in batches of at most 10 concurrent (the shared
+   harness instructions cap parallel subagents at 10, so all 6 harnesses fit
+   in a single batch), each subagent returning one harness's findings; merge
+   into a single report.
 3. Never let a subagent read raw transcripts — subagents consume only the
    scanner's JSON output, never transcript files directly. This keeps the
    privacy boundary in `references/session-usage-evidence.md` enforced

@@ -74,6 +74,10 @@ MANUAL_PRICES = {
     "inkling-2-mini": ("0.15", "0.50", "0.015"),
     "inkling-2-small": ("0.30", "1.00", "0.03"),
     "qwen4-max": ("1.50", "4.50", "0.075"),
+    # User-supplied rates (input, output, cacheRead per 1M tokens) on 2026-12-18.
+    "minimax-m4": ("0.80", "3.10", "0.05"),
+    "glm-5.4": ("1.54", "4.84", "0.29"),  # cache write $1.925/1M
+    "gemini-helium": ("1.50", "7.50", "0.07"),
 }
 
 HEADER = "| Model | Standard | Priority |"
