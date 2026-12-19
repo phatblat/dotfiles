@@ -12,3 +12,4 @@
 
 - Surfaced during review of `phatblat/dotfiles#684` (merged before posting).
 - See `.omp/profiles/casper/agent/models.yml` entries for `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`, `kimi-k3p1-pro`, and `minimax-m3p1-flash` for how `thinking:` and `reasoningDisableMode` are documented and wired.
+- Probe gate: inspect `gemini-helium` in `GET /v1/models` (`reasoning_param`, `supported_reasoning_efforts`) and probe `/v1/chat/completions` across `none`..`max` for 200 vs. 400 responses before adding `thinking:`/`compat:` overrides.
