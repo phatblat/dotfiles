@@ -283,8 +283,6 @@ brew "sl"
 brew "socat"
 # Framework and command-line tool for interacting with SourceKit
 brew "sourcekitten"
-# Formatting technology for Swift source code
-brew "swift-format"
 # Feature-rich console based todo list manager
 brew "task"
 # Ookla Speedtest
