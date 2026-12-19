@@ -449,7 +449,7 @@ cask 'antigravity-ide', args: { appdir: '/Applications/Agents' }
 # Utility that prevents the system from going to sleep
 cask 'caffeine'
 # Anthropic's official Claude AI desktop app
-cask 'claude'
+cask 'claude', args: { appdir: '/Applications/Agents' }
 # Command-line interface for CleanMyMac
 cask 'cleanmymac-cli'
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
@@ -493,7 +493,7 @@ cask 'imageoptim'
 # System monitoring app
 cask 'istat-menus'
 # Offline AI chat tool
-cask 'jan'
+cask 'jan', args: { appdir: '/Applications/Agents' }
 # JetBrains tools manager
 cask 'jetbrains-toolbox'
 # Remote desktop application
@@ -527,7 +527,7 @@ cask 'obsidian'
 # Get up and running with large language models locally
 cask 'ollama-app', args: { appdir: '/Applications/Agents' }
 # AI coding agent desktop client
-cask 'opencode-desktop'
+cask 'opencode-desktop', args: { appdir: '/Applications/Agents' }
 # AI usage tracker for Cursor, Claude Code, Codex, Copilot and more
 cask 'openusage'
 # Replacement for Docker Desktop
@@ -549,7 +549,7 @@ cask 'thorium'
 # To-do list
 cask 'todoist-app'
 # Markdown knowledgebase manager
-cask 'tolaria'
+cask 'tolaria', args: { appdir: '/Applications/Agents' }
 # Install and switch between multiple versions of Xcode
 cask 'xcodes-app'
 # Multiplayer code editor
