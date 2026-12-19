@@ -50,7 +50,7 @@
     "autoRouteSubagents": true
   },
   "computerUse": {
-    "whileLocked": true
+    "whileLocked": false
   },
   "diagnostics": {
     "hangReports": true
