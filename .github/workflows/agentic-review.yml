@@ -21,13 +21,13 @@ jobs:
     # Only an owner, member or collaborator can summon a review: the job
     # runs with repo secrets, and this repo is public.
     if: >
-      github.event_name == 'pull_request' ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork) ||
       (github.event_name == 'issue_comment' &&
       github.event.issue.pull_request &&
       contains(github.event.comment.body, '/agentic-review') &&
       github.event.comment.user.type != 'Bot' &&
       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
-    runs-on: ubuntu-latest
+    runs-on: arc-ubuntu-24.04-arm64
     timeout-minutes: 30
     # One run per PR at a time. Job level rather than workflow level: a job
     # skipped by the `if` above never joins the group, so a no-op comment
