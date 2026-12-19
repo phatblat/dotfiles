@@ -165,7 +165,7 @@
 "vfox:jdx/vfox-neovim" = "0.13.0"
 "vfox:mise-plugins/vfox-gcloud" = "596.0.0"
 dart = "3.14.4"
-node = "26.15.0"
+node = "26.15.1"
 rust = "1.100.1"
 
 [env]
