@@ -13,10 +13,12 @@ awscli
 bat
 bazelisk
 buildifier
+coreutils
 direnv
 fastfetch
 fd
 fzf
+getditto/build-infra/swig@4.2.1
 git-delta
 jj
 jjui
@@ -25,6 +27,7 @@ node
 ripgrep
 ruby
 rustup
+schpet/tap/linear
 shellcheck
 shfmt
 starship
@@ -33,4 +36,8 @@ zoxide
 
 # Mactracker is tracked as `mas "Mactracker"` (its long-standing entry); the brew
 # cask is a second copy of the same app and would fight over /Applications.
+cask:codex
+cask:grok-bot
+cask:grok-build-app
+cask:linear
 cask:mactracker

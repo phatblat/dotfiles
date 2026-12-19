@@ -5,10 +5,10 @@ providers:
   streamIdleTimeoutSeconds: 300
 setupVersion: 3
 modelRoles:
-  plan: anthropic/claude-opus-5-5:high
-  slow: anthropic/claude-fable-5-2:medium
+  plan: google-ai-ultra/gemini-4-neon:high
+  slow: google-ai-ultra/gemini-4-carbon:medium
   smol: anthropic/claude-haiku-5-5
-  default: anthropic/claude-sonnet-5-5:low
+  default: google-ai-ultra/gemini-4-hydrogen:low
   commit: anthropic/claude-haiku-5-5:low
   delivery_build: anthropic/claude-sonnet-5-5:high
   delivery_test: anthropic/claude-haiku-5-5:auto
@@ -86,6 +86,7 @@ task:
     commits: ai
     enabled: true
     apply: true
+  maxRuntimeMs: 3600000
 worktree:
   base: ~/.worktrees
   cleanSource: true
@@ -159,3 +160,4 @@ update:
   auto: false
 tui:
   textSizing: true
+extendedContext: true

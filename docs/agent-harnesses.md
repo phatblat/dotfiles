@@ -8,11 +8,11 @@ Coverage: 65/270 cells verified (24%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.347 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.177.4 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
-| opencode | new port | opencode v2.5.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
+| claude | supported peer | 2.1.349 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
+| codex | supported peer | codex-cli 0.178.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
+| opencode | new port | opencode v2.6.4 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.10.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.6.1 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| omp | tracked port | omp/19.7.0 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.5.32 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 
 ## Domains
@@ -45,16 +45,16 @@ Coverage: 65/270 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-18 | opencode | - | version | opencode v2.6.1 | opencode v2.6.4 |
+| 2026-12-18 | omp | - | version | omp/19.6.1 | omp/19.7.0 |
+| 2026-12-18 | codex | - | version | codex-cli 0.177.4 | codex-cli 0.178.0 |
+| 2026-12-18 | claude | - | version | 2.1.351 (Claude Code) | 2.1.349 (Claude Code) |
+| 2026-12-18 | opencode | hooks.safety | probe | fail | pass |
+| 2026-12-17 | opencode | - | version | opencode v2.5.1 | opencode v2.6.1 |
+| 2026-12-17 | opencode | maintenance.config_validation | probe | unavailable | pass |
+| 2026-12-17 | opencode | hooks.safety | probe | unavailable | fail |
+| 2026-12-17 | claude | - | version | 2.1.347 (Claude Code) | 2.1.351 (Claude Code) |
 | 2026-12-16 | antigravity | - | version | 1.5.31 | 1.5.32 |
-| 2026-12-16 | pi | agents.specialists | surface | No agent registry or subagent support in Pi 1.2.0 | No agent registry or subagent support in Pi 1.10.0 |
-| 2026-12-16 | opencode | hooks.safety | probe | fail | pass |
-| 2026-12-16 | omp | commands.active | mode | native | adapter |
-| 2026-12-16 | claude | skills.shared | parity | partial | aligned |
-| 2026-12-16 | omp | - | version | omp/19.6.0 | omp/19.6.1 |
-| 2026-12-16 | claude | - | version | 2.1.346 (Claude Code) | 2.1.347 (Claude Code) |
-| 2026-12-16 | antigravity | - | version | 1.5.30 | 1.5.31 |
-| 2026-12-15 | omp | - | version | omp/19.5.1 | omp/19.6.0 |
-| 2026-12-15 | opencode | maintenance.config_validation | probe | unavailable | pass |
 
 ## Permanent divergences
 

@@ -22,7 +22,7 @@
     "warnBeforeClosingTab": false
   },
   "appearance": {
-    "accent": "blue",
+    "accent": "red",
     "backgroundBlur": "glass-clear",
     "backgroundOpacity": 1,
     "backgroundRecents": [
@@ -49,6 +49,9 @@
   "chief": {
     "autoRouteSubagents": true
   },
+  "computerUse": {
+    "whileLocked": false
+  },
   "diagnostics": {
     "hangReports": true
   },
@@ -64,8 +67,7 @@
     "terminalCommands": true
   },
   "home": {
-    "chiefBubbleStyle": "theme",
-    "clipboardHistory": false
+    "chiefBubbleStyle": "theme"
   },
   "layout": {
     "centerFocusedColumn": "always",

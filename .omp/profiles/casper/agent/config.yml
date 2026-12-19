@@ -84,6 +84,7 @@ task:
     commits: ai
     enabled: true
     apply: true
+  maxRuntimeMs: 3600000
 worktree:
   base: ~/.worktrees
   cleanSource: true
@@ -166,6 +167,7 @@ tui:
   codexResetFireworks: true
   titleSpinner: braille
   hyperlinks: always
+extendedContext: true
 includeWorkspaceTree: false
 terminal:
   showProgress: true
