@@ -6,23 +6,23 @@
   },
   "claude": {
     "first_seen": "2026-08-29",
-    "previous": "2.1.347 (Claude Code)",
-    "version": "2.1.351 (Claude Code)"
+    "previous": "2.1.351 (Claude Code)",
+    "version": "2.1.349 (Claude Code)"
   },
   "codex": {
     "first_seen": "2026-08-29",
-    "previous": "codex-cli 0.177.3",
-    "version": "codex-cli 0.177.4"
+    "previous": "codex-cli 0.177.4",
+    "version": "codex-cli 0.178.0"
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.6.0",
-    "version": "omp/19.6.1"
+    "previous": "omp/19.6.1",
+    "version": "omp/19.7.0"
   },
   "opencode": {
     "first_seen": "2026-08-29",
-    "previous": "opencode v2.5.1",
-    "version": "opencode v2.6.1"
+    "previous": "opencode v2.6.1",
+    "version": "opencode v2.6.4"
   },
   "pi": {
     "first_seen": "2026-08-29",

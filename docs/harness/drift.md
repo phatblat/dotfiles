@@ -8,17 +8,22 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.351 (Claude Code) | 2026-08-29 | 2.1.347 (Claude Code) |
-| codex | codex-cli 0.177.4 | 2026-08-29 | codex-cli 0.177.3 |
-| opencode | opencode v2.6.1 | 2026-08-29 | opencode v2.5.1 |
+| claude | 2.1.349 (Claude Code) | 2026-08-29 | 2.1.351 (Claude Code) |
+| codex | codex-cli 0.178.0 | 2026-08-29 | codex-cli 0.177.4 |
+| opencode | opencode v2.6.4 | 2026-08-29 | opencode v2.6.1 |
 | pi | 1.10.0 | 2026-08-29 | 1.9.0 |
-| omp | omp/19.6.1 | 2026-08-29 | omp/19.6.0 |
+| omp | omp/19.7.0 | 2026-08-29 | omp/19.6.1 |
 | antigravity | 1.5.32 | 2026-08-29 | 1.5.31 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-18 | opencode | - | version | opencode v2.6.1 | opencode v2.6.4 | opencode v2.6.4 |
+| 2026-12-18 | omp | - | version | omp/19.6.1 | omp/19.7.0 | omp/19.7.0 |
+| 2026-12-18 | codex | - | version | codex-cli 0.177.4 | codex-cli 0.178.0 | codex-cli 0.178.0 |
+| 2026-12-18 | claude | - | version | 2.1.351 (Claude Code) | 2.1.349 (Claude Code) | 2.1.349 (Claude Code) |
+| 2026-12-18 | opencode | hooks.safety | probe | fail | pass | opencode v2.6.4 |
 | 2026-12-17 | opencode | - | version | opencode v2.5.1 | opencode v2.6.1 | opencode v2.6.1 |
 | 2026-12-17 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.6.1 |
 | 2026-12-17 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.6.1 |
@@ -214,8 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-07 | claude | - | version | 2.1.251 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
 | 2026-11-07 | antigravity | - | version | 1.2.3 | 1.4.6 | 1.4.6 |
 | 2026-11-06 | pi | - | version | 1.4.0 | 1.5.0 | 1.5.0 |
-| 2026-11-06 | omp | - | version | omp/18.15.0 | omp/18.14.1 | omp/18.14.1 |
-| 2026-11-06 | grok | - | version | grok 1.0.70 (f50904eaee6c) [alpha] | grok 1.0.77 (50ca579fa996) | grok 1.0.77 (50ca579fa996) |
-| 2026-11-06 | cursor | - | version | 2026.10.16-e3cb207 | - | - |
-| 2026-11-06 | claude | - | version | 2.1.314 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |
-| 2026-11-06 | antigravity | - | version | 1.4.6 | 1.2.3 | 1.2.3 |
