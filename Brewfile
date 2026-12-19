@@ -144,8 +144,6 @@ brew 'gcc'
 brew 'gcovr'
 # GNU database manager
 brew 'gdbm'
-# Generate scripting interfaces to C/C++ code
-brew 'getditto/build-infra/swig@4.2.1'
 # GNU internationalization (i18n) and localization (l10n) library
 brew 'gettext'
 # GitHub command-line tool

@@ -17,6 +17,7 @@ direnv
 fastfetch
 fd
 fzf
+getditto/build-infra/swig@4.2.1
 git-delta
 jj
 jjui
