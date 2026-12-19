@@ -49,12 +49,12 @@ Coverage: 65/270 cells verified (24%)
 | 2026-12-17 | opencode | maintenance.config_validation | probe | unavailable | pass |
 | 2026-12-17 | opencode | hooks.safety | probe | unavailable | fail |
 | 2026-12-17 | claude | - | version | 2.1.347 (Claude Code) | 2.1.351 (Claude Code) |
-| 2026-12-17 | opencode | maintenance.config_validation | probe | pass | unavailable |
-| 2026-12-17 | opencode | hooks.safety | probe | pass | unavailable |
 | 2026-12-16 | antigravity | - | version | 1.5.31 | 1.5.32 |
 | 2026-12-16 | pi | agents.specialists | surface | No agent registry or subagent support in Pi 1.2.0 | No agent registry or subagent support in Pi 1.10.0 |
 | 2026-12-16 | opencode | hooks.safety | probe | fail | pass |
 | 2026-12-16 | omp | commands.active | mode | native | adapter |
+| 2026-12-16 | claude | skills.shared | parity | partial | aligned |
+| 2026-12-16 | omp | - | version | omp/19.6.0 | omp/19.6.1 |
 
 ## Permanent divergences
 
