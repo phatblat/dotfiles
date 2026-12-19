@@ -152,8 +152,6 @@ brew 'gh'
 brew 'git'
 # Enable transparent encryption/decryption of files in a git repo
 brew 'git-crypt'
-# Enable transparent encryption/decryption of files in a git repo
-brew 'git-crypt'
 # Quickly rewrite git repository history
 brew 'git-filter-repo'
 # Git repository organizer & rebase workflow automation tool
