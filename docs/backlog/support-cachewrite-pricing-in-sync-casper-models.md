@@ -12,3 +12,4 @@
 
 - Surfaced during review of `phatblat/dotfiles#684` (merged before posting).
 - Check `scripts/sync-casper-models.py` (`MANUAL_PRICES["amazon-ergo-1.0"]` and `MANUAL_PRICES["glm-5.4"]`) and verify whether Casper bills cache writes for both models.
+- Probe gate: confirm via Casper billing/usage logs from a cached session that `amazon-ergo-1.0` and `glm-5.4` actually bill cache writes and that OMP tracks `cacheWrite` before widening `Cost`.
