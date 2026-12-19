@@ -60,7 +60,7 @@ deny decision.
 - Never invent file paths, APIs, flags, versions, package names, fields, commit
   SHAs, or resource contents. Verify before asserting.
 - If a value is unknown, say so directly instead of guessing.
-- Cap parallel subagents at 3 unless explicitly instructed otherwise.
+- Cap parallel subagents at 10 unless explicitly instructed otherwise.
 
 ## Answer Beacon
 
