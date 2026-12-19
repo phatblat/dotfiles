@@ -73,7 +73,7 @@
 "aqua:openai/codex" = "0.179.0"
 "aqua:orf/gping" = "1.21.0"
 "aqua:PowerShell/PowerShell" = "7.7.1"
-"aqua:protocolbuffers/protobuf/protoc" = "37.0"
+"aqua:protocolbuffers/protobuf/protoc" = "37.1"
 "aqua:pypa/pipx" = "1.21.8"
 "aqua:rancher/cli" = "2.16.1"
 "aqua:realm/SwiftLint" = "0.65.1"
