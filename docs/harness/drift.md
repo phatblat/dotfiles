@@ -19,6 +19,9 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | omp | - | version | omp/19.7.1 | omp/19.8.2 | omp/19.8.2 |
+| 2026-12-19 | codex | - | version | codex-cli 0.178.0 | codex-cli 0.179.0 | codex-cli 0.179.0 |
+| 2026-12-19 | antigravity | - | version | 1.5.32 | 1.6.0 | 1.6.0 |
 | 2026-12-18 | opencode | - | version | opencode v2.6.1 | opencode v2.6.4 | opencode v2.6.4 |
 | 2026-12-18 | omp | - | version | omp/19.6.1 | omp/19.7.0 | omp/19.7.0 |
 | 2026-12-18 | codex | - | version | codex-cli 0.177.4 | codex-cli 0.178.0 | codex-cli 0.178.0 |
@@ -216,6 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-07 | grok | - | version | grok 1.0.77 (50ca579fa996) | grok 1.0.77 (50ca579fa996) [alpha] | grok 1.0.77 (50ca579fa996) [alpha] |
 | 2026-11-07 | cursor | - | version | - | 2026.10.16-e3cb207 | 2026.10.16-e3cb207 |
 | 2026-11-07 | crush | - | version | crush version v0.99.0 | crush version v0.100.0 | crush version v0.100.0 |
-| 2026-11-07 | claude | - | version | 2.1.251 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
-| 2026-11-07 | antigravity | - | version | 1.2.3 | 1.4.6 | 1.4.6 |
-| 2026-11-06 | pi | - | version | 1.4.0 | 1.5.0 | 1.5.0 |
