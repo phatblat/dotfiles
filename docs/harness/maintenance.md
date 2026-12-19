@@ -13,12 +13,12 @@ Verify: `just harness-check`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | shared | - | probe · 2.1.349 (Claude Code) · 2026-12-18 | - |
-| codex | aligned | shared | - | probe · codex-cli 0.178.0 · 2026-12-18 | - |
-| opencode | aligned | shared | - | probe · opencode v2.6.4 · 2026-12-18 | - |
-| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-18 | - |
-| omp | aligned | shared | - | probe · omp/19.7.0 · 2026-12-18 | - |
-| antigravity | aligned | shared | - | probe · 1.5.32 · 2026-12-18 | - |
+| claude | aligned | shared | - | probe · 2.1.353 (Claude Code) · 2026-12-19 | - |
+| codex | aligned | shared | - | probe · codex-cli 0.179.0 · 2026-12-19 | - |
+| opencode | aligned | shared | - | probe · opencode v2.6.4 · 2026-12-19 | - |
+| pi | aligned | shared | - | probe · 1.10.0 · 2026-12-19 | - |
+| omp | aligned | shared | - | probe · omp/19.8.2 · 2026-12-19 | - |
+| antigravity | aligned | shared | - | probe · 1.6.0 · 2026-12-19 | - |
 
 ### maintenance.config_validation · p1
 
@@ -30,7 +30,7 @@ Verify: `python3 scripts/agent-harnesses.py validate`
 |---|---|---|---|---|---|
 | claude | unknown | none | - | - | - |
 | codex | unknown | none | - | - | - |
-| opencode | aligned | native | opencode debug config | probe · opencode v2.6.4 · 2026-12-18 | - |
-| pi | aligned | native | pi list --no-approve | probe · 1.10.0 · 2026-12-18 | - |
+| opencode | aligned | native | opencode debug config | probe · - · 2026-08-29 | probe unavailable: opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.6.4/bin/opencode', 'debug', 'config']' timed out after 5 seconds |
+| pi | aligned | native | pi list --no-approve | probe · 1.10.0 · 2026-12-19 | - |
 | omp | unknown | none | - | - | - |
 | antigravity | unknown | none | - | - | - |
