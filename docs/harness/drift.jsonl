@@ -548,3 +548,6 @@
 {"capability":"-","date":"2026-12-18","detail":"","field":"version","from":"codex-cli 0.177.4","harness":"codex","to":"codex-cli 0.178.0","version_from":"codex-cli 0.177.4","version_to":"codex-cli 0.178.0"}
 {"capability":"-","date":"2026-12-18","detail":"","field":"version","from":"omp/19.6.1","harness":"omp","to":"omp/19.7.0","version_from":"omp/19.6.1","version_to":"omp/19.7.0"}
 {"capability":"-","date":"2026-12-18","detail":"","field":"version","from":"opencode v2.6.1","harness":"opencode","to":"opencode v2.6.4","version_from":"opencode v2.6.1","version_to":"opencode v2.6.4"}
+{"capability":"-","date":"2026-12-19","detail":"","field":"version","from":"1.5.32","harness":"antigravity","to":"1.6.0","version_from":"1.5.32","version_to":"1.6.0"}
+{"capability":"-","date":"2026-12-19","detail":"","field":"version","from":"codex-cli 0.178.0","harness":"codex","to":"codex-cli 0.179.0","version_from":"codex-cli 0.178.0","version_to":"codex-cli 0.179.0"}
+{"capability":"-","date":"2026-12-19","detail":"","field":"version","from":"omp/19.7.1","harness":"omp","to":"omp/19.8.2","version_from":"omp/19.7.1","version_to":"omp/19.8.2"}
