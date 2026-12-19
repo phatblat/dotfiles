@@ -15,7 +15,6 @@ tap 'manaflow-ai/cmux', trusted: true
 tap 'messense/macos-cross-toolchains', trusted: { formulae: ['aarch64-unknown-linux-gnu', 'x86_64-unknown-linux-gnu'] }
 tap 'microsoft/git', trusted: true
 tap 'phatblat/stencil', trusted: true
-tap 'schpet/tap', trusted: { formulae: ['linear'] }
 tap 'teamookla/speedtest', trusted: { formulae: ['speedtest'] }
 tap 'turbot/tap', trusted: { formulae: ['steampipe'] }
 tap 'tw93/tap', trusted: true
@@ -80,8 +79,6 @@ brew 'cloc'
 brew 'cmatrix'
 # Configuration file code generator for use in Xcode projects
 brew 'configen'
-# GNU File, Shell, and Text utilities
-brew 'coreutils'
 # Easy Rust and C/C++ Integration
 brew 'corrosion'
 # Apjanke's fork of the classic cowsay project
@@ -360,8 +357,6 @@ brew 'rename'
 brew 'rlwrap'
 # Utility that provides fast incremental file transfer
 brew 'rsync'
-# Work with Linear issues, projects and teams from the command line
-brew 'schpet/tap/linear', trusted: true
 # Display and control your Android device
 brew 'scrcpy'
 # Get, set, and list display resolution
@@ -454,8 +449,6 @@ cask 'claude', args: { appdir: '/Applications/Agents' }
 cask 'cleanmymac-cli'
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask 'cmux'
-# OpenAI's coding agent that runs in your terminal
-cask 'codex'
 # Menu bar app for tracking agentic coding limits and usage
 cask 'codexbar'
 # Claude code parallelisation
@@ -480,10 +473,6 @@ cask 'google-drive'
 cask 'google-gemini'
 # Tools to protect your emails and files
 cask 'gpg-suite'
-# AI teammates that work across your apps and tools
-cask 'grok-bot', args: { appdir: '/Applications/Agents' }
-# Write, edit, and chat about your code with AI
-cask 'grok-build-app', args: { appdir: '/Applications/Agents' }
 # Desktop automation application
 cask 'hammerspoon'
 # Hex editor focussing on speed
@@ -506,8 +495,6 @@ cask 'kaleidoscope'
 cask 'kiro', args: { appdir: '/Applications/Agents' }
 # AI-powered productivity tool for the command-line
 cask 'kiro-cli', args: { appdir: '/Applications/Agents' }
-# App to manage software development and track bugs
-cask 'linear'
 # Discover, download, and run local LLMs
 cask 'lm-studio', args: { appdir: '/Applications/Agents' }
 # Software for Logitech devices
