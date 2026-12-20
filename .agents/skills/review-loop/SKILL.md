@@ -39,7 +39,7 @@ For `r` = 1…N, record `head_before = git rev-parse HEAD`, then:
    ```
 
    Parse the last fenced `json` block. If it is missing or unparsable, spawn the review once more; a second failure stops with `review-failed`. Decide only from this object, never from the prose.
-2. **Clean?** No blocking finding and `suppressed_high` is 0 → stop with `clean`. Findings below the threshold are listed in the final report and not posted.
+2. **Clean?** No blocking finding and `suppressed_high` is 0 → stop with `clean`. Sub-threshold findings of a clean round are listed in the final report only; in any other round step 4 posts every finding.
 3. **Stuck?** A finding repeats when the previous round had a finding on the same `path` whose line range is within 5 lines. Any blocking finding that repeats → stop with `stuck`, before posting.
 4. **Post.** Write every finding of the round as `N. **<Severity>** — <description> Suggested fix: <fix>` followed by `https://github.com/<owner>/<repo>/blob/<head_sha>/<path>#L<start_line>-L<end_line>`, then follow `~/.agents/skills/pr-post-review-findings/SKILL.md` for all of them.
 5. **Resolve.** Follow `~/.agents/skills/resolve-review-feedback/SKILL.md` in its all-comments flow for the PR URL.
