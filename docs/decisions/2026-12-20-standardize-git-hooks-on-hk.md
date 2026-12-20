@@ -14,7 +14,8 @@ This is a proposal that is **awaiting review**.
 - hk is a single binary pinned through mise, configured in Pkl, and documents migrations from husky and lefthook. This repository already pins it and cross-checks the `hk.pkl` Pkl version against the mise pin.
 - `agent-commits` installs commitlint as a mise `npm:` tool with no `package.json`, which shows commit-subject linting does not need a Node project.
 - A repo that uses Conventional Docs event commits has to extend commitlint's `type-enum`, so those repos need a commitlint config regardless of the hook manager.
-- Which commit type vocabulary the fleet uses is not decided here. The `conventional-docs` type list includes `chore`; the `agent-commits` convention removes it. That conflict needs its own decision.
+- The fleet's commit vocabulary is agent-commits, which retires `chore`, `style`, and `revert`. Its type list has `release` but not the other Conventional Docs event types, so a repo on both extends it with `decision`, `deploy`, `plan`, and `todo`.
+- agent-commits publishes no package; a repo carries a copy of its self-contained `commitlint.config.mjs`.
 
 ## Argument
 
@@ -26,7 +27,7 @@ husky everywhere. **Rejected**: adds a `package.json` and a Node runtime to four
 
 1. Every fleet repo has an `hk.pkl` and pins hk in `mise.toml`. `just deps` installs the hooks.
 2. The `pre-commit` hook runs the repo's formatters and fast linters on staged files. It does not run tests.
-3. A repo with a commitlint config runs it from hk's `commit-msg` hook, with commitlint pinned as a mise `npm:` tool.
+3. Every fleet repo carries the agent-commits `commitlint.config.mjs`, extended with the Conventional Docs event types, and runs it from hk's `commit-msg` hook with commitlint pinned as a mise `npm:` tool.
 4. Hooks never replace CI: everything a hook runs is also reachable from `just check`.
 5. husky, lefthook, pre-commit, and hand-written `.githooks` directories are not used in fleet repos.
 6. Exceptions at acceptance: none.
@@ -37,7 +38,8 @@ Divergent repos and the change each needs:
 
 | Repo | Change |
 | --- | --- |
-| `conventional-docs`, `skills` | Port `.husky/commit-msg` and the pre-commit `just lint` to `hk.pkl`; remove husky and the `prepare` script. |
+| `dotfiles` | Add the `commit-msg` hook and commitlint config; rewrite the commit guidelines in `AGENTS.md`, which list `chore:` and `style:`. |
+| `conventional-docs`, `skills` | Port `.husky/commit-msg` and the pre-commit `just lint` to `hk.pkl`; remove husky and the `prepare` script; replace the `config-conventional` commitlint config with the agent-commits one. `conventional-docs`'s published `type-enum` guidance changes with it. |
 | `wave-rider` | Port `commit-msg` and the Git LFS `pre-push` hook to `hk.pkl`; remove husky. |
 | `agent-commits` | Replace its `install-hooks` recipe with hk. |
 | `wt`, `ness`, `cmt`, `cmux-board`, `agentic-review`, `ground-control`, `phathub`, `phatlab` | Add `hk.pkl` with a pre-commit step for the repo's formatter; add hk to `mise.toml` and `hk install` to `deps`. |
@@ -50,8 +52,9 @@ Other work:
 
 Skill changes owed:
 
-- `new-project`: write `hk.pkl`, pin hk, and add `hk install` to the `deps` recipe in every stack reference. It writes no hooks today.
-- `git-commit`: it names no commit type vocabulary and no hook behavior. It should say that a repo's commitlint config is the authority on types, once the vocabulary decision is made.
+- `new-project` writes `hk.pkl`, pins hk and commitlint, fetches the agent-commits config, and adds `hk install --mise` to `deps` in every stack reference.
+- `git-commit` stays vocabulary-neutral on purpose: it is also used where plain Conventional Commits apply. The repo's commitlint config is the authority.
+- agent-commits has no release, so every repo's config copy is unversioned. Publishing it, or having the fleet audit compare copies against upstream, is owed.
 
 ## Positions
 

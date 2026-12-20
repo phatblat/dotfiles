@@ -10,7 +10,7 @@ This is a proposal that is **awaiting review**.
 
 ## Assumptions and Constraints
 
-- The shared harness instructions already require a backend prefix on every mise tool and prefer `aqua:` over `asdf:` or `vfox:`. This repository's own config follows that rule throughout.
+- The shared harness instructions already require a backend prefix on every mise tool and prefer `aqua:` over `asdf:` or `vfox:`. This repository's own config follows it for 148 entries and breaks it for four (`bun`, `dart`, `node`, `rust`). Of the eleven fleet repos with a mise config, only `cmux-board` has no bare name.
 - This repository keeps no `mise.lock`, by decision, and relies on `minimum_release_age`.
 - Renovate's mise manager reads `mise.toml` and `.mise.toml`, resolves short names through the mise registry, and supports the `aqua`, `npm`, `cargo`, `pypi`, and GitHub-release style backends. `vfox:` tools are not in its datasource list.
 - The Renovate app is installed on the `LogDashG` organization. Whether it is installed on the `phatblat` account for all fleet repos has not been confirmed.
@@ -34,6 +34,8 @@ Divergent repos and the change each needs:
 
 | Repo | Change |
 | --- | --- |
+| `dotfiles` | Prefix `bun`, `dart`, `node`, and `rust`. |
+| `agent-commits` | Prefix `git-cliff`. |
 | `wt`, `cmt` | Prefix `just` and `rust`. |
 | `ness` | Prefix `rust`. |
 | `agentic-review` | Rename `.mise.toml` to `mise.toml`; prefix every tool; pin `node` and `golangci-lint` exactly. |
@@ -52,7 +54,7 @@ Other work:
 
 Skill changes owed:
 
-- `new-project`: write `renovate.json` in its shared sequence. It already pins exactly with a backend prefix.
+- `new-project`: write `renovate.json` in its shared sequence. It pins exactly with a backend prefix, and its stack references now show prefixed keys; they showed bare ones when most of the fleet was scaffolded.
 - `justfile`: no change; its `outdated`/`upgrade` rules already assume exact pins.
 
 ## Positions

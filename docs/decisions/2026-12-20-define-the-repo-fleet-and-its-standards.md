@@ -11,7 +11,7 @@ This is a proposal that is **awaiting review**.
 ## Assumptions and Constraints
 
 - The shared skills that scaffold and edit repos (`new-project`, `justfile`, `conventional-docs`) are authored or vendored in this repository, so the standards they enforce are decided here.
-- A rule stated only in prose does not converge existing repos: the shared harness instructions already require backend-prefixed mise tools, and eight of the thirteen audited repos still carry bare names.
+- A rule stated only in prose does not converge existing repos: the shared harness instructions already require backend-prefixed mise tools, and ten of the thirteen audited repos, this one included, still carry bare names.
 - `new-project` scaffolds once and has no update path. `wt` and `ness` were extracted from this repository, not scaffolded, so no skill ran over them at all.
 - GitHub organization state for `LogDashG` is out of scope; only its active repositories are.
 
