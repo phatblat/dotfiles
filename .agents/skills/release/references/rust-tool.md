@@ -97,6 +97,7 @@ Notes on the bodies:
 - `COPYFILE_DISABLE=1` keeps macOS `tar` from adding `._*` entries to the archive. It is ignored elsewhere.
 - `release` builds for the host only when `dist/` is empty, so a local run still works. In CI the `build` job fills `dist/` first.
 - `gh release create --target` creates the tag at that commit. The tag is lightweight.
+- **Partial publish:** with assets attached, `gh release create` creates a draft, uploads every asset, then publishes, and deletes the draft when an upload or the publish fails. GitHub creates the tag only when the draft is published, so a failed run leaves no tag and a `workflow_dispatch` re-run publishes the same version. If gh reports `cleaning up draft failed`, delete the leftover draft (`gh release delete v<version> --yes`) before re-running.
 
 Add `/dist` to `.gitignore` and `rm -rf dist` to `clean`.
 

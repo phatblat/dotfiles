@@ -19,7 +19,7 @@ When one runner can produce everything (GoReleaser cross-compiles, a package pub
   ```
 
 - **Assets:** GoReleaser's archive and checksum naming is set in `.goreleaser.yaml`. Keep whatever names existing installers pin.
-- **Tag pushed, release failed:** `release-pending` now reports nothing pending. Delete the tag on `origin`, fix the cause, and re-run the workflow.
+- **Partial publish:** the tag is pushed before GoReleaser runs, so a failed `goreleaser release` leaves the tag and `release-pending` reports nothing pending. Delete any draft or partial GitHub release GoReleaser left (`gh release delete v<version> --yes`), delete the tag on `origin` (`git push origin --delete v<version>`), fix the cause, and re-run the workflow.
 
 ## Package on semantic-release
 
@@ -32,6 +32,7 @@ A package whose version is computed from commits has no version to prepare, so t
 - **Changelog:** the release plugin renames `## [Unreleased]` and commits `release: v<version>`.
 - **Rulesets:** that commit is a push to `main` from the workflow. On a branch that requires pull requests it is refused, so either the ruleset lists the workflow's identity as a bypass actor, or the repository drops the commit-back step and publishes tag-only.
 - **Registry publish:** include the npm plugin only when something installs the package from npm. A publish step with no token fails every release.
+- **Partial publish:** semantic-release pushes the tag before its publish plugins run, and on the next run treats that tag as the last release. When a publish step fails after the tag, a re-run finds nothing to release. Finish the release by hand from the same tag (`gh release create v<version> --verify-tag --notes-file <notes>`, or the registry publish that failed), or delete the tag on `origin` and re-run once the cause is fixed.
 
 ## GitHub Action with floating tags
 
@@ -55,3 +56,4 @@ Consumers reference an action as `owner/repo@v1` or `@v1.2`, so those tags must 
 - **Tag rulesets:** a ruleset that blocks tag updates must exclude the `v<major>` and `v<major>.<minor>` patterns, and still protect `v<major>.<minor>.<patch>`.
 - **Pre-releases:** a version with a pre-release suffix does not move the floating tags. `release-prepare`'s version check accepts only `X.Y.Z`, so this needs a deliberate change to support.
 - **Credentials:** the force-push uses the checkout's persisted token, so the job needs `contents: write` and the default `persist-credentials`.
+- **Partial publish:** with no assets, `gh release create` makes the release and the tag in one request. If the floating-tag push fails afterwards, the release is out but `@v<major>` still points at the previous one, and a re-run exits at `release-pending`. Move the floating tags by hand: run the recipe's `git tag --force` and `git push --force` lines with `sha` set to the commit `v<version>` points at.
