@@ -20,6 +20,7 @@ setup() {
   export REVIEW_LOOP_STATUS_OUTPUT=""
   export REVIEW_LOOP_LOCAL_BRANCH=1
   export REVIEW_LOOP_UNPUSHED=0
+  export REVIEW_LOOP_AHEAD=0
   export REVIEW_LOOP_OMP_STATUS=0
   export REVIEW_LOOP_MERGE_FAIL=0
   export OMP_PROFILE=
@@ -61,7 +62,12 @@ case "$3 $4" in
     if [[ "$REVIEW_LOOP_LOCAL_BRANCH" -eq 1 ]]; then exit 0; else exit 1; fi ;;
   "merge --ff-only")
     if [[ "$REVIEW_LOOP_MERGE_FAIL" -eq 1 ]]; then exit 1; fi ;;
-  "rev-list --count") printf "%s\n" "$REVIEW_LOOP_UNPUSHED" ;;
+  "rev-list --count")
+    if grep -q "omp-arg:" "$REVIEW_LOOP_COMMAND_LOG"; then
+      printf "%s\n" "$REVIEW_LOOP_UNPUSHED"
+    else
+      printf "%s\n" "$REVIEW_LOOP_AHEAD"
+    fi ;;
   "remote get-url")
     if [[ -f "$2/.git/origin-url" ]]; then cat "$2/.git/origin-url"; else exit 2; fi ;;
 esac'
@@ -234,6 +240,28 @@ checked_out_worktree() {
   [ "$status" -eq 1 ]
   [[ "$output" == *"$BATS_TEST_TMPDIR/wt"* ]]
   [[ "$output" == *"commit or stash"* ]]
+  assert_omp_never_ran
+}
+
+@test "review-loop: refuses an existing worktree that is ahead of origin" {
+  checked_out_worktree
+  export REVIEW_LOOP_AHEAD=2
+
+  run "$SCRIPT" "widgets#123"
+
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"ahead of origin/feat/x"* ]]
+  assert_omp_never_ran
+}
+
+@test "review-loop: removes a created worktree whose local branch is ahead of origin" {
+  export REVIEW_LOOP_AHEAD=2
+
+  run "$SCRIPT" "widgets#123"
+
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"ahead of origin/feat/x"* ]]
+  grep -q "worktree remove" "$REVIEW_LOOP_COMMAND_LOG"
   assert_omp_never_ran
 }
 
