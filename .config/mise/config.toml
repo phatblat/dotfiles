@@ -74,7 +74,7 @@
 "aqua:orf/gping" = "1.21.0"
 "aqua:PowerShell/PowerShell" = "7.7.1"
 "aqua:protocolbuffers/protobuf/protoc" = "37.1"
-"aqua:pypa/pipx" = "1.21.8"
+"aqua:pypa/pipx" = "1.22.0"
 "aqua:rancher/cli" = "2.16.1"
 "aqua:realm/SwiftLint" = "0.65.1"
 "aqua:rhysd/actionlint" = "1.7.12"
