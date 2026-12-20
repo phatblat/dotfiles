@@ -401,6 +401,9 @@
   "~/.claude/skills/retro/SKILL.md": {
     "source": "~/.agents/skills/retro/SKILL.md"
   },
+  "~/.claude/skills/review-loop/SKILL.md": {
+    "source": "~/.agents/skills/review-loop/SKILL.md"
+  },
   "~/.claude/skills/review-pr/SKILL.md": {
     "source": "~/.agents/skills/review-pr/SKILL.md"
   },

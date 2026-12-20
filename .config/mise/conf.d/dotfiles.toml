@@ -779,6 +779,11 @@ source = "~/dev/dotfiles/.agents/skills/retro"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/review-loop"]
+source = "~/dev/dotfiles/.agents/skills/review-loop"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/review-pr"]
 source = "~/dev/dotfiles/.agents/skills/review-pr"
 mode = "symlink"
@@ -2171,6 +2176,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/retro/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/retro/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/review-loop/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/review-loop/SKILL.md"
 mode = "symlink"
 relative = false
 
@@ -5826,6 +5836,11 @@ relative = false
 
 [dotfiles."~/.config/nushell/autoload/revert.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/revert.nu"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/nushell/autoload/review-loop.nu"]
+source = "~/dev/dotfiles/.config/nushell/autoload/review-loop.nu"
 mode = "symlink"
 relative = false
 
@@ -10864,8 +10879,18 @@ source = "~/dev/dotfiles/scripts/normalize-yaml-ws.sh"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/scripts/pr_launcher.py"]
+source = "~/dev/dotfiles/scripts/pr_launcher.py"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/scripts/restore-codex-trust.sh"]
 source = "~/dev/dotfiles/scripts/restore-codex-trust.sh"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/scripts/review-loop.py"]
+source = "~/dev/dotfiles/scripts/review-loop.py"
 mode = "symlink"
 relative = false
 
