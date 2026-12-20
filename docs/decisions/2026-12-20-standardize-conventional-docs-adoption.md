@@ -58,7 +58,7 @@ Work owed in `phatblat/conventional-docs`, which gates the rows above:
 Skill changes owed:
 
 - `conventional-docs`: nothing here until the upstream decisions land; then re-vendor.
-- `new-project`: write `CLAUDE.md` with the link-form import. It writes `AGENTS.md` and `LICENSE.md` already.
+- `new-project` runs `doc init`, writes `.adr-dir` and the link-form `CLAUDE.md`, and records the skill configuration in an `## Agent skills` block in `AGENTS.md`; it copies no skill into the project.
 - The vendored skill has no check that it matches a released upstream version; the fleet audit compares the recorded version against the latest upstream tag.
 
 ## Positions

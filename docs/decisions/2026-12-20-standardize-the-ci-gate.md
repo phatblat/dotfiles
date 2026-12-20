@@ -55,7 +55,7 @@ Skill changes owed:
 
 ## Positions
 
-- **One reusable gate workflow called by every repo.** Rejected for the gate: the per-repo file is about fifteen lines, Renovate keeps its digests current, and a reusable workflow adds a cross-repo dependency to every pull request. It is used for releases, where the shared body is much larger.
+- **One reusable gate workflow called by every repo.** Rejected for the gate: the per-repo file is about fifteen lines, Renovate keeps its digests current, and a reusable workflow adds a cross-repo dependency to every pull request.
 
 ## References
 
