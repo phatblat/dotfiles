@@ -210,5 +210,6 @@ upgrade-mise-tools-commit:
         # anything else staged, so concurrent work is never swept into a
         # version-bump commit.
         git commit --only "${paths[@]}" \
-            -m "chore: bump $tool $current → $bump"
+            -m "deps(mise): bump $tool $current → $bump" \
+            -m "Bumps: $tool $current -> $bump"
     done
