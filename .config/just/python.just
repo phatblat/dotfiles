@@ -8,7 +8,7 @@ list-uv:
 # Lists outdated uv tools
 [group('python')]
 outdated-uv:
-    -mise exec -- uv tool list --outdated
+    mise exec -- uv tool list --outdated
 
 # Upgrades all uv-managed tools
 [group('python')]

@@ -29,8 +29,9 @@ list-missing:
 [group('mise')]
 [script]
 outdated-mise:
-    mise outdated --bump $(just _mise-bump-scan-tools) || true
-    mise version --json | jq -r 'select(.latest != null and .latest != (.version | split(" ")[0])) | "mise \(.version | split(" ")[0]) → \(.latest)"' || true
+    set -euo pipefail
+    mise outdated --bump $(just _mise-bump-scan-tools)
+    mise version --json | jq -r 'select(.latest != null and .latest != (.version | split(" ")[0])) | "mise \(.version | split(" ")[0]) → \(.latest)"'
 
 # Search for a tool in mise or homebrew
 [group('mise')]

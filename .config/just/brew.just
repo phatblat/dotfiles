@@ -14,7 +14,7 @@ dump-brew:
 [group('brew')]
 update-brew:
     brew update
-    -brew outdated
+    brew outdated
 
 # Upgrades homebrew formulae/casks (pass args through to brew upgrade)
 [group('brew')]
