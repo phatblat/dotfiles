@@ -2,6 +2,8 @@
 
 ## Issue
 
+This decision is extended by [2026-12-20-standardize-outdated-and-upgrade](./2026-12-20-standardize-outdated-and-upgrade.md).
+
 Every fleet repo has a `justfile`, but the recipes behind the shared names differ. `check` runs only tests in `wt` and `ness`, does not exist in `phathub`, `agent-commits`, or at the root of `phatlab`, and `format-check`, `outdated`, and `upgrade` are missing from several more. An agent or CI job cannot assume `just check` means "the full gate". The fleet and its exception mechanism are defined in [2026-12-20-define-the-repo-fleet-and-its-standards](./2026-12-20-define-the-repo-fleet-and-its-standards.md).
 
 ## Status
