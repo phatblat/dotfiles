@@ -43,18 +43,17 @@ Post findings from the most recent review or code-review output in the conversat
    }
    ```
 
-   Then post it and capture the created comment URL:
+   Then post it:
 
    ```bash
    payload="${TMPDIR:-/tmp}/pr-<pr_number>-finding-<n>.json"
-   resp=$(gh api repos/{owner}/{repo}/pulls/<pr_number>/comments \
+   gh api repos/{owner}/{repo}/pulls/<pr_number>/comments \
      --method POST \
-     --input "$payload")
-   comment_url=$(printf '%s' "$resp" | jq -r '.html_url')
+     --input "$payload"
    rm -f "$payload"
    ```
 
-   Record `{number, description, path, line, comment_url, kind}` for every posted finding. Use `kind=inline` for successful inline comments.
+   Record `{number, description, path, line, kind}` for every posted finding. Use `kind=inline` for successful inline comments.
 
 5. If inline posting fails because the line is not in the diff, fall back to a general PR comment. Write the text (`<description>`, a blank line, `_Originally at: <url>_`) to a temp file the same way as step 4, then:
 
@@ -64,7 +63,7 @@ Post findings from the most recent review or code-review output in the conversat
    rm -f "$fallback_body"
    ```
 
-   Capture the fallback comment URL when possible. If `gh pr comment` prints only a success line, query recent PR comments or use the PR URL as a last-resort link. Record `kind=general`.
+   Record `kind=general`.
 
 6. Report posted and fallback comments with PR URL:
 
