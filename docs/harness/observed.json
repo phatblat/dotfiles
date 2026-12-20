@@ -1,7 +1,7 @@
 {
   "antigravity": {
     "agents.specialists": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/harness/adapters/antigravity/agents/cli-expert.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -19,7 +19,7 @@
       "surface": "Plugins load skills, agents, rules, hooks, mcpServers"
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/harness/adapters/antigravity/hooks.json matches harness-guard\\.sh",
       "mode": "adapter",
       "parity": "aligned",
@@ -27,7 +27,7 @@
       "surface": "hooks.json PreToolUse -> harness-guard.sh -> ness"
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/harness/adapters/antigravity/rules/AGENTS.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -35,7 +35,7 @@
       "surface": "rules/AGENTS.md"
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -63,7 +63,7 @@
       "surface": ""
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/harness/adapters/antigravity/rules/AGENTS.md matches # Context Compaction Preservation",
       "mode": "adapter",
       "parity": "aligned",
@@ -86,7 +86,7 @@
       "surface": "Local adapter only"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "native",
       "parity": "aligned",
@@ -106,7 +106,7 @@
   },
   "claude": {
     "agents.specialists": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/agents/cli-expert.md",
       "mode": "native",
       "parity": "aligned",
@@ -119,7 +119,7 @@
       "surface": "Agent `tools`, `disallowedTools`, `permissionMode`"
     },
     "commands.active": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/commands/2ndbrain.md",
       "mode": "native",
       "parity": "aligned",
@@ -127,7 +127,7 @@
       "surface": ""
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/settings.json matches bash-guard\\.sh",
       "mode": "adapter",
       "parity": "aligned",
@@ -135,7 +135,7 @@
       "surface": ""
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/CLAUDE.md matches @~/\\.agents/harness/instructions\\.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -143,7 +143,7 @@
       "surface": ""
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -171,7 +171,7 @@
       "surface": ""
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/settings.json",
       "mode": "native",
       "parity": "aligned",
@@ -194,7 +194,7 @@
       "surface": "`paths` frontmatter"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".claude/skills/test-driven-development/SKILL.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -214,7 +214,7 @@
   },
   "codex": {
     "agents.specialists": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".codex/agents/cli-expert.toml",
       "mode": "native",
       "parity": "aligned",
@@ -232,7 +232,7 @@
       "surface": "`$skill` via `~/.agents/skills` (custom prompts removed in 0.117.0)"
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".codex/hooks.json matches bash-guard\\.sh",
       "mode": "adapter",
       "parity": "aligned",
@@ -240,7 +240,7 @@
       "surface": ""
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".codex/AGENTS.md matches \\.agents/harness/instructions\\.md",
       "mode": "shared",
       "parity": "aligned",
@@ -248,7 +248,7 @@
       "surface": ""
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -276,7 +276,7 @@
       "surface": "`prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum"
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".codex/AGENTS.md",
       "mode": "native",
       "parity": "aligned",
@@ -299,7 +299,7 @@
       "surface": "Prefer nested repo skills or concise descriptions"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "shared",
       "parity": "aligned",
@@ -319,7 +319,7 @@
   },
   "omp": {
     "agents.specialists": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/agents/cli-expert.md",
       "mode": "native",
       "parity": "aligned",
@@ -332,7 +332,7 @@
       "surface": "Generated agent wrappers in ~/.omp/agent/agents"
     },
     "commands.active": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/commands/2ndbrain.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -340,7 +340,7 @@
       "surface": ""
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/config.yml matches (?m)^\\s*-\\s*hook:pre:harness-guard:harness-guard\\.ts",
       "mode": "adapter",
       "parity": "partial",
@@ -348,7 +348,7 @@
       "surface": ""
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/APPEND_SYSTEM.md",
       "mode": "native",
       "parity": "aligned",
@@ -356,7 +356,7 @@
       "surface": ""
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -384,7 +384,7 @@
       "surface": "tools.approvalMode + bash.patterns via just harness-perms-apply"
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/APPEND_SYSTEM.md",
       "mode": "native",
       "parity": "aligned",
@@ -407,7 +407,7 @@
       "surface": "Local adapter only"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "native",
       "parity": "aligned",
@@ -425,7 +425,7 @@
       "surface": "Local config only"
     },
     "ui.notifications": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".omp/agent/extensions/cmux-attention.ts matches raiseAttention",
       "mode": "adapter",
       "parity": "aligned",
@@ -435,7 +435,7 @@
   },
   "opencode": {
     "agents.specialists": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".config/opencode/agents/cli-expert.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -448,7 +448,7 @@
       "surface": "Agent `permission` and `tools`"
     },
     "commands.active": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".config/opencode/commands/2ndbrain.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -456,7 +456,7 @@
       "surface": ""
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.6.4/bin/opencode', 'plugin', 'list']' timed out after 5 seconds",
       "mode": "adapter",
       "parity": "partial",
@@ -464,7 +464,7 @@
       "surface": ""
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/harness/instructions.md",
       "mode": "shared",
       "parity": "aligned",
@@ -472,7 +472,7 @@
       "surface": ""
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -480,7 +480,7 @@
       "surface": ""
     },
     "maintenance.config_validation": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "opencode: Command '['/Users/phatblat/.local/share/mise/installs/npm-opencode-cli/2.6.4/bin/opencode', 'debug', 'config']' timed out after 5 seconds",
       "mode": "native",
       "parity": "aligned",
@@ -508,7 +508,7 @@
       "surface": ""
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".config/opencode/plugins/harness.ts matches session\\.hook\\(\"compaction\"",
       "mode": "adapter",
       "parity": "aligned",
@@ -531,7 +531,7 @@
       "surface": "Directory discovery plus permissions"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "shared",
       "parity": "aligned",
@@ -561,7 +561,7 @@
       "surface": "Extension-enforced guard"
     },
     "commands.active": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".pi/agent/prompts/2ndbrain.md",
       "mode": "adapter",
       "parity": "aligned",
@@ -569,7 +569,7 @@
       "surface": ""
     },
     "hooks.safety": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".pi/agent/extensions/harness.ts matches \\bness\\b",
       "mode": "adapter",
       "parity": "aligned",
@@ -577,7 +577,7 @@
       "surface": ""
     },
     "instructions.global": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".pi/agent/AGENTS.md",
       "mode": "shared",
       "parity": "aligned",
@@ -585,7 +585,7 @@
       "surface": ""
     },
     "maintenance.audit": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "docs/agent-harnesses.json",
       "mode": "shared",
       "parity": "aligned",
@@ -593,7 +593,7 @@
       "surface": ""
     },
     "maintenance.config_validation": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": "pi list --no-approve",
       "mode": "native",
       "parity": "aligned",
@@ -621,7 +621,7 @@
       "surface": "No native permission-rule surface; the shared guard runs via ~/.pi/agent/extensions/harness.ts"
     },
     "sessions.compaction": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".pi/agent/settings.json",
       "mode": "native",
       "parity": "aligned",
@@ -644,7 +644,7 @@
       "surface": "Local adapter only"
     },
     "skills.shared": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "detail": ".agents/skills/test-driven-development/SKILL.md",
       "mode": "shared",
       "parity": "aligned",
