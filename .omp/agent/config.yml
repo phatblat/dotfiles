@@ -5,10 +5,10 @@ providers:
   streamIdleTimeoutSeconds: 300
 setupVersion: 3
 modelRoles:
-  plan: google-ai-ultra/gemini-4-neon:high
-  slow: google-ai-ultra/gemini-4-carbon:medium
+  plan: anthropic/claude-opus-5-5:high
+  slow: anthropic/claude-fable-5-2:medium
   smol: anthropic/claude-haiku-5-5
-  default: google-ai-ultra/gemini-4-hydrogen:low
+  default: anthropic/claude-sonnet-5-5:medium
   commit: anthropic/claude-haiku-5-5:low
   delivery_build: anthropic/claude-sonnet-5-5:high
   delivery_test: anthropic/claude-haiku-5-5:auto
