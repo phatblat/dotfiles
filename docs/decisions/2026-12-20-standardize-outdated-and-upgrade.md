@@ -52,7 +52,7 @@ Other fleet repos:
 | `skills` | Cover `uv.lock` with `-uv lock --upgrade --dry-run` and `uv lock --upgrade && uv sync`, and add `uv sync` to `deps`; change `bun update --latest` to `bun update`. |
 | `cmux-board` | Change `bun update --latest` to `bun update`. |
 | `wave-rider` | Give `outdated` `--local` and the `-` prefix, and cover the root and `web/` npm trees and uv; add `upgrade`. |
-| `ground-control` | Add the pair over cargo and npm, and mise once its `mise.toml` exists. |
+| `ground-control` | Add the pair over cargo and npm. |
 | `agent-commits` | Add the pair over mise. |
 | `phatlab` | Add a root `outdated` and `upgrade` that run the `mise` module's `outdated` and `upgrade`. |
 
