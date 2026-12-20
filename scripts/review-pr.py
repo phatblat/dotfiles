@@ -19,7 +19,6 @@ from typing import NoReturn
 USAGE = "Usage: review-pr [--model MODEL] [--thinking LEVEL] [--profile NAME] <github-pr-url|repo#number|owner/repo#number>"
 GETDITTO_OWNER = "getditto"
 DEFAULT_THREAD_WINDOW = 5
-DAILY_NOTES_DIR = Path.home() / "2ndBrain" / "daily-notes"
 GETDITTO_CLONE_ROOT = "~/dev/_GETDITTO"
 DEFAULT_CLONE_ROOT = "~/dev/_GITHUB"
 DEFAULT_SEARCH_ROOTS = "~/dev"
@@ -389,8 +388,6 @@ def run_omp_review(
         "omp",
         "--cwd",
         str(worktree_dir),
-        "--add-dir",
-        str(DAILY_NOTES_DIR),
     ]
     if model is not None:
         command += ["--model", model]

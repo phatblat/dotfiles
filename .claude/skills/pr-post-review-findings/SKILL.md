@@ -1,6 +1,6 @@
 ---
 name: pr-post-review-findings
-description: "Use when invoked as `$pr-post-review-findings` or when asked to post review findings to the current PR as inline comments and record them in today's daily note."
+description: "Use when invoked as `$pr-post-review-findings` or when asked to post review findings to the current PR as inline comments."
 disable-model-invocation: true
 ---
 
