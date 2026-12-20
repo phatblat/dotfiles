@@ -175,6 +175,11 @@ def resolve_worktree(repo_dir: Path, pr: PullRequest, head: str) -> Worktree:
                 f"Worktree {existing} has uncommitted changes; commit or stash them first."
             )
         fast_forward(existing, head)
+        if has_unpushed(existing, head):
+            raise PrLauncherError(
+                f"Local branch {head} in {existing} is ahead of origin/{head}; "
+                "push or reset it before running review-loop."
+            )
         return Worktree(existing, owned=False)
 
     root_env = os.environ.get("REVIEW_PR_WORKTREE_ROOT")
@@ -209,20 +214,28 @@ def resolve_worktree(repo_dir: Path, pr: PullRequest, head: str) -> Worktree:
                 f"Local branch {head} has diverged from origin/{head}; "
                 "reconcile it before running review-loop."
             ) from None
+        if has_unpushed(worktree_dir, head):
+            remove_worktree(repo_dir, worktree_dir)
+            raise PrLauncherError(
+                f"Local branch {head} is ahead of origin/{head}; "
+                "push or reset it before running review-loop."
+            )
     else:
         run([*add, "--track", "-b", head, str(worktree_dir), f"origin/{head}"])
     return Worktree(worktree_dir, owned=True)
 
 
-def removable(worktree_dir: Path, head: str) -> bool:
-    """True when the worktree is clean and has nothing unpushed."""
-    if not is_clean(worktree_dir):
-        return False
+def has_unpushed(worktree_dir: Path, head: str) -> bool:
     unpushed = run(
         ["git", "-C", str(worktree_dir), "rev-list", "--count", f"origin/{head}..HEAD"],
         capture=True,
     )
-    return unpushed.stdout.strip() == "0"
+    return unpushed.stdout.strip() != "0"
+
+
+def removable(worktree_dir: Path, head: str) -> bool:
+    """True when the worktree is clean and has nothing unpushed."""
+    return is_clean(worktree_dir) and not has_unpushed(worktree_dir, head)
 
 
 def run_omp(worktree_dir: Path, pr: PullRequest, options: Options) -> None:
