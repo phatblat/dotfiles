@@ -10864,6 +10864,11 @@ source = "~/dev/dotfiles/scripts/normalize-yaml-ws.sh"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/scripts/pr_launcher.py"]
+source = "~/dev/dotfiles/scripts/pr_launcher.py"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/scripts/restore-codex-trust.sh"]
 source = "~/dev/dotfiles/scripts/restore-codex-trust.sh"
 mode = "symlink"
