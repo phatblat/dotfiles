@@ -6,13 +6,11 @@ color_green := '\e[32m'
 color_reset := '\e[0m'
 
 # Tools excluded from `mise ... --bump` scans; each emits unfixable mise warnings and its
-# bump is always null: wookie = rev-pinned cargo git ref (latest resolves to the ref string
-# "HEAD"), dsh = prerelease-only npm package (mise resolves no "latest"). aqua:uutils/coreutils =
-# the 0.13.0 release publishes no macOS assets (Linux/Windows/wasm only), so the install
-# fails and aborts the whole upgrade; remove it from this list once a release ships
-# aarch64-apple-darwin again.
+# bump is always null: aqua:uutils/coreutils = the 0.13.0 release publishes no macOS assets
+# (Linux/Windows/wasm only), so the install fails and aborts the whole upgrade; remove it from
+# this list once a release ships aarch64-apple-darwin again.
 
-mise_bump_exclusions := 'cargo:https://github.com/nkotval-ditto/wookie npm:@deepseek-ai/dsh aqua:uutils/coreutils'
+mise_bump_exclusions := 'aqua:uutils/coreutils'
 
 alias ls := list
 alias lsm := list-missing
