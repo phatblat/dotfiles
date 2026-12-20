@@ -24,6 +24,7 @@ Resolve the PR to a URL, then run `gh pr view <url> --json headRefName,headRefOi
 3. `isCrossRepository` is true (the loop cannot push to a fork).
 4. The cwd's branch is not `headRefName`.
 5. `git status --porcelain` is non-empty.
+6. `git rev-parse HEAD` differs from `headRefOid`. The reviewer reads GitHub's head while fixes are made and pushed from this checkout, so a checkout that is behind (non-fast-forward pushes) or ahead (reviews against code the checkout no longer matches) must be reconciled first.
 
 ## Each round
 
