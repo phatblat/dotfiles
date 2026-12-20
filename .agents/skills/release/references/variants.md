@@ -23,14 +23,15 @@ When one runner can produce everything (GoReleaser cross-compiles, a package pub
 
 ## Package on semantic-release
 
-A package whose version is computed from commits has no version to prepare, so the pull-request step disappears.
+semantic-release computes the version from commits, but it publishes tag-only: it never commits back to `main`. The version and the changelog land by pull request exactly as in the Rust contract, so a branch that requires pull requests needs no bypass actor.
 
-- **No `release-prepare` and no `release-pending`.** semantic-release decides whether anything is releasable and exits 0 when nothing is.
-- **`release` body:** the repository's semantic-release invocation, for example `bun x semantic-release`.
+- **Plugins:** `@semantic-release/commit-analyzer`, `@semantic-release/release-notes-generator`, `@semantic-release/github`, and the npm plugin only when it applies. No `@semantic-release/git`, no `@semantic-release/changelog`, and no script that edits `CHANGELOG.md`.
+- **`release-prepare <version>`:** as in the Rust contract, with the version semantic-release would choose. Get it from `bun x semantic-release --dry-run --no-ci --branches "$(git branch --show-current)"`, which prints `The next release version is X.Y.Z`; the recipe writes it to `package.json`, renames `## [Unreleased]`, runs `just check`, and commits `release: v<version>`.
+- **`release-pending`:** as in the Rust contract, reading the version from `package.json`.
+- **`release` body:** exit 0 when `release-pending` prints nothing. Otherwise run semantic-release in dry-run mode on `main` and fail unless its next version equals the manifest version, so a change merged after `release-prepare` cannot publish a different number than the changelog names. Then run it for real, for example `bun x semantic-release`.
 - **Trigger:** push to `main` with no `paths` filter, plus `workflow_dispatch`.
-- **Commit types:** the analyzer's release rules have to match the repository's commit convention. A repository on agent-commits maps its types explicitly; the default Angular preset does not know them.
-- **Changelog:** the release plugin renames `## [Unreleased]` and commits `release: v<version>`.
-- **Rulesets:** that commit is a push to `main` from the workflow. On a branch that requires pull requests it is refused, so either the ruleset lists the workflow's identity as a bypass actor, or the repository drops the commit-back step and publishes tag-only.
+- **Commit types:** the analyzer's release rules have to match the repository's commit convention. A repository on agent-commits maps its types explicitly; the default Angular preset does not know them. `release` maps to no release, so the merged `release: v<version>` commit does not change the computed version.
+- **Release notes:** the GitHub release body is semantic-release's generated notes. To publish the changelog section instead, as the contract prefers, set the github plugin's notes from `## [<version>]` in `CHANGELOG.md`.
 - **Registry publish:** include the npm plugin only when something installs the package from npm. A publish step with no token fails every release.
 - **Partial publish:** semantic-release pushes the tag before its publish plugins run, and on the next run treats that tag as the last release. When a publish step fails after the tag, a re-run finds nothing to release. Finish the release by hand from the same tag (`gh release create v<version> --verify-tag --notes-file <notes>`, or the registry publish that failed), or delete the tag on `origin` and re-run once the cause is fixed.
 
