@@ -72,7 +72,7 @@ outdated: _check-github-token outdated-mise update-brew outdated-gh-extensions o
 
 # Upgrades every dependency source that outdated reports
 [group('configuration')]
-upgrade: _check-github-token upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-gh-extensions omp-plugins-update update-rust upgrade-uv-tools
+upgrade: upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-gh-extensions omp-plugins-update update-rust upgrade-uv-tools
 
 # Purges caches, build output, dependency trees, and home directory clutter
 [group('configuration')]
