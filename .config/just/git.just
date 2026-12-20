@@ -33,7 +33,7 @@ install-gh-extensions:
 # Lists installed gh extensions with newer versions available
 [group('git')]
 outdated-gh-extensions:
-    -gh extension upgrade --all --dry-run
+    gh extension upgrade --all --dry-run
 
 # Upgrades every installed gh extension
 [group('git')]

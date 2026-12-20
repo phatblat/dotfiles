@@ -68,7 +68,8 @@ format:
 # Lists dependencies installed by deps or moved by upgrade that have newer versions available
 [group('configuration')]
 outdated: _check-github-token outdated-mise update-brew outdated-gh-extensions omp-plugins-outdated outdated-uv
-    -rustup check
+    # rustup check exits 100 when updates exist; any other non-zero is a real failure
+    rustup check || [ $? -eq 100 ]
 
 # Upgrades every dependency source that outdated reports
 [group('configuration')]
