@@ -30,6 +30,16 @@ install-gh-extensions:
         fi
     done < "$manifest"
 
+# Lists installed gh extensions with newer versions available
+[group('git')]
+outdated-gh-extensions:
+    gh extension upgrade --all --dry-run
+
+# Upgrades every installed gh extension
+[group('git')]
+upgrade-gh-extensions:
+    gh extension upgrade --all
+
 # Installs git hooks with hk (steps live in hk.pkl)
 [group('git')]
 [script]
