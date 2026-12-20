@@ -43,6 +43,7 @@ mod backlog '.config/just/backlog.just'
 alias bl := backlog
 alias fmt := format
 alias i := deps
+alias od := outdated
 alias up := upgrade
 
 # Default recipe, lists available recipes
@@ -64,9 +65,14 @@ deps: _check-github-token install-brew install-gh-extensions install-bun-deps in
 format:
     hk fix --all
 
-# Common upgrades
+# Lists dependencies installed by deps or moved by upgrade that have newer versions available
 [group('configuration')]
-upgrade: upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-uv-tools omp-plugins-update
+outdated: _check-github-token outdated-mise update-brew outdated-gh-extensions omp-plugins-outdated outdated-uv
+    -rustup check
+
+# Upgrades every dependency source that outdated reports
+[group('configuration')]
+upgrade: _check-github-token upgrade-mise upgrade-mise-tools-commit update-brew upgrade-brew upgrade-gh-extensions omp-plugins-update update-rust upgrade-uv-tools
 
 # Purges caches, build output, dependency trees, and home directory clutter
 [group('configuration')]

@@ -183,6 +183,60 @@ EOF
   grep -Fq "git commit --only $cfg -m deps(mise): bump bun 1.4.5 → 1.5.0 -m Bumps: bun 1.4.5 -> 1.5.0" "$log"
 }
 
+@test "outdated reports every dependency source even when tools exit non-zero for updates" {
+  local bindir="$BATS_TEST_TMPDIR/bin"
+  mkdir -p "$bindir"
+
+  # Each fake reports one available update and, like rustup check (exit 100),
+  # signals it with a non-zero exit; none may abort the run.
+  cat >"$bindir/mise" <<'EOF'
+#!/usr/bin/env bash
+case "$1" in
+  config) printf '%s\n' '"npm:example" = "1.0.0"' ;;
+  outdated) echo "npm:example 1.0.0 1.1.0"; exit 1 ;;
+  version) printf '%s\n' '{"version":"2026.1.0 macos-arm64 (2026-01-01)","latest":"2026.2.0"}' ;;
+  exec) echo "trafilatura v2.4.0 [latest: 2.5.0]"; exit 1 ;;
+esac
+EOF
+  cat >"$bindir/brew" <<'EOF'
+#!/usr/bin/env bash
+if [[ "$1" == "outdated" ]]; then echo "wget (1.0) < 1.1"; exit 1; fi
+exit 0
+EOF
+  cat >"$bindir/gh" <<'EOF'
+#!/usr/bin/env bash
+echo "[aw]: would have upgraded from v1.0.0 to v1.1.0"
+exit 1
+EOF
+  cat >"$bindir/omp" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' '{"npm":[{"name":"pi-example","version":"1.0.0"}]}'
+EOF
+  cat >"$bindir/npm" <<'EOF'
+#!/usr/bin/env bash
+echo "1.1.0"
+EOF
+  cat >"$bindir/rustup" <<'EOF'
+#!/usr/bin/env bash
+echo "stable-aarch64-apple-darwin - Update available : 1.99.1 -> 1.100.0"
+exit 100
+EOF
+  # _check-github-token treats an empty rate-limit response as offline and passes.
+  printf '#!/usr/bin/env bash\nexit 0\n' >"$bindir/curl"
+  chmod +x "$bindir"/*
+
+  run env PATH="$bindir:$PATH" just --justfile "$BATS_TEST_DIRNAME/../justfile" outdated
+
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"npm:example 1.0.0 1.1.0"* ]]
+  [[ "$output" == *"mise 2026.1.0 → 2026.2.0"* ]]
+  [[ "$output" == *"wget (1.0) < 1.1"* ]]
+  [[ "$output" == *"would have upgraded from v1.0.0 to v1.1.0"* ]]
+  [[ "$output" == *"pi-example 1.0.0 → 1.1.0"* ]]
+  [[ "$output" == *"trafilatura v2.4.0 [latest: 2.5.0]"* ]]
+  [[ "$output" == *"Update available : 1.99.1 -> 1.100.0"* ]]
+}
+
 
 # Writes a fake `gh` into $1 whose `extension list` prints the tab-separated
 # rows given on stdin, and which logs every other invocation to $COMMAND_LOG.
