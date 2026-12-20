@@ -123,7 +123,7 @@
 "github:kscripting/kscript" = "4.2.3"
 "github:nicklockwood/SwiftFormat" = { version = "0.64.8", no_app = "true", rename_exe = "swiftformat" }
 "github:nushell/nushell" = { version = "0.117.0", version_prefix = "" }
-"github:phatblat/wt" = "1.0.1"
+"github:phatblat/wt" = "1.1.0"
 "github:raine/aven" = "0.1.56"
 "github:schpet/linear-cli" = "4.2.2"
 "go:golang.org/x/tools/gopls" = "0.25.0"
