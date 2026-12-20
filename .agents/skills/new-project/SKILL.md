@@ -51,6 +51,19 @@ first — it is the source of truth for Just conventions (settings header,
 pair, and mise scope flags). The per-stack templates in `references/` already
 conform to it. Anything a template does not cover follows that skill.
 
+Several sections implement fleet standards that are still proposals awaiting
+review in `phatblat/dotfiles` `docs/decisions/`. When one is accepted with
+changes, rejected, or superseded, update the matching section in the same
+change:
+
+| Section | Decision |
+|---|---|
+| Hooks, `hk.pkl`, `commitlint.config.mjs` | `2026-12-20-standardize-git-hooks-on-hk` |
+| Conventional Docs, `CLAUDE.md` | `2026-12-20-standardize-conventional-docs-adoption` |
+| Backend-prefixed `[tools]` keys | `2026-12-20-standardize-mise-tool-pins` |
+| `.github/workflows/ci.yml` | `2026-12-20-standardize-the-ci-gate` |
+| Release pointer in Agent Skills | `2026-12-20-standardize-release-automation` |
+
 ## Shared Sequence
 
 Stack-independent steps, in order. Full stack-specific commands, manifests,
@@ -293,7 +306,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

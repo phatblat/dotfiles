@@ -50,7 +50,7 @@ Private repos moving to ARC have to be added to the ARC App installation list in
 
 Skill changes owed:
 
-- `new-project`: change the template's `runs-on: ubuntu-latest` to an explicit image, and choose the runner from the repo's visibility.
+- `new-project`: choose the runner from the repo's visibility. Its template already uses the explicit `ubuntu-24.04` image.
 - `ci-fix` and `gha-checks` are reactive and need no change.
 
 ## Positions
