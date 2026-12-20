@@ -6,7 +6,7 @@ Spec [001-self-improvement-loop](../specs/001-self-improvement-loop.md) item 6 a
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 
