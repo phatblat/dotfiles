@@ -14,7 +14,6 @@ mise_bump_exclusions := 'aqua:uutils/coreutils'
 
 alias ls := list
 alias lsm := list-missing
-alias od := outdated
 
 # Lists installed tools managed by mise
 [group('mise')]
@@ -26,11 +25,12 @@ list:
 list-missing:
     mise list --global --missing
 
-# Lists available upgrades
+# Lists mise tools and mise itself with newer versions available
 [group('mise')]
 [script]
-outdated:
-    mise outdated --bump $(just _mise-bump-scan-tools)
+outdated-mise:
+    mise outdated --bump $(just _mise-bump-scan-tools) || true
+    mise version --json | jq -r 'select(.latest != null and .latest != (.version | split(" ")[0])) | "mise \(.version | split(" ")[0]) → \(.latest)"' || true
 
 # Search for a tool in mise or homebrew
 [group('mise')]
