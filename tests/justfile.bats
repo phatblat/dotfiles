@@ -139,6 +139,50 @@ EOF
   ! grep -Fq "Co-Authored-By" "$log"
 }
 
+@test "upgrade-mise-tools-commit keeps the core: prefix mise strips on bump" {
+  local bindir="$BATS_TEST_TMPDIR/bin"
+  local home="$BATS_TEST_TMPDIR/home"
+  local log="$BATS_TEST_TMPDIR/commands.log"
+  local cfg="$home/.config/mise/config.toml"
+
+  mkdir -p "$bindir" "$home/.config/mise"
+  printf '[tools]\n"core:bun" = "1.4.5"\n' >"$cfg"
+
+  # Mimics mise: `outdated` reports the core tool by its short name, and
+  # `upgrade --bump` writes the bumped version back under that bare name.
+  cat >"$bindir/mise" <<'EOF'
+#!/usr/bin/env bash
+if [[ "$1" == "config" && "$2" == "get" && "$3" == "tools" ]]; then
+  printf '"%s" = "1.4.5"\n' "core:bun"
+  exit 0
+fi
+if [[ "$1" == "outdated" && "$2" == "--bump" && "$3" == "--json" ]]; then
+  printf '%s\n' '{"bun":{"current":"1.4.5","bump":"1.5.0"}}'
+  exit 0
+fi
+if [[ "$1" == "upgrade" ]]; then
+  printf '[tools]\nbun = "1.5.0"\n' >"$MISE_CFG"
+fi
+printf 'mise %s\n' "$*" >>"$COMMAND_LOG"
+EOF
+  chmod +x "$bindir/mise"
+
+  cat >"$bindir/git" <<'EOF'
+#!/usr/bin/env bash
+printf 'git %s\n' "$*" >>"$COMMAND_LOG"
+EOF
+  chmod +x "$bindir/git"
+
+  install_justfile "$home"
+
+  run env HOME="$home" PATH="$bindir:$PATH" COMMAND_LOG="$log" MISE_CFG="$cfg" \
+    just --justfile "$home/justfile" upgrade-mise-tools-commit
+
+  [ "$status" -eq 0 ]
+  [ "$(cat "$cfg")" = $'[tools]\n"core:bun" = "1.5.0"' ]
+  grep -Fq "git commit --only $cfg -m chore: bump bun 1.4.5 → 1.5.0" "$log"
+}
+
 
 # Writes a fake `gh` into $1 whose `extension list` prints the tab-separated
 # rows given on stdin, and which logs every other invocation to $COMMAND_LOG.

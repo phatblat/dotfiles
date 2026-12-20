@@ -178,8 +178,18 @@ upgrade-mise-tools-commit:
         current=$(echo "$json" | jq -r --arg t "$tool" '.[$t].current')
         bump=$(echo "$json" | jq -r --arg t "$tool" '.[$t].bump')
         echo "Upgrading $tool: $current → $bump"
+        cfg="{{ justfile_directory() }}/.config/mise/config.toml"
+        core_key=false
+        if grep -q "^\"core:${tool}\" = " "$cfg"; then core_key=true; fi
         mise upgrade --bump --yes --no-prune "$tool"
-        paths=("{{ justfile_directory() }}/.config/mise/config.toml")
+        # mise rewrites a bumped "core:<tool>" key to its bare short name (it
+        # reports core tools by short name in `outdated`, and `upgrade --bump`
+        # writes that name back even when given the prefixed one). Restore the
+        # prefix so every tool keeps its backend.
+        if [ "$core_key" = true ]; then
+            sed -i '' -E "s/^${tool} = /\"core:${tool}\" = /" "$cfg"
+        fi
+        paths=("$cfg")
         if [ "$tool" = "hk" ] || [ "$tool" = "packslip:github.com/jdx/hk" ]; then
             # hk.pkl pins the exact hk release it amends (see hk.pkl's own
             # comment: hk embeds that Pkl package for its own version and
