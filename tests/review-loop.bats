@@ -21,6 +21,7 @@ setup() {
   export REVIEW_LOOP_LOCAL_BRANCH=1
   export REVIEW_LOOP_UNPUSHED=0
   export REVIEW_LOOP_OMP_STATUS=0
+  export REVIEW_LOOP_MERGE_FAIL=0
   export OMP_PROFILE=
   mkdir -p "$BATS_TEST_TMPDIR/bin" "$BATS_TEST_TMPDIR/search/widgets/.git"
   printf 'git@github.com:getditto/widgets.git\n' >"$BATS_TEST_TMPDIR/search/widgets/.git/origin-url"
@@ -58,6 +59,8 @@ case "$3 $4" in
   "status --porcelain") printf "%s" "$REVIEW_LOOP_STATUS_OUTPUT" ;;
   "rev-parse --verify")
     if [[ "$REVIEW_LOOP_LOCAL_BRANCH" -eq 1 ]]; then exit 0; else exit 1; fi ;;
+  "merge --ff-only")
+    if [[ "$REVIEW_LOOP_MERGE_FAIL" -eq 1 ]]; then exit 1; fi ;;
   "rev-list --count") printf "%s\n" "$REVIEW_LOOP_UNPUSHED" ;;
   "remote get-url")
     if [[ -f "$2/.git/origin-url" ]]; then cat "$2/.git/origin-url"; else exit 2; fi ;;
@@ -197,6 +200,17 @@ checked_out_worktree() {
   [ "$status" -eq 0 ]
   grep -qE "worktree add $REVIEW_PR_WORKTREE_ROOT/review-loop-widgets-123-[^ ]+ feat/x" "$REVIEW_LOOP_COMMAND_LOG"
   grep -q "merge --ff-only origin/feat/x" "$REVIEW_LOOP_COMMAND_LOG"
+}
+
+@test "review-loop: removes its worktree and reports a diverged local branch" {
+  export REVIEW_LOOP_MERGE_FAIL=1
+
+  run "$SCRIPT" "widgets#123"
+
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"has diverged from origin/feat/x"* ]]
+  grep -qE "worktree remove --force $REVIEW_PR_WORKTREE_ROOT/review-loop-widgets-123-" "$REVIEW_LOOP_COMMAND_LOG"
+  assert_omp_never_ran
 }
 
 @test "review-loop: reuses a clean worktree that already has the branch" {
