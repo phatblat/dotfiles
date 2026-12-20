@@ -34,7 +34,7 @@ selection-invert-fg-bg = true
 
 # Behavior
 confirm-close-surface = false
-copy-on-select = clipboard
+copy-on-select = false
 initial-window = false
 
 # Quick Terminal
