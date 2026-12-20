@@ -4,11 +4,11 @@ This document tracks the implementation status of all shell functions and aliase
 
 ## Summary
 
-**Total: 547 unique functions/aliases across 3 shells**
+**Total: 546 unique functions/aliases across 3 shells**
 
 **Shell Statistics:**
 
-- Nushell: 495 aliases/functions (primary shell)
+- Nushell: 494 aliases/functions (primary shell)
 - Zsh: 385 functions (daily fallback)
 - Bash: 13 functions (minimal usage)
 
@@ -16,7 +16,7 @@ This document tracks the implementation status of all shell functions and aliase
 
 - Implemented in all 3 shells: 12
 - Implemented in 2 shells: 368
-- Implemented in 1 shell only: 121
+- Implemented in 1 shell only: 120
 
 **Functions Implemented in Multiple Shells:** 380
 
@@ -352,7 +352,6 @@ This document tracks the implementation status of all shell functions and aliase
 | `masrm`                     | ✅  | ➖  | ➖   | Uninstall mas package                                |
 | `masshow`                   | ✅  | ➖  | ➖   | Show which copy of mas is active                     |
 | `mdk`                       | ✅  | ✅  | ➖   | Quick nav to MDK                                     |
-| `mdp`                       | ✅  | ➖  | ➖   | Quick nav to mdp dir                                 |
 | `members`                   | ✅  | ✅  | ➖   | List members of the given group                      |
 | `merge-base`                | ✅  | ✅  | ➖   | Git merge-base wrapper                               |
 | `mergetool`                 | ✅  | ✅  | ➖   | Perform a git merge using the configured tool (Kal   |
