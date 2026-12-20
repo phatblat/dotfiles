@@ -53,6 +53,9 @@
   "computerUse": {
     "whileLocked": false
   },
+  "developerTools": {
+    "pointAtElement": true
+  },
   "diagnostics": {
     "hangReports": true
   },
