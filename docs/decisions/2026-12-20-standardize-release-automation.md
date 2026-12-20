@@ -25,7 +25,7 @@ One contract for every repo, with the steps inside it varying by what the repo s
 1. Every repo that releases has a `just release` recipe and a `.github/workflows/release.yml` whose publishing job ends in `just release`. No publishing step lives in the workflow. The `release` skill holds the contract and the recipe bodies.
 2. `just release` takes no arguments and is idempotent: it publishes the manifest version when `origin` has no `v<version>` tag and does nothing otherwise. The workflow runs on push to `main` and on `workflow_dispatch`.
 3. A **tool** repo's version lands by pull request: `just release-prepare <version>` sets the manifest version, renames `[Unreleased]` in `CHANGELOG.md`, runs `just check`, and commits `release: v<version>`. `just release` creates the tag and the GitHub release with `<name>-<version>-<target>.tar.gz` archives and `SHA256SUMS`.
-4. A **package** repo's `just release` runs semantic-release, which computes the version and produces the `release: v<version>` commit, the tag, and a GitHub release. It publishes to npm only when something consumes it from npm.
+4. A **package** repo's version also lands by pull request: `just release-prepare` takes the version semantic-release computes, sets the manifest version, renames `[Unreleased]`, and commits `release: v<version>`. Its `just release` runs semantic-release tag-only, with no commit back to `main`: it fails when semantic-release's next version differs from the manifest, and otherwise creates the tag and the GitHub release. It publishes to npm only when something consumes it from npm.
 5. Every repo that has ever tagged a release keeps `CHANGELOG.md` in Keep a Changelog form.
 6. **app** and **ops** repos do not version or tag. An app that deploys announces it with `deploy:` commits.
 7. Exceptions at acceptance:
@@ -41,15 +41,15 @@ Divergent repos and the change each needs:
 | `wt`, `ness` | Add `CHANGELOG.md`; split today's `release <version>` recipe into `release-prepare` and an argument-free `release`; move packaging, checksums, and `gh release create` from `release.yml` into recipes; change the trigger from tag push to push on `main`. Asset names and `SHA256SUMS` must not change. |
 | `cmt` | Adopt the tool release recipe and workflow, or drop its unused `release` recipe until it ships. |
 | `agentic-review` | Add `CHANGELOG.md`; align `just release` and `release.yml` with clauses 1 and 2. |
-| `conventional-docs` | Decide whether npm is a consumed channel; if not, remove `@semantic-release/npm`, which unblocks the first release. Attach `doc` binaries from its `just release`. |
-| `skills` | Confirm its semantic-release run publishes; same npm question. |
+| `conventional-docs` | Decide whether npm is a consumed channel; if not, remove `@semantic-release/npm`, which unblocks the first release. Drop `@semantic-release/git` and `semantic-release-unreleased.mjs`, and move the changelog rename into `release-prepare`. Attach `doc` binaries from its `just release`. |
+| `skills` | Drop `@semantic-release/git`, `@semantic-release/changelog`, and `semantic-release-changes.mjs`, and move the changelog rename and manifest bumps into `release-prepare`; same npm question. |
 | `agent-commits` | Add CI and move from git-cliff to semantic-release, or record git-cliff as an exception if the repo exists to demonstrate both consumers. |
 | `ground-control` | Drop the `release` recipe or reclassify the repo as a tool. |
 
 Other work:
 
 - `ness_version` in this repository is pinned and bumped by Renovate; the first `ness` release under the new contract is the compatibility test.
-- A package repo whose branch ruleset requires pull requests cannot take semantic-release's commit-back to `main` without a bypass actor; it publishes tag-only or lists the workflow identity as a bypass.
+- semantic-release's commit-back to `main` would need a ruleset bypass actor in every package repo that requires pull requests. Tag-only publishing (clause 4) removes that need; a package repo that keeps commit-back records it as an exception.
 
 Skill changes owed:
 

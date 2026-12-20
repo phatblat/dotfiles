@@ -50,7 +50,7 @@ Run `just release` locally only when the workflow cannot run. It publishes for r
 | --- | --- | --- |
 | A Rust binary for several targets | Checksums the packaged archives, creates the tag and GitHub release with the changelog section, uploads archives and `SHA256SUMS` | `references/rust-tool.md` |
 | A Go binary via GoReleaser | Pushes the tag, runs `goreleaser release` with the changelog section as notes | `references/variants.md` |
-| A skill or library package on semantic-release | Runs semantic-release, which computes the version; no `release-prepare` | `references/variants.md` |
+| A skill or library package on semantic-release | Checks semantic-release's computed version against the manifest, then runs it tag-only (no commit back to `main`) | `references/variants.md` |
 | A GitHub Action | Publishes, then moves the floating `v<major>` and `v<major>.<minor>` tags | `references/variants.md` |
 
 A repository that fits none of these still follows the contract: write `release-pending` and `release` for what it ships, and keep the workflow's last step `just release`.
