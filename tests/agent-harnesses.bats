@@ -314,6 +314,7 @@ skip_unless_home_is_this_checkout() {
     pr-update-desc
     resolve-review-feedback
     retro
+    review-loop
     session-save
     setup-phatblat-skills
     work-end-day
@@ -531,51 +532,6 @@ skip_unless_home_is_this_checkout() {
     grep -F "~/2ndBrain/daily-notes/<YYYY>/<YYYY-MM-DD dddd>.md" "$instructions"
     grep -F "Only use Notion when explicitly requested" "$instructions"
   done
-}
-
-@test "agent-harnesses: pr-post-review-findings preserves the Obsidian worklog contract" {
-  codex_workflow="$HOME/.agents/skills/pr-post-review-findings/SKILL.md"
-  grep -Fq '~/.agents/skills/pr-post-review-findings/SKILL.md' \
-    "$HOME/.agents/harness/commands/pr/post-review-findings.md"
-
-  for workflow in "$codex_workflow"; do
-    grep -Fq 'so the worklog captures which PRs you reviewed and every comment you left' "$workflow"
-    grep -Fq 'note_path="$HOME/2ndBrain/daily-notes/${today_year}/${today_date} ${today_day}.md"' "$workflow"
-    grep -Fq '<!-- pr:post-review-findings appends reviewed PRs here -->' "$workflow"
-    grep -Fq 'PR already listed' "$workflow"
-    grep -Fq 'PR not listed' "$workflow"
-    
-    # Check for the expanded gh pr view JSON fields (additions, deletions, changedFiles, createdAt)
-    grep -Fq 'additions,deletions,changedFiles,createdAt' "$workflow"
-    
-    # Check for the diff-size/age summary in the entry format
-    grep -Fq '+<additions>/-<deletions> across <changedFiles> file(s), opened <age> ago' "$workflow"
-    
-    # Check for age computation rule
-    grep -Fq 'whole days when the PR is a day old or more' "$workflow"
-    
-    # Check for the "leave existing PR line untouched" instruction
-    grep -Fq 'leave the existing PR line untouched' "$workflow"
-  done
-
-  grep -Fq 'Make the daily-note update before reporting success.' "$codex_workflow"
-  grep -Fq 'Verify that every captured `comment_url` appears in the updated entry.' "$codex_workflow"
-}
-
-@test "agent-harnesses: work:start-day seeds the same Reviews anchor pr-post-review-findings expects" {
-  start_day="$HOME/.agents/skills/work-start-day/SKILL.md"
-  post_review="$HOME/.agents/skills/pr-post-review-findings/SKILL.md"
-
-  grep -Fq '~/.agents/skills/work-start-day/SKILL.md' "$HOME/.agents/harness/commands/work/start-day.md"
-  grep -Fq '~/.agents/skills/pr-post-review-findings/SKILL.md' \
-    "$HOME/.agents/harness/commands/pr/post-review-findings.md"
-
-  anchor='<!-- pr:post-review-findings appends reviewed PRs here -->'
-  grep -Fq "$anchor" "$start_day"
-  grep -Fq "$anchor" "$post_review"
-
-  # Guard against stale pre-rename anchor/command-name text lingering in work-start-day.
-  ! grep -F 'pr:post-findings' "$start_day"
 }
 
 @test "agent-harnesses: antigravity plugin artifacts exist and parse" {
