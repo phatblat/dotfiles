@@ -39,7 +39,7 @@ For `dotfiles`:
 
 - `outdated` moves from the mise fragment to the root `justfile` and covers mise tools and mise itself, Homebrew, gh extensions, omp plugins, rustup, and uv tools. The mise-only recipe becomes `outdated-mise`, and the `od` alias moves to the root with `outdated`.
 - `upgrade` gains gh extensions and rustup toolchains.
-- `update-brew` and `outdated-uv` tolerate the "updates found" exit code.
+- `outdated` tolerates only a source's documented updates-found exit code (`rustup check` exits 100) and fails on any other non-zero exit, so a network or auth failure is never read as "up to date". `brew outdated` and `uv tool list --outdated` exit 0 when updates exist and need no tolerance.
 - `upgrade-mise-tools-commit` writes the clause 6 subject and trailer.
 
 Other fleet repos:
