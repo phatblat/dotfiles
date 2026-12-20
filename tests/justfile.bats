@@ -251,6 +251,30 @@ EOF
   done
 }
 
+@test "outdated-mise reports mise itself only when a newer release exists" {
+  local bindir="$BATS_TEST_TMPDIR/bin"
+  mkdir -p "$bindir"
+  cat >"$bindir/mise" <<'EOF'
+#!/usr/bin/env bash
+case "$1" in
+  config) printf '%s\n' '"npm:example" = "1.0.0"' ;;
+  outdated) ;;
+  version) printf '%s\n' "$MISE_VERSION_JSON" ;;
+esac
+EOF
+  chmod +x "$bindir/mise"
+
+  run env PATH="$bindir:$PATH" MISE_VERSION_JSON='{"version":"2026.1.0 macos-arm64 (2026-01-01)","latest":"2026.1.0"}' \
+    just --justfile "$BATS_TEST_DIRNAME/../justfile" outdated-mise
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"→"* ]]
+
+  run env PATH="$bindir:$PATH" MISE_VERSION_JSON='{"version":"2026.1.0 macos-arm64 (2026-01-01)","latest":null}' \
+    just --justfile "$BATS_TEST_DIRNAME/../justfile" outdated-mise
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"→"* ]]
+}
+
 
 # Writes a fake `gh` into $1 whose `extension list` prints the tab-separated
 # rows given on stdin, and which logs every other invocation to $COMMAND_LOG.
