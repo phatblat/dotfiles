@@ -13,7 +13,15 @@ The derived families in `dotfiles` today:
 | Harness artifacts | `.agents/harness/`, `.agents/skills/`, `.codex/agents` | `just harness-generate` | paths in `.agents/harness/generated-paths.json` |
 | OMP profiles | harness sources | `just generate-omp-profiles` | `.omp/profiles/**` |
 | Home spec | `git ls-files` | `just home-spec` | `.config/mise/conf.d/dotfiles.toml` |
-| App-rewritten config | files apps rewrite in `$HOME` | `just home-capture` | the captured files |
+
+Two families are not derived and are outside `generate` and `generate-check`:
+
+| Family | Source | Command | Tracked paths | Commit shape |
+| --- | --- | --- | --- | --- |
+| Recorded/observed | probes of installed CLI versions | nushell `drift` | `docs/harness/**` (`observed.json`, `versions.json`, append-only `drift.jsonl`) and `docs/agent-harnesses.*` | `docs(harness): record drift` |
+| App-rewritten config | files apps rewrite in `$HOME` | `just home-capture` | the captured files | `build(home): capture app-rewritten config` |
+
+`home-capture` copies `$HOME` back into the repo, the reverse of regeneration, so it is a capture, not a derived family.
 
 ## Status
 
@@ -32,17 +40,20 @@ Make `generate` and `generate-check` a contract, like `check` in the task-surfac
 
 ## Architectural Decision
 
-1. Every fleet repo's root `justfile` has a `generate` recipe in the `build` group. It regenerates every derived file, tracked or untracked, by depending on one recipe per family. `build` depends on `generate` where `build` exists.
+1. Every fleet repo's root `justfile` has a `generate` recipe in the `build` group. It regenerates every file reproducible from tracked sources, tracked or untracked, by depending on one recipe per derived family. Recorded/observed families, app-rewritten config, and non-hermetic families (anything that needs the network or a probe of the installed machine) are not derived and stay out of `generate`. `build` depends on `generate` where `build` exists.
 2. A repo with nothing to generate still defines `generate` with an empty body and the doc comment `# Nothing to generate`. The recipe is required, not optional, so `just generate` means the same thing in every repo and `build: generate` never breaks.
-3. Every fleet repo with at least one tracked derived family has a `generate-check` recipe in the `checks` group, and `check` depends on it. Default implementation: run `just generate`, then fail if `git status --porcelain` is non-empty. A repo with a faster native check implements `generate-check` by depending on it.
+3. Every fleet repo with at least one tracked derived family has a `generate-check` recipe in the `checks` group, and `check` depends on it. `generate-check` must not write to the working tree or depend on it being clean. Where a family has a native non-writing validator (`--check`, `--dry-run`), `generate-check` depends on it. The fallback for a family without one regenerates into a temporary copy, or compares `git status --porcelain -- <tracked derived paths>` before and after `just generate`, so unrelated dirty or untracked files never fail it.
 4. Whether a family recipe skips work when its inputs are unchanged is each repo's choice. Standard recipes do not use `[cache]` while it requires `set unstable`.
 5. Regenerated output is committed with the source change that caused it, under that change's type. A regeneration-only commit uses `build(<family>): regenerate <what>`; a commit that moves a lockfile's resolved versions uses `deps` with a `Bumps:` trailer. `chore: capture … drift` is retired.
-6. Each fleet repo with a derived family documents them in `docs/runbooks/generate.md`: one table with columns Family, Source, Paths, Regenerate with, Trigger, Tracked.
-7. Release artifacts too large for git, and release history on a forge without a releases feature, are not decided here; see [2026-12-20-standardize-release-automation](./2026-12-20-standardize-release-automation.md).
+6. Non-hermetic syncs (network catalogs, vendor pricing) are not part of `generate` or `generate-check`, because they would make the gate flaky and network-dependent. They are separate recipes and commit under `build(<family>): sync <what>`.
+7. Each fleet repo with a derived family documents them in `docs/runbooks/generate.md`: one table with columns Family, Source, Paths, Regenerate with, Trigger, Tracked.
+8. Release artifacts too large for git, and release history on a forge without a releases feature, are not decided here; see [2026-12-20-standardize-release-automation](./2026-12-20-standardize-release-automation.md).
 
 ## Consequences
 
-For `dotfiles`: add `generate-check: harness-check home-spec-check` plus an OMP-profiles check, add it to `check`, write `docs/runbooks/generate.md`, and stop using `chore:` for drift capture.
+For `dotfiles`: add `generate-check: harness-check home-spec-check` plus `scripts/generate-omp-profiles.sh --check`, add it to `check`, and write `docs/runbooks/generate.md`. `agy-plugins-check` and `agentlink-check` stay in `check` as they are: `agy-plugins-check` validates installed plugins against `.agents/harness/agy-plugins.lock.json`, which is a recorded input, not a derived family, so it is outside `generate-check`.
+
+Replace the hard-coded `chore` subjects: `drift.nu:26` (`chore: capture harness drift`), and `omp.just:95` and `omp.just:107` (`chore(casper): …`, `chore(subconscious): …`), per clauses 5 and 6. Update the commit-prefix list in the repo `AGENTS.md`, which still lists `chore:`, to match.
 
 For the other twelve fleet repos: add `generate` (empty where nothing is generated) and `generate-check` where a derived family exists.
 
