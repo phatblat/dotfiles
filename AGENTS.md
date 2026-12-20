@@ -225,7 +225,7 @@ The Rust safety guard (`ness`) lives externally in `~/dev/rust/ness` (`github.co
 - **No coverage tooling or thresholds** are configured; do not invent one.
 - Run `just lint` and only the Bats files relevant to the changed behavior.
   Run the repository-wide suite only when the user explicitly requests it.
-- **CI:** `.github/workflows/check.yml` (lint job on `arc-ubuntu-24.04-arm64` running `just lint typecheck-python`; test job on `macos-latest` running `just test`), `.github/workflows/agent-harness-parity.yml` (harness parity + `ness` job downloading the pinned `phatblat/ness` release tarball, verifying `SHA256SUMS`, and running `bats tests/ness-shims.bats`), `agentic-review.yml`, `human-approval.yml` (PRs labeled `agent-authored` need a `human-approved` label). `.github/scripts/changed.sh` decides per-workflow relevance by path regex and fails open.
+- **CI:** `.github/workflows/check.yml` (lint job on `arc-ubuntu-24.04-arm64` running `just lint typecheck-python`; test job on `macos-latest` running `just test`), `.github/workflows/agent-harness-parity.yml` (harness parity + `ness` job downloading the pinned `phatblat/ness` release tarball, verifying `SHA256SUMS`, and running `bats tests/ness-shims.bats`), and `agentic-review.yml`. `.github/scripts/changed.sh` decides per-workflow relevance by path regex and fails open.
 
 ## Agent Response Language and Audience
 
