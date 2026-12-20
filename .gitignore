@@ -660,6 +660,7 @@
 !/bin/dotnet-install.sh
 !/bin/git-plist-filter.sh
 !/bin/gtimeout
+!/bin/mdp-edit
 !/bin/nu-login
 !/bin/pbzx.py
 !/bin/rustrover
