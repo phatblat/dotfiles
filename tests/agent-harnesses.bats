@@ -311,6 +311,7 @@ skip_unless_home_is_this_checkout() {
     pr-merge
     pr-open-for-review
     pr-post-review-findings
+    review-loop
     pr-update-desc
     resolve-review-feedback
     retro
