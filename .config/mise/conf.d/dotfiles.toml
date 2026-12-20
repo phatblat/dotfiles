@@ -5399,11 +5399,6 @@ source = "~/dev/dotfiles/.config/nushell/autoload/mdk.nu"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/nushell/autoload/mdp.nu"]
-source = "~/dev/dotfiles/.config/nushell/autoload/mdp.nu"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/nushell/autoload/members.nu"]
 source = "~/dev/dotfiles/.config/nushell/autoload/members.nu"
 mode = "symlink"
