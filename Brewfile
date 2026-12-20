@@ -395,6 +395,8 @@ cask "lm-studio", args: { appdir: "/Applications/Agents" }
 cask "logi-options+"
 # Screen and video recording software
 cask "loom"
+# Markdown previewer with bundled Quick Look extension
+cask "markdown-preview"
 # Visual diff and merge tool
 cask "meld"
 # Utility to move and zoom windows—on one display
