@@ -12,8 +12,8 @@ After the pin step, append the `[deps.bun]` and `[settings]` blocks:
 
 ```toml
 [tools]
-bun = "<pinned>"
-just = "<pinned>"
+"aqua:casey/just" = "<pinned>"
+"core:bun" = "<pinned>"
 "npm:prettier" = "<pinned>"
 
 # `mise deps` runs `bun install` when package.json or bun.lock changes.
@@ -24,6 +24,9 @@ just = "<pinned>"
 # the developer's global mise config enabling it.
 experimental = true
 ```
+
+The shared hook tools from `SKILL.md`'s "Hooks" section are pinned in the
+same step and appear in the same `[tools]` table.
 
 Then run `mise trust && mise fmt`.
 
@@ -68,7 +71,7 @@ recipes, so grouping applies:
 
 | Recipe | Group | Body |
 |---|---|---|
-| `deps` | configuration | `mise install` then `mise deps` |
+| `deps` | configuration | `mise install` then `mise deps` then `hk install --mise` |
 | `format` | configuration | `{{ mise }} prettier --write .`, `mise fmt`, `just --fmt` |
 | `clean` | configuration | `rm -rf node_modules` |
 | `outdated` | configuration | `-mise outdated --local --bump`, `-bun outdated` |
@@ -102,11 +105,12 @@ _default:
 # configuration group recipes
 #
 
-# Install pinned tools and dependencies
+# Install pinned tools, dependencies, and git hooks
 [group('configuration')]
 deps:
     mise install
     mise deps
+    hk install --mise
 
 # Format source, mise config, and the justfile
 [group('configuration')]

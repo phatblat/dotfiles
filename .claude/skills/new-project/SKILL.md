@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: "Use when invoked as $new-project or when creating a brand-new repository from scratch. Scaffolds mise tools, a just task surface, standard repo files, and CI."
+description: "Use when invoked as $new-project or when creating a brand-new repository from scratch. Scaffolds mise tools, a just task surface, git hooks, the Conventional Docs set, agent skill configuration, standard repo files, and CI."
 disable-model-invocation: true
 ---
 

@@ -13,9 +13,9 @@ final file reads:
 
 ```toml
 [tools]
-just = "<pinned>"
-python = "<pinned>"
-uv = "<pinned>"
+"aqua:astral-sh/uv" = "<pinned>"
+"aqua:casey/just" = "<pinned>"
+"core:python" = "<pinned>"
 
 # `mise deps` runs `uv sync` when pyproject.toml or uv.lock changes.
 [deps.uv]
@@ -25,6 +25,9 @@ uv = "<pinned>"
 # the developer's global mise config enabling it.
 experimental = true
 ```
+
+The shared hook tools from `SKILL.md`'s "Hooks" section are pinned in the
+same step and appear in the same `[tools]` table.
 
 Then run `mise trust && mise fmt`.
 
@@ -122,11 +125,12 @@ _default:
 # configuration group recipes
 #
 
-# Install pinned tools and sync the virtualenv
+# Install pinned tools, sync the virtualenv, and install git hooks
 [group('configuration')]
 deps:
     mise install
     mise deps
+    hk install --mise
 
 # Format source, mise config, and the justfile
 [group('configuration')]

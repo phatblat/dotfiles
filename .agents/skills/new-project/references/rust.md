@@ -14,9 +14,12 @@ stack gets no `[deps.*]` block and no `[settings]` block (nothing needs
 
 ```toml
 [tools]
-just = "<pinned>"
-rust = "<pinned>"
+"aqua:casey/just" = "<pinned>"
+"core:rust" = "<pinned>"
 ```
+
+The shared hook tools from `SKILL.md`'s "Hooks" section are pinned in the
+same step and appear in the same table.
 
 Then run `mise trust && mise fmt`.
 
@@ -63,7 +66,8 @@ mod tests {
 Same header and `_default` block as the Python template (see
 `references/python.md`). 11 non-default recipes, so grouping applies.
 
-- `deps` (configuration): `mise install` then `cargo fetch`
+- `deps` (configuration): `mise install` then `cargo fetch` then
+  `hk install --mise`
 - `format` (configuration): `cargo fmt` then `mise fmt` then `just --fmt`
 - `clean` (configuration): `cargo clean`
 - `outdated` (configuration): `-mise outdated --local --bump` then
@@ -100,11 +104,12 @@ _default:
 # configuration group recipes
 #
 
-# Install pinned tools and fetch dependencies
+# Install pinned tools, fetch dependencies, and install git hooks
 [group('configuration')]
 deps:
     mise install
     cargo fetch
+    hk install --mise
 
 # Format source, mise config, and the justfile
 [group('configuration')]
