@@ -779,6 +779,11 @@ source = "~/dev/dotfiles/.agents/skills/retro"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/review-loop"]
+source = "~/dev/dotfiles/.agents/skills/review-loop"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/review-pr"]
 source = "~/dev/dotfiles/.agents/skills/review-pr"
 mode = "symlink"
@@ -2171,6 +2176,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/retro/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/retro/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/review-loop/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/review-loop/SKILL.md"
 mode = "symlink"
 relative = false
 
