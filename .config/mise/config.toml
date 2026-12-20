@@ -252,9 +252,10 @@ minimum_release_age = "24h"
 # claude-code, codex, and oh-my-pi ship fixes frequently; skip the 24h
 # minimum_release_age default for them.
 minimum_release_age_excludes = [
-  "claude-code",
-  "codex",
+  "aqua:openai/codex",
   "github:can1357/oh-my-pi",
+  "github:phatblat/wt",
+  "npm:@anthropic-ai/claude-code",
 ]
 use_versions_host = false
 
