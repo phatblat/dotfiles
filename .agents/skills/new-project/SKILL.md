@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: "Use when invoked as $new-project or when creating a brand-new repository from scratch. Scaffolds mise tools, a just task surface, standard repo files, and CI."
+description: "Use when invoked as $new-project or when creating a brand-new repository from scratch. Scaffolds mise tools, a just task surface, git hooks, the Conventional Docs set, agent skill configuration, standard repo files, and CI."
 ---
 
 # New-Project Skill
@@ -57,27 +57,86 @@ Stack-independent steps, in order. Full stack-specific commands, manifests,
 and file bodies live in `references/<stack>.md` — read the matching file
 before step 2.
 
-1. `mkdir -p <dir> && cd <dir>`
+1. `mkdir -p <dir> && cd <dir>`, then `git init -b main`. The repository has
+   to exist before the hooks and the Conventional Docs steps.
 2. `mise use --pin <backend>:<tool>@latest …` for the stack's tool list (see
-   the reference file), always with the backend prefix. This creates
-   `mise.toml` and installs the tools.
+   the reference file) plus the shared hook tools (see "Hooks" below),
+   always with the backend prefix. This creates `mise.toml` and installs the
+   tools. Every `[tools]` key in the result carries its backend prefix; a
+   bare key such as `just` or `rust` is a scaffold failure.
 3. Append the stack's `[deps.*]` and `[settings]` blocks with their comments
    (see the reference file — Rust has neither, since no `mise deps` provider
    exists for cargo), then run `mise trust` and `mise fmt`.
 4. Run the stack's native init (see the reference file).
 5. Write `justfile` from the stack template, substituting the project name.
 6. Write `.gitignore`, `README.md`, `LICENSE.md`, `.editorconfig`, `AGENTS.md`,
-   and `.github/workflows/ci.yml` from the shared templates below.
-7. Write the stack's one real test (see the reference file).
-8. `git init -b main`, `git add -A`, and create the initial commit with
-   subject `feat: initial project scaffold`.
-9. Run `just check` and report the result. A red `just check` is a scaffold
-   failure, not a caveat — fix it before telling the user the project is
-   ready.
+   `CLAUDE.md`, `hk.pkl`, `commitlint.config.mjs`, and
+   `.github/workflows/ci.yml` from the shared templates below.
+7. Write the Conventional Docs set (see "Conventional Docs" below).
+8. Write the stack's one real test (see the reference file).
+9. Run `just deps`, which installs the git hooks, then `git add -A` and
+   create the initial commit with subject `feat: initial project scaffold`.
+   The commit goes through the hooks; a rejected commit is a scaffold
+   failure.
+10. Run `just check` and report the result. A red `just check` is a scaffold
+    failure, not a caveat — fix it before telling the user the project is
+    ready.
+
+## Hooks
+
+Every stack gets hk as its hook manager and commitlint for commit subjects.
+
+- Pin hk and commitlint in step 2: `npm:@commitlint/cli`, and hk under the
+  backend spec `mise ls hk` shows is already installed on this machine, or
+  `aqua:jdx/hk` when it is not installed. Python, Rust, and Go also pin
+  `core:node`, because mise's `npm:` backend needs a JavaScript runtime to
+  install commitlint; TypeScript already pins bun.
+- Every stack's `deps` recipe ends with `hk install --mise`.
+- `hk.pkl` is the shared template below. Its `pre-commit` hook runs
+  `just format` and stages the result; its `commit-msg` hook runs commitlint.
+- `commitlint.config.mjs` is the agent-commits config, fetched rather than
+  retyped:
+
+  ```bash
+  gh api repos/phatblat/agent-commits/contents/commitlint.config.mjs \
+    -H "Accept: application/vnd.github.raw" > commitlint.config.mjs
+  ```
+
+  Then add `decision`, `deploy`, `plan`, and `todo` to its `TYPES` array —
+  the `conventional-docs` skill requires an adopting repository to accept
+  its event types, and `release` is already there.
+
+## Conventional Docs
+
+Every new project adopts Conventional Docs from its first commit. Read
+`~/.agents/skills/conventional-docs/SKILL.md` before this step; it owns the
+content rules.
+
+1. Run `doc init --no-commit`. It writes `CHARTER.md`, `DESIGN.md`,
+   `ROADMAP.md`, and `CHANGELOG.md`, and the scaffold's single initial commit
+   carries them. When `doc` is not on `PATH`, write the same four files by
+   hand from the skill.
+2. Fill `CHARTER.md`: the project's description under "Why this exists", and
+   an `## Artifacts` table listing the four root documents and
+   `docs/decisions/` as "none yet".
+3. Write `.adr-dir` containing the single line `docs/decisions`.
+4. Do not create `docs/decisions/`, `docs/backlog/`, `PLAN.md`, `TODO.md`, or
+   `EVENTS.md`. Each appears with its first real entry.
+
+## Agent Skills
+
+A new project configures the shared skills; it never copies them. The skills
+are installed in the developer's home and read their per-repository settings
+from the `## Agent skills` block in `AGENTS.md` (template below). Do not
+create `.agents/skills/`, `.claude/skills/`, or a skills lock file in the
+project.
+
+When the project will ship versions, add release automation by following
+`~/.agents/skills/release/SKILL.md` after the scaffold is green.
 
 ## Shared File Templates
 
-These five files are identical across every stack except where noted.
+These files are identical across every stack except where noted.
 
 ### `LICENSE.md`
 
@@ -163,16 +222,60 @@ pinned versions are the ones that execute.
 
 ## Commands
 
-- `just deps` — install pinned tools and project dependencies
+- `just deps` — install pinned tools, project dependencies, and git hooks
 - `just check` — the full gate: formatting, lint, types, tests
 - `just test` — tests only
 - `just outdated` / `just upgrade` — report, then apply, tool and dependency updates
+
+## Agent skills
+
+- **Commits**: [agent-commits](https://github.com/phatblat/agent-commits); `commitlint.config.mjs` is the authority on commit types and runs in the `commit-msg` hook.
+- **Changelog**: `CHANGELOG.md` is hand-curated under [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/); add entries under `## [Unreleased]`.
+- **Versioning**: releases follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html); tags are `vx.y.z`. The public API is not yet declared.
+- **Docs**: [Conventional Docs](https://github.com/phatblat/conventional-docs); the Artifacts table in `CHARTER.md` says where each document lives.
 
 ## Conventions
 
 - Formatting is owned by the formatter. Run `just format`; never hand-format.
 - Add a test with every behavior change; `just check` must be green before pushing.
 ```
+
+### `CLAUDE.md`
+
+One line, so Claude Code imports the canonical file instead of a copy:
+
+```markdown
+[@AGENTS.md](AGENTS.md)
+```
+
+### `hk.pkl`
+
+```pkl
+amends "hk:/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ["format"] {
+        check = "just format-check"
+        fix = "just format"
+      }
+    }
+  }
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "commitlint --edit {{commit_msg_file}}"
+      }
+    }
+  }
+}
+```
+
+The hook calls the recipes, so the justfile stays the only place a formatter
+command is written. `HK=0 git commit …` skips the hooks once.
 
 ### `.github/workflows/ci.yml`
 
@@ -228,6 +331,10 @@ truth.
 - `clean` uses a fixed artifact list and no `git ls-files` guard, because the
   scaffold writes the matching `.gitignore` in the same run and every listed
   path is ignored. `deps` restores everything `clean` removes.
+- `deps` installs the git hooks, so a fresh clone is hooked after the one
+  command every contributor already runs.
+- Every `[tools]` key in `mise.toml` is backend-prefixed. The reference
+  files show the keys exactly as `mise use` writes them.
 - No `[project.scripts]`-style indirection in recipes: write the real command
   a recipe needs directly, never a wrapper script the package manager exposes.
 
@@ -240,5 +347,9 @@ truth.
 - Add a recipe for a tool the project does not install.
 - Put a machine-wide package manager invocation in the project justfile —
   only project-scoped, mise-pinned tools belong there.
+- Copy a shared skill into the project, or create a project-level skills
+  directory. Skills are configured in `AGENTS.md` and installed in the
+  developer's home.
+- Hand-type the commitlint config. Fetch it, then extend its type list.
 - Leave a `.python-version` file behind; `mise.toml` is the single source of
   the pinned interpreter.
