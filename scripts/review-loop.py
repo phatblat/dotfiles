@@ -201,7 +201,14 @@ def resolve_worktree(repo_dir: Path, pr: PullRequest, head: str) -> Worktree:
     )
     if local.returncode == 0:
         run([*add, str(worktree_dir), head])
-        fast_forward(worktree_dir, head)
+        try:
+            fast_forward(worktree_dir, head)
+        except subprocess.CalledProcessError:
+            remove_worktree(repo_dir, worktree_dir)
+            raise PrLauncherError(
+                f"Local branch {head} has diverged from origin/{head}; "
+                "reconcile it before running review-loop."
+            ) from None
     else:
         run([*add, "--track", "-b", head, str(worktree_dir), f"origin/{head}"])
     return Worktree(worktree_dir, owned=True)
