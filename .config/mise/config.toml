@@ -96,7 +96,6 @@
 "cargo:cargo-expand" = "1.0.130"
 "cargo:coreutils" = "0.13.0"
 "cargo:foxguard" = "0.14.2"
-"cargo:https://github.com/nkotval-ditto/wookie" = { version = "rev:8a2eab6de09e7b381e3b83ff0dac7979bc88cf8b", crate = "wookie" }
 "cargo:tauri-cli" = "2.13.1"
 "cargo:wasm-bindgen-cli" = "0.2.130"
 "cargo:wasm-pack" = "0.15.2"
@@ -130,7 +129,6 @@
   "@anthropic-ai/claude-code",
 ] }
 "npm:@babel/cli" = "8.1.8"
-"npm:@deepseek-ai/dsh" = "0.1.1-rc.2"
 "npm:@getpaseo/cli" = "0.21.6"
 "npm:@googleworkspace/cli" = "0.22.5"
 "npm:@opencode/cli" = { version = "2.6.4", allow_builds = ["@opencode/cli"] }
@@ -155,11 +153,11 @@
 "npm:yarn" = "1.22.22"
 "packslip:github.com/jdx/hk" = { version = "2.18.0", workflow = "release.yml" }
 "pypi:basedpyright" = "1.40.2"
-"pypi:graphifyy" = { version = "0.9.131", python = "3.14" }                                                                      # python 3.14, not the global 3.15: same pypi: interpreter pin as harbor/token-viewer
-"pypi:harbor" = { version = "0.30.0", python = "3.14" }                                                                          # python 3.14, not the global 3.15: fastuuid (via litellm) cannot build on 3.15 (PyO3 0.26)
+"pypi:graphifyy" = { version = "0.9.131", python = "3.14" }                                                          # python 3.14, not the global 3.15: same pypi: interpreter pin as harbor/token-viewer
+"pypi:harbor" = { version = "0.30.0", python = "3.14" }                                                              # python 3.14, not the global 3.15: fastuuid (via litellm) cannot build on 3.15 (PyO3 0.26)
 "pypi:pyright" = "1.1.414"
 "pypi:python-lsp-server" = "1.15.0"
-"pypi:token-viewer" = { version = "0.0.7", python = "3.14" }                                                                     # python 3.14, not the global 3.15: fastuuid (via litellm) cannot build on 3.15 (PyO3 0.26)
+"pypi:token-viewer" = { version = "0.0.7", python = "3.14" }                                                         # python 3.14, not the global 3.15: fastuuid (via litellm) cannot build on 3.15 (PyO3 0.26)
 "pypi:yamllint" = "1.38.0"
 "vfox:jdx/vfox-neovim" = "0.13.0"
 "vfox:mise-plugins/vfox-gcloud" = "596.0.1"
