@@ -58,7 +58,7 @@ Other fleet repos:
 
 `cmt` conforms. `phathub` has no dependency source and needs no pair.
 
-Skill changes owed: the `justfile` skill's section 3f states clauses 1 to 3 and 6, and gains a Bun row (`bun outdated`, `bun update`).
+Skill changes owed: the `justfile` skill's section 3f states clauses 1 to 3 and 6, and gains a Bun row (`bun update --dry-run`, `bun update`, per clause 4).
 
 None of these are done by this record.
 
