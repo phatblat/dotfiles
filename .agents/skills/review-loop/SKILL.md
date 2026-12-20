@@ -34,12 +34,13 @@ For `r` = 1…N, record `head_before = git rev-parse HEAD`, then:
 
    ```json
    {"base_sha": "", "head_sha": "", "verdict": "approve|approve-with-comments|request-changes",
-    "counts": {"high": 0, "medium": 0, "low": 0}, "suppressed_high": 0,
+    "counts": {"high": 0, "medium": 0, "low": 0},
+    "suppressed": {"high": 0, "medium": 0, "low": 0},
     "findings": [{"n": 1, "severity": "high|medium|low", "path": "", "start_line": 0, "end_line": 0, "description": "", "fix": ""}]}
    ```
 
    Parse the last fenced `json` block. If it is missing or unparsable, spawn the review once more; a second failure stops with `review-failed`. Decide only from this object, never from the prose.
-2. **Clean?** No blocking finding and `suppressed_high` is 0 → stop with `clean`. Sub-threshold findings of a clean round are listed in the final report only; in any other round step 4 posts every finding.
+2. **Clean or deferred?** `suppressed` counts findings the review withheld because they overlap an unresolved thread. A *blocking suppressed* finding is one in `suppressed` at or above the threshold. If there is no blocking finding and no blocking suppressed finding → stop with `clean`. If there is no blocking finding but there is a blocking suppressed finding → stop with `deferred`: the remaining work sits in unresolved threads (typically ones left open by the no-ask policy) that need the user, so another round would change nothing. Sub-threshold findings of a stopping round are listed in the final report only; in any other round step 4 posts every finding.
 3. **Stuck?** A finding repeats when the previous round had a finding on the same `path` whose line range is within 5 lines. Any blocking finding that repeats → stop with `stuck`, before posting.
 4. **Post.** Write every finding of the round as `N. **<Severity>** — <description> Suggested fix: <fix>` followed by `https://github.com/<owner>/<repo>/blob/<head_sha>/<path>#L<start_line>-L<end_line>`, then follow `~/.agents/skills/pr-post-review-findings/SKILL.md` for all of them.
 5. **Resolve.** Follow `~/.agents/skills/resolve-review-feedback/SKILL.md` in its all-comments flow for the PR URL.
@@ -57,7 +58,7 @@ Inside the loop, where a sub-skill says to ask the user (an ambiguous or unverif
 For every stop reason reached after at least one push, follow `~/.agents/skills/pr-update-desc/SKILL.md`. Then report:
 
 ```text
-Review loop: <owner>/<repo>#<n> — stopped: <clean|max-rounds|stuck|no-progress|ci-blocked|review-failed> after <r> round(s)
+Review loop: <owner>/<repo>#<n> — stopped: <clean|deferred|max-rounds|stuck|no-progress|ci-blocked|review-failed> after <r> round(s)
 | Round | Head | High | Medium | Low | Posted | Resolved | Deferred | CI |
 Open: <each unresolved or deferred finding: path:line — description>
 <pr url>
