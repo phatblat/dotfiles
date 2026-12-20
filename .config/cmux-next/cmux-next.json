@@ -19,6 +19,7 @@
     "globalHotKey": true,
     "sendAnonymousTelemetry": true,
     "startAgentGlobalHotKey": true,
+    "uiScale": 1.1,
     "warnBeforeClosingTab": false,
     "warnBeforeQuitShortcut": false
   },
