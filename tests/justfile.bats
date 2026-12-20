@@ -135,7 +135,7 @@ EOF
     just --justfile "$home/justfile" upgrade-mise-tools-commit
 
   [ "$status" -eq 0 ]
-  grep -Fq "git commit --only $home/.config/mise/config.toml -m chore: bump npm:example 1.0.0 → 1.1.0" "$log"
+  grep -Fq "git commit --only $home/.config/mise/config.toml -m deps(mise): bump npm:example 1.0.0 → 1.1.0 -m Bumps: npm:example 1.0.0 -> 1.1.0" "$log"
   ! grep -Fq "Co-Authored-By" "$log"
 }
 
@@ -180,7 +180,7 @@ EOF
 
   [ "$status" -eq 0 ]
   [ "$(cat "$cfg")" = $'[tools]\n"core:bun" = "1.5.0"' ]
-  grep -Fq "git commit --only $cfg -m chore: bump bun 1.4.5 → 1.5.0" "$log"
+  grep -Fq "git commit --only $cfg -m deps(mise): bump bun 1.4.5 → 1.5.0 -m Bumps: bun 1.4.5 -> 1.5.0" "$log"
 }
 
 
