@@ -65,7 +65,7 @@ deps: _check-github-token install-brew install-gh-extensions install-bun-deps in
 format:
     hk fix --all
 
-# Lists dependencies installed by deps or moved by upgrade that have newer versions available
+# Lists dependencies installed by deps or moved by upgrade that have newer versions available (refreshes the Homebrew index via brew update, but changes no installed version)
 [group('configuration')]
 outdated: _check-github-token outdated-mise update-brew outdated-gh-extensions omp-plugins-outdated outdated-uv
     # rustup check exits 100 when updates exist; any other non-zero is a real failure
