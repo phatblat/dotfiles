@@ -116,7 +116,7 @@ model-visible skill list (`codex debug prompt-input` omits it); the user can sti
 run it as `$<name>`. Never set it on a skill that AGENTS.md tells the model to use
 on its own. A reference from another skill to a flagged procedural skill is fine
 when that reference only hands off to the user-run entry point (for example
-`using-git-worktrees` pointing at `/git:worktree`) or sits inside a workflow the user
+`wt-move` pointing at `$git-worktree`) or sits inside a workflow the user
 started explicitly (`backlog-batch-delivery` steps, `executing-plans` finishing with
 `branch-finish`); do not report those as flag mistakes. If a rarely used procedural
 skill should not appear in context at

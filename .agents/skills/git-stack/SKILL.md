@@ -58,7 +58,7 @@ Stack `<branch>` onto `<base-branch>` (or restack it onto its current base) in a
    ```
 
    - `work_dir` non-empty → use it; if `git -C "$work_dir" status --porcelain=v1` is non-empty, stop and tell the user to commit or stash there first.
-   - Otherwise create one under the `using-git-worktrees` convention:
+   - Otherwise create one under the `git-worktree` (`references/conventions.md`) convention:
 
      ```bash
      path_key=${repo_root#"$HOME"/}; path_key=${path_key//\//-}

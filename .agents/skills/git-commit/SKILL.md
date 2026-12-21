@@ -1,5 +1,5 @@
 ---
-name: "git-commit"
+name: git-commit
 description: "Create a git commit following the project's established style"
 ---
 
@@ -19,10 +19,10 @@ If the user's message scopes the commit to a single path (e.g. "only the path: /
 - Skip the full-repo gather, skip the grouping analysis, and NEVER ask for confirmation — commit immediately, then report the single commit created.
 
 ## Combined Messages
-If the user's message contains both `/git:commit` and additional instructions (e.g., "run tests against X"), execute the commit workflow first, then handle the additional instruction separately. Do not let extra context interfere with the commit flow.
+If the user's message contains both `$git-commit` (or `/git:commit`) and additional instructions (e.g., "run tests against X"), execute the commit workflow first, then handle the additional instruction separately. Do not let extra context interfere with the commit flow.
 
 ## Efficiency Note:
-This command intelligently reuses recent git:status results when available to avoid redundant operations. If you just ran /git:status, the commit process will be faster.
+This command intelligently reuses recent `git-status` results when available to avoid redundant operations. If you just ran `$git-status`, the commit process will be faster.
 
 When git conventions are already documented in AGENTS.md/AGENTS.md, use them directly without verbose explanation.
 

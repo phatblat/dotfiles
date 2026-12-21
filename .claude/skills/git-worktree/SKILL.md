@@ -1,6 +1,6 @@
 ---
 name: git-worktree
-description: "Use when asked to create, enter, or remove a git worktree for a branch, when work needs an isolated checkout, or when invoked as /git:worktree. Worktrees live under ~/.worktrees."
+description: "Use when asked to create, enter, or remove a git worktree for a branch, understand the ~/.worktrees/<path-key>/<branch> layout and constraints, or when invoked as $git-worktree."
 disable-model-invocation: true
 ---
 

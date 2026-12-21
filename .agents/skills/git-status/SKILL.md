@@ -1,5 +1,5 @@
 ---
-name: "git-status"
+name: git-status
 description: "Intelligently analyze git status and provide insights about current project state"
 ---
 

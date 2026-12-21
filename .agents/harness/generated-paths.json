@@ -431,9 +431,6 @@
   "~/.claude/skills/typesafe-ai/SKILL.md": {
     "source": "~/.agents/skills/typesafe-ai/SKILL.md"
   },
-  "~/.claude/skills/using-git-worktrees/SKILL.md": {
-    "source": "~/.agents/skills/using-git-worktrees/SKILL.md"
-  },
   "~/.claude/skills/wayfinder/SKILL.md": {
     "source": "~/.agents/skills/wayfinder/SKILL.md"
   },

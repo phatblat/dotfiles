@@ -1,6 +1,6 @@
 ---
 name: git-worktree
-description: Use when asked to create, enter, or remove a git worktree for a branch, when work needs an isolated checkout, or when invoked as /git:worktree. Worktrees live under ~/.worktrees.
+description: Use when asked to create, enter, or remove a git worktree for a branch, understand the ~/.worktrees/<path-key>/<branch> layout and constraints, or when invoked as $git-worktree.
 ---
 
 # Git Worktree
@@ -9,7 +9,7 @@ description: Use when asked to create, enter, or remove a git worktree for a bra
 
 ## Contract
 
-This skill never re-derives worktree paths in prose. `wt` on `PATH` is the single agent-side implementation. Layout and constraint questions belong to the `using-git-worktrees` skill.
+This skill never re-derives worktree paths in prose. `wt` on `PATH` is the single agent-side implementation. Layout and constraint details live in `references/conventions.md`.
 
 ## Actions
 
@@ -79,7 +79,7 @@ Branch deletion is out of scope and stays with `git-cleanup` / `branch-finish`. 
 ## Never
 
 - Never re-derive the worktree path in prose or with an ad-hoc `sed`/`tr` pipeline — call `wt path`.
-- Never treat a `wt shell` session as proof that live terminals picked up `.config/zsh/**` or `.config/nushell/**` (see `using-git-worktrees`).
+- Never treat a `wt shell` session as proof that live terminals picked up `.config/zsh/**` or `.config/nushell/**` (see `references/conventions.md`).
 - Never `git worktree add` a path whose leaf differs from the branch name.
 - Never remove a worktree to "fix" a dirty tree.
 - Never invoke `omp worktree` / `omp wt`, and never describe them as related: they manage omp's own agent worktrees under `~/.omp/wt`, not `~/.worktrees/`.
@@ -87,4 +87,4 @@ Branch deletion is out of scope and stays with `git-cleanup` / `branch-finish`. 
 
 ## Integration
 
-**Pairs with:** using-git-worktrees (layout/constraints), branch-finish (post-merge cleanup), git-stack (already creates worktrees under the same convention).
+**Pairs with:** `references/conventions.md` (layout/constraints), branch-finish (post-merge cleanup), git-stack (already creates worktrees under the same convention).

@@ -39,7 +39,13 @@ sandbox before asking the user to authenticate. Never print, log, or expose
 4. Build the `## Yesterday` section from:
 
    - Previous daily note.
-   - Active Linear tickets from DEVX, DXO, and FORGE.
+   - Active Linear tickets from DEVX, DXO, and FORGE:
+
+     ```bash
+     for team in DEVX DXO FORGE; do
+       linear issue mine --team "$team" --json
+     done
+     ```
    - GitHub PRs authored or updated by the user since the previous work day.
    - GitHub PRs reviewed by the user since the previous work day.
 
@@ -48,12 +54,12 @@ sandbox before asking the user to authenticate. Never print, log, or expose
 5. Build today's agenda:
 
    - Calendar events from available work calendar MCP tools, if configured. Query `ben@ditto.com` and the Engineering Shared calendar (`c_99c6308de217f9bcae7bb2e6e838fa5b4f5eb376b88225af367b8ece07687c7f@group.calendar.google.com`) with `timeZone: "America/New_York"`, merged by start time. Do NOT query `benchatelain@gmail.com`: it only returns free/busy data with no event titles.
-   - DEVX/DXO/FORGE tickets in `triage`, `backlog`, or `unstarted` state for the active cycle.
+   - DEVX/DXO/FORGE tickets in `triage`, `backlog`, or `unstarted` state for the active cycle (query per team with `linear issue mine --team "$team" --json` for `DEVX`, `DXO`, and `FORGE`).
    - In-progress tickets that need daily comments.
 
    If calendar tools are unavailable, report that and continue with Linear/GitHub sections.
 
-6. Post daily Linear status comments for in-progress tickets that do not already have today's comment by the user. Use `linear-cli:linear-cli` before Linear CLI commands.
+6. Post daily Linear status comments for in-progress tickets that do not already have today's comment by the user. Post via `body_file=$(mktemp)`, write the comment to `"$body_file"`, and run `linear issue comment add <TICKET-ID> --body-file "$body_file"` (remove the temp file afterward).
 
 7. Add or update Work Items sections in today's note using the same format as `$work-track-item`; set `commented:: true` for tickets that received comments.
 

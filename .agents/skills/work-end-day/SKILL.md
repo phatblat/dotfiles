@@ -1,5 +1,5 @@
 ---
-name: "work-end-day"
+name: work-end-day
 description: "End-of-day — draft and post daily comments for tracked tickets missing a comment"
 disable-model-invocation: true
 ---
@@ -146,8 +146,6 @@ For each return-to-Todo item, ask:
 
 ## Step 5: Post Comments
 
-First invoke the `linear-cli:linear-cli` skill to load the correct CLI syntax.
-
 On macOS, run every `linear ...` command outside the sandbox on the first
 attempt so the CLI can access credentials stored in the system keychain. Use
 scoped escalation with `prefix_rule: ["linear"]`. If a sandboxed command
@@ -159,12 +157,14 @@ For each approved comment, write the body to a temp file then post using the CLI
 
 ```bash
 # Write comment body to a temp file (required for markdown content)
-cat > /tmp/linear-comment-<TICKET-ID>.md << 'EOF'
+body_file=$(mktemp)
+cat > "$body_file" << 'EOF'
 <comment body>
 EOF
 
 # Post the comment
-linear issue comment add <TICKET-ID> --body-file /tmp/linear-comment-<TICKET-ID>.md
+linear issue comment add <TICKET-ID> --body-file "$body_file"
+rm -f "$body_file"
 ```
 
 After successful post, update the daily note:
@@ -180,10 +180,12 @@ Scope the edit to the specific item's section to avoid updating other items.
 For each approved return item, post the comment first, then change the state:
 
 ```bash
-cat > /tmp/linear-comment-<TICKET-ID>.md << 'EOF'
+body_file=$(mktemp)
+cat > "$body_file" << 'EOF'
 <comment body from Step 3>
 EOF
-linear issue comment add <TICKET-ID> --body-file /tmp/linear-comment-<TICKET-ID>.md
+linear issue comment add <TICKET-ID> --body-file "$body_file"
+rm -f "$body_file"
 linear issue update <TICKET-ID> --state unstarted
 ```
 

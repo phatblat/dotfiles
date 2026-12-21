@@ -127,7 +127,7 @@ Always prefer `--failed` unless the user explicitly asks to re-run everything.
 ## Integration
 
 - **Escalate to `/gha-log-reader`** for deep log analysis when the tail snippet isn't enough
-- **Pairs with `/git:push`** — check status after pushing
+- **Pairs with `$git-push`** — check status after pushing
 - **Pairs with `pr-style`** — confirm checks before marking ready for review
 
 ## Do NOT

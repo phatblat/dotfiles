@@ -1,5 +1,5 @@
 ---
-name: "session-save"
+name: session-save
 description: "Save the current agent session to the 2ndBrain vault with frontmatter, executive brief, and full transcript. Use when the user invokes $session-save or /skill:session-save."
 ---
 

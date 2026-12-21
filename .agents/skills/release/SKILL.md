@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Use when cutting a release, publishing a version, tagging, or adding or reviewing release automation (a `release` just recipe, `.github/workflows/release.yml`) in a repository. Covers the fixed release contract and the per-repo steps that vary: binaries, GoReleaser, semantic-release packages, and GitHub Actions with floating major tags."
+description: Use when cutting a release, tagging a version, or adding/reviewing release automation (just release, .github/workflows/release.yml) across binaries, GoReleaser, npm, or Actions.
 ---
 
 # Release
