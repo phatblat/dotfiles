@@ -1,4 +1,4 @@
 #!/usr/bin/env zsh
 
-# lg - Launch lazygit
-lazygit "$@"
+# lg - Pretty git log graph with ten commits
+lg10 "$@"
