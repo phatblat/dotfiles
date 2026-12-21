@@ -1,5 +1,5 @@
 def "parse vars" [] {
-  $in | from csv --noheaders --no-infer | rename 'op' 'name' 'value'
+  $in | from csv --noheaders | rename 'op' 'name' 'value'
 }
 
 def --env "update-env" [] {
