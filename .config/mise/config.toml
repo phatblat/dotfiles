@@ -124,7 +124,7 @@
 "github:nicklockwood/SwiftFormat" = { version = "0.64.8", no_app = "true", rename_exe = "swiftformat" }
 "github:nushell/nushell" = { version = "0.118.0", version_prefix = "" }
 "github:phatblat/wt" = "1.1.0"
-"github:raine/aven" = "0.1.56"
+"github:raine/aven" = "0.1.57"
 "github:schpet/linear-cli" = "4.2.2"
 "go:golang.org/x/tools/gopls" = "0.25.0"
 "npm:@anthropic-ai/claude-code" = { version = "2.1.353", allow_builds = [
