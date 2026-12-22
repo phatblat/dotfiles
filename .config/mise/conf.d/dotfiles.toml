@@ -2514,11 +2514,6 @@ source = "~/dev/dotfiles/.config/aven/config.yaml"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/bash_env"]
-source = "~/dev/dotfiles/.config/bash_env"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/broot/conf.hjson"]
 source = "~/dev/dotfiles/.config/broot/conf.hjson"
 mode = "symlink"
