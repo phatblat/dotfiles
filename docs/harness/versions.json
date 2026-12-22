@@ -6,8 +6,8 @@
   },
   "claude": {
     "first_seen": "2026-08-29",
-    "previous": "2.1.349 (Claude Code)",
-    "version": "2.1.353 (Claude Code)"
+    "previous": "2.1.353 (Claude Code)",
+    "version": "2.1.355 (Claude Code)"
   },
   "codex": {
     "first_seen": "2026-08-29",
@@ -16,8 +16,8 @@
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.8.2",
-    "version": "omp/19.8.6"
+    "previous": "omp/19.8.6",
+    "version": "omp/19.8.9"
   },
   "opencode": {
     "first_seen": "2026-08-29",
