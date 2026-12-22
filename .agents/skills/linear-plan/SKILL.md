@@ -10,8 +10,6 @@ Run an end-to-end Linear ticket workflow. If no ticket ID is provided, ask for o
 
 ## Phase 1: Gather Linear context
 
-Use the `linear-cli:linear-cli` skill before running Linear CLI commands.
-
 On macOS, run every `linear ...` command outside the sandbox on the first
 attempt so the CLI can access credentials stored in the system keychain. Use
 scoped escalation with `prefix_rule: ["linear"]`. If a sandboxed command
@@ -58,15 +56,10 @@ After plan approval, create a worktree for the topic branch:
 
 ```bash
 git fetch origin
-repo_root=$(git rev-parse --show-toplevel)
-if [ "$repo_root" = "$HOME" ]; then
-  path_key="dotfiles"
-else
-  path_key=$(echo "${repo_root#$HOME/}" | tr '/' '-')
-fi
-worktree_path="${HOME}/.worktrees/${path_key}/<branch-name>"
-git worktree add "${worktree_path}" -b <branch-name> --no-track origin/<base-branch>
+wt_path=$(wt switch <branch-name>)
 ```
+
+If `<branch-name>` does not yet exist on `origin/<base-branch>`, create the branch from `origin/<base-branch>` first or follow `$git-worktree` (`references/conventions.md`).
 
 Run subsequent implementation commands from that worktree.
 
@@ -75,7 +68,12 @@ Run subsequent implementation commands from that worktree.
 Post the selected or synthesized plan to Linear:
 
 ```bash
-linear issue comment add <TICKET-ID> --body-file /tmp/linear-plan-<TICKET-ID>.md
+body_file=$(mktemp)
+cat > "$body_file" << 'EOF'
+<selected plan>
+EOF
+linear issue comment add <TICKET-ID> --body-file "$body_file"
+rm -f "$body_file"
 ```
 
 Save the plan comment URL or ID for later test-result replies.

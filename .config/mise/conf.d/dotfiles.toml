@@ -829,11 +829,6 @@ source = "~/dev/dotfiles/.agents/skills/typesafe-ai"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.agents/skills/using-git-worktrees"]
-source = "~/dev/dotfiles/.agents/skills/using-git-worktrees"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.agents/skills/wayfinder"]
 source = "~/dev/dotfiles/.agents/skills/wayfinder"
 mode = "symlink"

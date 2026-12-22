@@ -1,5 +1,5 @@
 ---
-name: "cmux-workspace-status"
+name: cmux-workspace-status
 description: "Set the cmux workspace to done with `cmux workspace status set done`. Use at the end of a verified session in a cmux terminal; skip when blocked, handed off, or nothing changed."
 ---
 

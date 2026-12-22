@@ -1,5 +1,5 @@
 ---
-name: "2ndbrain"
+name: 2ndbrain
 description: "Quick-save the last assistant response as a verbatim note in the 2ndBrain vault. Use when the user asks to quick-save the last response to 2ndBrain, or invokes $2ndbrain or /skill:2ndbrain."
 disable-model-invocation: true
 ---

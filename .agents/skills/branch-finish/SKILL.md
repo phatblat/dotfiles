@@ -116,7 +116,7 @@ git branch -d <feature-branch>
 
 #### Option 2: Push and Create PR
 
-Invoke the `pr-style` skill for PR formatting, or delegate to `/pr:create`.
+Invoke the `pr-style` skill for PR formatting, or delegate to `$pr-create`.
 
 ```bash
 # Push branch

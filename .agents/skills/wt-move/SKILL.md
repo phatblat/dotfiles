@@ -66,4 +66,4 @@ Creates `<branch>` at the current `HEAD`, creates its worktree with `wt`, and mo
 
 ## Integration
 
-**Pairs with:** git-worktree (path contract and Session Rebase Protocol), using-git-worktrees (layout), git-commit (committing in the new worktree), branch-finish.
+**Pairs with:** git-worktree (path contract and Session Rebase Protocol), git-commit (committing in the new worktree), branch-finish.

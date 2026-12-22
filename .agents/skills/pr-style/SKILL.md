@@ -33,4 +33,9 @@ Validate with `gh label list --json name --jq '.[].name'` — drop labels that d
 
 ## Flags
 
-Always: `--draft --assignee @me`. Add `--add-label` with all validated labels.
+Always: `--draft --assignee @me`. For `gh pr create`, pass repeated `--label "<label>"` flags for all validated labels (for `gh pr edit`, use `--add-label "<label>"`).
+
+## Repo PR Templates
+
+When a target repo defines its own PR template, it replaces the default body above while `pr-style` retains title format (unless frontmatter `title:` overrides), labels, assignment, and draft policy. Follow `references/templates.md` for detection, selection precedence, and common application rules.
+

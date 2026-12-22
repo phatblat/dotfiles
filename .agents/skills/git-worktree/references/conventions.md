@@ -1,11 +1,6 @@
----
-name: using-git-worktrees
-description: Use to understand the ~/.worktrees/<path-key>/<branch> worktree convention and its constraints; use the git-worktree skill to create, switch to, or delete one.
----
+# Git Worktree Conventions
 
-# Git Worktrees
-
-**Announce at start:** "Using using-git-worktrees skill for the ~/.worktrees/ layout and constraints."
+Layout and constraints enforced by `$git-worktree`.
 
 ## Core Convention
 
@@ -36,12 +31,6 @@ Promote changes to live `$HOME` by merging or checking them out in `~/dev/dotfil
 - **Intentionally-absolute symlinks.** `bin/plistbuddy` points at a system binary outside the repo; `.config/iterm2/AppSupport` points at untracked app state. These stay absolute by design and are excluded from hk's `symlinks` step (`scripts/check-symlinks.sh`, run via `just lint`). `bin/vi` is a regular script, not a symlink: it dispatches to the mise-managed neovim with `mise exec`, so it resolves the same neovim from any worktree.
 - **3 ancestor-discoverable configs.** `.config/mise/config.toml`, `.editorconfig`, and `.envrc` are found by tools that walk up from cwd. Because a dotfiles worktree lives beneath the real `$HOME`, such a tool can discover the real `$HOME`'s copy instead of the worktree's own. `wt verify`/`wt shell` warn on stderr only when the two copies actually differ.
 
-## Creating, Switching, Deleting
-
-Use the `git-worktree` skill (`/git:worktree`). It owns the executable
-procedure and the session rebase; this skill owns the layout and constraints
-it enforces.
-
 ## Quick Reference
 
 | Situation | Action |
@@ -59,8 +48,3 @@ it enforces.
 - Skip remote tracking setup after branch creation
 - Let `push.autoSetupRemote` be the only tracking mechanism
 - Update a local branch ref from a different worktree if that branch is checked out elsewhere; use `origin/<branch>` until the owning worktree is free
-
-## Integration
-
-**Called by:** Any skill or workflow needing an isolated workspace
-**Pairs with:** branch-finish for cleanup after work is complete, git-worktree for the executable actions

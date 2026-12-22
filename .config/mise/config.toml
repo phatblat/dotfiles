@@ -23,8 +23,8 @@
 "aqua:bootandy/dust" = "1.2.8"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:caddyserver/caddy" = "2.11.9"
-"aqua:cargo-bins/cargo-binstall" = "1.30.0"
-"aqua:casey/just" = "1.59.0"
+"aqua:cargo-bins/cargo-binstall" = "1.31.0"
+"aqua:casey/just" = "1.60.0"
 "aqua:charmbracelet/glow" = "3.1.0"
 "aqua:cheat/cheat" = "5.1.0"
 "aqua:chmln/sd" = "1.1.0"
@@ -65,7 +65,7 @@
 "aqua:luau-lang/luau" = "0.751"
 "aqua:metalbear-co/mirrord" = "3.299.0"
 "aqua:mikefarah/yq" = "4.55.1"
-"aqua:mozilla/sccache" = "0.21.0"
+"aqua:mozilla/sccache" = "0.22.0"
 "aqua:muesli/duf" = "0.9.1"
 "aqua:mvdan/sh" = "3.15.0"
 "aqua:nektos/act" = "0.2.99"
@@ -108,7 +108,7 @@
 "core:python" = "3.15.3"
 "core:ruby" = "4.0.10"
 "core:rust" = "1.100.1"
-"github:can1357/oh-my-pi" = { version = "19.8.6", rename_exe = "omp" }
+"github:can1357/oh-my-pi" = { version = "19.8.8", rename_exe = "omp" }
 "github:cirruslabs/softnet" = "0.26.0"
 "github:DataDog/pup" = "3.2.7"
 "github:Dicklesworthstone/beads_rust" = "0.7.6"
@@ -122,18 +122,18 @@
 "github:jgm/pandoc" = "3.15"
 "github:kscripting/kscript" = "4.2.3"
 "github:nicklockwood/SwiftFormat" = { version = "0.64.8", no_app = "true", rename_exe = "swiftformat" }
-"github:nushell/nushell" = { version = "0.117.0", version_prefix = "" }
+"github:nushell/nushell" = { version = "0.118.0", version_prefix = "" }
 "github:phatblat/wt" = "1.1.0"
-"github:raine/aven" = "0.1.56"
+"github:raine/aven" = "0.1.57"
 "github:schpet/linear-cli" = "4.2.2"
 "go:golang.org/x/tools/gopls" = "0.25.0"
-"npm:@anthropic-ai/claude-code" = { version = "2.1.353", allow_builds = [
+"npm:@anthropic-ai/claude-code" = { version = "2.1.354", allow_builds = [
   "@anthropic-ai/claude-code",
 ] }
 "npm:@babel/cli" = "8.1.8"
 "npm:@getpaseo/cli" = "0.22.1"
 "npm:@googleworkspace/cli" = "0.22.5"
-"npm:@opencode/cli" = { version = "2.6.4", allow_builds = ["@opencode/cli"] }
+"npm:@opencode/cli" = { version = "2.6.6", allow_builds = ["@opencode/cli"] }
 "npm:@sentry/wizard" = "10.0.0"
 "npm:@vtsls/language-server" = "0.3.0"
 "npm:bash-language-server" = "5.8.1"
@@ -146,7 +146,7 @@
 "npm:markdownlint-cli2" = "0.25.0"
 "npm:pnpm" = "12.30.1"
 "npm:prettier" = "3.10.3"
-"npm:renovate" = "45.44.0"
+"npm:renovate" = "45.44.5"
 "npm:standard-readme-spec" = "1.3.1"
 "npm:typescript" = "7.1.2"
 "npm:typescript-language-server" = "6.1.0"
@@ -155,7 +155,7 @@
 "npm:yarn" = "1.22.22"
 "packslip:github.com/jdx/hk" = { version = "2.18.0", workflow = "release.yml" }
 "pypi:basedpyright" = "1.40.2"
-"pypi:graphifyy" = { version = "0.9.131", python = "3.14" }                                                          # python 3.14, not the global 3.15: same pypi: interpreter pin as harbor/token-viewer
+"pypi:graphifyy" = { version = "0.9.132", python = "3.14" }                                                          # python 3.14, not the global 3.15: same pypi: interpreter pin as harbor/token-viewer
 "pypi:harbor" = { version = "0.30.0", python = "3.14" }                                                              # python 3.14, not the global 3.15: fastuuid (via litellm) cannot build on 3.15 (PyO3 0.26)
 "pypi:pyright" = "1.1.414"
 "pypi:python-lsp-server" = "1.15.0"
