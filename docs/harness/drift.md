@@ -19,6 +19,8 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.6.6 |
+| 2026-12-21 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.6.6 |
 | 2026-12-20 | opencode | - | version | opencode v2.6.4 | opencode v2.6.6 | opencode v2.6.6 |
 | 2026-12-20 | omp | - | version | omp/19.8.2 | omp/19.8.6 | omp/19.8.6 |
 | 2026-12-20 | antigravity | - | version | 1.6.0 | 1.6.1 | 1.6.1 |
@@ -217,5 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-11 | claude | instructions.global | mode | shared | adapter | 2.1.322 (Claude Code) |
 | 2026-11-10 | omp | - | version | omp/18.18.3 | omp/18.14.1 | omp/18.14.1 |
 | 2026-11-10 | claude | - | version | 2.1.314 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |
-| 2026-11-10 | antigravity | - | version | 1.5.3 | 1.2.3 | 1.2.3 |
-| 2026-11-09 | omp | hooks.safety | parity | aligned | partial | omp/18.18.2 |

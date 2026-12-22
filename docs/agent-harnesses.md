@@ -45,6 +45,8 @@ Coverage: 65/270 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-21 | opencode | maintenance.config_validation | probe | unavailable | pass |
+| 2026-12-21 | opencode | hooks.safety | probe | unavailable | fail |
 | 2026-12-20 | opencode | - | version | opencode v2.6.4 | opencode v2.6.6 |
 | 2026-12-20 | omp | - | version | omp/19.8.2 | omp/19.8.6 |
 | 2026-12-20 | antigravity | - | version | 1.6.0 | 1.6.1 |
@@ -53,8 +55,6 @@ Coverage: 65/270 cells verified (24%)
 | 2026-12-19 | claude | - | version | 2.1.349 (Claude Code) | 2.1.353 (Claude Code) |
 | 2026-12-19 | antigravity | - | version | 1.5.32 | 1.6.0 |
 | 2026-12-19 | opencode | maintenance.config_validation | probe | pass | unavailable |
-| 2026-12-19 | opencode | hooks.safety | probe | pass | unavailable |
-| 2026-12-19 | omp | - | version | omp/19.7.1 | omp/19.8.2 |
 
 ## Permanent divergences
 
