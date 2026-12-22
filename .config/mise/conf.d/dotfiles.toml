@@ -7099,11 +7099,6 @@ source = "~/dev/dotfiles/.config/zsh/functions/af"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/zsh/functions/agy"]
-source = "~/dev/dotfiles/.config/zsh/functions/agy"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.config/zsh/functions/ai"]
 source = "~/dev/dotfiles/.config/zsh/functions/ai"
 mode = "symlink"
