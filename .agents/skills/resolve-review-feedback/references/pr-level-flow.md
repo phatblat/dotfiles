@@ -96,10 +96,10 @@ reply + `resolveReviewThread`:
 ```bash
 # 1. Reply. There is no thread, so the comment must identify which finding it answers.
 gh api repos/{owner}/{repo}/issues/{pr}/comments \
-  -f body="$(cat <<EOF
+  -f body="$(cat <<'EOF'
 > <first line or title of the finding> ([original comment](<comment_url>))
 
-Resolved in [<sha>](https://github.com/{owner}/{repo}/commit/<full_sha>) — \`<path>:<line>\` <one-line finding summary>
+Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by <change description> in `<path>:<line>`.
 EOF
 )"
 
