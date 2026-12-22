@@ -655,7 +655,6 @@
 .zsh_sessions/
 /Library/pnpm
 /REVIEW_PR_LOG
-/bin/*
 !/bin/appinst.sh
 !/bin/dotnet-install.sh
 !/bin/git-plist-filter.sh
@@ -1107,7 +1106,6 @@ Videos/
 Virtual Machines.localized/
 VirtualBox VMs/
 __pycache__/
-bin/
 build/
 caches/
 cali_core4/
