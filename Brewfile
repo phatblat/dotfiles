@@ -16,7 +16,6 @@ tap "messense/macos-cross-toolchains", trusted: { formulae: ["aarch64-unknown-li
 tap "microsoft/git", trusted: true
 tap "phatblat/stencil", trusted: true
 tap "teamookla/speedtest", trusted: { formulae: ["speedtest"] }
-tap "turbot/tap", trusted: { formulae: ["steampipe"] }
 tap "tw93/tap", trusted: true
 tap "xcodesorg/made", trusted: true
 tap "yoanwai/tap", trusted: { casks: ["agent-manager"] }
@@ -305,8 +304,6 @@ brew "tox"
 brew "trash", link: true
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
-# Steampipe exposes APIs and services as a high-performance relational database, giving you the ability to write SQL-based queries to explore, assess and report on dynamic data.
-brew "turbot/tap/steampipe"
 # Validating, recursive, caching DNS resolver
 brew "unbound"
 # Multifunction timer tool
@@ -395,6 +392,8 @@ cask "lm-studio", args: { appdir: "/Applications/Agents" }
 cask "logi-options+"
 # Screen and video recording software
 cask "loom"
+# Markdown previewer with bundled Quick Look extension
+cask "markdown-preview"
 # Visual diff and merge tool
 cask "meld"
 # Utility to move and zoom windows—on one display

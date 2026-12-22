@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 # nu-wave3-misc.bats — Nushell port tests for wave-3 misc batch:
-#   ap, toggle_wait, br, mdp, mkcd, shell_add, shell_switch, shell_choose, xcv
+#   ap, toggle_wait, br, mkcd, shell_add, shell_switch, shell_choose, xcv
 
 load helpers/setup
 
@@ -97,29 +97,6 @@ AUTOLOAD="$HOME/.config/nushell/autoload"
     run nu --no-config-file -c "source '$AUTOLOAD/br.nu'; help br"
     [ "$status" -eq 0 ]
     [[ "$output" == *"broot"* ]]
-}
-
-# ---------------------------------------------------------------------------
-# mdp
-# ---------------------------------------------------------------------------
-
-@test "mdp: help text is available" {
-    run nu --no-config-file -c "source '$AUTOLOAD/mdp.nu'; help mdp"
-    [ "$status" -eq 0 ]
-}
-
-@test "mdp: cd persists in caller (def --env)" {
-    # Only test if ~/dev/mdp exists
-    if [ ! -d "$HOME/dev/mdp" ]; then
-        skip "~/dev/mdp does not exist on this machine"
-    fi
-    run nu --no-config-file -c "
-        source '$AUTOLOAD/mdp.nu'
-        mdp
-        \$env.PWD
-    "
-    [ "$status" -eq 0 ]
-    [[ "$output" == *"mdp"* ]]
 }
 
 # ---------------------------------------------------------------------------

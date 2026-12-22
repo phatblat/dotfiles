@@ -12,8 +12,8 @@ After the pin step, append the `[deps.go]` and `[settings]` blocks:
 
 ```toml
 [tools]
-go = "<pinned>"
-just = "<pinned>"
+"aqua:casey/just" = "<pinned>"
+"core:go" = "<pinned>"
 
 # `mise deps` runs `go mod download` when go.mod or go.sum changes.
 [deps.go]
@@ -23,6 +23,9 @@ just = "<pinned>"
 # the developer's global mise config enabling it.
 experimental = true
 ```
+
+The shared hook tools from `SKILL.md`'s "Hooks" section are pinned in the
+same step and appear in the same `[tools]` table.
 
 Then run `mise trust && mise fmt`.
 
@@ -83,7 +86,8 @@ module's `main` package builds to a different output).
 Same header and `_default` block as the Python template (see
 `references/python.md`). 11 non-default recipes, so grouping applies.
 
-- `deps` (configuration): `mise install` then `mise deps`
+- `deps` (configuration): `mise install` then `mise deps` then
+  `hk install --mise`
 - `format` (configuration): `go fmt ./...` then `mise fmt` then `just --fmt`
 - `clean` (configuration): `go clean ./...`
 - `outdated` (configuration): `-mise outdated --local --bump` then
@@ -132,11 +136,12 @@ _default:
 # configuration group recipes
 #
 
-# Install pinned tools and download dependencies
+# Install pinned tools, download dependencies, and install git hooks
 [group('configuration')]
 deps:
     mise install
     mise deps
+    hk install --mise
 
 # Format source, mise config, and the justfile
 [group('configuration')]

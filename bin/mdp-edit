@@ -1,0 +1,11 @@
+#!/bin/sh
+# Open files in Markdown Preview.app and block until the app quits, so callers
+# that wait on $VISUAL (omp Ctrl+G, git) re-read the edited file afterwards.
+# Leading editor-style flags (e.g. --wait) are ignored; `open -W` always waits.
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -*) shift ;;
+    *) break ;;
+  esac
+done
+exec open -W -a "Markdown Preview" "$@"

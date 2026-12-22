@@ -10,6 +10,8 @@
     "getsentry/tools/sentry",
     "https://github.com/jundot/omlx/omlx",
     "jetbrains/utils/kotlin-lsp",
+    "messense/macos-cross-toolchains/aarch64-unknown-linux-gnu",
+    "messense/macos-cross-toolchains/x86_64-unknown-linux-gnu",
     "omnigent-ai/tap/omnigent",
     "schpet/tap/linear",
     "teamookla/speedtest/speedtest"
@@ -40,7 +42,6 @@
     "phatblat/pinned",
     "phatblat/stencil",
     "schpet/tap",
-    "turbot/tap",
     "tw93/tap",
     "xcodesorg/made"
   ]

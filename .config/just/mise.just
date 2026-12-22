@@ -6,17 +6,14 @@ color_green := '\e[32m'
 color_reset := '\e[0m'
 
 # Tools excluded from `mise ... --bump` scans; each emits unfixable mise warnings and its
-# bump is always null: wookie = rev-pinned cargo git ref (latest resolves to the ref string
-# "HEAD"), dsh = prerelease-only npm package (mise resolves no "latest"). aqua:uutils/coreutils =
-# the 0.13.0 release publishes no macOS assets (Linux/Windows/wasm only), so the install
-# fails and aborts the whole upgrade; remove it from this list once a release ships
-# aarch64-apple-darwin again.
+# bump is always null: aqua:uutils/coreutils = the 0.13.0 release publishes no macOS assets
+# (Linux/Windows/wasm only), so the install fails and aborts the whole upgrade; remove it from
+# this list once a release ships aarch64-apple-darwin again.
 
-mise_bump_exclusions := 'cargo:https://github.com/nkotval-ditto/wookie npm:@deepseek-ai/dsh aqua:uutils/coreutils'
+mise_bump_exclusions := 'aqua:uutils/coreutils'
 
 alias ls := list
 alias lsm := list-missing
-alias od := outdated
 
 # Lists installed tools managed by mise
 [group('mise')]
@@ -28,11 +25,13 @@ list:
 list-missing:
     mise list --global --missing
 
-# Lists available upgrades
+# Lists mise tools and mise itself with newer versions available
 [group('mise')]
 [script]
-outdated:
+outdated-mise:
+    set -euo pipefail
     mise outdated --bump $(just _mise-bump-scan-tools)
+    mise version --json | jq -r 'select(.latest != null and .latest != (.version | split(" ")[0])) | "mise \(.version | split(" ")[0]) → \(.latest)"'
 
 # Search for a tool in mise or homebrew
 [group('mise')]
@@ -180,8 +179,18 @@ upgrade-mise-tools-commit:
         current=$(echo "$json" | jq -r --arg t "$tool" '.[$t].current')
         bump=$(echo "$json" | jq -r --arg t "$tool" '.[$t].bump')
         echo "Upgrading $tool: $current → $bump"
+        cfg="{{ justfile_directory() }}/.config/mise/config.toml"
+        core_key=false
+        if grep -q "^\"core:${tool}\" = " "$cfg"; then core_key=true; fi
         mise upgrade --bump --yes --no-prune "$tool"
-        paths=("{{ justfile_directory() }}/.config/mise/config.toml")
+        # mise rewrites a bumped "core:<tool>" key to its bare short name (it
+        # reports core tools by short name in `outdated`, and `upgrade --bump`
+        # writes that name back even when given the prefixed one). Restore the
+        # prefix so every tool keeps its backend.
+        if [ "$core_key" = true ]; then
+            sed -i '' -E "s/^${tool} = /\"core:${tool}\" = /" "$cfg"
+        fi
+        paths=("$cfg")
         if [ "$tool" = "hk" ] || [ "$tool" = "packslip:github.com/jdx/hk" ]; then
             # hk.pkl pins the exact hk release it amends (see hk.pkl's own
             # comment: hk embeds that Pkl package for its own version and
@@ -202,5 +211,6 @@ upgrade-mise-tools-commit:
         # anything else staged, so concurrent work is never swept into a
         # version-bump commit.
         git commit --only "${paths[@]}" \
-            -m "chore: bump $tool $current → $bump"
+            -m "deps(mise): bump $tool $current → $bump" \
+            -m "Bumps: $tool $current -> $bump"
     done

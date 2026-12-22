@@ -389,6 +389,9 @@
   "~/.claude/skills/recording-changes/SKILL.md": {
     "source": "~/.agents/skills/recording-changes/SKILL.md"
   },
+  "~/.claude/skills/release/SKILL.md": {
+    "source": "~/.agents/skills/release/SKILL.md"
+  },
   "~/.claude/skills/requesting-code-review/SKILL.md": {
     "source": "~/.agents/skills/requesting-code-review/SKILL.md"
   },
@@ -397,6 +400,9 @@
   },
   "~/.claude/skills/retro/SKILL.md": {
     "source": "~/.agents/skills/retro/SKILL.md"
+  },
+  "~/.claude/skills/review-loop/SKILL.md": {
+    "source": "~/.agents/skills/review-loop/SKILL.md"
   },
   "~/.claude/skills/review-pr/SKILL.md": {
     "source": "~/.agents/skills/review-pr/SKILL.md"
