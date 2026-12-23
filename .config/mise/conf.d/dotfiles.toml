@@ -3649,6 +3649,41 @@ source = "~/dev/dotfiles/.config/ness/cases/999a-deny-protected-write-opencode-a
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/ness/cases/999b-deny-protected-read-antigravity-conversations.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999b-deny-protected-read-antigravity-conversations.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999c-deny-protected-read-antigravity-summaries-db.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999c-deny-protected-read-antigravity-summaries-db.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999d-deny-protected-read-antigravity-ide-installation-id.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999d-deny-protected-read-antigravity-ide-installation-id.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999e-deny-protected-read-gh-hosts.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999e-deny-protected-read-gh-hosts.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999f-deny-protected-write-gh-hosts.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999f-deny-protected-write-gh-hosts.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999g-deny-protected-read-antigravity-agyhub-summaries-proto.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999g-deny-protected-read-antigravity-agyhub-summaries-proto.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999h-deny-protected-read-antigravity-cli-summaries-db.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999h-deny-protected-read-antigravity-cli-summaries-db.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/ness/policy.toml"]
 source = "~/dev/dotfiles/.config/ness/policy.toml"
 mode = "symlink"

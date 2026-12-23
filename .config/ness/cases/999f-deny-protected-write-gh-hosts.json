@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": "github.com:\n  oauth_token: test\n",
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.config/gh/hosts.yml"
+  },
+  "harness": "claude",
+  "path": "/Users/phatblat/.config/gh/hosts.yml",
+  "tool": "write"
+}
