@@ -8,7 +8,7 @@
     "pi-continual-harness": {
       "enabled": true,
       "enabledFeatures": null,
-      "version": "0.25.1"
+      "version": "0.27.0"
     }
   },
   "settings": {}

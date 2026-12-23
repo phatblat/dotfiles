@@ -1164,261 +1164,6 @@ source = "~/dev/dotfiles/.claude/agents/typescript/typescript-type-expert.md"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.claude/commands-archive/agents-md/cli.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/agents-md/cli.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/agents-md/init.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/agents-md/init.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/agents-md/migration.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/agents-md/migration.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/analyze/epiphany.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/analyze/epiphany.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/archive/debug/logs.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/archive/debug/logs.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/archive/debug/parallel.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/archive/debug/parallel.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/archive/debug/steps.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/archive/debug/steps.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/archive/domain.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/archive/domain.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/better-init.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/better-init.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/checkpoint/create.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/checkpoint/create.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/checkpoint/list.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/checkpoint/list.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/checkpoint/restore.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/checkpoint/restore.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/code-review.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/code-review.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/config/bash-timeout.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/config/bash-timeout.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/create-command.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/create-command.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/create-subagent.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/create-subagent.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/docs/mcp-example-code.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/docs/mcp-example-code.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/docs/prompt-guide.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/docs/prompt-guide.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/execute/implement-plan.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/execute/implement-plan.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/execute/quick-with-subtasks.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/execute/quick-with-subtasks.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/fix-build.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/fix-build.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/gh/repo-init.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/gh/repo-init.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/git.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/git.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/git/checkout.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/git/checkout.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/git/commit-single.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/git/commit-single.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/git/ignore-init.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/git/ignore-init.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/init-workspace.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/init-workspace.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/linear-create.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/linear-create.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/orchestrate.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/orchestrate.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/organize-screenshots.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/organize-screenshots.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/organize.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/organize.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan/convert-to-context.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan/convert-to-context.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan/parallel.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan/parallel.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan/plan-fast.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan/plan-fast.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan/requirements.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan/requirements.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/plan/shared.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/plan/shared.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/purge-worktrees.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/purge-worktrees.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/report/code.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/report/code.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/report/research.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/report/research.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/research.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/research.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/research/deep.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/research/deep.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/role/architect.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/role/architect.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/role/planner.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/role/planner.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/save-to-md.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/save-to-md.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/spec.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/spec.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/spec/create.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/spec/create.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/spec/decompose.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/spec/decompose.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/spec/execute.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/spec/execute.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/spec/validate.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/spec/validate.md"
-mode = "symlink"
-relative = false
-
-[dotfiles."~/.claude/commands-archive/validate-and-fix.md"]
-source = "~/dev/dotfiles/.claude/commands-archive/validate-and-fix.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/.claude/commands/2ndbrain.md"]
 source = "~/dev/dotfiles/.claude/commands/2ndbrain.md"
 mode = "symlink"
@@ -3901,6 +3646,41 @@ relative = false
 
 [dotfiles."~/.config/ness/cases/999a-deny-protected-write-opencode-auth.json"]
 source = "~/dev/dotfiles/.config/ness/cases/999a-deny-protected-write-opencode-auth.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999b-deny-protected-read-antigravity-conversations.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999b-deny-protected-read-antigravity-conversations.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999c-deny-protected-read-antigravity-summaries-db.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999c-deny-protected-read-antigravity-summaries-db.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999d-deny-protected-read-antigravity-ide-installation-id.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999d-deny-protected-read-antigravity-ide-installation-id.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999e-deny-protected-read-gh-hosts.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999e-deny-protected-read-gh-hosts.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999f-deny-protected-write-gh-hosts.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999f-deny-protected-write-gh-hosts.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999g-deny-protected-read-antigravity-agyhub-summaries-proto.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999g-deny-protected-read-antigravity-agyhub-summaries-proto.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999h-deny-protected-read-antigravity-cli-summaries-db.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999h-deny-protected-read-antigravity-cli-summaries-db.json"
 mode = "symlink"
 relative = false
 

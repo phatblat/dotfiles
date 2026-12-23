@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.gemini/antigravity/agyhub_summaries_proto.pb"
+  },
+  "harness": "antigravity",
+  "path": "/Users/phatblat/.gemini/antigravity/agyhub_summaries_proto.pb",
+  "tool": "read"
+}

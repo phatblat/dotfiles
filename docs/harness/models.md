@@ -4,9 +4,24 @@
 
 4 capabilities. Index: [docs/agent-harnesses.md](../agent-harnesses.md)
 
+### models.effort · p1
+
+A shared skill or agent's model and reasoning-effort intent maps to each harness's own model configuration.
+
+Porting: Map separately for skills, agents, and global config.
+Note: Never assume model aliases mean the same provider/model.
+
+| Harness | Parity | Mode | Native surface | Evidence | Note |
+|---|---|---|---|---|---|
+| claude | unknown | none | Skill/agent `model`, `effort` | - | - |
+| codex | unknown | none | Agent TOML `model`, `model_reasoning_effort` | - | - |
+| opencode | unknown | none | Global `model` or `agents.<name>.model` | - | - |
+| pi | unknown | none | `defaultModel`, `defaultThinkingLevel` | - | - |
+| omp | unknown | none | modelRoles, defaultThinkingLevel | - | - |
+| antigravity | aligned | native | `--effort` (`none\|low\|medium\|high\|xhigh\|max`) | docs · 1.6.1 · 2026-12-23 | - |
+
 ### Not yet researched
 
-- `models.effort` · p1 — A shared skill or agent's model and reasoning-effort intent maps to each harness's own model configuration.
 - `models.provider_config` · p1 — Which provider and endpoint a model alias resolves to is explicit in that harness's config, not an undocumented default.
 - `models.selection` · p1 — The default model and the per-session override mechanism are known per harness.
 - `models.small_model` · p2 — Whether the harness has a separate cheap/fast model role, and what it is used for.

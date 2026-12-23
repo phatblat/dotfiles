@@ -5,7 +5,7 @@
 set -euo pipefail
 
 input=$(cat)
-script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+script_dir="$(dirname "$(realpath "${BASH_SOURCE[0]}")")"
 # shellcheck source=apply-patch-input.sh
 source "$script_dir/apply-patch-input.sh"
 

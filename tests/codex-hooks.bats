@@ -148,3 +148,39 @@ PY
     grep -Fx "$canonical_workdir/one.json" "$log"
     grep -Fx "$canonical_workdir/two.json" "$log"
 }
+
+@test "auto format: routes dotfiles edits to hk when invoked via symlink" {
+    repo="$BATS_TEST_TMPDIR/dotfiles"
+    fake_home="$BATS_TEST_TMPDIR/home"
+    bindir="$BATS_TEST_TMPDIR/bin"
+    hk_log="$BATS_TEST_TMPDIR/hk.log"
+    prettier_log="$BATS_TEST_TMPDIR/prettier.log"
+    mkdir -p "$repo/.codex/hooks/scripts" "$fake_home/.codex/hooks/scripts" "$bindir"
+    git -C "$repo" init -q
+    cp "$AUTO_FORMAT" "$repo/.codex/hooks/scripts/auto-format.sh"
+    cp "$(dirname "$AUTO_FORMAT")/apply-patch-input.sh" "$repo/.codex/hooks/scripts/apply-patch-input.sh"
+    chmod +x "$repo/.codex/hooks/scripts/auto-format.sh"
+    ln -s "$repo/.codex/hooks/scripts/auto-format.sh" "$fake_home/.codex/hooks/scripts/auto-format.sh"
+
+    printf '{}\n' > "$repo/sample.json"
+    printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$*" >>"$HK_LOG"\n' > "$bindir/hk"
+    printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$*" >>"$PRETTIER_LOG"\n' > "$bindir/prettier"
+    chmod +x "$bindir/hk" "$bindir/prettier"
+
+    patch=$'*** Begin Patch\n*** Update File: sample.json\n@@\n-{}\n+{"ok": true}\n*** End Patch'
+    input=$(hook_input "$patch" "$repo")
+
+    run env \
+        HOME="$fake_home" \
+        XDG_STATE_HOME="$BATS_TEST_TMPDIR/state" \
+        PATH="$bindir:$PATH" \
+        HK_LOG="$hk_log" \
+        PRETTIER_LOG="$prettier_log" \
+        bash -c 'printf "%s" "$1" | "$2"' bash "$input" "$fake_home/.codex/hooks/scripts/auto-format.sh"
+
+    [ "$status" -eq 0 ]
+    [ -z "$output" ]
+    [ ! -e "$prettier_log" ]
+    canonical_repo="$(realpath "$repo")"
+    grep -Fx -- "--cd $canonical_repo fix $canonical_repo/sample.json" "$hk_log"
+}

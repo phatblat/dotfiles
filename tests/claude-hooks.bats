@@ -453,3 +453,40 @@ EOF
     [ "$(wc -l < "$home/.claude/logs/permission-denied.log")" -eq 1 ]
     grep -Eq 'cmd=ls$' "$home/.claude/logs/permission-denied.log"
 }
+
+@test "permission denied: fails open on malformed JSON and when jq is absent" {
+    home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$home"
+    run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/permission-denied.sh" <<<'not-json'
+    [ "$status" -eq 0 ]
+    grep -Eq 'DENY tool=unknown cmd=-$' "$home/.claude/logs/permission-denied.log"
+
+    home_no_jq="$BATS_TEST_TMPDIR/home-no-jq"
+    no_jq="$BATS_TEST_TMPDIR/no-jq"
+    mkdir -p "$home_no_jq" "$no_jq"
+    run env HOME="$home_no_jq" PATH="$no_jq" /bin/bash "$ROOT/.claude/hooks/scripts/permission-denied.sh" \
+        <<<'{"tool_name":"Bash","tool_input":{"command":"ls"}}'
+    [ "$status" -eq 0 ]
+    [ ! -e "$home_no_jq/.claude/logs/permission-denied.log" ]
+}
+
+@test "posttooluse failure: fails open on malformed JSON and when jq is absent" {
+    home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$home"
+    run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" \
+        <<<'{"tool_name":"Bash","error":"line1\\nline2"}'
+    [ "$status" -eq 0 ]
+    grep -Fq 'FAIL tool=Bash error=line1\nline2' "$home/.claude/logs/tool-failures.log"
+
+    run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" <<<'not-json'
+    [ "$status" -eq 0 ]
+    grep -Fq 'FAIL tool=unknown error=no details' "$home/.claude/logs/tool-failures.log"
+
+    home_no_jq="$BATS_TEST_TMPDIR/home-no-jq"
+    no_jq="$BATS_TEST_TMPDIR/no-jq"
+    mkdir -p "$home_no_jq" "$no_jq"
+    run env HOME="$home_no_jq" PATH="$no_jq" /bin/bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" \
+        <<<'{"tool_name":"Bash","error":"boom"}'
+    [ "$status" -eq 0 ]
+    [ ! -e "$home_no_jq/.claude/logs/tool-failures.log" ]
+}

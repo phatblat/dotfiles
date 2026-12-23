@@ -10,7 +10,7 @@
       "enabled": false,
       "installed_version": "",
       "skills": 14,
-      "version": "1.0.3"
+      "version": "1.1.0"
     },
     "chrome-devtools-plugin": {
       "enabled": true,

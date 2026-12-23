@@ -8,14 +8,17 @@
 
 set -euo pipefail
 
-INPUT=$(cat)
-TOOL_NAME=$(printf '%s' "$INPUT" | jq -r '(.tool_name // "unknown") | tostring | gsub("\\s+"; " ") | .[0:128]')
+command -v jq >/dev/null 2>&1 || exit 0
+
+INPUT=$(cat || true)
+TOOL_NAME=$(printf '%s' "$INPUT" | jq -r '(.tool_name // "unknown") | tostring | gsub("\\s+"; " ") | .[0:128]' 2>/dev/null || true)
+TOOL_NAME="${TOOL_NAME:-unknown}"
 FIRST_WORD=$(printf '%s' "$INPUT" | jq -r '
   (.tool_input.command // "") | (first(scan("\\S+")) // "")
   | if test("=") then "<env-assign>"
     elif test("^[A-Za-z0-9._+/-]*$") then (split("/") | last // "")
     else "<other>" end
-  | .[0:64]')
+  | .[0:64]' 2>/dev/null || true)
 
 LOG_DIR="$HOME/.claude/logs"
 mkdir -p "$LOG_DIR"
