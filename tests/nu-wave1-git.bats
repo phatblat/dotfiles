@@ -55,7 +55,7 @@ NU_AUTOLOAD="$HOME/.config/nushell/autoload"
     rm -rf "$fakebindir"
 
     [ "$status" -eq 0 ]
-    [ "$output" = $'--no-alt-screen\n--profile\nmain\n--version' ]
+    [ "$output" = $'--no-alt-screen\n--no-daemon\n--profile\nmain\n--version' ]
 }
 
 # ---------------------------------------------------------------------------
