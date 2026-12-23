@@ -117,10 +117,20 @@ module = importlib.util.module_from_spec(spec)
 assert spec is not None and spec.loader is not None
 spec.loader.exec_module(module)
 
+# Codex enforces these denies in the Seatbelt profile wrapping every sandboxed
+# subprocess, not only its file tool. gh hard-fails on every command when it
+# cannot open hosts.yml (even with GH_TOKEN set), so Codex must not deny it.
+codex_exempt_home = {"~/.config/gh/hosts.yml"}
+leaked_exempt = sorted(p for p in codex_exempt_home if p in fs)
+if leaked_exempt:
+    raise SystemExit(f"Codex denies break sandboxed subprocesses: {leaked_exempt}")
+
 # Workspace-relative globs (`**/...`) are enforced through ":workspace_roots"
 # and checked against required_workspace below, not against the home paths.
 required_home = {
-    p for p in module.OPENCODE_READ_DENY_PATTERNS if not p.startswith("**/")
+    p
+    for p in module.OPENCODE_READ_DENY_PATTERNS
+    if not p.startswith("**/") and p not in codex_exempt_home
 } | {
     "~/.local/state/opencode/service*.json",
     "~/.grok/auth.json",
@@ -138,7 +148,13 @@ required_workspace = {
     "**/*.p12",
     "**/*.pem",
     "**/*.pfx",
-    "**/*kubeconfig*",
+    # Narrower than the shared `**/*kubeconfig*`: Codex cannot re-allow a path
+    # under a deny glob, and that glob also denies reading the tracked ness
+    # case .config/ness/cases/074-deny-protected-write-kubeconfig.json.
+    "**/*kubeconfig",
+    "**/*kubeconfig*.yaml",
+    "**/*kubeconfig*.yml",
+    "**/kubeconfig*",
     "**/.env",
     "**/.env.*",
     "**/.htpasswd",
@@ -148,6 +164,8 @@ required_workspace = {
     "**/id_rsa",
 }
 missing_ws = sorted(p for p in required_workspace if ws_fs.get(p) != "deny")
+if "**/*kubeconfig*" in ws_fs:
+    raise SystemExit("Codex `**/*kubeconfig*` deny blocks reading tracked ness case 074")
 if missing_home or missing_ws:
     raise SystemExit(
         f"Missing Codex deny rules: home={missing_home}, workspace={missing_ws}"
