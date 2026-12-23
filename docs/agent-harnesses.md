@@ -13,7 +13,7 @@ Coverage: 68/270 cells verified (25%)
 | opencode | new port | opencode v2.6.6 | 2026-08-29 | 11 | 1 | 0 | 0 | 1 | 32 |
 | pi | new port | 1.11.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.8.11 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.6.3 | 2026-08-29 | 11 | 0 | 0 | 0 | 1 | 33 |
+| antigravity | tracked port | 1.6.3 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
 
 ## Domains
 
@@ -24,9 +24,9 @@ Coverage: 68/270 cells verified (25%)
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 0 | 1 | 0 | 1 | 12 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 6 | 0 | 0 | 0 | 1 | 17 |
 | Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 2 | 0 | 0 | 0 | 18 |
-| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 10 | 1 | 0 | 0 | 1 | 6 |
+| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 9 | 2 | 0 | 0 | 1 | 6 |
 | MCP | [harness/mcp.md](harness/mcp.md) | 3 | 6 | 0 | 0 | 0 | 0 | 12 |
-| Models | [harness/models.md](harness/models.md) | 4 | 1 | 0 | 0 | 0 | 0 | 23 |
+| Models | [harness/models.md](harness/models.md) | 4 | 0 | 1 | 0 | 0 | 0 | 23 |
 | Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 6 | 0 | 0 | 0 | 0 | 18 |
 | Providers | [harness/providers.md](harness/providers.md) | 2 | 0 | 0 | 0 | 0 | 0 | 12 |
 | Profiles | [harness/profiles.md](harness/profiles.md) | 2 | 0 | 0 | 0 | 0 | 0 | 12 |
@@ -40,6 +40,8 @@ Coverage: 68/270 cells verified (25%)
 | codex | permissions.rules | Decide whether to render ~/.codex/rules/*.rules from harness_policy.py or record native hand-maintenance as aligned |
 | opencode | hooks.safety | Runtime-verify that the V2 execute.before hook fires and blocks in opencode |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
+| antigravity | models.effort | Map shared skill/agent effort intent to Antigravity agents or settings, then verify with an artifact |
+| antigravity | permissions.rules | Decide with the Codex cell whether to render the allowlist from harness_policy.py or record native hand-maintenance as aligned |
 
 ## Recent drift
 

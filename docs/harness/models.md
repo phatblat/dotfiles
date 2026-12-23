@@ -18,7 +18,7 @@ Note: Never assume model aliases mean the same provider/model.
 | opencode | unknown | none | Global `model` or `agents.<name>.model` | - | - |
 | pi | unknown | none | `defaultModel`, `defaultThinkingLevel` | - | - |
 | omp | unknown | none | modelRoles, defaultThinkingLevel | - | - |
-| antigravity | aligned | native | `--effort` (`none\|low\|medium\|high\|xhigh\|max`) | docs · 1.6.3 · 2026-12-23 | - |
+| antigravity | partial | native | `--effort` (`none\|low\|medium\|high\|xhigh\|max`) | docs · 1.6.3 · 2026-12-23 | Native per-session flag exists; no shared skill or agent intent maps to it |
 
 ### Not yet researched
 
