@@ -117,6 +117,8 @@ if [[ -n "$SSH_CONNECTION" ]]; then
   export WAIT_FLAG="$WAIT_FLAG_CLI"
 else
   export VISUAL="mdp"
+  # mdp returns immediately; git needs an editor that blocks until the file is saved.
+  export GIT_EDITOR="$EDITOR_GUI $WAIT_FLAG_GUI"
   export WAIT_FLAG="$WAIT_FLAG_GUI"
 fi
 

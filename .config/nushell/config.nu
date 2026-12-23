@@ -690,6 +690,8 @@ if ($mise_init | path expand | path exists) {
 let _editor_gui = ($env.EDITOR_GUI? | default "zed")
 $env.EDITOR = $_editor_gui
 $env.VISUAL = "mdp"
+# mdp returns immediately; git needs an editor that blocks until the file is saved.
+$env.GIT_EDITOR = $"($_editor_gui) ($env.WAIT_FLAG_GUI? | default '--wait')"
 
 # Keep user-managed binaries behind Homebrew and mise tools.
 $env.PATH ++= [($nu.home-dir | path join '.local' 'bin')]
