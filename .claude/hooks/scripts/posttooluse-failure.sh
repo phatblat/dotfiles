@@ -4,9 +4,13 @@
 
 set -euo pipefail
 
-INPUT=$(cat)
-TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // "unknown"')
-ERROR=$(echo "$INPUT" | jq -r '.error // .stderr // "no details"' | head -c 500)
+command -v jq >/dev/null 2>&1 || exit 0
+
+INPUT=$(cat || true)
+TOOL_NAME=$(printf '%s' "$INPUT" | jq -r '.tool_name // "unknown"' 2>/dev/null || true)
+TOOL_NAME="${TOOL_NAME:-unknown}"
+ERROR=$(printf '%s' "$INPUT" | jq -r '.error // .stderr // "no details"' 2>/dev/null | head -c 500 || true)
+ERROR="${ERROR:-no details}"
 
 LOG_DIR="$HOME/.claude/logs"
 mkdir -p "$LOG_DIR"

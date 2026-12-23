@@ -3,6 +3,7 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": false,
     "gopls-lsp@claude-plugins-official": false,
+    "kotlin-lsp@claude-plugins-official": false,
     "lua-lsp@claude-plugins-official": false,
     "pyright-lsp@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": false,
@@ -10,14 +11,7 @@
     "typescript-lsp@claude-plugins-official": false
   },
   "permissions": {
-    "allow": [
-      "Bash(/bin/ls:*)",
-      "Bash(br --version)",
-      "Bash(systemextensionsctl list *)",
-      "Bash(GIT_EDITOR=true git rebase --continue)",
-      "Bash(npm -g config get prefix)",
-      "WebFetch(domain:downloads.claude.ai)"
-    ],
+    "allow": [],
     "deny": []
   },
   "spinnerTipsEnabled": false

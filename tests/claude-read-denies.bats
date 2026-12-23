@@ -30,11 +30,13 @@ assert spec is not None and spec.loader is not None
 spec.loader.exec_module(module)
 
 required = set(module.OPENCODE_READ_DENY_PATTERNS) | {
+    "~/.config/gh/hosts.yml",
     "~/.local/state/opencode/service*.json",
     "~/.grok/auth.json",
     "~/.grok/mcp_credentials.json",
     "**/.htpasswd",
     "**/.npmrc",
+    "**/*kubeconfig*",
     "**/*.jks",
     "**/*.p12",
     "**/*.pfx",
@@ -44,6 +46,30 @@ missing = sorted(
 )
 if missing:
     raise SystemExit(f"Missing Claude Read(...) denies: {missing}")
+
+allows = set(settings.get("permissions", {}).get("allow", []))
+forbidden_allows = {
+    "Bash(tr:*)",
+    "Bash(cmp:*)",
+    "Bash(shfmt:*)",
+    "Bash(shellcheck:*)",
+    "Bash(ruff:*)",
+    "Bash(prettier:*)",
+}
+leaked = sorted(forbidden_allows & allows)
+if leaked:
+    raise SystemExit(f"File-reader Bash allows bypass Read denies: {leaked}")
+
+asks = set(settings.get("permissions", {}).get("ask", []))
+required_asks = {
+    "Bash(git diff --no-index*)",
+    "Bash(git diff *--no-index*)",
+    "Bash(git -C * diff --no-index*)",
+    "Bash(git -C * diff *--no-index*)",
+}
+missing_asks = sorted(required_asks - asks)
+if missing_asks:
+    raise SystemExit(f"Missing git diff --no-index ask rules: {missing_asks}")
 PY
     [ "$status" -eq 0 ]
 }
