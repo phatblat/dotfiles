@@ -89,7 +89,11 @@ EOF
 )"
 ```
 
-`<full_sha>` is `git rev-parse HEAD` after the step 4 commit; keep the URL bare so GitHub renders it as a short SHA with its commit hovercard; `<change description>` is a gerund phrase of ≤ ~15 words describing what the commit changed, and the sentence ends with a period. Example: `Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by importing \`ditto_test\` and using \`#[ditto_test]\` in both tests.` This leaves an audit trail in the thread linking the resolution to its fix before the thread is collapsed.
+`<full_sha>` is `git rev-parse HEAD` after the step 4 commit; keep the URL bare so GitHub renders it as a short SHA with its commit hovercard; `<change description>` is a gerund phrase of ≤ ~15 words describing what the commit changed, and the sentence ends with a period. This leaves an audit trail in the thread linking the resolution to its fix before the thread is collapsed. Example:
+
+```text
+Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by renaming `parse_args` to `parse_flags` in both callers.
+```
 
 **FORBIDDEN — this REPLACES the original review comment's body:**
 
