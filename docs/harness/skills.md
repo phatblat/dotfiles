@@ -30,7 +30,7 @@ Note: Codex 0.162.1: `allow_implicit_invocation: false` removes the skill from t
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
 | claude | unknown | none | `disable-model-invocation: true` | - | - |
-| codex | aligned | native | `agents/openai.yaml` `policy.allow_implicit_invocation: false` | runtime · codex-cli 0.179.0 · 2026-12-23 | Removes flagged procedural skills from the model-visible list; explicit `$<name>` invocation still works |
+| codex | aligned | native | `agents/openai.yaml` `policy.allow_implicit_invocation: false` | runtime · codex-cli 0.180.0 · 2026-12-23 | Removes flagged procedural skills from the model-visible list; explicit `$<name>` invocation still works |
 | opencode | absent | none | No per-skill invocation-policy field | docs · v2.5.1 · 2026-12-16 | OpenCode V2 `permissions` rules match `{ action, resource, effect }` rather than a per-skill invocation-policy flag; `action: "skill"` can only allow/ask/deny loading a named skill resource outright, and cannot distinguish implicit model-triggered invocation from explicit user invocation. To keep a rarely used procedural skill out of context entirely, move it out of scanned skill paths or deny its skill ID in project permissions; there is no Codex-equivalent policy toggle to port. |
 | pi | unknown | none | Local adapter or command wrapper | - | - |
 | omp | unknown | none | Local adapter or command wrapper | - | - |

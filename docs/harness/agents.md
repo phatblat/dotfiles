@@ -31,7 +31,7 @@ Note: Shared harness guard covers only normalized shell/write/edit safety.
 |---|---|---|---|---|---|
 | claude | unknown | none | Agent `tools`, `disallowedTools`, `permissionMode` | - | - |
 | codex | unknown | none | Agent TOML permissions/sandbox and inherited MCP config | - | - |
-| opencode | aligned | adapter | `agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission` | runtime · opencode v2.6.6 · 2026-12-23 | V2 per-agent `permissions` rules restrict explore/plan/summary/title and inherit all 44 credential read denies across all 22 agents |
+| opencode | aligned | adapter | `agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission` | runtime · opencode v2.6.6 · 2026-12-23 | V2 per-agent `permissions` rules restrict explore/plan/summary/title and inherit every `OPENCODE_READ_DENY_PATTERNS` credential read deny across all agents |
 | pi | unknown | none | Extension-enforced guard | - | - |
 | omp | unknown | none | Generated agent wrappers in ~/.omp/agent/agents | - | - |
 | antigravity | unknown | none | Generated hook/guard adapter | - | - |

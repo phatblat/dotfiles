@@ -769,7 +769,7 @@
             "date": "2026-12-23",
             "kind": "runtime",
             "ref": "codex debug prompt-input omits allow_implicit_invocation: false skills",
-            "version": "codex-cli 0.179.0"
+            "version": "codex-cli 0.180.0"
           },
           "mode": "native",
           "next_action": "",
@@ -1732,7 +1732,7 @@
           },
           "mode": "adapter",
           "next_action": "",
-          "note": "V2 per-agent `permissions` rules restrict explore/plan/summary/title and inherit all 44 credential read denies across all 22 agents",
+          "note": "V2 per-agent `permissions` rules restrict explore/plan/summary/title and inherit every `OPENCODE_READ_DENY_PATTERNS` credential read deny across all agents",
           "parity": "aligned",
           "probe": null,
           "surface": "`agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission`"
@@ -2477,7 +2477,7 @@
             "date": "2026-12-23",
             "kind": "local",
             "ref": "~/.gemini/antigravity-cli/settings.json",
-            "version": "1.6.1"
+            "version": "1.6.3"
           },
           "mode": "native",
           "next_action": "",
@@ -2911,7 +2911,7 @@
             "date": "2026-12-23",
             "kind": "runtime",
             "ref": "pi mcp --help + commit 5574124",
-            "version": "1.10.0"
+            "version": "1.11.0"
           },
           "mode": "native",
           "next_action": "",
@@ -3158,7 +3158,7 @@
             "date": "2026-12-23",
             "kind": "docs",
             "ref": "agy --help",
-            "version": "1.6.1"
+            "version": "1.6.3"
           },
           "mode": "native",
           "next_action": "",

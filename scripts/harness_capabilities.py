@@ -401,7 +401,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="codex debug prompt-input omits allow_implicit_invocation: false skills",
-                    version="codex-cli 0.179.0",
+                    version="codex-cli 0.180.0",
                     date="2026-12-23",
                 ),
                 note=(
@@ -762,7 +762,8 @@ CAPABILITIES: list[Capability] = [
                 ),
                 note=(
                     "V2 per-agent `permissions` rules restrict explore/plan/summary/title "
-                    "and inherit all 44 credential read denies across all 22 agents"
+                    "and inherit every `OPENCODE_READ_DENY_PATTERNS` credential read "
+                    "deny across all agents"
                 ),
             ),
             "pi": Cell(parity="unknown", surface="Extension-enforced guard"),
@@ -981,7 +982,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="local",
                     ref="~/.gemini/antigravity-cli/settings.json",
-                    version="1.6.1",
+                    version="1.6.3",
                     date="2026-12-23",
                 ),
                 note=(
@@ -1163,7 +1164,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="pi mcp --help + commit 5574124",
-                    version="1.10.0",
+                    version="1.11.0",
                     date="2026-12-23",
                 ),
                 note=(
@@ -1239,7 +1240,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="docs",
                     ref="agy --help",
-                    version="1.6.1",
+                    version="1.6.3",
                     date="2026-12-23",
                 ),
             ),
