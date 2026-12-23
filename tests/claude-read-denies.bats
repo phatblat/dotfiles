@@ -58,6 +58,24 @@ leaked = sorted(forbidden_allows & allows)
 if leaked:
     raise SystemExit(f"File-reader Bash allows bypass Read denies: {leaked}")
 
+# Any broader `git diff` allow (e.g. `Bash(git diff:*)`) also matches the
+# implicit --no-index form on outside-repo paths, so only exact no-path forms
+# may be auto-allowed.
+safe_git_diff_allows = {
+    "Bash(git diff)",
+    "Bash(git diff --cached)",
+    "Bash(git diff --name-only)",
+    "Bash(git diff --staged)",
+    "Bash(git diff --stat)",
+}
+broad_git_diff = sorted(
+    entry
+    for entry in allows
+    if entry.startswith("Bash(git diff") and entry not in safe_git_diff_allows
+)
+if broad_git_diff:
+    raise SystemExit(f"Broad git diff Bash allows bypass Read denies: {broad_git_diff}")
+
 asks = set(settings.get("permissions", {}).get("ask", []))
 required_asks = {
     "Bash(git diff --no-index*)",

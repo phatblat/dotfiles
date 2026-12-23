@@ -79,6 +79,84 @@ class OpencodePluginListRetryTests(unittest.TestCase):
         self.assertEqual(run_mock.call_count, 2)
         sleep_mock.assert_called_once()
 
+    def test_second_attempt_timeout_is_unavailable(self) -> None:
+        cold = subprocess.CompletedProcess(
+            args=["opencode", "plugin", "list"],
+            returncode=0,
+            stdout="No plugins found\n",
+            stderr="",
+        )
+        with (
+            mock.patch.object(
+                harness_drift, "resolve_cli", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.shutil, "which", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.subprocess,
+                "run",
+                side_effect=[cold, subprocess.TimeoutExpired("opencode", 5)],
+            ) as run_mock,
+            mock.patch.object(harness_drift.time, "sleep") as sleep_mock,
+        ):
+            res = harness_drift.run_probe("opencode", OPENCODE_PROBE, home=Path("/tmp"))
+
+        self.assertEqual(res["result"], "unavailable")
+        self.assertEqual(run_mock.call_count, 2)
+        sleep_mock.assert_called_once()
+
+    def test_second_attempt_oserror_is_unavailable(self) -> None:
+        cold = subprocess.CompletedProcess(
+            args=["opencode", "plugin", "list"],
+            returncode=0,
+            stdout="No plugins found\n",
+            stderr="",
+        )
+        with (
+            mock.patch.object(
+                harness_drift, "resolve_cli", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.shutil, "which", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.subprocess,
+                "run",
+                side_effect=[cold, OSError("exec failed")],
+            ) as run_mock,
+            mock.patch.object(harness_drift.time, "sleep"),
+        ):
+            res = harness_drift.run_probe("opencode", OPENCODE_PROBE, home=Path("/tmp"))
+
+        self.assertEqual(res["result"], "unavailable")
+        self.assertEqual(run_mock.call_count, 2)
+
+    def test_does_not_retry_miss_without_no_plugins_found(self) -> None:
+        miss = subprocess.CompletedProcess(
+            args=["opencode", "plugin", "list"],
+            returncode=0,
+            stdout="",
+            stderr="",
+        )
+        with (
+            mock.patch.object(
+                harness_drift, "resolve_cli", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.shutil, "which", return_value="/usr/bin/opencode"
+            ),
+            mock.patch.object(
+                harness_drift.subprocess, "run", return_value=miss
+            ) as run_mock,
+            mock.patch.object(harness_drift.time, "sleep") as sleep_mock,
+        ):
+            res = harness_drift.run_probe("opencode", OPENCODE_PROBE, home=Path("/tmp"))
+
+        self.assertEqual(res["result"], "fail")
+        self.assertEqual(run_mock.call_count, 1)
+        sleep_mock.assert_not_called()
+
     def test_does_not_retry_when_first_attempt_matches(self) -> None:
         warm = subprocess.CompletedProcess(
             args=["opencode", "plugin", "list"],
