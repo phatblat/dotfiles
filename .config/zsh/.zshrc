@@ -116,7 +116,7 @@ if [[ -n "$SSH_CONNECTION" ]]; then
   export EDITOR="$EDITOR_CLI"
   export WAIT_FLAG="$WAIT_FLAG_CLI"
 else
-  export VISUAL="mdp-edit"
+  export VISUAL="markdown-preview"
   export WAIT_FLAG="$WAIT_FLAG_GUI"
 fi
 

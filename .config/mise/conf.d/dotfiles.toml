@@ -10579,11 +10579,6 @@ source = "~/dev/dotfiles/bin/iasl"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/bin/mdp-edit"]
-source = "~/dev/dotfiles/bin/mdp-edit"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/bin/nu-login"]
 source = "~/dev/dotfiles/bin/nu-login"
 mode = "symlink"
