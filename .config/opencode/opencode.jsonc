@@ -642,6 +642,11 @@
     {
       "action": "read",
       "effect": "deny",
+      "resource": "~/.config/gh/hosts.yml"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
       "resource": "~/.claude/.credentials.json"
     },
     {
@@ -702,12 +707,67 @@
     {
       "action": "read",
       "effect": "deny",
+      "resource": "~/.gemini/installation_id"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity/installation_id"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity/conversations/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity/conversation_summaries.db"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity/*_summaries_proto.pb"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
       "resource": "~/.gemini/antigravity-cli/installation_id"
     },
     {
       "action": "read",
       "effect": "deny",
       "resource": "~/.gemini/antigravity-cli/conversations/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-cli/conversation_summaries.db"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-cli/*_summaries_proto.pb"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-ide/installation_id"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-ide/conversations/**"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-ide/conversation_summaries.db"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "~/.gemini/antigravity-ide/*_summaries_proto.pb"
     },
     {
       "action": "read",
@@ -748,6 +808,11 @@
       "action": "read",
       "effect": "deny",
       "resource": "**/*.pfx"
+    },
+    {
+      "action": "read",
+      "effect": "deny",
+      "resource": "**/*kubeconfig*"
     },
     {
       "action": "read",

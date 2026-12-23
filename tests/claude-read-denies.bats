@@ -30,13 +30,11 @@ assert spec is not None and spec.loader is not None
 spec.loader.exec_module(module)
 
 required = set(module.OPENCODE_READ_DENY_PATTERNS) | {
-    "~/.config/gh/hosts.yml",
     "~/.local/state/opencode/service*.json",
     "~/.grok/auth.json",
     "~/.grok/mcp_credentials.json",
     "**/.htpasswd",
     "**/.npmrc",
-    "**/*kubeconfig*",
     "**/*.jks",
     "**/*.p12",
     "**/*.pfx",
@@ -122,6 +120,7 @@ required_workspace = {
     "**/*.p12",
     "**/*.pem",
     "**/*.pfx",
+    "**/*kubeconfig*",
     "**/.env",
     "**/.env.*",
     "**/.htpasswd",
