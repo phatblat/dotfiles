@@ -54,6 +54,7 @@ ICON = "Icon\r"
 # Anchored repo-relative paths (a directory excludes everything beneath it).
 REPO_ONLY = (
     ".adr-dir",
+    ".claude/commands-archive",
     ".gitattributes",
     ".github",
     ".gitignore",
