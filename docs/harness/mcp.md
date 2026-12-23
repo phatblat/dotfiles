@@ -18,7 +18,7 @@ Note: Dependency metadata is advisory unless the harness enforces it.
 | claude | aligned | adapter | `.mcp.json`, settings, or agent `mcpServers` | local · - · - | - |
 | codex | aligned | native | `agents/openai.yaml` `dependencies.tools` plus `config.toml` MCP | local · codex-cli 0.174.0 · 2026-12-10 | `~/.codex/config.toml` declares `[mcp_servers.*]` natively (`openaiDeveloperDocs`); `[mcp_servers.filesystem]` was intentionally dropped in commit 5574124 because its write tools bypassed `hooks.json` and `sandbox_mode` |
 | opencode | aligned | adapter | `mcp` config | local · - · - | - |
-| pi | aligned | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.8.0 · 2026-12-10 | no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124; `~/.pi/agent/mcp.json` is omitted until a server is needed |
+| pi | aligned | native | Built-in MCP (`~/.pi/agent/mcp.json`, managed via `pi mcp add\|remove\|list`), none configured | runtime · 1.10.0 · 2026-12-23 | no generated harness MCP config deploys the `$HOME`-wide `filesystem` server after commit 5574124; `~/.pi/agent/mcp.json` is omitted until a server is needed |
 | omp | aligned | adapter | ~/.omp/agent/mcp.json | local · - · - | - |
 | antigravity | aligned | adapter | Generated `mcp_config.json` | local · - · - | - |
 

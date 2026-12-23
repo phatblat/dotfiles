@@ -33,6 +33,12 @@ load helpers/setup
   [ "$status" -eq 0 ]
 }
 
+@test "harness-drift: CLI probe retries cold OpenCode plugin list" {
+  run python3 "${BATS_TEST_DIRNAME}/test_harness_drift.py"
+
+  [ "$status" -eq 0 ]
+}
+
 @test "agent-harnesses: Pi settings render and tolerate lastChangelogVersion drift" {
   run python3 "${BATS_TEST_DIRNAME}/test_agent_harnesses_pi_settings.py"
 
