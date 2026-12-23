@@ -8,17 +8,19 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.353 (Claude Code) | 2026-08-29 | 2.1.349 (Claude Code) |
+| claude | 2.1.355 (Claude Code) | 2026-08-29 | 2.1.353 (Claude Code) |
 | codex | codex-cli 0.179.0 | 2026-08-29 | codex-cli 0.178.0 |
 | opencode | opencode v2.6.6 | 2026-08-29 | opencode v2.6.4 |
 | pi | 1.10.0 | 2026-08-29 | 1.9.0 |
-| omp | omp/19.8.6 | 2026-08-29 | omp/19.8.2 |
+| omp | omp/19.8.9 | 2026-08-29 | omp/19.8.6 |
 | antigravity | 1.6.1 | 2026-08-29 | 1.6.0 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | omp | - | version | omp/19.8.6 | omp/19.8.9 | omp/19.8.9 |
+| 2026-12-22 | claude | - | version | 2.1.353 (Claude Code) | 2.1.355 (Claude Code) | 2.1.355 (Claude Code) |
 | 2026-12-21 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.6.6 |
 | 2026-12-21 | opencode | hooks.safety | probe | unavailable | fail | opencode v2.6.6 |
 | 2026-12-20 | opencode | - | version | opencode v2.6.4 | opencode v2.6.6 | opencode v2.6.6 |
@@ -217,5 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-11 | claude | skills.shared | mode | shared | adapter | 2.1.322 (Claude Code) |
 | 2026-11-11 | claude | skills.shared | parity | aligned | partial | 2.1.322 (Claude Code) |
 | 2026-11-11 | claude | instructions.global | mode | shared | adapter | 2.1.322 (Claude Code) |
-| 2026-11-10 | omp | - | version | omp/18.18.3 | omp/18.14.1 | omp/18.14.1 |
-| 2026-11-10 | claude | - | version | 2.1.314 (Claude Code) | 2.1.251 (Claude Code) | 2.1.251 (Claude Code) |

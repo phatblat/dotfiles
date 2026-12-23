@@ -1,4 +1,7 @@
 {
+  "bots.reopen_decisions": [
+    "alt+r"
+  ],
   "cli.clear_screen": [
     "ctrl+l"
   ],

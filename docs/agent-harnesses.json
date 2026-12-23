@@ -37,7 +37,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -82,7 +82,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "native",
           "next_action": "",
@@ -401,7 +401,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -443,7 +443,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "native",
           "next_action": "",
@@ -1193,7 +1193,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1232,7 +1232,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1551,7 +1551,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1593,7 +1593,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "native",
           "next_action": "",
@@ -2018,7 +2018,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2063,7 +2063,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "adapter",
           "next_action": "Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present",
@@ -3618,7 +3618,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -3660,7 +3660,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "native",
           "next_action": "",
@@ -4878,7 +4878,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "adapter",
           "next_action": "",
@@ -4969,7 +4969,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.353 (Claude Code)"
+            "version": "2.1.355 (Claude Code)"
           },
           "mode": "shared",
           "next_action": "",
@@ -5011,7 +5011,7 @@
             "date": "2026-12-21",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.6"
+            "version": "omp/19.8.9"
           },
           "mode": "shared",
           "next_action": "",
@@ -5585,8 +5585,8 @@
     },
     "claude": {
       "first_seen": "2026-08-29",
-      "previous": "2.1.349 (Claude Code)",
-      "version": "2.1.353 (Claude Code)"
+      "previous": "2.1.353 (Claude Code)",
+      "version": "2.1.355 (Claude Code)"
     },
     "codex": {
       "first_seen": "2026-08-29",
@@ -5595,8 +5595,8 @@
     },
     "omp": {
       "first_seen": "2026-08-29",
-      "previous": "omp/19.8.2",
-      "version": "omp/19.8.6"
+      "previous": "omp/19.8.6",
+      "version": "omp/19.8.9"
     },
     "opencode": {
       "first_seen": "2026-08-29",

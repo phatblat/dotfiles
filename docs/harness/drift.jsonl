@@ -562,3 +562,5 @@
 {"capability":"-","date":"2026-12-20","detail":"","field":"version","from":"opencode v2.6.4","harness":"opencode","to":"opencode v2.6.6","version_from":"opencode v2.6.4","version_to":"opencode v2.6.6"}
 {"capability":"hooks.safety","date":"2026-12-21","detail":"opencode plugin list output lacks \\bshared-harness-guard\\b","field":"probe","from":"unavailable","harness":"opencode","to":"fail","version_from":"opencode v2.6.6","version_to":"opencode v2.6.6"}
 {"capability":"maintenance.config_validation","date":"2026-12-21","detail":"opencode debug config","field":"probe","from":"unavailable","harness":"opencode","to":"pass","version_from":"opencode v2.6.6","version_to":"opencode v2.6.6"}
+{"capability":"-","date":"2026-12-22","detail":"","field":"version","from":"2.1.353 (Claude Code)","harness":"claude","to":"2.1.355 (Claude Code)","version_from":"2.1.353 (Claude Code)","version_to":"2.1.355 (Claude Code)"}
+{"capability":"-","date":"2026-12-22","detail":"","field":"version","from":"omp/19.8.6","harness":"omp","to":"omp/19.8.9","version_from":"omp/19.8.6","version_to":"omp/19.8.9"}
