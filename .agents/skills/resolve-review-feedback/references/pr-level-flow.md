@@ -91,15 +91,15 @@ Parse `<path>` (everything after `blob/<sha>/`) and the `#L<start>[-L<end>]` ran
 locate the code. Absent a footer, locate from the body text.
 
 Marking a PR-level finding handled — two calls, in this order, replacing thread
-reply + `resolveReviewThread`:
+reply + `resolveReviewThread`. The reply follows the step 5 format in `SKILL.md` (bare commit URL, gerund `<change description>` of ≤ ~15 words); the trailing `` `<path>:<line>` `` location is extra and does not count toward that limit:
 
 ```bash
 # 1. Reply. There is no thread, so the comment must identify which finding it answers.
 gh api repos/{owner}/{repo}/issues/{pr}/comments \
-  -f body="$(cat <<EOF
+  -f body="$(cat <<'EOF'
 > <first line or title of the finding> ([original comment](<comment_url>))
 
-Resolved in [<sha>](https://github.com/{owner}/{repo}/commit/<full_sha>) — \`<path>:<line>\` <one-line finding summary>
+Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by <change description> in `<path>:<line>`.
 EOF
 )"
 

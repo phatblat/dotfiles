@@ -95,7 +95,7 @@ Evaluate each follow-up per the `receiving-code-review` principles, then reply w
 PATCH anything). Leave the thread resolved; do not re-open it.
 
 - **Valid and unaddressed** — the problem exists at the current branch head. Fix it, commit
-  (one commit per follow-up), and reply `Resolved in [<sha>](...)`.
+  (one commit per follow-up), and reply `Resolved in <commit URL> by <change>.` in the Single Comment Flow step 5 format.
 - **Stale** — the follow-up names a commit (`at <sha>`, "reviewed against <sha>") that is an
   ancestor of the commit that fixed it (`git merge-base --is-ancestor <reviewed> <fix>`), or the
   described problem is absent from the current tree. Reply with an acknowledgement stating which

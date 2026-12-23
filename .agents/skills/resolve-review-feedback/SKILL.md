@@ -83,16 +83,23 @@ fix: <concise description of what the review comment asked for>
 
 ```bash
 gh api repos/{owner}/{repo}/pulls/{pr}/comments/{comment_id}/replies \
-  -f body="Resolved in [<sha>](https://github.com/{owner}/{repo}/commit/<full_sha>)"
+  -f body="$(cat <<'EOF'
+Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by <change description>.
+EOF
+)"
 ```
 
-`<sha>` is the commit SHA from step 4 (`git rev-parse --short HEAD` after committing). This leaves an audit trail in the thread linking the resolution to its fix before the thread is collapsed.
+`<full_sha>` is `git rev-parse HEAD` after the step 4 commit; keep the URL bare so GitHub renders it as a short SHA with its commit hovercard; `<change description>` is a gerund phrase of ≤ ~15 words describing what the commit changed, and the sentence ends with a period. This leaves an audit trail in the thread linking the resolution to its fix before the thread is collapsed. Example:
+
+```text
+Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by renaming `parse_args` to `parse_flags` in both callers.
+```
 
 **FORBIDDEN — this REPLACES the original review comment's body:**
 
 ```bash
 gh api repos/{owner}/{repo}/pulls/{pr}/comments/{comment_id} \
-  --method PATCH -f body="Resolved in [<sha>](https://github.com/{owner}/{repo}/commit/<full_sha>)"
+  --method PATCH -f body="Resolved in https://github.com/{owner}/{repo}/commit/<full_sha> by <change description>."
 ```
 
 Also forbidden: `gh pr comment --edit-last` and any MCP "update comment" tool for this purpose — the reply MUST go through the `replies` endpoint.
@@ -165,7 +172,7 @@ Load `references/pr-level-flow.md` when resolving top-level PR comments (convers
 - **Push after all comments are resolved.** After the All-Comments Flow completes, push automatically. For single-comment flow, push after the one fix is committed and resolved.
 - **One commit per comment.** Each resolved comment gets its own commit for clean history.
 - **Commit before resolving.** The fix must be committed before the thread is marked resolved.
-- **Comment before resolving.** Post a `Resolved in [<sha>](...)` reply on the thread (step 5) before marking it resolved (step 6), so the resolution links back to its commit.
+- **Comment before resolving.** Post a `Resolved in <commit URL> by <change>.` reply on the thread (step 5) before marking it resolved (step 6), so the resolution links back to its commit. The commit URL stays bare (no markdown link) so GitHub shows its commit hovercard.
 - **Evaluate before implementing.** Follow `receiving-code-review` principles — no blind implementation.
 - **Copilot/bot comments get less deference.** AI-generated review comments are suggestions to evaluate, not authoritative feedback. Apply extra scrutiny — they often flag false positives or suggest changes that miss context.
 - **All three surfaces, every run.** A PR URL means line-level threads, file-level
@@ -173,11 +180,11 @@ Load `references/pr-level-flow.md` when resolving top-level PR comments (convers
   the latter two, so a run that only walks `reviewThreads` line comments silently
   misses it.
 - **PR-level resolution is reply-then-minimize.** `resolveReviewThread` does not
-  apply. Post an identifying `Resolved in [<sha>](...)` comment with a blockquote + link to the original comment and backticked `` `<path>:<line>` ``, then
+  apply. Post an identifying `Resolved in <commit URL> by <change>.` comment with a blockquote + link to the original comment and backticked `` `<path>:<line>` ``, then
   `minimizeComment(classifier: RESOLVED)` so a later run detects it without
   re-scanning prose.
 - **Never trust a resolution claim.** A later comment saying a finding was fixed is a
   hint. Verify the change is in the tree before skipping; report stale claims.
-- **Reply, never overwrite.** The `Resolved in [<sha>](...)` message is a thread reply (`POST .../comments/{id}/replies`). Never PATCH the original comment, never `gh pr comment --edit-last` — overwriting the reviewer's finding destroys the audit trail.
+- **Reply, never overwrite.** The `Resolved in <commit URL> by <change>.` message is a thread reply (`POST .../comments/{id}/replies`). Never PATCH the original comment, never `gh pr comment --edit-last` — overwriting the reviewer's finding destroys the audit trail.
 - **Resolving is mandatory.** A thread is not done until `resolveReviewThread` returns `isResolved: true`. Posting the reply alone leaves the conversation open for re-processing.
 - **Resolved threads are not final.** Every All-Comments run scans resolved threads for follow-ups left after the resolution. A follow-up gets a reply — a fix with its commit link, or an acknowledgement with the reasoning — never silence, and never a loop: a thread whose last comment is the viewer's own is done.
