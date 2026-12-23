@@ -30,9 +30,10 @@ from typing import Any
 # stdio entries use `npx -y` so no global install is assumed.
 MCP_SERVERS: dict[str, dict[str, Any]] = {}
 
-# Arbitrary shell file-readers excluded from OpenCode auto-allow so shell
-# commands cannot bypass `OPENCODE_READ_DENY_PATTERNS` without a prompt
-# (`ness` `evaluate_command` inspects shell writes, not shell reads).
+# Arbitrary shell file-readers, command launchers, and env dumpers excluded
+# from OpenCode auto-allow so shell commands cannot bypass
+# `OPENCODE_READ_DENY_PATTERNS` or dump secrets without a prompt (`ness`
+# `evaluate_command` inspects shell writes, not shell reads).
 OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
     {
         "awk",
@@ -45,6 +46,7 @@ OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
         "jq",
         "nl",
         "prettier",
+        "printenv",
         "python3",
         "rg",
         "sed",
@@ -53,11 +55,17 @@ OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
         "sort",
         "tail",
         "tee",
+        "timeout",
         "tr",
         "uniq",
+        "xargs",
         "yq",
     }
 )
+
+# Exact-command entries excluded from OpenCode auto-allow (`env` dumps
+# environment secrets and can launch arbitrary commands).
+OPENCODE_EXCLUDED_ALLOW_EXACT: frozenset[str] = frozenset({"env"})
 
 # The approval baseline lives with the rest of the safety policy
 # (decision 2026-10-17-ness-policy-as-data). Read from the repo checkout so a
@@ -145,9 +153,6 @@ def bash_rules(style: str) -> Any:
     if style == "claude-deny":
         return [f"Bash({cmd} *)" for cmd in deny_prefix]
 
-    if style == "antigravity":
-        return sorted(f"command({cmd})" for cmd in (*allow_prefix, *allow_exact))
-
     if style == "opencode":
         opencode_rules: dict[str, str] = {}
         for cmd in allow_prefix:
@@ -155,6 +160,8 @@ def bash_rules(style: str) -> Any:
                 continue
             opencode_rules[f"{cmd}*"] = "allow"
         for cmd in allow_exact:
+            if cmd in OPENCODE_EXCLUDED_ALLOW_EXACT:
+                continue
             opencode_rules[cmd] = "allow"
         for cmd in prompt_prefix:
             opencode_rules[f"{cmd} *"] = "ask"

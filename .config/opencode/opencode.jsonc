@@ -147,11 +147,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "env"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "fd*"
     },
     {
@@ -427,11 +422,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "printenv*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "printf*"
     },
     {
@@ -487,11 +477,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "timeout*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "tree*"
     },
     {
@@ -518,11 +503,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "which*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "xargs*"
     },
     {
       "action": "shell",
