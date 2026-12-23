@@ -8,11 +8,11 @@ Coverage: 65/270 cells verified (24%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.353 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.355 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.179.0 | 2026-08-29 | 8 | 1 | 1 | 0 | 0 | 35 |
 | opencode | new port | opencode v2.6.6 | 2026-08-29 | 10 | 1 | 0 | 0 | 1 | 33 |
 | pi | new port | 1.10.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.8.6 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| omp | tracked port | omp/19.8.9 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.6.1 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 
 ## Domains
@@ -45,6 +45,8 @@ Coverage: 65/270 cells verified (24%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-22 | omp | - | version | omp/19.8.6 | omp/19.8.9 |
+| 2026-12-22 | claude | - | version | 2.1.353 (Claude Code) | 2.1.355 (Claude Code) |
 | 2026-12-21 | opencode | maintenance.config_validation | probe | unavailable | pass |
 | 2026-12-21 | opencode | hooks.safety | probe | unavailable | fail |
 | 2026-12-20 | opencode | - | version | opencode v2.6.4 | opencode v2.6.6 |
@@ -53,8 +55,6 @@ Coverage: 65/270 cells verified (24%)
 | 2026-12-19 | omp | - | version | omp/19.7.0 | omp/19.8.2 |
 | 2026-12-19 | codex | - | version | codex-cli 0.178.0 | codex-cli 0.179.0 |
 | 2026-12-19 | claude | - | version | 2.1.349 (Claude Code) | 2.1.353 (Claude Code) |
-| 2026-12-19 | antigravity | - | version | 1.5.32 | 1.6.0 |
-| 2026-12-19 | opencode | maintenance.config_validation | probe | pass | unavailable |
 
 ## Permanent divergences
 

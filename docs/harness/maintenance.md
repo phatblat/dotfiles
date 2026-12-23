@@ -13,11 +13,11 @@ Verify: `just harness-check`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | shared | - | probe · 2.1.353 (Claude Code) · 2026-12-21 | - |
+| claude | aligned | shared | - | probe · 2.1.355 (Claude Code) · 2026-12-21 | - |
 | codex | aligned | shared | - | probe · codex-cli 0.179.0 · 2026-12-21 | - |
 | opencode | aligned | shared | - | probe · opencode v2.6.6 · 2026-12-21 | - |
 | pi | aligned | shared | - | probe · 1.10.0 · 2026-12-21 | - |
-| omp | aligned | shared | - | probe · omp/19.8.6 · 2026-12-21 | - |
+| omp | aligned | shared | - | probe · omp/19.8.9 · 2026-12-21 | - |
 | antigravity | aligned | shared | - | probe · 1.6.1 · 2026-12-21 | - |
 
 ### maintenance.config_validation · p1
