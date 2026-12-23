@@ -86,6 +86,11 @@ if ($_ndk_dir | path exists) {
 # Android build + CLI tools are added to PATH via mise ([env]._.path in
 # ~/.config/mise/config.toml) so they survive mise's PATH reconstruction.
 
+# Ditto agent mesh kit
+$env.DITTO_AGY_KIT_ROOT = ($nu.home-dir | path join 'dev' '_GETDITTO' 'ditto-agent-mesh')
+$env.DITTO_AGY_TERMINAL = "ghostty"
+$env.DITTO_AGY_BACKEND = "agy"
+
 # Starship prompt
 if (which starship | is-not-empty) {
     let starship_cache = ($nu.home-dir | path join '.cache' 'starship')
