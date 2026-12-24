@@ -619,6 +619,11 @@ source = "~/dev/dotfiles/.agents/skills/grilling"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/skills/groom-backlog"]
+source = "~/dev/dotfiles/.agents/skills/groom-backlog"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/skills/handoff"]
 source = "~/dev/dotfiles/.agents/skills/handoff"
 mode = "symlink"
@@ -1761,6 +1766,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/grilling/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/grilling/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/groom-backlog/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/groom-backlog/SKILL.md"
 mode = "symlink"
 relative = false
 
