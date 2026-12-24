@@ -158,6 +158,73 @@ class OmpCdPrefixSignalTests(unittest.TestCase):
     def test_other_cd_uses_do_not_fire(self) -> None:
         self.assertEqual(self._signals("cd x; y", "echo cd x && y", "git -C x log && cd y"), 0)
 
+class PiTurnErrorTests(unittest.TestCase):
+    def test_errored_assistant_turn_is_a_stop_error_abort_without_the_message(self) -> None:
+        record = {
+            "type": "message",
+            "timestamp": "2026-12-17T00:00:00Z",
+            "message": {
+                "role": "assistant",
+                "content": [],
+                "stopReason": "error",
+                "errorMessage": "SECRET-PROBE",
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "2026-12-17T00-00-00-000Z_0a1b2c3d.jsonl"
+            path.write_text(json.dumps(record) + "\n")
+            coverage = hs.Coverage(harness="pi", root="", resolved_from="", cli_version=None)
+            observations = hs.scan_pi([path], coverage)
+        aborts = [o for o in observations if o.kind == "turn_abort"]
+        self.assertEqual([o.detail for o in aborts], ["stop_error"])
+        self.assertNotIn("SECRET-PROBE", "".join(repr(o) for o in observations))
+
+
+class ToolErrorsByModelTests(unittest.TestCase):
+    def test_failed_edit_is_attributed_to_the_model_that_issued_it(self) -> None:
+        records = [
+            {
+                "type": "message",
+                "timestamp": "2026-12-17T00:00:00Z",
+                "message": {
+                    "role": "assistant",
+                    "model": "claude-opus-5-5",
+                    "content": [{"type": "toolCall", "id": "c1", "name": "edit", "arguments": {}}],
+                },
+            },
+            {
+                "type": "message",
+                "timestamp": "2026-12-17T00:00:01Z",
+                "message": {
+                    "role": "toolResult",
+                    "toolCallId": "c1",
+                    "toolName": "edit",
+                    "isError": True,
+                    "details": {"errorKind": "unknown_tag"},
+                },
+            },
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "2026-12-17T00-00-00-000Z_0a1b2c3d.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in records))
+            coverage = hs.Coverage(harness="omp", root="", resolved_from="", cli_version=None)
+            observations = hs.scan_omp([path], coverage)
+        friction = hs.aggregate_friction([], observations)
+        self.assertEqual(
+            friction["tool_errors_by_model"],
+            [
+                {
+                    "harness": "omp",
+                    "name": "edit",
+                    "model": "claude-opus-5-5",
+                    "attempts": 1,
+                    "errors": 1,
+                    "classes": {"unknown_tag": 1},
+                }
+            ],
+        )
+
+
 class AbortAttributionTests(unittest.TestCase):
     def test_aborts_are_grouped_by_harness_before_reason(self) -> None:
         def abort(harness: str, reason: str) -> object:
