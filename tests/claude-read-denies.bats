@@ -242,7 +242,7 @@ import sys
 
 asks = set(json.load(open(sys.argv[1]))["permissions"]["ask"])
 bases = [
-    "git push * --delete*", "git push --delete*", "git push * :*",
+    "git push * --delete*", "git push --delete*", "git push * :**",
     "git push * --mirror*", "git push --mirror*",
     "git push * --force-with-lease*", "git push --force-with-lease*",
     "git branch * -D*", "git branch -D*",
