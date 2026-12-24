@@ -9,7 +9,7 @@ Coverage: 68/270 cells verified (25%)
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
 | claude | supported peer | 2.1.358 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
-| codex | supported peer | codex-cli 0.180.0 | 2026-08-29 | 9 | 1 | 1 | 0 | 0 | 34 |
+| codex | supported peer | codex-cli 0.180.0 | 2026-08-29 | 8 | 2 | 1 | 0 | 0 | 34 |
 | opencode | new port | opencode v2.6.7 | 2026-08-29 | 11 | 1 | 0 | 0 | 1 | 32 |
 | pi | new port | 1.11.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.8.14 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
@@ -19,7 +19,7 @@ Coverage: 68/270 cells verified (25%)
 
 | Domain | Page | Capabilities | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|
-| Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 6 | 0 | 0 | 0 | 0 | 12 |
+| Instructions | [harness/instructions.md](harness/instructions.md) | 3 | 5 | 1 | 0 | 0 | 0 | 12 |
 | Skills | [harness/skills.md](harness/skills.md) | 7 | 8 | 0 | 0 | 0 | 1 | 33 |
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 0 | 1 | 0 | 1 | 12 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 6 | 0 | 0 | 0 | 1 | 17 |
@@ -46,6 +46,7 @@ Coverage: 68/270 cells verified (25%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-24 | codex | instructions.global | probe | pass | fail |
 | 2026-12-24 | omp | - | version | omp/19.8.11 | omp/19.8.14 |
 | 2026-12-24 | claude | - | version | 2.1.357 (Claude Code) | 2.1.358 (Claude Code) |
 | 2026-12-24 | antigravity | - | version | 1.6.3 | 1.6.4 |
@@ -55,7 +56,6 @@ Coverage: 68/270 cells verified (25%)
 | 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 |
 | 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) |
 | 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial |
-| 2026-12-23 | antigravity | models.effort | parity | aligned | partial |
 
 ## Permanent divergences
 

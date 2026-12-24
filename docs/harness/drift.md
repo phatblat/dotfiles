@@ -19,6 +19,7 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | codex | instructions.global | probe | pass | fail | codex-cli 0.180.0 |
 | 2026-12-24 | omp | - | version | omp/19.8.11 | omp/19.8.14 | omp/19.8.14 |
 | 2026-12-24 | claude | - | version | 2.1.357 (Claude Code) | 2.1.358 (Claude Code) | 2.1.358 (Claude Code) |
 | 2026-12-24 | antigravity | - | version | 1.6.3 | 1.6.4 | 1.6.4 |
@@ -218,4 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-20 | omp | - | version | omp/18.22.1 | omp/19.0.0 | omp/19.0.0 |
 | 2026-11-20 | codex | - | version | codex-cli 0.169.0 | codex-cli 0.170.0 | codex-cli 0.170.0 |
 | 2026-11-20 | antigravity | - | version | 1.5.7 | 1.2.3 | 1.2.3 |
-| 2026-11-19 | opencode | - | version | opencode v2.3.0 | opencode v2.3.2 | opencode v2.3.2 |

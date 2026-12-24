@@ -64,8 +64,8 @@
           },
           "mode": "shared",
           "next_action": "",
-          "note": "",
-          "parity": "aligned",
+          "note": "probe failed: pattern not found in .codex/AGENTS.md",
+          "parity": "partial",
           "probe": {
             "kind": "file_contains",
             "path": ".codex/AGENTS.md",
