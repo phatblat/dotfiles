@@ -116,9 +116,9 @@ if [[ -n "$SSH_CONNECTION" ]]; then
   export EDITOR="$EDITOR_CLI"
   export WAIT_FLAG="$WAIT_FLAG_CLI"
 else
-  export VISUAL="mdp"
-  # mdp returns immediately; git needs an editor that blocks until the file is saved.
-  export GIT_EDITOR="$EDITOR_GUI $WAIT_FLAG_GUI"
+  # Callers of $VISUAL (git, jj, omp Ctrl+G, crontab -e) re-read the file when it
+  # exits, so it must block; run `mdp` directly for a non-blocking Markdown preview.
+  export VISUAL="${EDITOR_GUI:-zed} ${WAIT_FLAG_GUI:---wait}"
   export WAIT_FLAG="$WAIT_FLAG_GUI"
 fi
 
