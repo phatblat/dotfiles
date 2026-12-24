@@ -131,7 +131,7 @@
   "@anthropic-ai/claude-code",
 ] }
 "npm:@babel/cli" = "8.1.8"
-"npm:@getpaseo/cli" = "0.22.3"
+"npm:@getpaseo/cli" = "0.22.4"
 "npm:@googleworkspace/cli" = "0.22.5"
 "npm:@opencode/cli" = { version = "2.6.7", allow_builds = ["@opencode/cli"] }
 "npm:@sentry/wizard" = "10.0.0"
