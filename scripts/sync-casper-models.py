@@ -40,9 +40,10 @@ CASPER_TO_FIREWORKS = {
     "kimi-k3p1-pro": "kimi-k3p1-pro",
     "qwen3.8-max": "qwen3p8-max",
 }
-# Catalog ids deliberately not exposed for coding use (policy: no DeepSeek for
-# coding). /v1/models lists the whole catalog regardless of entitlement, so
-# these appear in the catalog and in discovery; the sync neither prices them
+# Catalog ids deliberately not exposed for coding use: DeepSeek ids by policy
+# (no DeepSeek for coding); ember-1 and minimax-m3 because they were removed
+# from the casper profile. /v1/models lists the whole catalog regardless of
+# entitlement, so these appear in the catalog and in discovery; the sync neither prices them
 # nor adds overrides, and does not fail closed on them.
 EXCLUDED_MODELS = {
     "deepseek-v4p1-flash",
