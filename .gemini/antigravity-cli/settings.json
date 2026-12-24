@@ -7,16 +7,6 @@
   },
   "model": "Gemini Hydrogen (Medium)",
   "notifications": true,
-  "permissions": {
-    "allow": [
-      "command(git status)",
-      "command(just lint)",
-      "command(git diff)",
-      "command(git check-ignore)",
-      "command(git show)",
-      "command(~/scripts/sort-gitignore)"
-    ]
-  },
   "pickerGrouping": "grouped",
   "runningLightSpeed": "fast",
   "showFeedbackSurvey": false,
