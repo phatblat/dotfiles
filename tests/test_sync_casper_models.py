@@ -122,7 +122,7 @@ class PriceForTests(unittest.TestCase):
             sync.price_for("some-new-model", PRICES)
 
     def test_excluded_models_return_none(self) -> None:
-        for cid in ("deepseek-v4p1-flash", "deepseek-v4p1-flash-1017"):
+        for cid in ("deepseek-v4p1-flash", "deepseek-v4p1-flash-1017", "ember-1", "minimax-m3"):
             self.assertIsNone(sync.price_for(cid, PRICES))
 
     def test_free_models_zero_out(self) -> None:
@@ -152,12 +152,13 @@ class MergeTests(unittest.TestCase):
         self.assertNotIn("      ember:", text)
         self.assertNotIn("deepseek-v4p1-flash:", text)
         self.assertNotIn("deepseek-v4p1-flash-1017:", text)
+        self.assertNotIn("      ember-1:", text)
         self.assertTrue(any(c == "ember" for c in changed))
 
     def test_appends_new_blocks_in_alphabetical_position(self) -> None:
         out, changed = self.executor(MODELS.splitlines(keepends=True), CATALOG)
         text = "".join(out)
-        # alphabetically: auto < ditto-support < dittoaicoder < ember-1 < glm-5.3 < kimi-k3
+        # alphabetically: auto < ditto-support < dittoaicoder < glm-5.3 < kimi-k3 (ember-1 is excluded)
         self.assertIn("      auto:\n        name: Auto\n", text)
         self.assertIn("      ditto-support:\n        name: Ditto Support\n", text)
         self.assertIn("      kimi-k3:\n        name: Kimi K3\n", text)

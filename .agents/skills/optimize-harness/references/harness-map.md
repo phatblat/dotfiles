@@ -125,7 +125,7 @@ with new measurements, not with a fresh reading of the same config.
 - **`just audit-ignored-config` lives in `.config/just/agents.just`**, imported by the
   checkout's `justfile` (`~/dev/dotfiles`; `~/justfile` no longer exists). Grepping the
   justfile alone reports it missing.
-- **Claude's five `PASEO_TERMINAL_ID` hooks are live**, not stale: Paseo is installed at
+- **Claude's six `PASEO_TERMINAL_ID` hooks are live**, not stale: Paseo is installed at
   `/Applications/Agents/Paseo.app` with a running daemon under `~/.paseo/`.
 - **`hub` p95 of 600,003ms, `ask` p95 of ~84 minutes, `wait` p95 of 361s, and `eval` p95 of 66s are
   blocking-wait ceilings, human think time, or long-running work, not tool latency. Exclude blocking

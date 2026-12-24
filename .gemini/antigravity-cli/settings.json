@@ -5,7 +5,7 @@
     "project": "octopad-antigravity",
     "location": "us"
   },
-  "model": "Gemini 3.8 Flash (Medium)",
+  "model": "Gemini Hydrogen (Medium)",
   "notifications": true,
   "permissions": {
     "allow": [

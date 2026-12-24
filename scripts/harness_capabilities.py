@@ -393,9 +393,20 @@ CAPABILITIES: list[Capability] = [
                 parity="unknown", surface="`disable-model-invocation: true`"
             ),
             "codex": Cell(
-                parity="unknown",
+                parity="aligned",
+                mode="native",
                 surface=(
                     "`agents/openai.yaml` `policy.allow_implicit_invocation: false`"
+                ),
+                evidence=Evidence(
+                    kind="runtime",
+                    ref="codex debug prompt-input omits allow_implicit_invocation: false skills",
+                    version="codex-cli 0.180.0",
+                    date="2026-12-23",
+                ),
+                note=(
+                    "Removes flagged procedural skills from the model-visible list; "
+                    "explicit `$<name>` invocation still works"
                 ),
             ),
             "opencode": Cell(
@@ -422,15 +433,19 @@ CAPABILITIES: list[Capability] = [
             "pi": Cell(parity="unknown", surface="Local adapter or command wrapper"),
             "omp": Cell(parity="unknown", surface="Local adapter or command wrapper"),
             "antigravity": Cell(
-                parity="absent",
-                mode="none",
-                surface="No per-skill invocation policy field",
+                parity="aligned",
+                mode="native",
+                surface="`disable-model-invocation: true` in `SKILL.md`",
                 evidence=Evidence(
-                    kind="docs",
-                    ref="https://antigravity.google/docs/skills.md",
-                    date="2026-12-07",
+                    kind="runtime",
+                    ref="agy 1.6.1 <skills> list omits all 26 disable-model-invocation: true skills",
+                    version="1.6.1",
+                    date="2026-12-23",
                 ),
-                note="Native .agents/skills discovery loads all skills; no per-skill allow_implicit_invocation equivalent.",
+                note=(
+                    "Native .agents/skills discovery honors `disable-model-invocation: true` "
+                    "(58/84 skills advertised; all 26 flagged procedural skills hidden from model)"
+                ),
             ),
         },
     ),
@@ -484,7 +499,8 @@ CAPABILITIES: list[Capability] = [
             "opencode": Cell(
                 parity="unknown",
                 surface=(
-                    "`permission.skill` controls skill loading, not tool preapproval"
+                    '`permissions` (`action: "skill"`) controls skill loading, '
+                    "not tool preapproval"
                 ),
             ),
             "pi": Cell(parity="unknown", surface="Extension or settings adapter"),
@@ -731,7 +747,24 @@ CAPABILITIES: list[Capability] = [
                 surface="Agent TOML permissions/sandbox and inherited MCP config",
             ),
             "opencode": Cell(
-                parity="unknown", surface="Agent `permission` and `tools`"
+                parity="aligned",
+                mode="adapter",
+                surface=(
+                    "`agents.<name>.permissions` in `opencode.jsonc` and "
+                    "agent frontmatter `permission`"
+                ),
+                artifacts=("~/.config/opencode/opencode.jsonc",),
+                evidence=Evidence(
+                    kind="runtime",
+                    ref="opencode debug agents",
+                    version="opencode v2.6.6",
+                    date="2026-12-23",
+                ),
+                note=(
+                    "V2 per-agent `permissions` rules restrict explore/plan/summary/title "
+                    "and inherit every `OPENCODE_READ_DENY_PATTERNS` credential read "
+                    "deny across all agents"
+                ),
             ),
             "pi": Cell(parity="unknown", surface="Extension-enforced guard"),
             "omp": Cell(
@@ -801,7 +834,8 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="probe",
                     ref="cli_output_contains",
-                    date="2026-12-08",
+                    version="opencode v2.6.6",
+                    date="2026-12-23",
                 ),
                 probe={
                     "kind": "cli_output_contains",
@@ -811,11 +845,10 @@ CAPABILITIES: list[Capability] = [
                 },
                 note=(
                     "V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts "
-                    "verified loaded via opencode plugin list; the V2 hook names "
-                    "(ctx.tool.hook execute.before, ctx.session.hook compaction) "
-                    "and config keys were seen only as strings in the opencode 2.4.1 "
-                    "binary and are not runtime-verified, so a wrong hook name "
-                    "would load but never fire; guard `prompt` verdicts block"
+                    "verified loaded via opencode plugin list and opencode.log "
+                    "(loading plugin, 0 errors on opencode v2.6.6); live "
+                    "ctx.tool.hook execute.before blocking is not yet runtime-verified "
+                    "in a live session; guard `prompt` verdicts block"
                 ),
                 next_action=(
                     "Runtime-verify that the V2 execute.before hook fires and "
@@ -942,10 +975,24 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(kind="local", ref="just harness-check"),
             ),
             "antigravity": Cell(
-                parity="aligned",
-                mode="adapter",
+                parity="partial",
+                mode="native",
+                surface="`permissions.allow` in `~/.gemini/antigravity-cli/settings.json`",
                 artifacts=("~/.gemini/antigravity-cli/settings.json",),
-                evidence=Evidence(kind="local", ref="just harness-check"),
+                evidence=Evidence(
+                    kind="local",
+                    ref="~/.gemini/antigravity-cli/settings.json",
+                    version="1.6.3",
+                    date="2026-12-23",
+                ),
+                note=(
+                    "Hand-maintained native allowlist in ~/.gemini/antigravity-cli/settings.json; "
+                    "not generated by scripts/agent-harnesses.py"
+                ),
+                next_action=(
+                    "Decide with the Codex cell whether to render the allowlist from "
+                    "harness_policy.py or record native hand-maintenance as aligned"
+                ),
             ),
             "omp": Cell(
                 parity="aligned",
@@ -968,7 +1015,10 @@ CAPABILITIES: list[Capability] = [
                 ),
                 note=(
                     "Hand-maintained prefix_rule entries exist in "
-                    "~/.codex/rules/default.rules; not generated from harness_policy.py"
+                    "~/.codex/rules/default.rules; not generated from harness_policy.py. "
+                    "The `workspace-hardened` read denies apply to every sandboxed "
+                    "subprocess and leave ~/.config/gh/hosts.yml readable, because gh "
+                    "fails on every command without it"
                 ),
                 next_action=(
                     "Decide whether to render ~/.codex/rules/*.rules from "
@@ -1025,9 +1075,14 @@ CAPABILITIES: list[Capability] = [
             "opencode": Cell(
                 parity="aligned",
                 mode="adapter",
-                surface="`permission.edit`",
+                surface='`permissions` array (`action: "edit"`)',
                 artifacts=("~/.config/opencode/opencode.jsonc",),
-                evidence=Evidence(kind="local", ref="just harness-check"),
+                evidence=Evidence(
+                    kind="local",
+                    ref="just harness-check",
+                    version="opencode v2.6.6",
+                    date="2026-12-23",
+                ),
                 note="Resolved default: ask",
             ),
             "antigravity": Cell(
@@ -1116,8 +1171,8 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="runtime",
                     ref="pi mcp --help + commit 5574124",
-                    version="1.8.0",
-                    date="2026-12-10",
+                    version="1.11.0",
+                    date="2026-12-23",
                 ),
                 note=(
                     "no generated harness MCP config deploys the `$HOME`-wide "
@@ -1179,13 +1234,28 @@ CAPABILITIES: list[Capability] = [
                 surface="Agent TOML `model`, `model_reasoning_effort`",
             ),
             "opencode": Cell(
-                parity="unknown", surface="Global or agent `model`; `small_model`"
+                parity="unknown", surface="Global `model` or `agents.<name>.model`"
             ),
             "pi": Cell(
                 parity="unknown", surface="`defaultModel`, `defaultThinkingLevel`"
             ),
             "omp": Cell(parity="unknown", surface="modelRoles, defaultThinkingLevel"),
-            "antigravity": Cell(parity="unknown", surface="Not verified in adapter"),
+            "antigravity": Cell(
+                parity="partial",
+                mode="native",
+                surface="`--effort` (`none|low|medium|high|xhigh|max`)",
+                evidence=Evidence(
+                    kind="docs",
+                    ref="agy --help",
+                    version="1.6.3",
+                    date="2026-12-23",
+                ),
+                note="Native per-session flag exists; no shared skill or agent intent maps to it",
+                next_action=(
+                    "Map shared skill/agent effort intent to Antigravity agents or "
+                    "settings, then verify with an artifact"
+                ),
+            ),
         },
     ),
     Capability(

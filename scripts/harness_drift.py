@@ -33,6 +33,7 @@ import json
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +59,7 @@ _CELL_FIELDS = (
 )
 
 _CLI_TIMEOUT = 5
+_OPENCODE_COLD_RETRY_DELAY = 0.75
 
 
 def run_probe(slug: str, probe: dict[str, str], *, home: Path) -> dict[str, str]:
@@ -132,7 +134,30 @@ def _run_cli_probe(slug: str, probe: dict[str, str]) -> dict[str, str]:
             return {"result": "pass", "detail": printed}
         return {"result": "fail", "detail": f"{printed} exited {result.returncode}"}
     pattern = probe.get("pattern", "")
-    if re.search(pattern, result.stdout + result.stderr) is None:
+    combined = result.stdout + result.stderr
+    if (
+        re.search(pattern, combined) is None
+        and slug == "opencode"
+        and kind == "cli_output_contains"
+        and args == ["plugin", "list"]
+        and "No plugins found" in combined
+    ):
+        # OpenCode V2 boots per-directory location services asynchronously on
+        # a cold directory, so the first `plugin list` call can race ahead of
+        # plugin load and report "No plugins found". Retry once after warmup.
+        time.sleep(_OPENCODE_COLD_RETRY_DELAY)
+        try:
+            result = subprocess.run(
+                [binary, *args],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=_CLI_TIMEOUT,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return {"result": "unavailable", "detail": f"{name}: {exc}"}
+        combined = result.stdout + result.stderr
+    if re.search(pattern, combined) is None:
         return {"result": "fail", "detail": f"{printed} output lacks {pattern}"}
     return {"result": "pass", "detail": f"{printed} output matches {pattern}"}
 

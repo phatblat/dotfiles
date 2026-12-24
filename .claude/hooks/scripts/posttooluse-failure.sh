@@ -4,9 +4,13 @@
 
 set -euo pipefail
 
-INPUT=$(cat)
-TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // "unknown"')
-ERROR=$(echo "$INPUT" | jq -r '.error // .stderr // "no details"' | head -c 500)
+command -v jq >/dev/null 2>&1 || exit 0
+
+INPUT=$(cat || true)
+TOOL_NAME=$(printf '%s' "$INPUT" | jq -r '(.tool_name // "unknown") | tostring | gsub("\\s+"; " ") | .[0:128]' 2>/dev/null || true)
+TOOL_NAME="${TOOL_NAME:-unknown}"
+ERROR=$(printf '%s' "$INPUT" | jq -r '(.error // .stderr // "no details") | tostring | gsub("\\s+"; " ") | .[0:200]' 2>/dev/null || true)
+ERROR="${ERROR:-no details}"
 
 LOG_DIR="$HOME/.claude/logs"
 mkdir -p "$LOG_DIR"
@@ -17,5 +21,4 @@ if [ -f "$LOG_FILE" ] && [ "$(stat -f%z "$LOG_FILE" 2>/dev/null || stat -c%s "$L
   mv "$LOG_FILE" "$LOG_FILE.old"
 fi
 
-error_sanitized=$(printf '%s' "$ERROR" | tr '\n' ' ' | head -c 200)
-printf '[%s] FAIL tool=%s error=%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$TOOL_NAME" "$error_sanitized" >> "$LOG_FILE"
+printf '[%s] FAIL tool=%s error=%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$TOOL_NAME" "$ERROR" >> "$LOG_FILE"

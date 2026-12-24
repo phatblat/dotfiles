@@ -39,7 +39,7 @@
     "chromeStyle": "shell",
     "liveWallpaperFrameRate": "60",
     "metrics": {
-      "chromeFontSize": 16
+      "chromeFontSize": 18
     },
     "theme": "light:Apple System Colors Light,dark:Banana Blueberry",
     "wallpaperLighting": true

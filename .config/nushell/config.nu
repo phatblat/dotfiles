@@ -689,7 +689,9 @@ if ($mise_init | path expand | path exists) {
 # Use optional access in case mise values are not yet available during config parsing.
 let _editor_gui = ($env.EDITOR_GUI? | default "zed")
 $env.EDITOR = $_editor_gui
-$env.VISUAL = "mdp-edit"
+# Callers of $VISUAL (git, jj, omp Ctrl+G, crontab -e) re-read the file when it
+# exits, so it must block; run `mdp` directly for a non-blocking Markdown preview.
+$env.VISUAL = $"($_editor_gui) ($env.WAIT_FLAG_GUI? | default '--wait')"
 
 # Keep user-managed binaries behind Homebrew and mise tools.
 $env.PATH ++= [($nu.home-dir | path join '.local' 'bin')]

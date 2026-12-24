@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.config/gh/hosts.yml"
+  },
+  "harness": "claude",
+  "path": "/Users/phatblat/.config/gh/hosts.yml",
+  "tool": "read"
+}

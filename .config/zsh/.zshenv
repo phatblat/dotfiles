@@ -16,3 +16,6 @@ export PATH="$PATH:$HOME/.puro/envs/default/flutter/bin" # Added by Puro
 export PURO_ROOT="/Users/phatblat/.puro" # Added by Puro
 export PUB_CACHE="/Users/phatblat/.puro/shared/pub_cache" # Added by Puro
 . "$HOME/.cargo/env"
+export DITTO_AGY_KIT_ROOT="$HOME/dev/_GETDITTO/ditto-agent-mesh"
+export DITTO_AGY_TERMINAL="ghostty"
+export DITTO_AGY_BACKEND="agy"

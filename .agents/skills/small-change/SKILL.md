@@ -3,7 +3,7 @@ name: small-change
 description: "Make a small change in the main session, then review it through isolated fact, standards and final passes"
 metadata:
   argument-hint: "<description of the change>"
-source: https://github.com/mkrtchian/spec-driven-dev (v1.11.0)
+  source: https://github.com/mkrtchian/spec-driven-dev (v1.11.0)
 disable-model-invocation: true
 ---
 

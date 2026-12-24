@@ -55,7 +55,24 @@ NU_AUTOLOAD="$HOME/.config/nushell/autoload"
     rm -rf "$fakebindir"
 
     [ "$status" -eq 0 ]
-    [ "$output" = $'--no-alt-screen\n--profile\nmain\n--version' ]
+    [ "$output" = $'--no-alt-screen\n--no-daemon\n--profile\nmain\n--version' ]
+}
+
+@test "cxr: forwards resume arguments through cx" {
+    local fakebindir
+    fakebindir="$(mktemp -d)"
+    printf '#!/bin/sh\nprintf "%%s\\n" "$@"\n' >"$fakebindir/codex"
+    chmod +x "$fakebindir/codex"
+
+    run env PATH="$fakebindir:$PATH" nu --no-config-file -c "
+        source '$NU_AUTOLOAD/cx.nu'
+        source '$NU_AUTOLOAD/cxr.nu'
+        cxr abc123 --model o3
+    "
+    rm -rf "$fakebindir"
+
+    [ "$status" -eq 0 ]
+    [ "$output" = $'--no-alt-screen\n--no-daemon\n--profile\nmain\nresume\n--all\n--include-non-interactive\nabc123\n--model\no3' ]
 }
 
 # ---------------------------------------------------------------------------

@@ -13,15 +13,30 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.355 (Claude Code) · 2026-12-21 | native Claude agents include these plus additional specialists |
-| codex | aligned | native | - | probe · codex-cli 0.179.0 · 2026-12-21 | native Codex TOML agents |
-| opencode | aligned | adapter | - | probe · opencode v2.6.6 · 2026-12-21 | generated agent config |
+| claude | aligned | native | - | probe · 2.1.357 (Claude Code) · 2026-12-23 | native Claude agents include these plus additional specialists |
+| codex | aligned | native | - | probe · codex-cli 0.180.0 · 2026-12-23 | native Codex TOML agents |
+| opencode | aligned | adapter | - | probe · opencode v2.6.7 · 2026-12-23 | generated agent config |
 | pi | absent | none | No agent registry or subagent support in Pi 1.10.0 | docs · 1.10.0 · 2026-12-16 | Pi 1.10.0 has no agent registry or subagent support; no adapter is generated |
-| omp | aligned | native | - | probe · omp/19.8.9 · 2026-12-21 | generated from shared specialist definitions |
-| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.6.1 · 2026-12-21 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
+| omp | aligned | native | - | probe · omp/19.8.11 · 2026-12-23 | generated from shared specialist definitions |
+| antigravity | aligned | adapter | ~/.agents/harness/adapters/antigravity/agents/*.md | probe · 1.6.3 · 2026-12-23 | generated Antigravity agent wrappers load and delegate in isolated subagent contexts (verified live via `cli-expert`) |
+
+### agents.tool_restrictions · p1
+
+A delegated specialist runs with the tool set its definition allows, enforced by the harness or by the shared guard.
+
+Porting: Prefer native agent configuration; use shared hooks for cross-harness safety.
+Note: Shared harness guard covers only normalized shell/write/edit safety.
+
+| Harness | Parity | Mode | Native surface | Evidence | Note |
+|---|---|---|---|---|---|
+| claude | unknown | none | Agent `tools`, `disallowedTools`, `permissionMode` | - | - |
+| codex | unknown | none | Agent TOML permissions/sandbox and inherited MCP config | - | - |
+| opencode | aligned | adapter | `agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission` | runtime · opencode v2.6.6 · 2026-12-23 | V2 per-agent `permissions` rules restrict explore/plan/summary/title and inherit every `OPENCODE_READ_DENY_PATTERNS` credential read deny across all agents |
+| pi | unknown | none | Extension-enforced guard | - | - |
+| omp | unknown | none | Generated agent wrappers in ~/.omp/agent/agents | - | - |
+| antigravity | unknown | none | Generated hook/guard adapter | - | - |
 
 ### Not yet researched
 
-- `agents.tool_restrictions` · p1 — A delegated specialist runs with the tool set its definition allows, enforced by the harness or by the shared guard.
 - `agents.user_defined` · p1 — The shared specialist agents are registerable as named agents the harness can select.
 - `agents.delegation_isolation` · p1 — A delegated subagent runs in its own context window and returns a summary rather than inlining into the parent transcript.

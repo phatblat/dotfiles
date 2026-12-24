@@ -16,7 +16,7 @@
 "aqua:ast-grep/ast-grep" = "0.51.4"
 "aqua:astral-sh/ruff" = "0.17.8"
 "aqua:astral-sh/uv" = "0.14.0"
-"aqua:aws/aws-cli" = { version = "2.44.6", symlink_bins = "true" }
+"aqua:aws/aws-cli" = { version = "2.44.7", symlink_bins = "true" }
 "aqua:bats-core/bats-core" = "1.14.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
 "aqua:bazelbuild/buildtools/buildifier" = "10.3.0"
@@ -44,7 +44,7 @@
 "aqua:FiloSottile/mkcert" = "1.4.4"
 "aqua:git-lfs/git-lfs" = "3.8.1"
 "aqua:gitleaks/gitleaks" = "8.30.1"
-"aqua:google-antigravity/antigravity-cli" = "1.6.1"
+"aqua:google-antigravity/antigravity-cli" = "1.6.2"
 "aqua:gradle/gradle-distributions" = "9.9.4"
 "aqua:hashicorp/packer" = "1.16.3"
 "aqua:hashicorp/terraform" = "1.17.3"
@@ -108,13 +108,13 @@
 "core:python" = "3.15.3"
 "core:ruby" = "4.0.10"
 "core:rust" = "1.100.1"
-"github:can1357/oh-my-pi" = { version = "19.8.11", rename_exe = "omp" }
+"github:can1357/oh-my-pi" = { version = "19.8.12", rename_exe = "omp" }
 "github:cirruslabs/softnet" = "0.26.0"
 "github:DataDog/pup" = "3.2.8"
 "github:Dicklesworthstone/beads_rust" = "0.7.6"
 "github:diggerhq/opencomputer" = "0.6.0.50"
 "github:docker/compose" = "5.8.1"
-"github:dolthub/dolt" = "2.8.6"
+"github:dolthub/dolt" = "2.9.0"
 "github:duckdb/duckdb" = "2.0.1"
 "github:fialhosoft/agentlink" = "0.0.1"
 "github:Infisical/cli" = { version = "0.46.4", asset_pattern = "cli_{{ version }}_darwin_arm64.tar.gz" }
@@ -124,21 +124,21 @@
 "github:nicklockwood/SwiftFormat" = { version = "0.64.8", no_app = "true", rename_exe = "swiftformat" }
 "github:nushell/nushell" = { version = "0.118.0", version_prefix = "" }
 "github:phatblat/wt" = "1.1.0"
-"github:raine/aven" = "0.1.57"
+"github:raine/aven" = "0.1.58"
 "github:schpet/linear-cli" = "4.3.0"
 "go:golang.org/x/tools/gopls" = "0.25.0"
-"npm:@anthropic-ai/claude-code" = { version = "2.1.356", allow_builds = [
+"npm:@anthropic-ai/claude-code" = { version = "2.1.357", allow_builds = [
   "@anthropic-ai/claude-code",
 ] }
 "npm:@babel/cli" = "8.1.8"
-"npm:@getpaseo/cli" = "0.22.2"
+"npm:@getpaseo/cli" = "0.22.3"
 "npm:@googleworkspace/cli" = "0.22.5"
-"npm:@opencode/cli" = { version = "2.6.6", allow_builds = ["@opencode/cli"] }
+"npm:@opencode/cli" = { version = "2.6.7", allow_builds = ["@opencode/cli"] }
 "npm:@sentry/wizard" = "10.0.0"
 "npm:@vtsls/language-server" = "0.3.0"
 "npm:bash-language-server" = "5.8.1"
 "npm:claudekit" = "0.9.5"
-"npm:ctx7" = "0.13.6"
+"npm:ctx7" = "0.13.8"
 "npm:gastown-gui" = "0.9.4"
 "npm:gtop" = "1.1.5"
 "npm:jsonlint" = "1.6.3"
@@ -146,7 +146,7 @@
 "npm:markdownlint-cli2" = "0.25.0"
 "npm:pnpm" = "12.30.1"
 "npm:prettier" = "3.10.3"
-"npm:renovate" = "45.47.4"
+"npm:renovate" = "45.49.2"
 "npm:standard-readme-spec" = "1.3.1"
 "npm:typescript" = "7.1.2"
 "npm:typescript-language-server" = "6.1.0"

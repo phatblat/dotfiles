@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "deny",
+    "reason": "protected file blocked: /Users/phatblat/.gemini/installation_id"
+  },
+  "harness": "antigravity",
+  "path": "/Users/phatblat/.gemini/installation_id",
+  "tool": "read"
+}

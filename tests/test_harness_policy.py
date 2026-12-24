@@ -23,7 +23,7 @@ class BashRulesTests(unittest.TestCase):
 
     def test_matches_pre_change_snapshot(self) -> None:
         before = json.loads(BASELINE.read_text())
-        for style in ("claude-deny", "antigravity", "opencode", "omp"):
+        for style in ("claude-deny", "opencode", "omp"):
             self.assertEqual(harness_policy.bash_rules(style), before[style], style)
         self.assertEqual(harness_policy.bash_rules("claude"), before["claude"]["rules"])
         self.assertEqual(harness_policy.OMP_APPROVAL_MODE, before["modes"]["omp_approval_mode"])
@@ -51,11 +51,19 @@ class BashRulesTests(unittest.TestCase):
             "tee",
             "cmp",
             "prettier",
+            "printenv",
             "shfmt",
+            "timeout",
+            "xargs",
+            "env",
         ):
             self.assertNotIn(f"{reader}*", opencode_rules)
             self.assertNotIn(reader, opencode_rules)
         self.assertEqual(harness_policy.MCP_SERVERS, {})
+
+    def test_antigravity_style_removed(self) -> None:
+        with self.assertRaises(ValueError):
+            harness_policy.bash_rules("antigravity")
 
 
 if __name__ == "__main__":

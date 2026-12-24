@@ -34,19 +34,23 @@ MODELS_YML = (
 
 # Casper id -> Fireworks model id (from the pricing-page link URLs)
 CASPER_TO_FIREWORKS = {
-    "ember-1": "ember-1",
     "glm-5.3": "glm-5p3",
     "glm-5.3-flash": "glm-5p3-flash",
     "kimi-k3": "kimi-k3",
     "kimi-k3p1-pro": "kimi-k3p1-pro",
-    "minimax-m3": "minimax-m3",
     "qwen3.8-max": "qwen3p8-max",
 }
-# Catalog ids deliberately not exposed for coding use (policy: no DeepSeek for
-# coding). /v1/models lists the whole catalog regardless of entitlement, so
-# these appear in the catalog and in discovery; the sync neither prices them
+# Catalog ids deliberately not exposed for coding use: DeepSeek ids by policy
+# (no DeepSeek for coding); ember-1 and minimax-m3 because they were removed
+# from the casper profile. /v1/models lists the whole catalog regardless of
+# entitlement, so these appear in the catalog and in discovery; the sync neither prices them
 # nor adds overrides, and does not fail closed on them.
-EXCLUDED_MODELS = {"deepseek-v4p1-flash", "deepseek-v4p1-flash-1017"}
+EXCLUDED_MODELS = {
+    "deepseek-v4p1-flash",
+    "deepseek-v4p1-flash-1017",
+    "ember-1",
+    "minimax-m3",
+}
 # Models Casper serves unmetered (FREE in the admin catalog at
 # https://casper.ditto.live/catalog). The unmetered flag lives in Casper's
 # admin DB and /v1/models deliberately does not expose it, so this list is

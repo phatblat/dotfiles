@@ -8,17 +8,43 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.355 (Claude Code) | 2026-08-29 | 2.1.353 (Claude Code) |
-| codex | codex-cli 0.179.0 | 2026-08-29 | codex-cli 0.178.0 |
-| opencode | opencode v2.6.6 | 2026-08-29 | opencode v2.6.4 |
-| pi | 1.10.0 | 2026-08-29 | 1.9.0 |
-| omp | omp/19.8.9 | 2026-08-29 | omp/19.8.6 |
-| antigravity | 1.6.1 | 2026-08-29 | 1.6.0 |
+| claude | 2.1.357 (Claude Code) | 2026-08-29 | 2.1.356 (Claude Code) |
+| codex | codex-cli 0.180.0 | 2026-08-29 | codex-cli 0.179.0 |
+| opencode | opencode v2.6.7 | 2026-08-29 | opencode v2.6.6 |
+| pi | 1.11.0 | 2026-08-29 | 1.10.0 |
+| omp | omp/19.8.11 | 2026-08-29 | omp/19.8.9 |
+| antigravity | 1.6.3 | 2026-08-29 | 1.6.1 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 | opencode v2.6.7 |
+| 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) | 2.1.357 (Claude Code) |
+| 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial | 1.6.3 |
+| 2026-12-23 | antigravity | models.effort | parity | aligned | partial | 1.6.3 |
+| 2026-12-23 | pi | - | version | 1.10.0 | 1.11.0 | 1.11.0 |
+| 2026-12-23 | omp | - | version | omp/19.8.9 | omp/19.8.11 | omp/19.8.11 |
+| 2026-12-23 | codex | - | version | codex-cli 0.179.0 | codex-cli 0.180.0 | codex-cli 0.180.0 |
+| 2026-12-23 | claude | - | version | 2.1.355 (Claude Code) | 2.1.356 (Claude Code) | 2.1.356 (Claude Code) |
+| 2026-12-23 | antigravity | - | version | 1.6.1 | 1.6.3 | 1.6.3 |
+| 2026-12-23 | opencode | skills.tool_preapproval | surface | `permission.skill` controls skill loading, not tool preapproval | `permissions` (`action: "skill"`) controls skill loading, not tool preapproval | opencode v2.6.6 |
+| 2026-12-23 | opencode | permissions.approval_modes | surface | `permission.edit` | `permissions` array (`action: "edit"`) | opencode v2.6.6 |
+| 2026-12-23 | opencode | models.effort | surface | Global or agent `model`; `small_model` | Global `model` or `agents.<name>.model` | opencode v2.6.6 |
+| 2026-12-23 | opencode | hooks.safety | probe | fail | pass | opencode v2.6.6 |
+| 2026-12-23 | opencode | agents.tool_restrictions | surface | Agent `permission` and `tools` | `agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission` | opencode v2.6.6 |
+| 2026-12-23 | opencode | agents.tool_restrictions | mode | none | adapter | opencode v2.6.6 |
+| 2026-12-23 | opencode | agents.tool_restrictions | parity | unknown | aligned | opencode v2.6.6 |
+| 2026-12-23 | codex | skills.manual_only | mode | none | native | codex-cli 0.180.0 |
+| 2026-12-23 | codex | skills.manual_only | parity | unknown | aligned | codex-cli 0.180.0 |
+| 2026-12-23 | antigravity | skills.manual_only | surface | No per-skill invocation policy field | `disable-model-invocation: true` in `SKILL.md` | 1.6.3 |
+| 2026-12-23 | antigravity | skills.manual_only | mode | none | native | 1.6.3 |
+| 2026-12-23 | antigravity | skills.manual_only | parity | absent | aligned | 1.6.3 |
+| 2026-12-23 | antigravity | permissions.rules | surface | - | `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` | 1.6.3 |
+| 2026-12-23 | antigravity | permissions.rules | mode | adapter | native | 1.6.3 |
+| 2026-12-23 | antigravity | models.effort | surface | Not verified in adapter | `--effort` (`none\|low\|medium\|high\|xhigh\|max`) | 1.6.3 |
+| 2026-12-23 | antigravity | models.effort | mode | none | native | 1.6.3 |
+| 2026-12-23 | antigravity | models.effort | parity | unknown | aligned | 1.6.3 |
 | 2026-12-22 | omp | - | version | omp/19.8.6 | omp/19.8.9 | omp/19.8.9 |
 | 2026-12-22 | claude | - | version | 2.1.353 (Claude Code) | 2.1.355 (Claude Code) | 2.1.355 (Claude Code) |
 | 2026-12-21 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.6.6 |
@@ -193,29 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-18 | antigravity | - | version | 1.2.3 | 1.5.7 | 1.5.7 |
 | 2026-11-18 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.3.0 |
 | 2026-11-16 | omp | - | version | omp/18.20.2 | omp/18.21.0 | omp/18.21.0 |
-| 2026-11-16 | claude | - | version | 2.1.314 (Claude Code) | - | - |
-| 2026-11-16 | antigravity | - | version | 1.5.7 | 1.2.3 | 1.2.3 |
-| 2026-11-16 | opencode | maintenance.config_validation | probe | pass | unavailable | opencode v2.3.0 |
-| 2026-11-15 | opencode | - | version | opencode v2.2.7 | opencode v2.3.0 | opencode v2.3.0 |
-| 2026-11-15 | omp | - | version | omp/18.20.0 | omp/18.20.2 | omp/18.20.2 |
-| 2026-11-15 | codex | - | version | codex-cli 0.167.2 | codex-cli 0.169.0 | codex-cli 0.169.0 |
-| 2026-11-14 | omp | - | version | omp/18.19.0 | omp/18.20.0 | omp/18.20.0 |
-| 2026-11-14 | crush | - | version | crush version v0.100.0 | crush version v0.101.0 | crush version v0.101.0 |
-| 2026-11-14 | codex | - | version | codex-cli 0.167.1 | codex-cli 0.167.2 | codex-cli 0.167.2 |
-| 2026-11-14 | claude | - | version | 2.1.322 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
-| 2026-11-14 | antigravity | - | version | 1.2.3 | 1.5.7 | 1.5.7 |
-| 2026-11-12 | omp | - | version | omp/18.18.8 | omp/18.19.0 | omp/18.19.0 |
-| 2026-11-12 | codex | - | version | codex-cli 0.167.0 | codex-cli 0.167.1 | codex-cli 0.167.1 |
-| 2026-11-12 | claude | - | version | 2.1.314 (Claude Code) | 2.1.322 (Claude Code) | 2.1.322 (Claude Code) |
-| 2026-11-12 | antigravity | - | version | 1.5.4 | 1.2.3 | 1.2.3 |
-| 2026-11-11 | pi | - | version | 1.5.1 | 1.5.2 | 1.5.2 |
-| 2026-11-11 | opencode | - | version | opencode v2.2.6 | opencode v2.2.7 | opencode v2.2.7 |
-| 2026-11-11 | omp | - | version | omp/18.18.7 | omp/18.18.8 | omp/18.18.8 |
-| 2026-11-11 | claude | - | version | 2.1.322 (Claude Code) | 2.1.314 (Claude Code) | 2.1.314 (Claude Code) |
-| 2026-11-11 | antigravity | - | version | 1.2.3 | 1.5.4 | 1.5.4 |
-| 2026-11-11 | pi | - | version | 1.5.0 | 1.5.1 | 1.5.1 |
-| 2026-11-11 | omp | - | version | omp/18.14.1 | omp/18.18.7 | omp/18.18.7 |
-| 2026-11-11 | claude | - | version | 2.1.251 (Claude Code) | 2.1.322 (Claude Code) | 2.1.322 (Claude Code) |
-| 2026-11-11 | claude | skills.shared | mode | shared | adapter | 2.1.322 (Claude Code) |
-| 2026-11-11 | claude | skills.shared | parity | aligned | partial | 2.1.322 (Claude Code) |
-| 2026-11-11 | claude | instructions.global | mode | shared | adapter | 2.1.322 (Claude Code) |

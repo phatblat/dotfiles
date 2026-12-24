@@ -1,9 +1,9 @@
 ---
 name: implement-plan
 description: "Spec-driven-dev (SDD) pipeline, explicit invocation only (`$implement-plan`): execute a write-plan plan step by step through sdd-* implementer, hardener, fact-check and review agents. For the default plan workflow (PLAN.md) use executing-plans or subagent-driven-development."
-source: https://github.com/mkrtchian/spec-driven-dev (v1.11.0)
 metadata:
   argument-hint: "<path-to-plan.md>"
+  source: https://github.com/mkrtchian/spec-driven-dev (v1.11.0)
 disable-model-invocation: true
 ---
 
