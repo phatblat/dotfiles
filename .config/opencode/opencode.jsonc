@@ -722,7 +722,7 @@
     {
       "action": "read",
       "effect": "deny",
-      "resource": "~/.gemini/antigravity/conversation_summaries.db"
+      "resource": "~/.gemini/antigravity/conversation_summaries.db*"
     },
     {
       "action": "read",
@@ -742,7 +742,7 @@
     {
       "action": "read",
       "effect": "deny",
-      "resource": "~/.gemini/antigravity-cli/conversation_summaries.db"
+      "resource": "~/.gemini/antigravity-cli/conversation_summaries.db*"
     },
     {
       "action": "read",
@@ -762,7 +762,7 @@
     {
       "action": "read",
       "effect": "deny",
-      "resource": "~/.gemini/antigravity-ide/conversation_summaries.db"
+      "resource": "~/.gemini/antigravity-ide/conversation_summaries.db*"
     },
     {
       "action": "read",
