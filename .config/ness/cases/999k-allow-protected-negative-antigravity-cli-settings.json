@@ -1,0 +1,12 @@
+{
+  "command": null,
+  "content": null,
+  "cwd": null,
+  "expected": {
+    "decision": "allow",
+    "reason": ""
+  },
+  "harness": "antigravity",
+  "path": "/Users/phatblat/.gemini/antigravity-cli/settings.json",
+  "tool": "read"
+}

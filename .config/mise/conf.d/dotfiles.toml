@@ -3684,6 +3684,26 @@ source = "~/dev/dotfiles/.config/ness/cases/999h-deny-protected-read-antigravity
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.config/ness/cases/999i-deny-protected-read-gemini-installation-id.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999i-deny-protected-read-gemini-installation-id.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999j-deny-protected-read-antigravity-ide-conversations.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999j-deny-protected-read-antigravity-ide-conversations.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999k-allow-protected-negative-antigravity-cli-settings.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999k-allow-protected-negative-antigravity-cli-settings.json"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.config/ness/cases/999l-allow-protected-negative-gh-config.json"]
+source = "~/dev/dotfiles/.config/ness/cases/999l-allow-protected-negative-gh-config.json"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.config/ness/policy.toml"]
 source = "~/dev/dotfiles/.config/ness/policy.toml"
 mode = "symlink"
