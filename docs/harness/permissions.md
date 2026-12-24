@@ -14,7 +14,7 @@ Verify: `just harness-check`
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
 | claude | aligned | adapter | - | local · - · - | - |
-| codex | partial | native | `prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum | local · codex-cli 0.174.0 · 2026-12-08 | Hand-maintained prefix_rule entries exist in ~/.codex/rules/default.rules; not generated from harness_policy.py |
+| codex | partial | native | `prefix_rule` entries in ~/.codex/rules/*.rules; sandbox_mode enum | local · codex-cli 0.174.0 · 2026-12-08 | Hand-maintained prefix_rule entries exist in ~/.codex/rules/default.rules; not generated from harness_policy.py. The `workspace-hardened` read denies apply to every sandboxed subprocess and leave ~/.config/gh/hosts.yml readable, because gh fails on every command without it |
 | opencode | aligned | adapter | - | local · - · - | - |
 | pi | absent | none | No native permission-rule surface; the shared guard runs via ~/.pi/agent/extensions/harness.ts | docs · - · - | - |
 | omp | aligned | adapter | tools.approvalMode + bash.patterns via just harness-perms-apply | local · - · - | - |

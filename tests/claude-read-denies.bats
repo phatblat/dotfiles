@@ -148,13 +148,7 @@ required_workspace = {
     "**/*.p12",
     "**/*.pem",
     "**/*.pfx",
-    # Narrower than the shared `**/*kubeconfig*`: Codex cannot re-allow a path
-    # under a deny glob, and that glob also denies reading the tracked ness
-    # case .config/ness/cases/074-deny-protected-write-kubeconfig.json.
-    "**/*kubeconfig",
-    "**/*kubeconfig*.yaml",
-    "**/*kubeconfig*.yml",
-    "**/kubeconfig*",
+    "**/*kubeconfig*",
     "**/.env",
     "**/.env.*",
     "**/.htpasswd",
@@ -164,8 +158,6 @@ required_workspace = {
     "**/id_rsa",
 }
 missing_ws = sorted(p for p in required_workspace if ws_fs.get(p) != "deny")
-if "**/*kubeconfig*" in ws_fs:
-    raise SystemExit("Codex `**/*kubeconfig*` deny blocks reading tracked ness case 074")
 if missing_home or missing_ws:
     raise SystemExit(
         f"Missing Codex deny rules: home={missing_home}, workspace={missing_ws}"

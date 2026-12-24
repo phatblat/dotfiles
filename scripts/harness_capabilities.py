@@ -1015,7 +1015,10 @@ CAPABILITIES: list[Capability] = [
                 ),
                 note=(
                     "Hand-maintained prefix_rule entries exist in "
-                    "~/.codex/rules/default.rules; not generated from harness_policy.py"
+                    "~/.codex/rules/default.rules; not generated from harness_policy.py. "
+                    "The `workspace-hardened` read denies apply to every sandboxed "
+                    "subprocess and leave ~/.config/gh/hosts.yml readable, because gh "
+                    "fails on every command without it"
                 ),
                 next_action=(
                     "Decide whether to render ~/.codex/rules/*.rules from "
