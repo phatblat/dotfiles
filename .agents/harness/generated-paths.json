@@ -455,6 +455,9 @@
   "~/.claude/skills/wt-move/SKILL.md": {
     "source": "~/.agents/skills/wt-move/SKILL.md"
   },
+  "~/.codex/AGENTS.md": {
+    "source": ""
+  },
   "~/.config/opencode/agents/ai-sdk-expert.md": {
     "source": "~/.codex/agents/ai-sdk-expert.toml"
   },

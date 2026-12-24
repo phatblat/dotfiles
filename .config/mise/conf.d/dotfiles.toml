@@ -229,6 +229,11 @@ source = "~/dev/dotfiles/.agents/harness/agy-plugins.lock.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/harness/codex-agents.md"]
+source = "~/dev/dotfiles/.agents/harness/codex-agents.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/harness/commands/2ndbrain.md"]
 source = "~/dev/dotfiles/.agents/harness/commands/2ndbrain.md"
 mode = "symlink"

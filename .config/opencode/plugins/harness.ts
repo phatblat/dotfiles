@@ -88,10 +88,21 @@ export default {
         const cwd = requestedCwd ? resolveAgainst(directory, requestedCwd) : directory;
         const checks: string[][] = [];
 
+        const requirePath = (value: string): string => {
+          if (!value.trim()) {
+            throw new Error("Blocked by shared harness guard: missing file path");
+          }
+          return value;
+        };
+
         if (tool === "shell" || tool === "bash") {
-          checks.push(["--tool", "bash", "--command", String(args.command || "")]);
+          const command = String(args.command || "");
+          if (!command.trim()) {
+            throw new Error("Blocked by shared harness guard: empty command");
+          }
+          checks.push(["--tool", "bash", "--command", command]);
         } else if (tool === "read") {
-          checks.push(["--tool", "read", "--path", String(args.filePath || args.path || "")]);
+          checks.push(["--tool", "read", "--path", requirePath(String(args.filePath || args.path || ""))]);
         } else if (tool === "grep" || tool === "glob") {
           const rawPath = typeof args.path === "string" ? args.path : "";
           const base = rawPath ? resolveAgainst(cwd, rawPath) : cwd;
@@ -105,7 +116,7 @@ export default {
             "--tool",
             "write",
             "--path",
-            String(args.filePath || args.path || ""),
+            requirePath(String(args.filePath || args.path || "")),
             "--content",
             String(args.content || ""),
           ]);
@@ -114,7 +125,7 @@ export default {
             "--tool",
             "edit",
             "--path",
-            String(args.filePath || args.path || ""),
+            requirePath(String(args.filePath || args.path || "")),
             "--content",
             String(args.newString || args.new_string || ""),
           ]);
@@ -124,6 +135,30 @@ export default {
             checks.push(["--tool", "write", "--path", target, "--content", ""]);
           }
           checks.push(["--tool", "write", "--path", "", "--content", patchAddedContent(patchText)]);
+        } else {
+          // Unknown tools (custom, MCP, future built-ins) still get a path check
+          // when they carry a file path; without one there is nothing to evaluate.
+          const rawTarget =
+            typeof args.filePath === "string" && args.filePath
+              ? args.filePath
+              : typeof args.path === "string"
+                ? args.path
+                : "";
+          if (rawTarget) {
+            const target = resolveAgainst(cwd, rawTarget);
+            if (/write|edit|patch/i.test(tool)) {
+              checks.push([
+                "--tool",
+                "write",
+                "--path",
+                target,
+                "--content",
+                String(args.content ?? args.newString ?? args.new_string ?? ""),
+              ]);
+            } else {
+              checks.push(["--tool", "read", "--path", target]);
+            }
+          }
         }
 
         for (const check of checks) {
