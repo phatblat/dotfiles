@@ -340,6 +340,21 @@ INSTALLED_PATHS = frozenset(
 # holds tracked user settings).
 STATE_PREFIXES = (".omp/antigravity-cli/",)
 
+# Files another tool writes into a harness root, recognized by their first
+# line because the path is not distinctive: cmux 2.0.0 writes its OMP journal
+# plugin (a TypeScript module) to ~/.omp/agent/config.json.
+INSTALLED_MARKERS = (b"// cmux-tui-journal-plugin",)
+
+
+def has_installed_marker(path):
+    """True when the file's first line starts with an INSTALLED_MARKERS entry."""
+    try:
+        with open(path, "rb") as handle:
+            first = handle.readline(256)
+    except OSError:
+        return False
+    return first.lstrip().startswith(INSTALLED_MARKERS)
+
 
 def classify(relpath):
     """Return 'secret', 'state', 'config', or 'other' for a repo-relative path."""
@@ -480,6 +495,7 @@ def classify_entry(repo, base, entry, vendored, roots, source):
         or is_unshared_skill(repo, entry)
         or is_bundled_doc(entry)
         or is_empty(base / entry)
+        or has_installed_marker(base / entry)
     ):
         kind = "state"
     record = {"path": entry, "kind": kind, "warnings": [], "source": source}
