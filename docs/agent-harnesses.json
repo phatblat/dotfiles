@@ -5410,13 +5410,13 @@
         "enabled": false,
         "id": "clangd-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
         "id": "code-review@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5434,7 +5434,7 @@
         "enabled": false,
         "id": "csharp-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5458,19 +5458,19 @@
         "enabled": false,
         "id": "gopls-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
         "id": "jdtls-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
         "id": "kotlin-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5482,7 +5482,7 @@
         "enabled": false,
         "id": "lua-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5500,7 +5500,7 @@
         "enabled": false,
         "id": "pr-review-toolkit@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5512,19 +5512,19 @@
         "enabled": false,
         "id": "pup@datadog-pup",
         "marketplace": "datadog-pup",
-        "marketplace_source": "https://github.com/DataDog/pup.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
         "id": "pyright-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
         "id": "rust-analyzer-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5536,7 +5536,7 @@
         "enabled": false,
         "id": "swift-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": true,
@@ -5548,7 +5548,7 @@
         "enabled": false,
         "id": "typescript-lsp@claude-plugins-official",
         "marketplace": "claude-plugins-official",
-        "marketplace_source": "https://github.com/anthropics/claude-plugins-official.git"
+        "marketplace_source": null
       },
       {
         "enabled": false,
