@@ -2844,8 +2844,8 @@ source = "~/dev/dotfiles/.config/ness/cases/073-deny-protected-write-crush.db.js
 mode = "symlink"
 relative = false
 
-[dotfiles."~/.config/ness/cases/074-deny-protected-write-kubeconfig.json"]
-source = "~/dev/dotfiles/.config/ness/cases/074-deny-protected-write-kubeconfig.json"
+[dotfiles."~/.config/ness/cases/074-deny-protected-write-kube-config.json"]
+source = "~/dev/dotfiles/.config/ness/cases/074-deny-protected-write-kube-config.json"
 mode = "symlink"
 relative = false
 
