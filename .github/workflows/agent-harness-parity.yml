@@ -7,13 +7,11 @@ on:
   # which also covers .agents/skills/**, a generator input this filter used to
   # miss.
   pull_request:
-  workflow_dispatch:
-  schedule:
-    - cron: "17 14 * * 1"
+  push:
+    branches: [main]
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   harness-parity:
@@ -48,19 +46,6 @@ jobs:
         with:
           name: agent-harness-parity-report
           path: agent-harness-parity-report.md
-
-      - name: Refresh parity issue
-        if: github.event_name != 'pull_request' && steps.changed.outputs.relevant == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Agent harness parity report"
-          issue="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
-          if [ -n "$issue" ]; then
-            gh issue edit "$issue" --body-file agent-harness-parity-report.md
-          else
-            gh issue create --title "$title" --body-file agent-harness-parity-report.md
-          fi
 
   ness:
     strategy:

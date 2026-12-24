@@ -137,8 +137,9 @@ every skill edit, which is the cost this decision exists to remove.
    uninstalled and its plist removed. The `probe` and `drift` subcommands,
    `docs/harness/drift.jsonl`, `docs/harness/versions.json`, and
    `docs/harness/drift.md` are deleted. The capability registry stays as
-   static documentation rendered by `generate`, and the weekly
-   `agent-harness-parity.yml` audit keeps refreshing the parity issue. The
+   static documentation rendered by `generate`; `just harness-audit` reports
+   its open items locally, and `agent-harness-parity.yml` runs `validate` on
+   pull requests and pushes to `main`. The
    "Extraction decision" section of `docs/tooling-dimensions.md` is rewritten
    to record that the abandon criterion was invoked early, on 2026-10-12, with
    the evidence in this decision's Issue.
