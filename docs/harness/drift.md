@@ -8,9 +8,9 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.356 (Claude Code) | 2026-08-29 | 2.1.355 (Claude Code) |
+| claude | 2.1.357 (Claude Code) | 2026-08-29 | 2.1.356 (Claude Code) |
 | codex | codex-cli 0.180.0 | 2026-08-29 | codex-cli 0.179.0 |
-| opencode | opencode v2.6.6 | 2026-08-29 | opencode v2.6.4 |
+| opencode | opencode v2.6.7 | 2026-08-29 | opencode v2.6.6 |
 | pi | 1.11.0 | 2026-08-29 | 1.10.0 |
 | omp | omp/19.8.11 | 2026-08-29 | omp/19.8.9 |
 | antigravity | 1.6.3 | 2026-08-29 | 1.6.1 |
@@ -19,6 +19,10 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 | opencode v2.6.7 |
+| 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) | 2.1.357 (Claude Code) |
+| 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial | 1.6.3 |
+| 2026-12-23 | antigravity | models.effort | parity | aligned | partial | 1.6.3 |
 | 2026-12-23 | pi | - | version | 1.10.0 | 1.11.0 | 1.11.0 |
 | 2026-12-23 | omp | - | version | omp/19.8.9 | omp/19.8.11 | omp/19.8.11 |
 | 2026-12-23 | codex | - | version | codex-cli 0.179.0 | codex-cli 0.180.0 | codex-cli 0.180.0 |
@@ -215,7 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-18 | antigravity | - | version | 1.2.3 | 1.5.7 | 1.5.7 |
 | 2026-11-18 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.3.0 |
 | 2026-11-16 | omp | - | version | omp/18.20.2 | omp/18.21.0 | omp/18.21.0 |
-| 2026-11-16 | claude | - | version | 2.1.314 (Claude Code) | - | - |
-| 2026-11-16 | antigravity | - | version | 1.5.7 | 1.2.3 | 1.2.3 |
-| 2026-11-16 | opencode | maintenance.config_validation | probe | pass | unavailable | opencode v2.3.0 |
-| 2026-11-15 | opencode | - | version | opencode v2.2.7 | opencode v2.3.0 | opencode v2.3.0 |

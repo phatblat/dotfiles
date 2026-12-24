@@ -8,9 +8,9 @@ Coverage: 68/270 cells verified (25%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.356 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.357 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.180.0 | 2026-08-29 | 9 | 1 | 1 | 0 | 0 | 34 |
-| opencode | new port | opencode v2.6.6 | 2026-08-29 | 11 | 1 | 0 | 0 | 1 | 32 |
+| opencode | new port | opencode v2.6.7 | 2026-08-29 | 11 | 1 | 0 | 0 | 1 | 32 |
 | pi | new port | 1.11.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
 | omp | tracked port | omp/19.8.11 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
 | antigravity | tracked port | 1.6.3 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
@@ -47,16 +47,16 @@ Coverage: 68/270 cells verified (25%)
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 |
+| 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) |
+| 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial |
+| 2026-12-23 | antigravity | models.effort | parity | aligned | partial |
 | 2026-12-23 | pi | - | version | 1.10.0 | 1.11.0 |
 | 2026-12-23 | omp | - | version | omp/19.8.9 | omp/19.8.11 |
 | 2026-12-23 | codex | - | version | codex-cli 0.179.0 | codex-cli 0.180.0 |
 | 2026-12-23 | claude | - | version | 2.1.355 (Claude Code) | 2.1.356 (Claude Code) |
 | 2026-12-23 | antigravity | - | version | 1.6.1 | 1.6.3 |
 | 2026-12-23 | opencode | skills.tool_preapproval | surface | `permission.skill` controls skill loading, not tool preapproval | `permissions` (`action: "skill"`) controls skill loading, not tool preapproval |
-| 2026-12-23 | opencode | permissions.approval_modes | surface | `permission.edit` | `permissions` array (`action: "edit"`) |
-| 2026-12-23 | opencode | models.effort | surface | Global or agent `model`; `small_model` | Global `model` or `agents.<name>.model` |
-| 2026-12-23 | opencode | hooks.safety | probe | fail | pass |
-| 2026-12-23 | opencode | agents.tool_restrictions | surface | Agent `permission` and `tools` | `agents.<name>.permissions` in `opencode.jsonc` and agent frontmatter `permission` |
 
 ## Permanent divergences
 
