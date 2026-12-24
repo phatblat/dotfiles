@@ -234,3 +234,28 @@ if missing_home or missing_ws:
 PY
     [ "$status" -eq 0 ]
 }
+
+@test "claude settings: destructive git branch/tag/push/worktree forms ask" {
+    run python3 - "$CLAUDE_SETTINGS" << 'PY'
+import json
+import sys
+
+asks = set(json.load(open(sys.argv[1]))["permissions"]["ask"])
+bases = [
+    "git push * --delete*", "git push --delete*", "git push * :*",
+    "git push * --mirror*", "git push --mirror*",
+    "git push * --force-with-lease*", "git push --force-with-lease*",
+    "git branch * -D*", "git branch -D*",
+    "git checkout * -f*", "git checkout -f*", "git checkout -B *",
+    "git switch * -C *", "git switch -C *", "git switch --discard-changes*",
+    "git tag * -d *", "git tag -d *",
+    "git worktree remove * --force*", "git worktree remove --force*",
+]
+required = {f"Bash({b})" for b in bases}
+required |= {f"Bash({b.replace('git ', 'git -C * ', 1)})" for b in bases}
+missing = sorted(required - asks)
+if missing:
+    raise SystemExit(f"Missing destructive git ask rules: {missing}")
+PY
+    [ "$status" -eq 0 ]
+}
