@@ -1,13 +1,13 @@
 {
   "antigravity": {
     "first_seen": "2026-08-29",
-    "previous": "1.6.1",
-    "version": "1.6.3"
+    "previous": "1.6.3",
+    "version": "1.6.4"
   },
   "claude": {
     "first_seen": "2026-08-29",
-    "previous": "2.1.356 (Claude Code)",
-    "version": "2.1.357 (Claude Code)"
+    "previous": "2.1.357 (Claude Code)",
+    "version": "2.1.358 (Claude Code)"
   },
   "codex": {
     "first_seen": "2026-08-29",
@@ -16,8 +16,8 @@
   },
   "omp": {
     "first_seen": "2026-08-29",
-    "previous": "omp/19.8.9",
-    "version": "omp/19.8.11"
+    "previous": "omp/19.8.11",
+    "version": "omp/19.8.14"
   },
   "opencode": {
     "first_seen": "2026-08-29",

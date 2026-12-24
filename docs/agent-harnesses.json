@@ -12,10 +12,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "adapter",
           "next_action": "",
@@ -34,10 +34,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -57,7 +57,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
             "version": "codex-cli 0.180.0"
@@ -79,10 +79,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "native",
           "next_action": "",
@@ -100,7 +100,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.6.7"
@@ -122,7 +122,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.11.0"
@@ -376,10 +376,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "native",
           "next_action": "",
@@ -398,10 +398,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -419,7 +419,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.180.0"
@@ -440,10 +440,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "native",
           "next_action": "",
@@ -461,7 +461,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.6.7"
@@ -482,7 +482,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.11.0"
@@ -1190,10 +1190,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1229,10 +1229,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1250,7 +1250,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.6.7"
@@ -1271,7 +1271,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.11.0"
@@ -1527,10 +1527,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "adapter",
           "next_action": "",
@@ -1548,10 +1548,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -1569,7 +1569,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.180.0"
@@ -1590,10 +1590,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "native",
           "next_action": "",
@@ -1611,7 +1611,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.6.7"
@@ -1995,10 +1995,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2017,10 +2017,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "adapter",
           "next_action": "",
@@ -2039,7 +2039,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
             "version": "codex-cli 0.180.0"
@@ -2062,10 +2062,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "adapter",
           "next_action": "Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present",
@@ -2084,7 +2084,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "cli_output_contains",
             "version": "opencode v2.6.7"
@@ -2107,7 +2107,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
             "version": "1.11.0"
@@ -3593,10 +3593,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "adapter",
           "next_action": "",
@@ -3615,10 +3615,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "native",
           "next_action": "",
@@ -3636,7 +3636,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.180.0"
@@ -3657,10 +3657,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "native",
           "next_action": "",
@@ -3678,7 +3678,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
             "version": "opencode v2.6.7"
@@ -3700,7 +3700,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.11.0"
@@ -4875,10 +4875,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_contains",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "adapter",
           "next_action": "",
@@ -4945,10 +4945,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "1.6.3"
+            "version": "1.6.4"
           },
           "mode": "shared",
           "next_action": "",
@@ -4966,10 +4966,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "2.1.357 (Claude Code)"
+            "version": "2.1.358 (Claude Code)"
           },
           "mode": "shared",
           "next_action": "",
@@ -4987,7 +4987,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "codex-cli 0.180.0"
@@ -5008,10 +5008,10 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
-            "version": "omp/19.8.11"
+            "version": "omp/19.8.14"
           },
           "mode": "shared",
           "next_action": "",
@@ -5029,7 +5029,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "opencode v2.6.7"
@@ -5050,7 +5050,7 @@
           ],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "file_exists",
             "version": "1.11.0"
@@ -5146,7 +5146,7 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "cli_exit_zero",
             "version": "opencode v2.6.7"
@@ -5165,7 +5165,7 @@
           "artifacts": [],
           "divergence": "",
           "evidence": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "kind": "probe",
             "ref": "cli_exit_zero",
             "version": "1.11.0"
@@ -5502,13 +5502,13 @@
   "versions": {
     "antigravity": {
       "first_seen": "2026-08-29",
-      "previous": "1.6.1",
-      "version": "1.6.3"
+      "previous": "1.6.3",
+      "version": "1.6.4"
     },
     "claude": {
       "first_seen": "2026-08-29",
-      "previous": "2.1.356 (Claude Code)",
-      "version": "2.1.357 (Claude Code)"
+      "previous": "2.1.357 (Claude Code)",
+      "version": "2.1.358 (Claude Code)"
     },
     "codex": {
       "first_seen": "2026-08-29",
@@ -5517,8 +5517,8 @@
     },
     "omp": {
       "first_seen": "2026-08-29",
-      "previous": "omp/19.8.9",
-      "version": "omp/19.8.11"
+      "previous": "omp/19.8.11",
+      "version": "omp/19.8.14"
     },
     "opencode": {
       "first_seen": "2026-08-29",

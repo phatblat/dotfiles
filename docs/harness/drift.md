@@ -8,17 +8,23 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 
 | Harness | Version | First seen | Previous |
 |---|---|---|---|
-| claude | 2.1.357 (Claude Code) | 2026-08-29 | 2.1.356 (Claude Code) |
+| claude | 2.1.358 (Claude Code) | 2026-08-29 | 2.1.357 (Claude Code) |
 | codex | codex-cli 0.180.0 | 2026-08-29 | codex-cli 0.179.0 |
 | opencode | opencode v2.6.7 | 2026-08-29 | opencode v2.6.6 |
 | pi | 1.11.0 | 2026-08-29 | 1.10.0 |
-| omp | omp/19.8.11 | 2026-08-29 | omp/19.8.9 |
-| antigravity | 1.6.3 | 2026-08-29 | 1.6.1 |
+| omp | omp/19.8.14 | 2026-08-29 | omp/19.8.11 |
+| antigravity | 1.6.4 | 2026-08-29 | 1.6.3 |
 
 ## Records
 
 | Date | Harness | Capability | Field | From | To | Version |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | omp | - | version | omp/19.8.11 | omp/19.8.14 | omp/19.8.14 |
+| 2026-12-24 | claude | - | version | 2.1.357 (Claude Code) | 2.1.358 (Claude Code) | 2.1.358 (Claude Code) |
+| 2026-12-24 | antigravity | - | version | 1.6.3 | 1.6.4 | 1.6.4 |
+| 2026-12-24 | antigravity | permissions.rules | surface | `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` | No native allow/deny rules; toolPermission is always-proceed, so the shared guard is the only gate | 1.6.4 |
+| 2026-12-24 | antigravity | permissions.rules | mode | native | none | 1.6.4 |
+| 2026-12-24 | antigravity | permissions.rules | parity | partial | absent | 1.6.4 |
 | 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 | opencode v2.6.7 |
 | 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) | 2.1.357 (Claude Code) |
 | 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial | 1.6.3 |
@@ -213,9 +219,3 @@ What changed since the last `just harness-probe`, newest first. `docs/harness/dr
 | 2026-11-20 | codex | - | version | codex-cli 0.169.0 | codex-cli 0.170.0 | codex-cli 0.170.0 |
 | 2026-11-20 | antigravity | - | version | 1.5.7 | 1.2.3 | 1.2.3 |
 | 2026-11-19 | opencode | - | version | opencode v2.3.0 | opencode v2.3.2 | opencode v2.3.2 |
-| 2026-11-19 | omp | - | version | omp/18.22.1 | omp/19.0.0 | omp/19.0.0 |
-| 2026-11-19 | codex | - | version | codex-cli 0.169.0 | codex-cli 0.169.1 | codex-cli 0.169.1 |
-| 2026-11-18 | omp | - | version | omp/18.21.0 | omp/18.22.1 | omp/18.22.1 |
-| 2026-11-18 | antigravity | - | version | 1.2.3 | 1.5.7 | 1.5.7 |
-| 2026-11-18 | opencode | maintenance.config_validation | probe | unavailable | pass | opencode v2.3.0 |
-| 2026-11-16 | omp | - | version | omp/18.20.2 | omp/18.21.0 | omp/18.21.0 |

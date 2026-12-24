@@ -14,11 +14,11 @@ Divergence: [`codex-commands-replaced-by-skills`](divergence.md)
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | native | - | probe · 2.1.357 (Claude Code) · 2026-12-23 | source commands |
+| claude | aligned | native | - | probe · 2.1.358 (Claude Code) · 2026-12-24 | source commands |
 | codex | divergent | shared | `$skill` via `~/.agents/skills` (custom prompts removed in 0.117.0) | source · codex-cli 0.174.0 · 2026-12-10 | Codex deprecated and removed ~/.codex/prompts custom slash commands in codex-cli 0.117.0 (openai/codex#15941, #16115); shared workflows are invoked as `$skill`. |
-| opencode | aligned | adapter | - | probe · opencode v2.6.7 · 2026-12-23 | generated command templates |
-| pi | aligned | adapter | - | probe · 1.11.0 · 2026-12-23 | generated prompt templates |
-| omp | aligned | adapter | - | probe · omp/19.8.11 · 2026-12-23 | generated command templates |
+| opencode | aligned | adapter | - | probe · opencode v2.6.7 · 2026-12-24 | generated command templates |
+| pi | aligned | adapter | - | probe · 1.11.0 · 2026-12-24 | generated prompt templates |
+| omp | aligned | adapter | - | probe · omp/19.8.14 · 2026-12-24 | generated command templates |
 | antigravity | absent | none | Plugins load skills, agents, rules, hooks, mcpServers | docs · 1.5.32 · 2026-12-16 | agy 1.5.32 plugins load skills, agents, rules, hooks, mcpServers, sidecars, and themes only; command wrappers are not generated because flattening them into skills would make user-run workflows implicitly invocable |
 
 ### Not yet researched
