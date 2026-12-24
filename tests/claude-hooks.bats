@@ -470,13 +470,24 @@ EOF
     [ ! -e "$home_no_jq/.claude/logs/permission-denied.log" ]
 }
 
+@test "posttooluse failure: newline in tool name cannot forge a record" {
+    home="$BATS_TEST_TMPDIR/home"
+    mkdir -p "$home"
+    run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" \
+        <<<'{"tool_name":"Bash\n[2026-01-01 00:00:00] FAIL tool=Forged error=x","error":"boom"}'
+    [ "$status" -eq 0 ]
+    [ "$(wc -l < "$home/.claude/logs/tool-failures.log")" -eq 1 ]
+    grep -Eq 'error=boom$' "$home/.claude/logs/tool-failures.log"
+}
+
 @test "posttooluse failure: fails open on malformed JSON and when jq is absent" {
     home="$BATS_TEST_TMPDIR/home"
     mkdir -p "$home"
     run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" \
-        <<<'{"tool_name":"Bash","error":"line1\\nline2"}'
+        <<<'{"tool_name":"Bash","error":"line1\nline2"}'
     [ "$status" -eq 0 ]
-    grep -Fq 'FAIL tool=Bash error=line1\nline2' "$home/.claude/logs/tool-failures.log"
+    [ "$(wc -l < "$home/.claude/logs/tool-failures.log")" -eq 1 ]
+    grep -Fq 'FAIL tool=Bash error=line1 line2' "$home/.claude/logs/tool-failures.log"
 
     run env HOME="$home" bash "$ROOT/.claude/hooks/scripts/posttooluse-failure.sh" <<<'not-json'
     [ "$status" -eq 0 ]
