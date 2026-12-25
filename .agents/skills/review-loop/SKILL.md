@@ -37,6 +37,8 @@ Then verify `<worktree>`, stopping in this order when:
 4. `git -C <worktree> status --porcelain` is non-empty.
 5. `git -C <worktree> rev-parse HEAD` differs from `headRefOid`. Run `git -C <worktree> fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>` and try `git -C <worktree> merge --ff-only <headRefOid>`; if that fails or `HEAD` still differs from `headRefOid` (ahead or diverged), stop. The reviewer reads GitHub's head while fixes are made and pushed from `<worktree>`, so a checkout that is ahead or diverged must be reconciled first.
 
+When stop 4 or 5 fires and Preflight created `<worktree>` itself, remove it with `git worktree remove <worktree>` (it is clean, since nothing ran in it beyond the fast-forward attempt); when Preflight reused an existing worktree or cwd, leave it untouched. In either case report the worktree path in the stop message.
+
 ## Each round
 
 For `r` = 1…N, record `head_before = git -C <worktree> rev-parse HEAD`, then:
