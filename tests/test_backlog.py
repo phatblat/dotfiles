@@ -165,10 +165,16 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertIn("Urgent (1)\n  alpha-urgent  [S 1pt ready]", rendered)
             self.assertIn("High (2)\n  beta-high  [M 2pt ready]", rendered)
             self.assertIn("  gamma-high  [L 6pt waits on 2]", rendered)
-            self.assertIn("Sized: 4 items, 10 points; ready: 2 items, 3 points", rendered)
-            self.assertEqual(backlog.render_list(items, "Unprioritized"), "Unprioritized (0)")
+            self.assertIn(
+                "Sized: 4 items, 10 points; ready: 2 items, 3 points", rendered
+            )
+            self.assertEqual(
+                backlog.render_list(items, "Unprioritized"), "Unprioritized (0)"
+            )
 
-    def test_flags_cycles_missing_deps_unrecognised_headers_and_unsized_deps(self) -> None:
+    def test_flags_cycles_missing_deps_unrecognised_headers_and_unsized_deps(
+        self,
+    ) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _write_item(root, "a", "Priority: High\nSize: S\nAfter: b\nDecision: none")
@@ -217,6 +223,31 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn("unknown item nonexistent", stderr.getvalue())
 
+    def test_decision_states_follow_the_linked_records_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_decision(
+                root, "d-proposed", "This is a proposal that is **awaiting review**."
+            )
+            _write_decision(
+                root, "d-draft", "This is a **draft**; it is not ready for review."
+            )
+            _write_decision(root, "d-rejected", "This proposal was **rejected**.")
+            _write_decision(root, "d-odd", "Maybe later.")
+            for name in ("proposed", "draft", "rejected", "odd"):
+                _write_item(
+                    root,
+                    f"item-{name}",
+                    f"Priority: High\nSize: S\nDecision: [d-{name}](../decisions/d-{name}.md)",
+                )
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertEqual(items["item-proposed"].state, "decision proposed")
+            self.assertEqual(items["item-draft"].state, "decision draft")
+            self.assertEqual(items["item-rejected"].state, "decision rejected")
+            self.assertIn(
+                "Decision: docs/decisions/d-odd.md has no recognised status",
+                items["item-odd"].problems,
+            )
 
     def test_flags_malformed_and_missing_decision_links(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
