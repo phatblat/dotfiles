@@ -1,7 +1,7 @@
 # Todo
 
 - Session: Antigravity (2f259c0c-f56b-401e-85c5-d6facafe547b)
-- Synced: 2026-12-25T14:00:00Z
+- Synced: 2026-12-25T14:43:00Z
 - Plan: `none`
 
 ## Steps
@@ -20,6 +20,10 @@
 - [x] Pass 12: Scope fit (all 5 fit Charter goals)
 - [x] Pass 13: Claim drift (F8: 205 -> 202 unknown cells in research-p0-unknown-harness-capabilities)
 - [x] Pass 14: Hygiene (all 5 items have valid skeleton and observable outcomes)
+- [x] Round 0: Owner answered "No change" — re-ran Passes 6 & 7 (initial priority recommendations unchanged; no inversions yet)
+- [ ] Round 1 (frontier: merges, splits, dependencies — Q1/F1, Q2/F3, Q3/F6b, Q4/F2)
+- [ ] Round 2 (priority, size, decision gate, opencode owner-action — F4, F5, F6a)
+- [ ] Round 3 (unfiled work — F7; read-back confirmation)
 - [ ] F1: Resolve cross-PR duplicate `verify-opencode-v2-guard-hook-fires` vs PR #701
 - [ ] F2: Add `Related:` notes between `sync-casper-models.py` items
 - [ ] F3: Split `research-p0-unknown-harness-capabilities` into 4 domain items
@@ -28,8 +32,6 @@
 - [ ] F6: Split owner-only auth/billing actions into unsized `After:` blockers
 - [ ] F7: Decide which unfiled items (harness open items, flywheel follow-ups, `home_spec.py` ephemeral exclude) to file
 - [ ] F8: Fix claim drift (`205` -> `202` unknown cells in `research-p0-unknown-harness-capabilities`) [auto-fix, Pass 13]
-- [ ] Round 0
-- [ ] Later grilling rounds
 - [ ] Apply resolved findings
 - [ ] Gates and pull request
 
