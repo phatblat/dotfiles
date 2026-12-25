@@ -2,7 +2,7 @@
 // Copyright: Ben Chatelain. MIT.
 
 import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import * as nodeOs from "node:os";
 import { join, resolve } from "node:path";
 
@@ -489,5 +489,29 @@ esac
       { cwd: resolve("."), hasUI: false, ui: {} },
     );
     expect(res).toBeUndefined();
+  });
+
+  describe("mcp__ tools", () => {
+    test("blocks outright without a UI and never consults ness", async () => {
+      const handlers = registerExtension();
+      const res = await handlers.get("tool_call")!(
+        { toolName: "mcp__github__create_issue", input: {} },
+        { cwd: tmpHome, hasUI: false, ui: {} },
+      );
+      expect(res.block).toBe(true);
+      expect(res.reason).toContain("mcp__github__create_issue");
+      expect(existsSync(argvLog)).toBe(false);
+    });
+
+    test("asks with a UI: allows on approval, blocks on refusal", async () => {
+      const handlers = registerExtension();
+      const onTool = handlers.get("tool_call")!;
+      const ui = (answer: boolean) => ({ confirm: async () => answer });
+      expect(
+        await onTool({ toolName: "mcp__x__y", input: {} }, { cwd: tmpHome, hasUI: true, ui: ui(true) }),
+      ).toBeUndefined();
+      const refused = await onTool({ toolName: "mcp__x__y", input: {} }, { cwd: tmpHome, hasUI: true, ui: ui(false) });
+      expect(refused.block).toBe(true);
+    });
   });
 });
