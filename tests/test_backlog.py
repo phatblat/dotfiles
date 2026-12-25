@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for scripts/backlog.py: slugging, listing, missing-dir, and no-overwrite guards.
+"""Tests for scripts/backlog.py: slugging, extended header metadata, listing, and next selection.
 
 Copyright: Ben Chatelain. MIT.
 """
@@ -7,17 +7,41 @@ Copyright: Ben Chatelain. MIT.
 from __future__ import annotations
 
 import importlib.util
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "backlog.py"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = REPO_ROOT / "scripts" / "backlog.py"
 _spec = importlib.util.spec_from_file_location("backlog", SCRIPT)
 assert _spec is not None and _spec.loader is not None
 backlog = importlib.util.module_from_spec(_spec)
 sys.modules["backlog"] = backlog
 _spec.loader.exec_module(backlog)
+
+
+def _write_decision(root: Path, decision_id: str, status_line: str) -> None:
+    path = root / "docs" / "decisions" / f"{decision_id}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"# Title\n\n## Issue\n\nProblem.\n\n## Status\n\n{status_line}\n",
+        encoding="utf-8",
+    )
+
+
+def _write_item(root: Path, slug: str, header: str, title: str | None = None) -> Path:
+    path = root / "docs" / "backlog" / f"{slug}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    heading = title or slug.replace("-", " ").title()
+    header_block = f"\n{header}\n" if header else "\n"
+    path.write_text(
+        f"# {heading}\n{header_block}\n## Problem\n\nDetails.\n\n## Outcome\n\nDone.\n",
+        encoding="utf-8",
+    )
+    return path
 
 
 class SlugifyTest(unittest.TestCase):
@@ -40,7 +64,7 @@ class SlugifyTest(unittest.TestCase):
 
     def test_treats_typographic_punctuation_as_separator(self) -> None:
         self.assertEqual(
-            backlog.slugify("Don\u2019t drop X \u2014 keep Y\u2026 \U0001F680"),
+            backlog.slugify("Don\u2019t drop X \u2014 keep Y\u2026 \U0001f680"),
             "don-t-drop-x-keep-y",
         )
 
@@ -56,25 +80,154 @@ class NewItemTest(unittest.TestCase):
                 backlog.new_item(Path(tmp), "Fix the thing")
             self.assertFalse((Path(tmp) / "docs").exists())
 
-    def test_writes_exact_skeleton_and_never_overwrites(self) -> None:
+    def test_writes_skeleton_with_default_priority_and_never_overwrites(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "docs" / "backlog").mkdir(parents=True)
             path = backlog.new_item(root, "Fix the thing")
             self.assertEqual(path, root / "docs" / "backlog" / "fix-the-thing.md")
             self.assertEqual(
-                path.read_text(), "# Fix the thing\n\n## Problem\n\n## Outcome\n"
+                path.read_text(encoding="utf-8"),
+                "# Fix the thing\n\nPriority: Unprioritized\n\n## Problem\n\n## Outcome\n",
             )
             with self.assertRaises(FileExistsError):
                 backlog.new_item(root, "Fix the thing")
 
-    def test_list_returns_sorted_slugs(self) -> None:
+    def test_writes_priority_and_optional_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "docs" / "backlog").mkdir(parents=True)
-            backlog.new_item(root, "Beta")
-            backlog.new_item(root, "Alpha")
-            self.assertEqual(backlog.list_items(root), ["alpha", "beta"])
+            path = backlog.new_item(root, "Fix the thing", priority="high", size="m")
+            self.assertEqual(
+                path.read_text(encoding="utf-8"),
+                "# Fix the thing\n\nPriority: High\nSize: M\n\n## Problem\n\n## Outcome\n",
+            )
+
+    def test_rejects_invalid_priority_or_size(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs" / "backlog").mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                backlog.new_item(root, "Bad priority", priority="P0")
+            with self.assertRaises(ValueError):
+                backlog.new_item(root, "Bad size", priority="High", size="XL")
+
+
+class SchemaAndSelectionTest(unittest.TestCase):
+    def test_reads_groups_sorts_and_summarizes_items(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_decision(
+                root,
+                "2026-12-25-accepted",
+                "This is a proposal that is **accepted**.",
+            )
+            _write_decision(
+                root,
+                "2026-12-25-proposed",
+                "This is a proposal that is **awaiting review**.",
+            )
+            _write_item(root, "zeta-low", "Priority: Low")
+            _write_item(
+                root,
+                "alpha-urgent",
+                "Priority: Urgent\nSize: S\nDecision: none",
+            )
+            _write_item(
+                root,
+                "beta-high",
+                "Priority: High\nSize: M\nDecision: [2026-12-25-accepted](../decisions/2026-12-25-accepted.md)",
+            )
+            _write_item(
+                root,
+                "gamma-high",
+                "Priority: High\nSize: L\nAfter: alpha-urgent,\n  beta-high\nDecision: [2026-12-25-proposed](../decisions/2026-12-25-proposed.md)",
+            )
+            _write_item(root, "delta-med", "Priority: Medium\nSize: S")
+
+            items = backlog.read_backlog(root)
+            self.assertEqual(
+                [item.slug for item in items],
+                ["alpha-urgent", "beta-high", "gamma-high", "delta-med", "zeta-low"],
+            )
+            states = {item.slug: item.state for item in items}
+            self.assertEqual(
+                states,
+                {
+                    "alpha-urgent": "ready",
+                    "beta-high": "ready",
+                    "gamma-high": "waits on 2",
+                    "delta-med": "needs decision",
+                    "zeta-low": None,
+                },
+            )
+            rendered = backlog.render_list(items)
+            self.assertIn("Urgent (1)\n  alpha-urgent  [S 1pt ready]", rendered)
+            self.assertIn("High (2)\n  beta-high  [M 2pt ready]", rendered)
+            self.assertIn("  gamma-high  [L 6pt waits on 2]", rendered)
+            self.assertIn("Sized: 4 items, 10 points; ready: 2 items, 3 points", rendered)
+            self.assertEqual(backlog.render_list(items, "Unprioritized"), "Unprioritized (0)")
+
+    def test_flags_cycles_missing_deps_unrecognised_headers_and_unsized_deps(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "a", "Priority: High\nSize: S\nAfter: b\nDecision: none")
+            _write_item(root, "b", "Priority: High\nSize: S\nAfter: a\nDecision: none")
+            _write_item(root, "c", "Priority: Low\nAfter: a")
+            _write_item(root, "d", "Priority: Low\nSzie: S")
+            _write_item(root, "e", "")
+
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertIn(backlog.CYCLE, items["a"].problems)
+            self.assertIn(backlog.CYCLE, items["b"].problems)
+            self.assertIn("After: needs a Size: line", items["c"].problems)
+            self.assertTrue(
+                any(p.startswith(backlog.UNRECOGNISED) for p in items["d"].problems)
+            )
+            self.assertIn("missing Priority: line", items["e"].problems)
+            self.assertEqual(items["e"].priority, backlog.INVALID_PRIORITY)
+
+    def test_cli_next_respects_budget_skip_and_errors(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "big", "Priority: Urgent\nSize: L\nDecision: none")
+            _write_item(root, "small", "Priority: High\nSize: S\nDecision: none")
+
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                rc = backlog.main(["--root", str(root), "next", "2"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stdout.getvalue().strip(), "small S 1")
+
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                rc = backlog.main(["--root", str(root), "next", "6", "big"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stdout.getvalue().strip(), "small S 1")
+
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                rc = backlog.main(["--root", str(root), "next", "0"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stdout.getvalue().strip(), "none")
+
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = backlog.main(["--root", str(root), "next", "6", "nonexistent"])
+            self.assertEqual(rc, 1)
+            self.assertIn("unknown item nonexistent", stderr.getvalue())
+
+
+class RepoBacklogConformanceTest(unittest.TestCase):
+    def test_dotfiles_backlog_items_have_valid_headers(self) -> None:
+        items = backlog.read_backlog(REPO_ROOT)
+        for item in items:
+            self.assertEqual(
+                item.problems,
+                (),
+                msg=f"docs/backlog/{item.slug}.md has problems: {item.problems}",
+            )
+            self.assertNotEqual(item.priority, backlog.INVALID_PRIORITY)
 
 
 if __name__ == "__main__":

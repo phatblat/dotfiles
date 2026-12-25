@@ -1,5 +1,7 @@
 # Map Antigravity effort intent
 
+Priority: Unprioritized
+
 ## Problem
 
 `models.effort (antigravity)` is `partial` in `scripts/harness_capabilities.py`. Antigravity 1.6.3 exposes a native per-session `--effort` flag (`none|low|medium|high|xhigh|max`, per `agy --help`), but no shared skill or agent effort intent maps to it, so Antigravity sessions ignore the effort the other harnesses honor.

@@ -28,11 +28,11 @@ versus what stays scratch — see
 | Design    | —                  | per-domain docs under `docs/`; no single `docs/design.md`  |
 | Decisions | `docs/decisions/`  | in use                                                     |
 | Roadmap   | —                  | not used — no ordering yet; queued items live in `docs/backlog/` |
-| Backlog   | `docs/backlog/`    | in use                                                     |
+| Backlog   | `docs/backlog/`    | in use; extended header schema (`Priority:`, optional `Size:`, `After:`, `Decision:`) |
 | Plan      | —                  | written per branch as `PLAN.md`, deleted at `plan: done`   |
 | Todo      | —                  | written per branch as `TODO.md`, deleted at `todo: clear`  |
 | Events    | —                  | vocabulary recorded in `AGENTS.md`; no `EVENTS.md`         |
-| Runbooks  | —                  | not used                                                   |
+| Runbooks  | `docs/runbooks/`   | in use (`backlog-grooming.md`)                             |
 | Incidents | —                  | not used                                                   |
 | Changelog | —                  | none; the repo cuts no releases                            |
 | Flywheel  | `docs/flywheel.md` | agent learning loop; maintained with the flywheel skill    |
