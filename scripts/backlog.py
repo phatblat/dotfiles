@@ -20,7 +20,6 @@ from pathlib import Path
 
 PRIORITIES = ("Urgent", "High", "Medium", "Low", "Unprioritized")
 INVALID_PRIORITY = "Invalid priority"
-PRIORITY_RE = re.compile(r"^Priority: (" + "|".join(PRIORITIES) + r")$", re.MULTILINE)
 SIZE_POINTS = {"S": 1, "M": 2, "L": 6}
 HEADER_RE = re.compile(r"(Priority|Size|After|Decision): (.*)")
 DECISION_LINK_RE = re.compile(r"\[(?P<id>[a-z0-9-]+)\]\(\.\./decisions/(?P=id)\.md\)")
@@ -261,11 +260,6 @@ def read_backlog(root: Path) -> list[BacklogItem]:
         for item in items
     ]
     return sorted(items, key=lambda item: (_rank(item.priority), item.slug))
-
-
-def list_items(root: Path) -> list[str]:
-    """Slugs of every ``docs/backlog/*.md`` item under ``root``, by priority then slug."""
-    return [item.slug for item in read_backlog(root)]
 
 
 def _list_line(item: BacklogItem) -> str:
