@@ -1,6 +1,8 @@
 # Remove stale qwen3.8-max mapping from sync-casper-models
 
-Priority: Unprioritized
+Priority: Low
+Size: S
+Decision: none
 
 ## Problem
 

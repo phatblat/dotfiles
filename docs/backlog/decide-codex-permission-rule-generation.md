@@ -1,6 +1,8 @@
 # Decide Codex permission rule generation
 
-Priority: Unprioritized
+Priority: Medium
+Size: S
+Decision: none
 
 ## Problem
 

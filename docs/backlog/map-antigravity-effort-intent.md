@@ -1,6 +1,7 @@
 # Map Antigravity effort intent
 
-Priority: Unprioritized
+Priority: Medium
+Size: M
 
 ## Problem
 

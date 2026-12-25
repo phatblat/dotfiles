@@ -1,6 +1,8 @@
 # Verify Casper gemini-helium thinking and compat overrides
 
-Priority: Unprioritized
+Priority: High
+Size: S
+Decision: none
 
 ## Problem
 
