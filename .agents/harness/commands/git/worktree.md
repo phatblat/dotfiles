@@ -32,7 +32,7 @@ Tokens come from `$ARGUMENTS`, with `--allow-home` extracted wherever it appears
 | 1, and token is a known verb (`create`\|`switch`\|`remove`\|`list`\|`verify`) | `action` = token; branch resolved from the current branch or context |
 | 1, and token is not a known verb | `action` = `switch`; `branch` = token |
 | 2 | `action` = token 1; `branch` = token 2 |
-| 3+ | Stop; print `usage: /git:worktree [create|switch|remove|list|verify] [branch] [--allow-home]` |
+| 3+ | Stop; print `usage: <command> [create|switch|remove|list|verify] [branch] [--allow-home]`, where `<command>` is the name the user invoked (`/git:worktree` in Claude and OMP, `/git-worktree` in OpenCode and Pi) |
 
 ## Report
 
@@ -42,5 +42,5 @@ Detect the harness (order matters, omp sets both `OMPCODE` and `CLAUDECODE`) exa
 Action:     <create|switch|remove|list|verify>
 Branch:     <branch>  (or "n/a" for list)
 Worktree:   <wt_path>
-Rebase:     omp → `/move <wt_path>`  |  claude → `/add-dir <wt_path>`  |  other → `omp --cwd <wt_path>`
+Rebase:     omp → `/move <wt_path>`  |  claude → `/add-dir <wt_path>`  |  other → restart the current harness in `<wt_path>` (`omp --cwd <wt_path>`, `opencode <wt_path>`)
 ```

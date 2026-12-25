@@ -590,3 +590,11 @@
 {"capability":"permissions.rules","date":"2026-12-23","detail":"","field":"parity","from":"aligned","harness":"antigravity","to":"partial","version_from":"1.6.3","version_to":"1.6.3"}
 {"capability":"-","date":"2026-12-23","detail":"","field":"version","from":"2.1.356 (Claude Code)","harness":"claude","to":"2.1.357 (Claude Code)","version_from":"2.1.356 (Claude Code)","version_to":"2.1.357 (Claude Code)"}
 {"capability":"-","date":"2026-12-23","detail":"","field":"version","from":"opencode v2.6.6","harness":"opencode","to":"opencode v2.6.7","version_from":"opencode v2.6.6","version_to":"opencode v2.6.7"}
+{"capability":"permissions.rules","date":"2026-12-24","detail":"","field":"parity","from":"partial","harness":"antigravity","to":"absent","version_from":"1.6.3","version_to":"1.6.4"}
+{"capability":"permissions.rules","date":"2026-12-24","detail":"","field":"mode","from":"native","harness":"antigravity","to":"none","version_from":"1.6.3","version_to":"1.6.4"}
+{"capability":"permissions.rules","date":"2026-12-24","detail":"","field":"surface","from":"`permissions.allow` in `~/.gemini/antigravity-cli/settings.json`","harness":"antigravity","to":"No native allow/deny rules; toolPermission is always-proceed, so the shared guard is the only gate","version_from":"1.6.3","version_to":"1.6.4"}
+{"capability":"-","date":"2026-12-24","detail":"","field":"version","from":"1.6.3","harness":"antigravity","to":"1.6.4","version_from":"1.6.3","version_to":"1.6.4"}
+{"capability":"-","date":"2026-12-24","detail":"","field":"version","from":"2.1.357 (Claude Code)","harness":"claude","to":"2.1.358 (Claude Code)","version_from":"2.1.357 (Claude Code)","version_to":"2.1.358 (Claude Code)"}
+{"capability":"-","date":"2026-12-24","detail":"","field":"version","from":"omp/19.8.11","harness":"omp","to":"omp/19.8.14","version_from":"omp/19.8.11","version_to":"omp/19.8.14"}
+{"capability":"instructions.global","date":"2026-12-24","detail":"pattern not found in .codex/AGENTS.md","field":"probe","from":"pass","harness":"codex","to":"fail","version_from":"codex-cli 0.180.0","version_to":"codex-cli 0.180.0"}
+{"capability":"instructions.global","date":"2026-12-25","detail":".codex/AGENTS.md matches # Shared Harness Instructions","field":"probe","from":"fail","harness":"codex","to":"pass","version_from":"codex-cli 0.180.0","version_to":"codex-cli 0.180.0"}

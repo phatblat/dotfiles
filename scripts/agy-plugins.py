@@ -9,7 +9,9 @@ agy, and the versions of the plugins agy ships with are not tracked anywhere.
 This script closes both gaps:
 
   check    exit 1 if the installed plugins differ from the tracked lock file,
-           or the installed shared-agent-harness copy differs from the adapter
+           or the installed shared-agent-harness copy differs from the adapter,
+           or the live antigravity settings.json differs from the repo copy
+           outside trustedWorkspaces
   install  `agy plugin install` the adapter, then prune stale installed files
   update   install, then refresh the lock file
   lock     refresh the lock file from what is installed right now
@@ -41,6 +43,10 @@ ADAPTER = REPO / ".agents" / "harness" / "adapters" / "antigravity"
 LOCK = REPO / ".agents" / "harness" / "agy-plugins.lock.json"
 ADAPTER_PLUGIN = "shared-agent-harness"
 IGNORED = {".DS_Store"}
+SETTINGS_LIVE = HOME / ".gemini" / "antigravity-cli" / "settings.json"
+SETTINGS_REPO = REPO / ".gemini" / "antigravity-cli" / "settings.json"
+# per-machine trust grants never reach the repo (scripts/mask-antigravity.sh)
+SETTINGS_MASKED = ("trustedWorkspaces",)
 
 
 def read_json(path: Path) -> dict:
@@ -172,8 +178,28 @@ def adapter_drift() -> list[str]:
     return []
 
 
+def settings_drift() -> list[str]:
+    if not SETTINGS_LIVE.is_file():
+        return [f"{SETTINGS_LIVE} is missing (run: just home-apply)"]
+    live = read_json(SETTINGS_LIVE)
+    repo = read_json(SETTINGS_REPO)
+    for key in SETTINGS_MASKED:
+        live.pop(key, None)
+        repo.pop(key, None)
+    keys = sorted(k for k in live.keys() | repo.keys() if live.get(k) != repo.get(k))
+    if not keys:
+        return []
+    return [
+        (
+            f"antigravity settings.json: live and repo differ in {', '.join(keys)} "
+            f"(live change intended: just home-capture; "
+            f"repo change intended: copy those keys into {SETTINGS_LIVE})"
+        )
+    ]
+
+
 def cmd_check(_: argparse.Namespace) -> int:
-    problems = adapter_drift()
+    problems = adapter_drift() + settings_drift()
     if not LOCK.is_file():
         problems.append(f"no lock file at {LOCK} (run: just agy-plugins-lock)")
     else:

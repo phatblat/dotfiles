@@ -42,12 +42,16 @@ class IsolatedTestCase(unittest.TestCase):
         self.config = self.home / "config.json"
         self.adapter = self.home / "adapter"
         self.lock = self.home / "lock.json"
+        self.settings_live = self.home / "live.json"
+        self.settings_repo = self.home / "repo.json"
         for name, value in {
             "HOME": self.home,
             "PLUGINS_DIR": self.plugins,
             "CONFIG_JSON": self.config,
             "ADAPTER": self.adapter,
             "LOCK": self.lock,
+            "SETTINGS_LIVE": self.settings_live,
+            "SETTINGS_REPO": self.settings_repo,
         }.items():
             patcher = patch.object(agy, name, value)
             patcher.start()
@@ -337,6 +341,8 @@ class AdapterDriftTests(IsolatedTestCase):
 
 class CmdCheckTests(IsolatedTestCase):
     def sync_adapter(self) -> None:
+        write(self.settings_live, "{}")
+        write(self.settings_repo, "{}")
         write(self.adapter / "a.txt", "same")
         write(self.plugins / agy.ADAPTER_PLUGIN / "a.txt", "same")
 
@@ -380,6 +386,31 @@ class CmdCheckTests(IsolatedTestCase):
 
         self.assertEqual(code, 1)
         self.assertIn("installed, not in lock", out.getvalue())
+
+
+class SettingsDriftTests(IsolatedTestCase):
+    def test_trusted_workspaces_difference_is_ignored(self) -> None:
+        write(self.settings_live, json.dumps({"model": "m", "trustedWorkspaces": ["/a"]}))
+        write(self.settings_repo, json.dumps({"model": "m"}))
+
+        self.assertEqual(agy.settings_drift(), [])
+
+    def test_differing_model_is_reported_once(self) -> None:
+        write(self.settings_live, json.dumps({"model": "old"}))
+        write(self.settings_repo, json.dumps({"model": "new"}))
+
+        problems = agy.settings_drift()
+
+        self.assertEqual(len(problems), 1)
+        self.assertIn("model", problems[0])
+
+    def test_missing_live_file_is_reported(self) -> None:
+        write(self.settings_repo, json.dumps({"model": "m"}))
+
+        problems = agy.settings_drift()
+
+        self.assertEqual(len(problems), 1)
+        self.assertIn("missing", problems[0])
 
 
 class CmdLockTests(IsolatedTestCase):

@@ -15,12 +15,7 @@ category: workflow
 
 Post a concise progress update comment to a Linear ticket. Summarizes what's been done, what's in flight, and what's next.
 
-On macOS, run every `linear ...` command outside the sandbox on the first
-attempt so the CLI can access credentials stored in the system keychain. Use
-scoped escalation with `prefix_rule: ["linear"]`. If a sandboxed command
-reports `No keyring entry` or `No API key configured`, retry outside the
-sandbox before asking the user to authenticate. Never print, log, or expose
-`linear auth token` or an API key.
+On macOS the `linear` CLI reads its credentials from the system keychain. When the harness sandboxes shell commands, run every `linear ...` command outside the sandbox on the first attempt (in Codex, use scoped escalation with `prefix_rule: ["linear"]`). If a sandboxed command reports `No keyring entry` or `No API key configured`, retry outside the sandbox before asking the user to authenticate. Never print, log, or expose `linear auth token` or an API key.
 
 ## Arguments
 

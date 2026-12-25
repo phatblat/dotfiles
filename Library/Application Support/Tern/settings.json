@@ -22,14 +22,12 @@
     "collapse": false
   },
   "agent_placement": "replace_if_alone",
-  "prefs_width": 589,
   "files": {
     "auto_save": {
       "after_delay": 1000
     }
   },
   "file_tree": {
-    "width": 544,
     "preview_click": true
   },
   "git": {

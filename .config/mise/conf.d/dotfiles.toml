@@ -229,6 +229,11 @@ source = "~/dev/dotfiles/.agents/harness/agy-plugins.lock.json"
 mode = "symlink"
 relative = false
 
+[dotfiles."~/.agents/harness/codex-agents.md"]
+source = "~/dev/dotfiles/.agents/harness/codex-agents.md"
+mode = "symlink"
+relative = false
+
 [dotfiles."~/.agents/harness/commands/2ndbrain.md"]
 source = "~/dev/dotfiles/.agents/harness/commands/2ndbrain.md"
 mode = "symlink"
@@ -611,6 +616,11 @@ relative = false
 
 [dotfiles."~/.agents/skills/grilling"]
 source = "~/dev/dotfiles/.agents/skills/grilling"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.agents/skills/groom-backlog"]
+source = "~/dev/dotfiles/.agents/skills/groom-backlog"
 mode = "symlink"
 relative = false
 
@@ -1756,6 +1766,11 @@ relative = false
 
 [dotfiles."~/.claude/skills/grilling/SKILL.md"]
 source = "~/dev/dotfiles/.claude/skills/grilling/SKILL.md"
+mode = "symlink"
+relative = false
+
+[dotfiles."~/.claude/skills/groom-backlog/SKILL.md"]
+source = "~/dev/dotfiles/.claude/skills/groom-backlog/SKILL.md"
 mode = "symlink"
 relative = false
 

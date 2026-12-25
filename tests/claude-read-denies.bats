@@ -234,3 +234,49 @@ if missing_home or missing_ws:
 PY
     [ "$status" -eq 0 ]
 }
+
+@test "claude settings: destructive git branch/tag/push/worktree forms ask" {
+    run python3 - "$CLAUDE_SETTINGS" << 'PY'
+import json
+import sys
+
+asks = set(json.load(open(sys.argv[1]))["permissions"]["ask"])
+bases = [
+    "git push * --delete*", "git push --delete*", "git push * :**", "git push :**",
+    "git push * --mirror*", "git push --mirror*",
+    "git push * --force-with-lease*", "git push --force-with-lease*",
+    "git branch * -D*", "git branch -D*",
+    "git branch * -M*", "git branch -M*", "git branch * -C*", "git branch -C*",
+    "git checkout * -f*", "git checkout -f*", "git checkout -B *",
+    "git switch * -C *", "git switch -C *", "git switch --discard-changes*",
+    "git tag * -d *", "git tag -d *",
+    "git worktree remove * --force*", "git worktree remove --force*",
+]
+required = {f"Bash({b})" for b in bases}
+required |= {f"Bash({b.replace('git ', 'git -C * ', 1)})" for b in bases}
+missing = sorted(required - asks)
+if missing:
+    raise SystemExit(f"Missing destructive git ask rules: {missing}")
+
+# Behavior: each destructive command must be matched by some ask rule.
+# Claude's Bash(...) patterns are whole-string globs where * spans anything.
+import re
+
+def matches(rule, command):
+    inner = rule[len("Bash("):-1]
+    regex = "".join(".*" if c == "*" else re.escape(c) for c in inner)
+    return re.fullmatch(regex, command) is not None
+
+commands = [
+    "git push :old-branch", "git push origin :old-branch",
+    "git -C /repo push :old-branch", "git -C /repo push origin :old-branch",
+    "git branch -M renamed", "git branch -M old new",
+    "git branch -C old new", "git branch -C copy",
+    "git -C /repo branch -M old new", "git -C /repo branch -C old new",
+]
+unmatched = [c for c in commands if not any(matches(r, c) for r in asks)]
+if unmatched:
+    raise SystemExit(f"No ask rule matches: {unmatched}")
+PY
+    [ "$status" -eq 0 ]
+}

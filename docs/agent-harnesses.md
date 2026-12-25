@@ -8,12 +8,12 @@ Coverage: 68/270 cells verified (25%)
 
 | Harness | Role | CLI version | First seen | Aligned | Partial | Divergent | Blocked | Absent | Unknown |
 |---|---|---|---|---|---|---|---|---|---|
-| claude | supported peer | 2.1.357 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
+| claude | supported peer | 2.1.358 (Claude Code) | 2026-08-29 | 10 | 0 | 0 | 0 | 0 | 35 |
 | codex | supported peer | codex-cli 0.180.0 | 2026-08-29 | 9 | 1 | 1 | 0 | 0 | 34 |
 | opencode | new port | opencode v2.6.7 | 2026-08-29 | 11 | 1 | 0 | 0 | 1 | 32 |
 | pi | new port | 1.11.0 | 2026-08-29 | 9 | 0 | 0 | 0 | 2 | 34 |
-| omp | tracked port | omp/19.8.11 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
-| antigravity | tracked port | 1.6.3 | 2026-08-29 | 9 | 2 | 0 | 0 | 1 | 33 |
+| omp | tracked port | omp/19.8.14 | 2026-08-29 | 10 | 1 | 0 | 0 | 0 | 34 |
+| antigravity | tracked port | 1.6.4 | 2026-08-29 | 9 | 1 | 0 | 0 | 2 | 33 |
 
 ## Domains
 
@@ -24,7 +24,7 @@ Coverage: 68/270 cells verified (25%)
 | Commands | [harness/commands.md](harness/commands.md) | 3 | 4 | 0 | 1 | 0 | 1 | 12 |
 | Agents | [harness/agents.md](harness/agents.md) | 4 | 6 | 0 | 0 | 0 | 1 | 17 |
 | Hooks | [harness/hooks.md](harness/hooks.md) | 4 | 4 | 2 | 0 | 0 | 0 | 18 |
-| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 9 | 2 | 0 | 0 | 1 | 6 |
+| Permissions | [harness/permissions.md](harness/permissions.md) | 3 | 9 | 1 | 0 | 0 | 2 | 6 |
 | MCP | [harness/mcp.md](harness/mcp.md) | 3 | 6 | 0 | 0 | 0 | 0 | 12 |
 | Models | [harness/models.md](harness/models.md) | 4 | 0 | 1 | 0 | 0 | 0 | 23 |
 | Sessions | [harness/sessions.md](harness/sessions.md) | 4 | 6 | 0 | 0 | 0 | 0 | 18 |
@@ -41,22 +41,21 @@ Coverage: 68/270 cells verified (25%)
 | opencode | hooks.safety | Runtime-verify that the V2 execute.before hook fires and blocks in opencode |
 | omp | hooks.safety | Remove hook:pre:harness-guard:harness-guard.ts from disabledExtensions in ~/.omp/agent/config.yml and the profile configs when ness should gate OMP again, and return this cell to aligned in the same change, since the probe passes only while the entry is present |
 | antigravity | models.effort | Map shared skill/agent effort intent to Antigravity agents or settings, then verify with an artifact |
-| antigravity | permissions.rules | Decide with the Codex cell whether to render the allowlist from harness_policy.py or record native hand-maintenance as aligned |
 
 ## Recent drift
 
 | Date | Harness | Capability | Field | From | To |
 |---|---|---|---|---|---|
+| 2026-12-25 | codex | instructions.global | probe | fail | pass |
+| 2026-12-24 | codex | instructions.global | probe | pass | fail |
+| 2026-12-24 | omp | - | version | omp/19.8.11 | omp/19.8.14 |
+| 2026-12-24 | claude | - | version | 2.1.357 (Claude Code) | 2.1.358 (Claude Code) |
+| 2026-12-24 | antigravity | - | version | 1.6.3 | 1.6.4 |
+| 2026-12-24 | antigravity | permissions.rules | surface | `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` | No native allow/deny rules; toolPermission is always-proceed, so the shared guard is the only gate |
+| 2026-12-24 | antigravity | permissions.rules | mode | native | none |
+| 2026-12-24 | antigravity | permissions.rules | parity | partial | absent |
 | 2026-12-23 | opencode | - | version | opencode v2.6.6 | opencode v2.6.7 |
 | 2026-12-23 | claude | - | version | 2.1.356 (Claude Code) | 2.1.357 (Claude Code) |
-| 2026-12-23 | antigravity | permissions.rules | parity | aligned | partial |
-| 2026-12-23 | antigravity | models.effort | parity | aligned | partial |
-| 2026-12-23 | pi | - | version | 1.10.0 | 1.11.0 |
-| 2026-12-23 | omp | - | version | omp/19.8.9 | omp/19.8.11 |
-| 2026-12-23 | codex | - | version | codex-cli 0.179.0 | codex-cli 0.180.0 |
-| 2026-12-23 | claude | - | version | 2.1.355 (Claude Code) | 2.1.356 (Claude Code) |
-| 2026-12-23 | antigravity | - | version | 1.6.1 | 1.6.3 |
-| 2026-12-23 | opencode | skills.tool_preapproval | surface | `permission.skill` controls skill loading, not tool preapproval | `permissions` (`action: "skill"`) controls skill loading, not tool preapproval |
 
 ## Permanent divergences
 

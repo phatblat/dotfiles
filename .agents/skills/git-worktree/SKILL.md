@@ -58,7 +58,7 @@ Then print exactly one line for the user to run:
 | --- | --- | --- |
 | `omp` | `/move <wt_path>` | a real cwd change that keeps this conversation, and reloads project-scoped settings/plugins/commands for the worktree. The agent cannot self-invoke slash commands, so the user runs it. Offer `/add-dir <wt_path>` instead when they want both roots live, and `/dirs` to inspect. |
 | `claude` | `/add-dir <wt_path>` | Claude Code has **no** cwd-change command; this only grants access, so `pwd` stays put and part A remains the working mechanism |
-| `other` | `omp --cwd <wt_path>` | starts a fresh session rooted at the worktree; loses this conversation. `--cwd` also bypasses omp's `~`→temp-dir auto-switch |
+| `other` | `omp --cwd <wt_path>` or `opencode <wt_path>`, matching the harness the user runs | starts a fresh session rooted at the worktree; loses this conversation. `--cwd` also bypasses omp's `~`→temp-dir auto-switch |
 
 Never suggest `omp worktree`/`omp wt` here: that CLI manages omp's own agent worktrees under `~/.omp/wt` and has nothing to do with `~/.worktrees/`.
 

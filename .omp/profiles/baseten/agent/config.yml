@@ -149,7 +149,7 @@ computer:
 generate_image:
   enabled: true
 speechgen:
-  enabled: true
+  enabled: false
 find:
   enabled: auto
 astGrep:

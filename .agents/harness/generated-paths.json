@@ -305,6 +305,9 @@
   "~/.claude/skills/grilling/SKILL.md": {
     "source": "~/.agents/skills/grilling/SKILL.md"
   },
+  "~/.claude/skills/groom-backlog/SKILL.md": {
+    "source": "~/.agents/skills/groom-backlog/SKILL.md"
+  },
   "~/.claude/skills/handoff/SKILL.md": {
     "source": "~/.agents/skills/handoff/SKILL.md"
   },
@@ -454,6 +457,9 @@
   },
   "~/.claude/skills/wt-move/SKILL.md": {
     "source": "~/.agents/skills/wt-move/SKILL.md"
+  },
+  "~/.codex/AGENTS.md": {
+    "source": ""
   },
   "~/.config/opencode/agents/ai-sdk-expert.md": {
     "source": "~/.codex/agents/ai-sdk-expert.toml"

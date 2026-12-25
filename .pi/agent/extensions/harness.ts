@@ -73,6 +73,8 @@ export default function (pi: ExtensionAPI) {
       }
       const content = parts.join("\n");
       result = guard(ctx.cwd, ["--tool", "edit", "--path", target, "--content", content]);
+    } else if (event.toolName.startsWith("mcp__")) {
+      result = { decision: "prompt", reason: `MCP tool ${event.toolName} is not covered by the shared harness guard` };
     }
     if (result.decision === "deny") return { block: true, reason: result.reason || "Blocked by shared harness guard" };
     if (result.decision === "prompt") {

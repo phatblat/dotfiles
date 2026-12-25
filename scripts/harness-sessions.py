@@ -61,6 +61,7 @@ class Obs:
     ok: bool | None
     ms: int | None
     detail: str
+    model: str = ""
 
 
 def emit(
@@ -75,12 +76,13 @@ def emit(
     ok: bool | None = None,
     ms: int | None = None,
     detail: str = "",
+    model: str = "",
 ) -> Obs:
     """The single chokepoint every adapter must call to record an
     observation. Structurally rejects anything that could carry transcript
     content: `name`/`detail` are bounded to 64 chars with no newline, and
     nothing else on Obs accepts free text."""
-    for label, value in (("name", name), ("detail", detail)):
+    for label, value in (("name", name), ("detail", detail), ("model", model)):
         if not isinstance(value, str):
             raise PrivacyError(f"{label} must be str, got {type(value).__name__}")
         has_newline = "\n" in value
@@ -99,6 +101,7 @@ def emit(
         ok=ok,
         ms=ms,
         detail=detail,
+        model=model,
     )
     sink.append(obs)
     return obs
@@ -795,6 +798,22 @@ def scan_pi(files: list[Path], coverage: Coverage) -> list[Obs]:
                         name=match.group("name")[:MAX_FIELD_LEN],
                     )
             elif role == "assistant":
+                # stopReason is an enum; errorMessage is free text and is never read.
+                stop = message.get("stopReason")
+                if stop in ("error", "aborted", "length"):
+                    emit(
+                        obs,
+                        harness="pi",
+                        session=sid,
+                        kind="turn_abort",
+                        ts=ts,
+                        actor="assistant",
+                        detail={
+                            "error": "stop_error",
+                            "aborted": "aborted",
+                            "length": "length",
+                        }[stop],
+                    )
                 content = message.get("content")
                 if isinstance(content, list):
                     for item in content:
@@ -953,6 +972,7 @@ def scan_omp(files: list[Path], coverage: Coverage) -> list[Obs]:
         default_actor = "assistant" if is_top_level else "subagent"
         sid = session_id(path)
         joiner = CallJoiner()
+        call_model: dict[str, str] = {}
         parsed_any = False
         for record, ok in read_jsonl_lines(path):
             if not ok:
@@ -1021,6 +1041,9 @@ def scan_omp(files: list[Path], coverage: Coverage) -> list[Obs]:
                             ):
                                 continue
                             tname = str(item.get("name", ""))
+                            call_model[str(item.get("id", ""))] = str(
+                                message.get("model") or ""
+                            )[:MAX_FIELD_LEN]
                             args = item.get("arguments")
                             target = ""
                             if isinstance(args, dict) and isinstance(
@@ -1083,6 +1106,7 @@ def scan_omp(files: list[Path], coverage: Coverage) -> list[Obs]:
                     ok = None if is_error is None else (not is_error)
                     err_class = _omp_error_class(message) if ok is False else ""
                     opened = joiner.close(call_id)
+                    model = call_model.pop(call_id, "")
                     if opened:
                         ms = None
                         start_epoch = parse_ts(opened["ts"])
@@ -1100,6 +1124,7 @@ def scan_omp(files: list[Path], coverage: Coverage) -> list[Obs]:
                             ok=ok,
                             ms=ms,
                             detail=err_class,
+                            model=model,
                         )
                     else:
                         emit(
@@ -1112,6 +1137,7 @@ def scan_omp(files: list[Path], coverage: Coverage) -> list[Obs]:
                             name=str(message.get("toolName", ""))[:MAX_FIELD_LEN],
                             ok=ok,
                             detail=err_class,
+                            model=model,
                         )
         for opened in joiner.flush():
             emit(
@@ -1380,9 +1406,35 @@ def aggregate_friction(
             error_counts.items(), key=lambda kv: (-kv[1], kv[0])
         )
     ]
+    by_model: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for o in observations:
+        if o.model and o.kind in ("tool_call", "tool_result"):
+            row = by_model.setdefault(
+                (o.harness, o.name, o.model), {"attempts": 0, "errors": 0, "classes": {}}
+            )
+            row["attempts"] += 1
+            if o.ok is False:
+                row["errors"] += 1
+                cls = o.detail or "unknown"
+                row["classes"][cls] = row["classes"].get(cls, 0) + 1
+    tool_errors_by_model = [
+        {
+            "harness": h,
+            "name": n,
+            "model": m,
+            "attempts": row["attempts"],
+            "errors": row["errors"],
+            "classes": row["classes"],
+        }
+        for (h, n, m), row in sorted(
+            by_model.items(), key=lambda kv: (-kv[1]["errors"], kv[0])
+        )
+        if row["errors"] > 0
+    ]
     return {
         "tool_error_rates": tool_errors,
         "error_classes": error_classes,
+        "tool_errors_by_model": tool_errors_by_model,
         "aborted_turns": {"count": len(aborts), "by_harness": aborts_by_harness},
         "cache_miss_reasons": cache_misses,
     }
@@ -1441,6 +1493,18 @@ def render_markdown(
         for r in friction["error_classes"]:
             lines.append(
                 f"| {r['harness']} | {r['name'] or '-'} | {r['class']} | {r['count']} |"
+            )
+        lines.append("")
+    if friction["tool_errors_by_model"]:
+        lines.append("### Tool errors by model")
+        lines.append("")
+        lines.append("| Harness | Name | Model | Attempts | Errors | Classes |")
+        lines.append("|---|---|---|---|---|---|")
+        for r in friction["tool_errors_by_model"]:
+            classes = ", ".join(f"{c} {n}" for c, n in r["classes"].items())
+            lines.append(
+                f"| {r['harness']} | {r['name'] or '-'} | {r['model']} | "
+                f"{r['attempts']} | {r['errors']} | {classes} |"
             )
         lines.append("")
     _by_harness = friction["aborted_turns"]["by_harness"]

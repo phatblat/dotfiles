@@ -100,6 +100,13 @@ class HomeScanTests(unittest.TestCase):
         self.write_home(".omp/agent/sessions/a.json", "{}\n")
         self.assertEqual(self.scan(tracked={".omp/agent/models.yml"}), [])
 
+    def test_cmux_journal_plugin_is_state(self) -> None:
+        self.write_home(
+            ".omp/agent/config.json", "// cmux-tui-journal-plugin\nexport default {}\n"
+        )
+        (record,) = self.scan()
+        self.assertEqual(record["kind"], "state")
+
     def test_browser_profiles_are_skipped(self) -> None:
         self.write_home(".omp/browser-profiles/google-chrome-1/manifest.json", "{}\n")
         self.assertEqual(self.scan(), [])

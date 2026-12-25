@@ -7,7 +7,7 @@
 #
 # Options (all optional, forwarded to review-loop.py):
 #   --max-rounds <n>        Maximum review rounds (default: 3)
-#   --until <severity>      Stop when no finding at or above high|medium|low remains (default: high)
+#   --until <severity>      Stop when no finding at or above high|medium|low remains (default: low)
 #   --model <model>         OMP model (default: OMP profile's configured model)
 #   --review-model <model>  Model for the review subagent, via omp --slow (default: OMP's slow role)
 #   --thinking <level>      OMP thinking level (default: high)

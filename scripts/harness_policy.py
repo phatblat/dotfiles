@@ -33,7 +33,10 @@ MCP_SERVERS: dict[str, dict[str, Any]] = {}
 # Arbitrary shell file-readers, command launchers, and env dumpers excluded
 # from OpenCode auto-allow so shell commands cannot bypass
 # `OPENCODE_READ_DENY_PATTERNS` or dump secrets without a prompt (`ness`
-# `evaluate_command` inspects shell writes, not shell reads).
+# `evaluate_command` inspects shell writes, not shell reads). This includes
+# command runners that execute arbitrary scripts (`just`, `make`, `npm run`,
+# `pip`, `pnpm`, `poetry`, `yarn`) or print command-substitution output
+# (`echo`, `printf`).
 OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
     {
         "awk",
@@ -41,12 +44,20 @@ OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
         "cmp",
         "cut",
         "diff",
+        "echo",
         "grep",
         "head",
         "jq",
+        "just",
+        "make",
         "nl",
+        "npm run",
+        "pip",
+        "pnpm",
+        "poetry",
         "prettier",
         "printenv",
+        "printf",
         "python3",
         "rg",
         "sed",
@@ -59,6 +70,7 @@ OPENCODE_EXCLUDED_ALLOW_PREFIXES: frozenset[str] = frozenset(
         "tr",
         "uniq",
         "xargs",
+        "yarn",
         "yq",
     }
 )

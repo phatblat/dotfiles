@@ -59,6 +59,9 @@ _CELL_FIELDS = (
 )
 
 _CLI_TIMEOUT = 5
+# OpenCode starts a background service per directory; under load its cold start
+# exceeds the default and flapped these probes to `unavailable`.
+_CLI_TIMEOUTS = {"opencode": 20}
 _OPENCODE_COLD_RETRY_DELAY = 0.75
 
 
@@ -124,7 +127,7 @@ def _run_cli_probe(slug: str, probe: dict[str, str]) -> dict[str, str]:
             capture_output=True,
             text=True,
             check=False,
-            timeout=_CLI_TIMEOUT,
+            timeout=_CLI_TIMEOUTS.get(slug, _CLI_TIMEOUT),
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {"result": "unavailable", "detail": f"{name}: {exc}"}
@@ -152,7 +155,7 @@ def _run_cli_probe(slug: str, probe: dict[str, str]) -> dict[str, str]:
                 capture_output=True,
                 text=True,
                 check=False,
-                timeout=_CLI_TIMEOUT,
+                timeout=_CLI_TIMEOUTS.get(slug, _CLI_TIMEOUT),
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             return {"result": "unavailable", "detail": f"{name}: {exc}"}

@@ -142,11 +142,6 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "echo*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "fd*"
     },
     {
@@ -337,22 +332,12 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "just*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "linear*"
     },
     {
       "action": "shell",
       "effect": "allow",
       "resource": "ls*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "make*"
     },
     {
       "action": "shell",
@@ -392,37 +377,12 @@
     {
       "action": "shell",
       "effect": "allow",
-      "resource": "npm run*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
       "resource": "npm test*"
     },
     {
       "action": "shell",
       "effect": "allow",
       "resource": "npx tsc*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "pip*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "pnpm*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "poetry*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "printf*"
     },
     {
       "action": "shell",
@@ -508,11 +468,6 @@
       "action": "shell",
       "effect": "allow",
       "resource": "yamllint*"
-    },
-    {
-      "action": "shell",
-      "effect": "allow",
-      "resource": "yarn*"
     },
     {
       "action": "shell",

@@ -300,6 +300,7 @@ skip_unless_home_is_this_checkout() {
     handoff
     harness-research
     gha-log-reader
+    groom-backlog
     linear-plan
     optimize-harness
     paseo-advisor

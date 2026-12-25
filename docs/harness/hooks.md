@@ -13,12 +13,12 @@ Verify: `bats tests/ness-shims.bats`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.357 (Claude Code) · 2026-12-23 | - |
-| codex | aligned | adapter | - | probe · codex-cli 0.180.0 · 2026-12-23 | - |
-| opencode | partial | adapter | - | probe · opencode v2.6.7 · 2026-12-23 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list and opencode.log (loading plugin, 0 errors on opencode v2.6.6); live ctx.tool.hook execute.before blocking is not yet runtime-verified in a live session; guard `prompt` verdicts block |
-| pi | aligned | adapter | - | probe · 1.11.0 · 2026-12-23 | - |
-| omp | partial | adapter | - | probe · omp/19.8.11 · 2026-12-23 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
-| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.6.3 · 2026-12-23 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
+| claude | aligned | adapter | - | probe · 2.1.358 (Claude Code) · 2026-12-25 | - |
+| codex | aligned | adapter | - | probe · codex-cli 0.180.0 · 2026-12-25 | - |
+| opencode | partial | adapter | - | probe · opencode v2.6.7 · 2026-12-25 | V2 {id, setup} plugin in ~/.config/opencode/plugins/harness.ts verified loaded via opencode plugin list and opencode.log (loading plugin, 0 errors on opencode v2.6.6); live ctx.tool.hook execute.before blocking is not yet runtime-verified in a live session; guard `prompt` verdicts block |
+| pi | aligned | adapter | - | probe · 1.11.0 · 2026-12-25 | - |
+| omp | partial | adapter | - | probe · omp/19.8.14 · 2026-12-25 | the ness pre-tool hook is disabled on purpose: disabledExtensions lists hook:pre:harness-guard:harness-guard.ts in ~/.omp/agent/config.yml (b47ea03); OMP runs approvalMode yolo with sudo denied and gitGuard on |
+| antigravity | aligned | adapter | hooks.json PreToolUse -> harness-guard.sh -> ness | probe · 1.6.4 · 2026-12-25 | generated Antigravity PreToolUse hook shim execs `~/.local/bin/ness` and blocks denied shell and control-plane calls live |
 
 ### Not yet researched
 

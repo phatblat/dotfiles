@@ -13,12 +13,12 @@ Verify: `python3 scripts/agent-harnesses.py inventory --json`
 
 | Harness | Parity | Mode | Native surface | Evidence | Note |
 |---|---|---|---|---|---|
-| claude | aligned | adapter | - | probe · 2.1.357 (Claude Code) · 2026-12-23 | generated SKILL.md pointers verified in live sessions via 8 confirmed Claude skill_invoke observations (2026-12-08..2026-12-11) |
-| codex | aligned | shared | - | probe · codex-cli 0.180.0 · 2026-12-23 | - |
-| opencode | aligned | shared | - | probe · opencode v2.6.7 · 2026-12-23 | - |
-| pi | aligned | shared | - | probe · 1.11.0 · 2026-12-23 | - |
-| omp | aligned | native | - | probe · omp/19.8.11 · 2026-12-23 | - |
-| antigravity | aligned | native | - | probe · 1.6.3 · 2026-12-23 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
+| claude | aligned | adapter | - | probe · 2.1.358 (Claude Code) · 2026-12-25 | generated SKILL.md pointers verified in live sessions via 8 confirmed Claude skill_invoke observations (2026-12-08..2026-12-11) |
+| codex | aligned | shared | - | probe · codex-cli 0.180.0 · 2026-12-25 | - |
+| opencode | aligned | shared | - | probe · opencode v2.6.7 · 2026-12-25 | - |
+| pi | aligned | shared | - | probe · 1.11.0 · 2026-12-25 | - |
+| omp | aligned | native | - | probe · omp/19.8.14 · 2026-12-25 | - |
+| antigravity | aligned | native | - | probe · 1.6.4 · 2026-12-25 | Antigravity discovers .agents/skills natively (workspace and ~/.agents/skills) |
 
 ### skills.manual_only · p1
 
