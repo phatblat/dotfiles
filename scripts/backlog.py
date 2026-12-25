@@ -20,7 +20,6 @@ from pathlib import Path
 
 PRIORITIES = ("Urgent", "High", "Medium", "Low", "Unprioritized")
 INVALID_PRIORITY = "Invalid priority"
-PRIORITY_RE = re.compile(r"^Priority: (" + "|".join(PRIORITIES) + r")$", re.MULTILINE)
 SIZE_POINTS = {"S": 1, "M": 2, "L": 6}
 HEADER_RE = re.compile(r"(Priority|Size|After|Decision): (.*)")
 DECISION_LINK_RE = re.compile(r"\[(?P<id>[a-z0-9-]+)\]\(\.\./decisions/(?P=id)\.md\)")
@@ -38,7 +37,6 @@ READY = "ready"
 @dataclass(frozen=True)
 class BacklogItem:
     slug: str
-    title: str
     priority_lines: tuple[str, ...]
     sized: bool = False
     size: str | None = None
@@ -176,10 +174,6 @@ def _read_header(text: str) -> tuple[dict[str, list[str]], list[str]]:
 def _read_item(path: Path, slugs: frozenset[str], decisions_dir: Path) -> BacklogItem:
     """Read and validate one backlog item at ``path``."""
     text = path.read_text(encoding="utf-8")
-    title = next(
-        (line[2:].strip() for line in text.splitlines() if line.startswith("# ")),
-        path.stem,
-    )
     values, problems = _read_header(text)
     raw_priorities = values["Priority"]
     valid_priorities = tuple(p for p in raw_priorities if p in PRIORITIES)
@@ -218,7 +212,6 @@ def _read_item(path: Path, slugs: frozenset[str], decisions_dir: Path) -> Backlo
         ]
     return BacklogItem(
         slug=path.stem,
-        title=title,
         priority_lines=valid_priorities
         if len(raw_priorities) == len(valid_priorities)
         else (),
@@ -261,11 +254,6 @@ def read_backlog(root: Path) -> list[BacklogItem]:
         for item in items
     ]
     return sorted(items, key=lambda item: (_rank(item.priority), item.slug))
-
-
-def list_items(root: Path) -> list[str]:
-    """Slugs of every ``docs/backlog/*.md`` item under ``root``, by priority then slug."""
-    return [item.slug for item in read_backlog(root)]
 
 
 def _list_line(item: BacklogItem) -> str:
