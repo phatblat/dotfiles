@@ -17,7 +17,7 @@ Repeat review → post findings → resolve → fix CI on one pull request, in t
 
 ## Preflight
 
-Resolve the PR to a URL, then run `gh pr view <url> --json headRefName,headRefOid,isCrossRepository,state,assignees` and `gh api user --jq .login`. Stop without doing anything else, in this order, when:
+Resolve the PR to a URL, then run `gh pr view <url> --json headRefName,headRefOid,isCrossRepository,state,assignees` and `gh api user --jq .login`. Stop without doing anything else, in this order, when (stops 1-3 and the `origin` check below happen before any fetch, worktree, comment, or push; stops 4-5 run against the bound worktree after the fetch and any worktree creation):
 
 1. `state` is not `OPEN`.
 2. The authenticated login is not among `assignees[].login` (case-insensitive). Print exactly: `review-loop only runs on pull requests assigned to you (<login>); <url> is assigned to <logins, comma-separated, or "no one">. Use review-pr for a read-only review.` Never offer to assign the user: assignment is ownership, the loop modifies only pull requests the user owns, and a read-only review of someone else's PR is `review-pr`. The launcher makes the same check; repeat it here because the skill can be invoked without the launcher. The check runs once; a later change of assignee does not interrupt a running loop.
