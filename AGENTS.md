@@ -275,7 +275,8 @@ This repo follows [Conventional Docs](https://github.com/phatblat/conventional-d
   that implements it. Each item carries `Priority:` (`Urgent`, `High`,
   `Medium`, `Low`, or `Unprioritized`) directly under `# <Title>`, with
   optional `Size:` (`S`/`M`/`L` = 1/2/6 points), `After:` (prerequisite
-  slugs), and `Decision:` (`none` or `[<id>](../decisions/<id>.md)`).
+  slugs), and `Decision:` (`none` or `[<id>](../decisions/<id>.md)`);
+  `After:` and `Decision:` require a `Size:` line.
   `just backlog new "<title>" [priority] [size]` creates one, `just backlog`
   (alias `just bl`) lists open items grouped by priority with readiness
   states, and `just backlog next <points>` selects the next ready item.
