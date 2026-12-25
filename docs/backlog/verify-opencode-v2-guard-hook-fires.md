@@ -1,6 +1,9 @@
 # Verify OpenCode V2 guard hook fires
 
-Priority: Unprioritized
+Priority: High
+Size: S
+After: restore-working-opencode-provider-auth
+Decision: none
 
 ## Problem
 
