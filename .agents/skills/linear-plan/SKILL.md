@@ -90,7 +90,7 @@ Push:
 git push -u origin <branch-name>:<branch-name>
 ```
 
-Create a draft PR. Read `~/.agents/skills/pr-create/SKILL.md` in full and follow it when the repo's standard PR style is sufficient; otherwise create with ticket-specific labels such as `D-skip-changelog`, `K-*`, `A-*`, `S-*`, and `P-*` as appropriate.
+Create a draft PR. Always read `~/.agents/skills/pr-create/SKILL.md` in full and follow it (keeping `--draft` and `--assignee @me`), adding ticket-specific labels such as `D-skip-changelog`, `K-*`, `A-*`, `S-*`, and `P-*` via extra `--label` flags as appropriate.
 
 ## Phase 7: Test
 

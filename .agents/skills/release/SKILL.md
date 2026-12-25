@@ -31,7 +31,7 @@ Recipes live in a `release` group, after `tests`.
 1. Confirm `## [Unreleased]` in `CHANGELOG.md` says what is shipping, and pick the version.
 2. Work on a branch that is not `main`, named `release/v<version>`. Create it the way the repository's worktree convention says.
 3. Run `just release-prepare <version>`. It refuses when the tree is dirty, the version is malformed, the tag already exists on `origin`, or the changelog already has that section. It leaves one commit, `release: v<version>`.
-4. Push the branch and open a pull request. Do not add other changes to it.
+4. Push the branch and open a pull request by reading `~/.agents/skills/pr-create/SKILL.md` in full and following it (keeping `--assignee @me`). Do not add other changes to it.
 5. After merge, the workflow runs. Watch it with `gh run watch`, then confirm with `gh release view v<version>`.
 6. If the workflow failed after the version merged, check whether the tag exists: `git ls-remote --tags origin "refs/tags/v<version>"`. When it does not, fix the cause and re-run the workflow from `workflow_dispatch`; `just release` picks up the same pending version. When it does, `release-pending` reports nothing and a re-run does nothing, so follow the "Partial publish" recovery in the variant's reference. Never bump the version to retry.
 
