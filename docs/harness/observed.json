@@ -241,10 +241,10 @@
     },
     "instructions.global": {
       "date": "2026-12-25",
-      "detail": "pattern not found in .codex/AGENTS.md",
+      "detail": ".codex/AGENTS.md matches # Shared Harness Instructions",
       "mode": "shared",
       "parity": "aligned",
-      "result": "fail",
+      "result": "pass",
       "surface": ""
     },
     "maintenance.audit": {

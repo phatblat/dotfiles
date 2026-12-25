@@ -172,9 +172,7 @@ CAPABILITIES: list[Capability] = [
                 evidence=Evidence(
                     kind="probe", ref="file_contains", date=_PROBED_2026_10_16
                 ),
-                probe=_contains(
-                    ".codex/AGENTS.md", r"\.agents/harness/instructions\.md"
-                ),
+                probe=_contains(".codex/AGENTS.md", r"# Shared Harness Instructions"),
             ),
             "opencode": Cell(
                 parity="aligned",

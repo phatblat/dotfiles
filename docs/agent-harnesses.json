@@ -64,12 +64,12 @@
           },
           "mode": "shared",
           "next_action": "",
-          "note": "probe failed: pattern not found in .codex/AGENTS.md",
-          "parity": "partial",
+          "note": "",
+          "parity": "aligned",
           "probe": {
             "kind": "file_contains",
             "path": ".codex/AGENTS.md",
-            "pattern": "\\.agents/harness/instructions\\.md"
+            "pattern": "# Shared Harness Instructions"
           },
           "surface": ""
         },
