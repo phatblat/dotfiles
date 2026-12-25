@@ -41,7 +41,7 @@ Then verify `<worktree>`, stopping in this order when:
 
 For `r` = 1…N, record `head_before = git -C <worktree> rev-parse HEAD`, then:
 
-1. **Review.** Spawn one fresh subagent (OMP: `task` with `agent: "reviewer"`; other hosts: the default subagent). Its prompt: read and follow `~/.agents/skills/review-pr/SKILL.md` with `run inline`, `review-only: do not edit files, commit, push, or post GitHub comments`, the PR URL, nothing from this conversation, and "end your report with one fenced `json` block in exactly this shape":
+1. **Review.** Spawn one fresh subagent (OMP: `task` with `agent: "reviewer"`; other hosts: the default subagent). Its prompt: read and follow `~/.agents/skills/review-pr/SKILL.md` with `run inline`, `review-only: do not edit files, commit, push, or post GitHub comments`, the PR URL, `<worktree>` as the repository working directory when `<worktree>` differs from cwd, nothing else from this conversation, and "end your report with one fenced `json` block in exactly this shape":
 
    ```json
    {"base_sha": "", "head_sha": "", "verdict": "approve|approve-with-comments|request-changes",
