@@ -1,45 +1,41 @@
 # Todo
 
 - Session: Antigravity (2f259c0c-f56b-401e-85c5-d6facafe547b)
-- Synced: 2026-12-25T19:32:00Z
+- Synced: 2026-12-25T19:42:00Z
 - Plan: `none`
 
 ## Steps
 
-- [x] Pass 1: Stale (re-checked after PR #700/#701 merge: F9 `decide-codex-and-antigravity-permission-rule-generation` partly stale)
-- [x] Pass 2: Duplicates (F1: live duplicate `verify-opencode-execute-before-guard-blocks-at-runtime` vs `verify-opencode-v2-guard-hook-fires`)
-- [x] Pass 3: Inconsistencies and risks (F9 Antigravity gate conflict; `map-antigravity-effort-intent` touches `[control_plane]`)
-- [x] Pass 4: Dependencies (F2: Related notes for sync-casper-models items)
-- [x] Pass 5: Splits (F3: split 42-cell p0 research item by domain)
-- [x] Pass 6: Priority (F4: all 8 items currently Unprioritized)
-- [x] Pass 7: Priority inversion (none; verified 0 inversions against Q8 table)
-- [x] Pass 8: Size and threshold (F5: 0/8 items sized or decision-gated)
+- [x] Pass 1: Stale (F9 `decide-codex-and-antigravity-permission-rule-generation` partly stale)
+- [x] Pass 2: Duplicates (F1 `verify-opencode-execute-before-guard-blocks-at-runtime` vs `verify-opencode-v2-guard-hook-fires`)
+- [x] Pass 3: Inconsistencies and risks (F9 Antigravity gate; `map-antigravity-effort-intent` touches `[control_plane]`)
+- [x] Pass 4: Dependencies (F2 `Related:` links for `sync-casper-models.py` items)
+- [x] Pass 5: Splits (F3 split 42-cell p0 research item by domain)
+- [x] Pass 6: Priority (F4 assigned High/Medium/Low across all 13 items)
+- [x] Pass 7: Priority inversion (0 inversions verified)
+- [x] Pass 8: Size and threshold (F5 sized 11 items / 19 pts; 8 ready / 14 pts)
 - [x] Pass 9: Owner-only work (F6a opencode auth, F6b casper billing probe)
-- [x] Pass 10: Queue readiness (0/8 sized, 0 ready pts; 12 proposed decisions awaiting review)
-- [x] Pass 11: Unfiled work (F7: `home_spec.py` excluding `TODO.md`, flywheel follow-ups)
-- [x] Pass 12: Scope fit (all 8 fit Charter goals)
-- [x] Pass 13: Claim drift (F8: `205` -> `202` unknown cells; F9 Antigravity `permissions.rules` now `absent`)
-- [x] Pass 14: Hygiene (all 8 items have valid skeleton and observable outcomes)
+- [x] Pass 10: Queue readiness (0 -> 8 ready items / 14 pts; 12 proposed decisions awaiting review)
+- [x] Pass 11: Unfiled work (F7 filed `exclude-todo-md-from-home-spec`)
+- [x] Pass 12: Scope fit (all items fit Charter goals)
+- [x] Pass 13: Claim drift (F8 `205` -> `202` unknown cells; F9 Antigravity `permissions.rules` `absent`)
+- [x] Pass 14: Hygiene (all 13 items pass skeleton & validator)
 - [x] Round 0: Owner answered "No change"
-- [x] Round 1: Q1 (PRs #700/#701 merged — rebased onto `origin/main` `92d2285`), Q2 (F3: split into 4 domain items), Q3 (F6b: A — split owner-action billing check), Q4 (F2: A — link `Related:` notes)
-- [x] Round 2: Q5=A (merge opencode duplicates), Q6a=A (split opencode auth owner-action), Q7=A (narrow & rename Codex permission item), Q8=A (keep recommended priorities/sizes/decisions), Q9=A (file `exclude-todo-md-from-home-spec`)
-- [ ] Read-back confirmation
-- [ ] F1: Merge `verify-opencode-execute-before-guard-blocks-at-runtime` into `verify-opencode-v2-guard-hook-fires` [approved: Q5=A]
-- [ ] F2: Add `Related:` notes between `sync-casper-models.py` items [approved: Q4=A]
-- [ ] F3: Split `research-p0-unknown-harness-capabilities` into 4 domain items [approved: Q2=A]
-- [ ] F4: Set `Priority:` on all items [approved: Q8=A]
-- [ ] F5: Set `Size:` and `Decision:` on actionable items [approved: Q8=A]
-- [ ] F6a: Split `restore-working-opencode-provider-auth` owner-action blocker [approved: Q6a=A]
-- [ ] F6b: Split `confirm-casper-cachewrite-billing-for-glm-5-4-and-amazon-ergo` owner-action blocker [approved: Q3=A]
-- [ ] F7: File `exclude-todo-md-from-home-spec` (`Medium`, `S`, `Decision: none`) [approved: Q9=A]
-- [ ] F8: Fix claim drift (`205` -> `202` unknown cells) [auto-fix, Pass 13; absorbed into F3 split items]
-- [ ] F9: Narrow `decide-codex-and-antigravity-permission-rule-generation` to Codex only and rename [approved: Q7=A]
-- [ ] Apply resolved findings
+- [x] Round 1: Q1 (PRs #700/#701 merged), Q2=A, Q3=A, Q4=A
+- [x] Round 2: Q5=A, Q6a=A, Q7=A, Q8=A, Q9=A
+- [x] Read-back confirmation
+- [x] F1: Merge opencode guard items (`b7e0ba8`)
+- [x] F9: Narrow Codex permissions item (`1d7bd61`)
+- [x] F3 + F8: Split p0 capability research & fix `205 -> 202` claim drift (`19c5096`)
+- [x] F6a: Split OpenCode auth owner action (`3e15a2c`)
+- [x] F6b: Split Casper billing owner action (`7cce1a5`)
+- [x] F2: Link related Casper model items (`3371c3f`)
+- [x] F4 + F5: Set priorities, sizes, and gates (`2419e48`)
+- [x] F7: File `exclude-todo-md-from-home-spec` (`583ebe7`)
 - [ ] Gates and pull request
+- [ ] Close (await owner's "merge" before `todo: clear`)
 
 ## Notes
 
-- Rebased `feat/extended-backlog-schema` (`48d5357`) and `docs/groom-backlog-2026-12-25` onto `origin/main` (`92d2285`, after PRs #700 and #701 merged).
-- Zero open PRs; zero read-only items.
-- 8 open backlog items currently on branch (`Unprioritized (8)`).
-- 12 non-accepted decisions in `docs/decisions/`: `2026-12-25-adopt-extended-backlog-schema-and-grooming`, `2026-12-16-relocate-codex-source-root`, and 10 `2026-12-20-*` repo-fleet standards proposals.
+- Rebased `feat/extended-backlog-schema` (`48d5357`) and `docs/groom-backlog-2026-12-25` onto `origin/main` (`92d2285`).
+- Before grooming: 8 items, 0 sized / 0 ready pts. After grooming: 13 items (2 unsized owner actions, 11 sized / 19 pts, 8 ready / 14 pts, 0 invalid, 0 priority inversions).
