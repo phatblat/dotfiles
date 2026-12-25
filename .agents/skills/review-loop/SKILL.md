@@ -27,7 +27,7 @@ Next, confirm the current repo is the PR's repository: run `gh repo view --json 
 
 - If `git branch --show-current` is already `headRefName`, use cwd as `worktree`.
 - Otherwise, run `git fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>`.
-  - First check `git worktree list --porcelain` for an entry with `branch refs/heads/<headRefName>`. If `headRefName` is already checked out in another worktree, switch to that existing worktree by binding its path as `worktree` (do not run `git switch`, which fails when a branch is checked out elsewhere).
+  - First check `git worktree list --porcelain` for an entry with `branch refs/heads/<headRefName>`, ignoring entries marked `prunable` or whose path no longer exists (run `git worktree prune` first so a stale entry cannot block `wt switch`). If `headRefName` is already checked out in another worktree, switch to that existing worktree by binding its path as `worktree` (do not run `git switch`, which fails when a branch is checked out elsewhere).
   - Otherwise, if `wt` is on `PATH`, create the local tracking branch when absent (`git show-ref --verify --quiet refs/heads/<headRefName> || git branch --track <headRefName> origin/<headRefName>`) and bind an isolated worktree via `~/.agents/skills/git-worktree/SKILL.md`: `worktree=$(wt switch <headRefName>)`. Prefer a worktree over switching cwd, because another session may be using the current checkout.
   - Otherwise (`wt` is not on `PATH` and `headRefName` is not checked out in another worktree), stop if cwd's `git status --porcelain` is non-empty; otherwise create the local tracking branch when absent (`git show-ref --verify --quiet refs/heads/<headRefName> || git branch --track <headRefName> origin/<headRefName>`), run `git switch <headRefName>`, and use cwd as `worktree`.
   - Whenever `<worktree>` differs from cwd, follow the `git-worktree` session rebase protocol: run all git, file, and sub-skill operations inside `<worktree>` with absolute paths.
@@ -74,10 +74,11 @@ For every stop reason reached after at least one push, follow `~/.agents/skills/
 Review loop: <owner>/<repo>#<n> — stopped: <clean|deferred|max-rounds|stuck|no-progress|ci-blocked|review-failed> after <r> round(s)
 | Round | Head | High | Medium | Low | Posted | Resolved | Deferred | CI |
 Open: <each unresolved or deferred finding: path:line — description>
+Worktree: <worktree>   (only when Preflight bound a worktree other than cwd; verbatim, so the binding survives compaction)
 <pr url>
 ```
 
-If no `reviewer` agent kind exists and the default subagent was used, add `--review-model had no effect` to the report. If Preflight bound a separate worktree, include `Worktree: <worktree>` verbatim so the binding survives compaction.
+If no `reviewer` agent kind exists and the default subagent was used, add `--review-model had no effect` to the report.
 
 ## Limits
 
