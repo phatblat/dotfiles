@@ -35,7 +35,7 @@ Next, confirm the current repo's `origin` remote matches the PR's `<owner>/<repo
 Then verify `<worktree>`, stopping in this order when:
 
 4. `git -C <worktree> status --porcelain` is non-empty.
-5. `git -C <worktree> rev-parse HEAD` differs from `headRefOid`. If `<worktree>` is clean and strictly behind, fetch `headRefName` and fast-forward with `git -C <worktree> merge --ff-only origin/<headRefName>`; if `HEAD` still differs from `headRefOid` (ahead or diverged), stop. The reviewer reads GitHub's head while fixes are made and pushed from `<worktree>`, so a checkout that is ahead or diverged must be reconciled first.
+5. `git -C <worktree> rev-parse HEAD` differs from `headRefOid`. Run `git -C <worktree> fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>` and try `git -C <worktree> merge --ff-only <headRefOid>`; if that fails or `HEAD` still differs from `headRefOid` (ahead or diverged), stop. The reviewer reads GitHub's head while fixes are made and pushed from `<worktree>`, so a checkout that is ahead or diverged must be reconciled first.
 
 ## Each round
 
