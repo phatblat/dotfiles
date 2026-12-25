@@ -1,5 +1,7 @@
 # Support cacheWrite pricing in sync-casper-models
 
+Priority: Unprioritized
+
 ## Problem
 
 `Cost` in `scripts/sync-casper-models.py` is a 3-tuple `(input, output, cacheRead)`, and both `rewrite_cost()` and `lines_of_new_block()` hardcode `cacheWrite: 0` when writing `.omp/profiles/casper/agent/models.yml`. `MANUAL_PRICES` already documents non-zero cache-write rates in comments for `glm-5.4` (`$1.925/1M`) and `amazon-ergo-1.0` (`$1.375/1M`), so OMP usage and cost tracking undercounts prompt cache creation on those routes.

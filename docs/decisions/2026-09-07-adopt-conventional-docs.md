@@ -106,3 +106,7 @@ until the triggering condition exists, per the Architectural Decision below.
   [2026-12-09-vendor-shared-agent-skills](./2026-12-09-vendor-shared-agent-skills.md),
   which vendors `conventional-docs` directly inside `.agents/skills/`. The
   adoption decision is otherwise unchanged.
+- 2026-12-25: Extended by
+  [2026-12-25-adopt-extended-backlog-schema-and-grooming](./2026-12-25-adopt-extended-backlog-schema-and-grooming.md),
+  which adopts the extended Backlog header schema (`Priority:`, optional
+  `Size:`, `After:`, `Decision:`) and `docs/runbooks/backlog-grooming.md`.

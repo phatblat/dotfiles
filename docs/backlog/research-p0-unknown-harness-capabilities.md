@@ -1,5 +1,7 @@
 # Research p0 unknown harness capabilities
 
+Priority: Unprioritized
+
 ## Problem
 
 `scripts/harness_capabilities.py` currently leaves `205` of `270` capability cells (`45` capabilities across `6` harnesses: `claude`, `codex`, `opencode`, `pi`, `omp`, `antigravity`) in `parity="unknown"`, including `42` `p0` cells across seven core safety, instruction, skill, and MCP contracts: `instructions.project_file`, `skills.discovery_roots`, `skills.identity`, `hooks.events`, `hooks.payload_shape`, `hooks.block_protocol`, and `mcp.credential_scope`. Because `unknown` cells carry `Evidence("none")` and no deterministic `probe`, generated parity pages under `docs/harness/` under-report live guard and discovery coverage and cannot detect regressions on those `p0` surfaces during `just harness-check`.

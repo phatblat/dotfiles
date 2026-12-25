@@ -272,8 +272,16 @@ This repo follows [Conventional Docs](https://github.com/phatblat/conventional-d
   branch, committed for handoff, and deleted before merge.
 - Queued work that is real but not being done now is filed as
   `docs/backlog/<slug>.md`, one file per item, and deleted by the change
-  that implements it. `just backlog new "<title>"` creates one, and
-  `just backlog` (alias `just bl`) lists open item slugs alphabetically.
+  that implements it. Each item carries `Priority:` (`Urgent`, `High`,
+  `Medium`, `Low`, or `Unprioritized`) directly under `# <Title>`, with
+  optional `Size:` (`S`/`M`/`L` = 1/2/6 points), `After:` (prerequisite
+  slugs), and `Decision:` (`none` or `[<id>](../decisions/<id>.md)`);
+  `After:` and `Decision:` require a `Size:` line.
+  `just backlog new "<title>" [priority] [size]` creates one, `just backlog`
+  (alias `just bl`) lists open items grouped by priority with readiness
+  states, and `just backlog next <points>` selects the next ready item.
+- Owner-led backlog grooming follows `docs/runbooks/backlog-grooming.md`
+  (invoked via `/groom-backlog`).
 - The repo keeps no `CHANGELOG.md` — it has no releases.
 
 See `docs/decisions/2026-09-07-adopt-conventional-docs.md` for the adoption

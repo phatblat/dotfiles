@@ -1,5 +1,7 @@
 # Verify opencode execute.before guard blocks at runtime
 
+Priority: Unprioritized
+
 ## Problem
 
 `hooks.safety (opencode)` is `partial` in `scripts/harness_capabilities.py`. The V2 `{id, setup}` plugin in `~/.config/opencode/plugins/harness.ts` (`shared-harness-guard`) is verified loaded via `opencode plugin list` and `opencode.log` on opencode v2.6.6, but nobody has observed its `ctx.tool.hook("execute.before", …)` handler fire and block a tool call in a live session.
