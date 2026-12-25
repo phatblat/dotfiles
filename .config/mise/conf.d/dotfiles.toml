@@ -10369,11 +10369,6 @@ source = "~/dev/dotfiles/Pictures/Icons/rustacean-flat-happy.webp"
 mode = "symlink"
 relative = false
 
-[dotfiles."~/TODO.md"]
-source = "~/dev/dotfiles/TODO.md"
-mode = "symlink"
-relative = false
-
 [dotfiles."~/bin/appinst.sh"]
 source = "~/dev/dotfiles/bin/appinst.sh"
 mode = "symlink"

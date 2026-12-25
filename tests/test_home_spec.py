@@ -115,5 +115,19 @@ class EnsureLinksClaudeSkillsGuardTest(unittest.TestCase):
             self.assertIn('[dotfiles."~/.agents/skills/alpha"]', rendered)
 
 
+class BranchScopedDocsTest(unittest.TestCase):
+    def test_render_excludes_plan_and_todo(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "dotfiles"
+            _init_repo(
+                repo,
+                {"PLAN.md": "plan\n", "TODO.md": "todo\n", ".config/keep": "x\n"},
+            )
+            rendered = home_spec.render(repo)
+            self.assertNotIn("PLAN.md", rendered)
+            self.assertNotIn("TODO.md", rendered)
+            self.assertIn("~/.config/keep", rendered)
+
+
 if __name__ == "__main__":
     unittest.main()
