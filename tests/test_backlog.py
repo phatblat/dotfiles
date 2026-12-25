@@ -218,6 +218,51 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertIn("unknown item nonexistent", stderr.getvalue())
 
 
+    def _run(self, root: Path, *argv: str) -> tuple[int, str, str]:
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            rc = backlog.main(["--root", str(root), *argv])
+        return rc, stdout.getvalue(), stderr.getvalue()
+
+    def test_cli_list_filters_by_priority_and_rejects_unknown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "hi", "Priority: High")
+            _write_item(root, "lo", "Priority: Low")
+
+            rc, out, _ = self._run(root, "list", "high")
+            self.assertEqual(rc, 0)
+            self.assertIn("hi", out)
+            self.assertNotIn("lo", out)
+
+            rc, _, err = self._run(root, "list", "bogus")
+            self.assertEqual(rc, 1)
+            self.assertIn("error:", err)
+
+    def test_cli_new_applies_priority_and_size(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs" / "backlog").mkdir(parents=True)
+            rc, out, err = self._run(root, "new", "Fix the thing", "high", "m")
+            self.assertEqual(rc, 0, err)
+            path = root / out.strip()
+            self.assertEqual(path.name, "fix-the-thing.md")
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("Priority: High\n", text)
+            self.assertIn("Size: M\n", text)
+
+    def test_cli_next_fails_when_any_item_has_problems(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "fine", "Priority: High\nSize: S\nDecision: none")
+            _write_item(root, "broken", "Size: S")
+
+            rc, out, err = self._run(root, "next", "6")
+            self.assertEqual(rc, 1)
+            self.assertEqual(out, "")
+            self.assertIn("error: broken: missing Priority: line", err)
+
+
 class RepoBacklogConformanceTest(unittest.TestCase):
     def test_dotfiles_backlog_items_have_valid_headers(self) -> None:
         items = backlog.read_backlog(REPO_ROOT)
