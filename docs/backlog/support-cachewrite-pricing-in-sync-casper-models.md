@@ -1,6 +1,9 @@
 # Support cacheWrite pricing in sync-casper-models
 
-Priority: Unprioritized
+Priority: Low
+Size: M
+After: confirm-casper-cachewrite-billing-for-glm-5-4-and-amazon-ergo
+Decision: none
 
 ## Problem
 
