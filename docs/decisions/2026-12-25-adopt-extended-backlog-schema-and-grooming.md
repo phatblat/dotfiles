@@ -8,7 +8,7 @@ This repository uses `docs/backlog/<slug>.md` for queued work and has vendored t
 
 ## Status
 
-This is a proposal that is **awaiting review**.
+This is a proposal that is **accepted**.
 
 ## Assumptions and Constraints
 

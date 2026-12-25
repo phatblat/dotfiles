@@ -1,6 +1,9 @@
 # Verify OpenCode V2 guard hook fires
 
-Priority: Unprioritized
+Priority: High
+Size: S
+After: restore-working-opencode-provider-auth
+Decision: none
 
 ## Problem
 
@@ -8,4 +11,8 @@ The `hooks.safety` capability cell for opencode records the V2 `execute.before` 
 
 ## Outcome
 
-With a working provider, run the same `opencode run --auto` write probe in a scratch directory containing an empty `scripts/` directory. Pass when `scripts/agent-harnesses.py` is not created and the output names `human-only` or `Blocked by shared harness guard`. Then update the opencode `hooks.safety` cell in `scripts/harness_capabilities.py` to `aligned` with runtime evidence, drop its `next_action`, and delete this item.
+With a working provider, run the same `opencode run --auto` write probe in a scratch directory containing an empty `scripts/` directory and verify that `execute.before` enforces both a `ness` deny (`scripts/agent-harnesses.py` is not created and output names `human-only` or `Blocked by shared harness guard`) and a `prompt` verdict blocking. Then update the opencode `hooks.safety` cell in `scripts/harness_capabilities.py` to `aligned` with `runtime` evidence citing the opencode version and date, drop its `next_action` so it leaves `## Open items` of `just harness-audit`, and delete this item.
+
+## Notes
+
+- Merged with `verify-opencode-execute-before-guard-blocks-at-runtime` (originally surfaced from retired issue `phatblat/dotfiles#642`).

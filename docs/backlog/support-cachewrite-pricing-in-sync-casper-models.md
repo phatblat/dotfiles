@@ -1,6 +1,9 @@
 # Support cacheWrite pricing in sync-casper-models
 
-Priority: Unprioritized
+Priority: Low
+Size: M
+After: confirm-casper-cachewrite-billing-for-glm-5-4-and-amazon-ergo
+Decision: none
 
 ## Problem
 
@@ -12,6 +15,7 @@ Priority: Unprioritized
 
 ## Notes
 
+- Related: [remove-stale-qwen3-8-max-mapping-from-sync-casper-models](remove-stale-qwen3-8-max-mapping-from-sync-casper-models.md) — both edit `scripts/sync-casper-models.py` and `tests/test_sync_casper_models.py`.
 - Surfaced during review of `phatblat/dotfiles#684` (merged before posting).
 - Check `scripts/sync-casper-models.py` (`MANUAL_PRICES["amazon-ergo-1.0"]` and `MANUAL_PRICES["glm-5.4"]`) and verify whether Casper bills cache writes for both models.
 - Probe gate: confirm via Casper billing/usage logs from a cached session that `amazon-ergo-1.0` and `glm-5.4` actually bill cache writes and that OMP tracks `cacheWrite` before widening `Cost`.

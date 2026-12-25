@@ -165,10 +165,16 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertIn("Urgent (1)\n  alpha-urgent  [S 1pt ready]", rendered)
             self.assertIn("High (2)\n  beta-high  [M 2pt ready]", rendered)
             self.assertIn("  gamma-high  [L 6pt waits on 2]", rendered)
-            self.assertIn("Sized: 4 items, 10 points; ready: 2 items, 3 points", rendered)
-            self.assertEqual(backlog.render_list(items, "Unprioritized"), "Unprioritized (0)")
+            self.assertIn(
+                "Sized: 4 items, 10 points; ready: 2 items, 3 points", rendered
+            )
+            self.assertEqual(
+                backlog.render_list(items, "Unprioritized"), "Unprioritized (0)"
+            )
 
-    def test_flags_cycles_missing_deps_unrecognised_headers_and_unsized_deps(self) -> None:
+    def test_flags_cycles_missing_deps_unrecognised_headers_and_unsized_deps(
+        self,
+    ) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _write_item(root, "a", "Priority: High\nSize: S\nAfter: b\nDecision: none")
@@ -216,6 +222,98 @@ class SchemaAndSelectionTest(unittest.TestCase):
                 rc = backlog.main(["--root", str(root), "next", "6", "nonexistent"])
             self.assertEqual(rc, 1)
             self.assertIn("unknown item nonexistent", stderr.getvalue())
+
+    def test_decision_states_follow_the_linked_records_status(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_decision(
+                root, "d-proposed", "This is a proposal that is **awaiting review**."
+            )
+            _write_decision(
+                root, "d-draft", "This is a **draft**; it is not ready for review."
+            )
+            _write_decision(root, "d-rejected", "This proposal was **rejected**.")
+            _write_decision(root, "d-odd", "Maybe later.")
+            for name in ("proposed", "draft", "rejected", "odd"):
+                _write_item(
+                    root,
+                    f"item-{name}",
+                    f"Priority: High\nSize: S\nDecision: [d-{name}](../decisions/d-{name}.md)",
+                )
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertEqual(items["item-proposed"].state, "decision proposed")
+            self.assertEqual(items["item-draft"].state, "decision draft")
+            self.assertEqual(items["item-rejected"].state, "decision rejected")
+            self.assertIn(
+                "Decision: docs/decisions/d-odd.md has no recognised status",
+                items["item-odd"].problems,
+            )
+
+    def test_flags_malformed_and_missing_decision_links(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "bad-link", "Priority: High\nSize: S\nDecision: maybe")
+            _write_item(
+                root,
+                "no-file",
+                "Priority: High\nSize: S\nDecision: [gone](../decisions/gone.md)",
+            )
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertTrue(
+                any("neither 'none' nor" in p for p in items["bad-link"].problems)
+            )
+            self.assertIn(
+                "Decision: docs/decisions/gone.md does not exist",
+                items["no-file"].problems,
+            )
+            self.assertTrue(items["bad-link"].state.startswith("invalid:"))
+
+    def test_flags_bad_after_entries_and_sizes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "other", "Priority: Low")
+            _write_item(
+                root,
+                "repeat",
+                "Priority: Low\nSize: S\nAfter: other, other\nDecision: none",
+            )
+            _write_item(
+                root, "self", "Priority: Low\nSize: S\nAfter: self\nDecision: none"
+            )
+            _write_item(
+                root,
+                "unknown",
+                "Priority: Low\nSize: S\nAfter: nope\nDecision: none",
+            )
+            _write_item(root, "big", "Priority: Low\nSize: XL")
+            _write_item(root, "twice", "Priority: Low\nSize: S\nSize: M")
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertIn("After: repeats 'other'", items["repeat"].problems)
+            self.assertIn("After: names the item itself", items["self"].problems)
+            self.assertIn(
+                "After: 'nope' is not an item in docs/backlog/",
+                items["unknown"].problems,
+            )
+            self.assertIn("Size: 'XL' is not S, M or L", items["big"].problems)
+            self.assertIn("more than one Size: line", items["twice"].problems)
+
+    def test_cli_list_filters_by_priority_and_rejects_unknown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "hi", "Priority: High\nSize: S\nDecision: none")
+            _write_item(root, "lo", "Priority: Low")
+
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                rc = backlog.main(["--root", str(root), "list", "high"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stdout.getvalue().strip(), "High (1)\n  hi  [S 1pt ready]")
+
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = backlog.main(["--root", str(root), "list", "P0"])
+            self.assertEqual(rc, 1)
+            self.assertIn("unknown priority", stderr.getvalue())
 
 
     def _run(self, root: Path, *argv: str) -> tuple[int, str, str]:

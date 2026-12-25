@@ -1,6 +1,8 @@
 # Remove stale qwen3.8-max mapping from sync-casper-models
 
-Priority: Unprioritized
+Priority: Low
+Size: S
+Decision: none
 
 ## Problem
 
@@ -12,4 +14,5 @@ Priority: Unprioritized
 
 ## Notes
 
+- Related: [support-cachewrite-pricing-in-sync-casper-models](support-cachewrite-pricing-in-sync-casper-models.md) — both edit `scripts/sync-casper-models.py` and `tests/test_sync_casper_models.py`.
 - Surfaced during review of `phatblat/dotfiles#684` (merged before posting).

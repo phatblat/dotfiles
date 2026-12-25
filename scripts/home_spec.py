@@ -62,6 +62,7 @@ REPO_ONLY = (
     "LICENSE.md",
     "PLAN.md",
     "README.md",
+    "TODO.md",
     "build.gradle.kts",
     "docs",
     "gradle",
