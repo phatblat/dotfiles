@@ -23,10 +23,10 @@ Resolve the PR to a URL, then run `gh pr view <url> --json headRefName,headRefOi
 2. The authenticated login is not among `assignees[].login` (case-insensitive). Print exactly: `review-loop only runs on pull requests assigned to you (<login>); <url> is assigned to <logins, comma-separated, or "no one">. Use review-pr for a read-only review.` Never offer to assign the user: assignment is ownership, the loop modifies only pull requests the user owns, and a read-only review of someone else's PR is `review-pr`. The launcher makes the same check; repeat it here because the skill can be invoked without the launcher. The check runs once; a later change of assignee does not interrupt a running loop.
 3. `isCrossRepository` is true (the loop cannot push to a fork).
 
-Next, bind `worktree` on `headRefName`:
+Next, confirm the current repo's `origin` remote matches the PR's `<owner>/<repo>` (stop if not), then bind `worktree` on `headRefName`:
 
 - If `git branch --show-current` is already `headRefName`, use cwd as `worktree`.
-- Otherwise, first confirm the current repo's `origin` remote matches the PR's `<owner>/<repo>` (stop if not), then run `git fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>`.
+- Otherwise, run `git fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>`.
   - First check `git worktree list --porcelain` for an entry with `branch refs/heads/<headRefName>`. If `headRefName` is already checked out in another worktree, switch to that existing worktree by binding its path as `worktree` (do not run `git switch`, which fails when a branch is checked out elsewhere).
   - Otherwise, if `wt` is on `PATH`, create the local tracking branch when absent (`git show-ref --verify --quiet refs/heads/<headRefName> || git branch --track <headRefName> origin/<headRefName>`) and bind an isolated worktree via `~/.agents/skills/git-worktree/SKILL.md`: `worktree=$(wt switch <headRefName>)`. Prefer a worktree over switching cwd, because another session may be using the current checkout.
   - Otherwise (`wt` is not on `PATH` and `headRefName` is not checked out in another worktree), stop if cwd's `git status --porcelain` is non-empty; otherwise create the local tracking branch when absent (`git show-ref --verify --quiet refs/heads/<headRefName> || git branch --track <headRefName> origin/<headRefName>`), run `git switch <headRefName>`, and use cwd as `worktree`.
