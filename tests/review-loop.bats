@@ -90,7 +90,7 @@ checked_out_worktree() {
   run "$SCRIPT" "widgets#123"
 
   [ "$status" -eq 0 ]
-  grep -qF "omp-arg:</skill:review-loop $PR_URL --max-rounds 3 --until high>" "$REVIEW_LOOP_COMMAND_LOG"
+  grep -qF "omp-arg:</skill:review-loop $PR_URL --max-rounds 3 --until low>" "$REVIEW_LOOP_COMMAND_LOG"
   grep -q "omp-arg:<--thinking>" "$REVIEW_LOOP_COMMAND_LOG"
   grep -q "omp-arg:<high>" "$REVIEW_LOOP_COMMAND_LOG"
   grep -q "omp-arg:<--no-prewalk>" "$REVIEW_LOOP_COMMAND_LOG"

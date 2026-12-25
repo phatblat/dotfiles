@@ -13,7 +13,7 @@ Repeat review → post findings → resolve → fix CI on one pull request, in t
 
 - PR reference: URL, `owner/repo#N`, `#N`, or omitted (the current branch's PR).
 - `--max-rounds N`: integer ≥ 1, default 3.
-- `--until high|medium|low`: default `high`. A finding is *blocking* when its severity is at or above this level.
+- `--until high|medium|low`: default `low`. A finding is *blocking* when its severity is at or above this level.
 
 ## Preflight
 

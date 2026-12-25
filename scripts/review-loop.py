@@ -89,7 +89,7 @@ def parse_arguments(argv: list[str]) -> Options:
     parser = UsageParser(USAGE)
     parser.add_argument("pr")
     parser.add_argument("--max-rounds", type=int, default=3)
-    parser.add_argument("--until", choices=("high", "medium", "low"), default="high")
+    parser.add_argument("--until", choices=("high", "medium", "low"), default="low")
     parser.add_argument("--model", default=None)
     parser.add_argument("--review-model", default=None)
     parser.add_argument("--thinking", default="high")
