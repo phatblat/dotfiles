@@ -1,6 +1,6 @@
 ---
 name: paseo-handoff
-description: "Hand off the current task to another agent with full context. Use when the user says \"handoff\", \"hand off\", \"hand this to\", or wants to pass work to another agent."
+description: "Dispatch the current task to a fresh Paseo agent via the paseo MCP tools, with a self-contained briefing and optional worktree workspace. Use when the user asks to hand work to another Paseo agent; not for writing a handoff document (`$handoff`)."
 disable-model-invocation: true
 ---
 
