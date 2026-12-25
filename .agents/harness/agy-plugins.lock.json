@@ -30,11 +30,29 @@
       "skills": 13,
       "version": "1.0.3-agy.d2375b50"
     },
+    "gcalendar": {
+      "enabled": true,
+      "installed_version": "",
+      "skills": 1,
+      "version": "0.0.10"
+    },
+    "gdrive": {
+      "enabled": true,
+      "installed_version": "",
+      "skills": 1,
+      "version": "0.0.13"
+    },
     "genomics": {
       "enabled": false,
       "installed_version": "",
       "skills": 18,
       "version": "1.1.0"
+    },
+    "gmail": {
+      "enabled": true,
+      "installed_version": "",
+      "skills": 1,
+      "version": "0.0.10"
     },
     "google-antigravity-sdk": {
       "enabled": true,
@@ -64,7 +82,7 @@
       "enabled": true,
       "installed_version": "",
       "skills": 0,
-      "tree_sha256": "987f56abc932f8620ed8ffcb1ecfc84aad099e5bcdcd2dc87f38c051c4175076",
+      "tree_sha256": "35d402604b0dbd6515842a3a5a16da7c94fb2fa2afb09031b19c56184159e8bf",
       "version": "1.0.0"
     },
     "structural-biology": {
