@@ -218,6 +218,73 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertIn("unknown item nonexistent", stderr.getvalue())
 
 
+    def test_flags_malformed_and_missing_decision_links(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "bad-link", "Priority: High\nSize: S\nDecision: maybe")
+            _write_item(
+                root,
+                "no-file",
+                "Priority: High\nSize: S\nDecision: [gone](../decisions/gone.md)",
+            )
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertTrue(
+                any("neither 'none' nor" in p for p in items["bad-link"].problems)
+            )
+            self.assertIn(
+                "Decision: docs/decisions/gone.md does not exist",
+                items["no-file"].problems,
+            )
+            self.assertTrue(items["bad-link"].state.startswith("invalid:"))
+
+    def test_flags_bad_after_entries_and_sizes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "other", "Priority: Low")
+            _write_item(
+                root,
+                "repeat",
+                "Priority: Low\nSize: S\nAfter: other, other\nDecision: none",
+            )
+            _write_item(
+                root, "self", "Priority: Low\nSize: S\nAfter: self\nDecision: none"
+            )
+            _write_item(
+                root,
+                "unknown",
+                "Priority: Low\nSize: S\nAfter: nope\nDecision: none",
+            )
+            _write_item(root, "big", "Priority: Low\nSize: XL")
+            _write_item(root, "twice", "Priority: Low\nSize: S\nSize: M")
+            items = {item.slug: item for item in backlog.read_backlog(root)}
+            self.assertIn("After: repeats 'other'", items["repeat"].problems)
+            self.assertIn("After: names the item itself", items["self"].problems)
+            self.assertIn(
+                "After: 'nope' is not an item in docs/backlog/",
+                items["unknown"].problems,
+            )
+            self.assertIn("Size: 'XL' is not S, M or L", items["big"].problems)
+            self.assertIn("more than one Size: line", items["twice"].problems)
+
+    def test_cli_list_filters_by_priority_and_rejects_unknown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_item(root, "hi", "Priority: High\nSize: S\nDecision: none")
+            _write_item(root, "lo", "Priority: Low")
+
+            stdout = io.StringIO()
+            with redirect_stdout(stdout):
+                rc = backlog.main(["--root", str(root), "list", "high"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(stdout.getvalue().strip(), "High (1)\n  hi  [S 1pt ready]")
+
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                rc = backlog.main(["--root", str(root), "list", "P0"])
+            self.assertEqual(rc, 1)
+            self.assertIn("unknown priority", stderr.getvalue())
+
+
 class RepoBacklogConformanceTest(unittest.TestCase):
     def test_dotfiles_backlog_items_have_valid_headers(self) -> None:
         items = backlog.read_backlog(REPO_ROOT)
