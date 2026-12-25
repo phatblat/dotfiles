@@ -23,7 +23,7 @@ Resolve the PR to a URL, then run `gh pr view <url> --json headRefName,headRefOi
 2. The authenticated login is not among `assignees[].login` (case-insensitive). Print exactly: `review-loop only runs on pull requests assigned to you (<login>); <url> is assigned to <logins, comma-separated, or "no one">. Use review-pr for a read-only review.` Never offer to assign the user: assignment is ownership, the loop modifies only pull requests the user owns, and a read-only review of someone else's PR is `review-pr`. The launcher makes the same check; repeat it here because the skill can be invoked without the launcher. The check runs once; a later change of assignee does not interrupt a running loop.
 3. `isCrossRepository` is true (the loop cannot push to a fork).
 
-Next, confirm the current repo's `origin` remote matches the PR's `<owner>/<repo>` (stop if not), then bind `worktree` on `headRefName`:
+Next, confirm the current repo is the PR's repository: run `gh repo view --json nameWithOwner -q .nameWithOwner` in cwd and compare it case-insensitively with the PR's `<owner>/<repo>`; stop if it differs or the command fails (cwd is not a git repo, or has no resolvable GitHub remote). Then bind `worktree` on `headRefName`:
 
 - If `git branch --show-current` is already `headRefName`, use cwd as `worktree`.
 - Otherwise, run `git fetch origin +refs/heads/<headRefName>:refs/remotes/origin/<headRefName>`.
