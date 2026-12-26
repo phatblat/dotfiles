@@ -297,25 +297,6 @@ class SchemaAndSelectionTest(unittest.TestCase):
             self.assertIn("Size: 'XL' is not S, M or L", items["big"].problems)
             self.assertIn("more than one Size: line", items["twice"].problems)
 
-    def test_cli_list_filters_by_priority_and_rejects_unknown(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            _write_item(root, "hi", "Priority: High\nSize: S\nDecision: none")
-            _write_item(root, "lo", "Priority: Low")
-
-            stdout = io.StringIO()
-            with redirect_stdout(stdout):
-                rc = backlog.main(["--root", str(root), "list", "high"])
-            self.assertEqual(rc, 0)
-            self.assertEqual(stdout.getvalue().strip(), "High (1)\n  hi  [S 1pt ready]")
-
-            stderr = io.StringIO()
-            with redirect_stderr(stderr):
-                rc = backlog.main(["--root", str(root), "list", "P0"])
-            self.assertEqual(rc, 1)
-            self.assertIn("unknown priority", stderr.getvalue())
-
-
     def _run(self, root: Path, *argv: str) -> tuple[int, str, str]:
         stdout, stderr = io.StringIO(), io.StringIO()
         with redirect_stdout(stdout), redirect_stderr(stderr):
@@ -325,17 +306,18 @@ class SchemaAndSelectionTest(unittest.TestCase):
     def test_cli_list_filters_by_priority_and_rejects_unknown(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            _write_item(root, "hi", "Priority: High")
+            _write_item(root, "hi", "Priority: High\nSize: S\nDecision: none")
             _write_item(root, "lo", "Priority: Low")
 
             rc, out, _ = self._run(root, "list", "high")
             self.assertEqual(rc, 0)
-            self.assertIn("hi", out)
+            self.assertEqual(out.strip(), "High (1)\n  hi  [S 1pt ready]")
             self.assertNotIn("lo", out)
 
-            rc, _, err = self._run(root, "list", "bogus")
+            rc, _, err = self._run(root, "list", "P0")
             self.assertEqual(rc, 1)
             self.assertIn("error:", err)
+            self.assertIn("unknown priority", err)
 
     def test_cli_new_applies_priority_and_size(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
