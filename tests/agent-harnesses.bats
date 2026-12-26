@@ -307,7 +307,6 @@ skip_unless_home_is_this_checkout() {
     paseo-committee
     paseo-handoff
     new-project
-    pr-create
     pr-daily
     pr-merge
     pr-open-for-review

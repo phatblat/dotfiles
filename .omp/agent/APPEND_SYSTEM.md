@@ -46,6 +46,9 @@ deny decision.
   staged files, so the committed content can differ from the reviewed diff.
   After every commit, check the resulting diff or status. Never run other git
   commands in parallel with a commit; they contend for `index.lock`.
+- Pull requests always use `pr-create`. Never run a bare `gh pr create` — read
+  `~/.agents/skills/pr-create/SKILL.md` in full and follow it (including
+  `--draft --assignee @me` and `~/.agents/skills/pr-style/SKILL.md`).
 
 ## Token Efficiency
 
